@@ -1,0 +1,11 @@
+{
+  "questions": [
+    {"id": "status", "ask": "On the last day of the year, were you single, married, or widowed? If married, are you filing together or separately?", "why": "Filing status sets the standard deduction and the tax rates.", "fact": "filing_status", "prefill_from": ["last year's return"]},
+    {"id": "birth_dates", "ask": "What are your date of birth and your spouse's?", "why": "People 65 or older get a larger standard deduction.", "fact": ["taxpayer_date_of_birth", "spouse_date_of_birth"]},
+    {"id": "blind", "ask": "Are you or your spouse legally blind?", "fact": ["taxpayer_blind", "spouse_blind"]},
+    {"id": "claimed", "ask": "Can someone else, such as a parent, claim you as a dependent on their return?", "why": "If so, your standard deduction is limited.", "fact": "claimed_as_dependent"},
+    {"id": "spouse_itemizes", "ask": "If you are married and filing separately: is your spouse itemizing deductions?", "why": "If one spouse itemizes, the other cannot take the standard deduction.", "fact": "spouse_itemizes_separately", "ask_if": "filing_status is mfs"},
+    {"id": "spouse_boxes", "ask": "If you are married and filing separately: did your spouse have no income, is not filing a return, and cannot be claimed as a dependent by anyone?", "why": "Only then do your spouse's age and blindness count on your return.", "fact": "mfs_spouse_no_income_not_filing_not_dependent", "ask_if": "filing_status is mfs and spouse is 65 or older or blind"},
+    {"id": "dependents", "ask": "Who lived with you or was supported by you this year? For each: relationship, date of birth, months lived with you, and whether they were a full-time student.", "why": "Dependents affect filing status and several credits. This version records them as you state them.", "fact": "dependents"}
+  ]
+}

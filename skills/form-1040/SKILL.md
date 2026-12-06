@@ -58,4 +58,4 @@ Line numbers move. For 2025 the business income deduction is line 13a and Schedu
 
 ## Files
 
-`rules/2025/lines.json`, `calc/form_1040.py`, `tests/`, `provenance.md`.
+`manifest.json`, `rules/2025/lines.json`, `calc/form_1040.py`, `tests/`, `provenance.md`.

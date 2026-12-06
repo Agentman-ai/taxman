@@ -1,0 +1,30 @@
+{
+  "skill": "tax-computation",
+  "title": "Tax on taxable income",
+  "version": "0.2.0",
+  "release": "R1",
+  "tax_years": {
+    "2025": "final"
+  },
+  "needs_facts": [
+    "filing_status",
+    "has_28_percent_gain_or_unrecaptured_1250",
+    "child_with_investment_income",
+    "foreign_earned_income_exclusion",
+    "farm_or_fishing_income_averaging",
+    "investment_interest_election"
+  ],
+  "needs_lines": [
+    "form_1040.taxable_income -> taxable_income",
+    "form_1040.qualified_dividends -> qualified_dividends",
+    "schedule_d.net_capital_gain_for_tax, or capital gain distributions on the main return -> net_capital_gain"
+  ],
+  "gives_lines": [
+    "form_1040.tax"
+  ],
+  "entry_point": "calc/tax_computation.py:run(facts, tax_year)",
+  "not_supported_yet": [
+    "gains on collectibles or section 1202 stock (Schedule D line 18, 28% rate)",
+    "tax year 2026"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "skill": "form-1040",
+  "title": "Main return",
+  "version": "0.1.0",
+  "release": "R1",
+  "tax_years": {"2025": "final"},
+  "needs_facts": [
+    "wages_w2", "household_wages", "unreported_tips", "medicaid_waiver", "other_earned_income",
+    "tax_exempt_interest", "taxable_interest", "qualified_dividends", "ordinary_dividends",
+    "ira_distributions", "pensions", "social_security",
+    "withholding_w2", "withholding_1099", "withholding_other", "estimated_payments", "applied_to_next_year"
+  ],
+  "needs_lines": [
+    "household.standard_deduction", "household.must_itemize",
+    "schedule_a.total_itemized_deductions",
+    "form_1040.tax (from tax-computation)",
+    "taxable amounts of IRA, pension and Social Security income (from their own skills)",
+    "capital gain or loss (from schedule-d, or capital gain distributions)",
+    "Schedule 1, 1-A, 2 and 3 totals", "business income deduction",
+    "child credits, earned income credit, education credit, adoption credit", "estimated tax penalty"
+  ],
+  "gives_lines": [
+    "form_1040.adjusted_gross_income", "form_1040.taxable_income", "form_1040.qualified_dividends",
+    "form_1040.total_tax", "form_1040.refund", "form_1040.amount_owed"
+  ],
+  "entry_point": "calc/form_1040.py: income(), choose_deduction(), taxable_income(), totals(), to_lines(values, tax_year)",
+  "not_supported_yet": ["tax year 2026 line layout", "the seniors' version of the form, which has the same lines in larger print"]
+}

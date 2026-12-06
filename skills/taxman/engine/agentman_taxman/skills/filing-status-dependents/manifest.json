@@ -1,0 +1,21 @@
+{
+  "skill": "filing-status-dependents",
+  "title": "Filing status, dependents and the standard deduction",
+  "version": "0.1.0",
+  "release": "R1",
+  "tax_years": {"2025": "final"},
+  "needs_facts": [
+    "filing_status", "taxpayer_date_of_birth", "taxpayer_blind", "spouse_date_of_birth", "spouse_blind",
+    "claimed_as_dependent", "earned_income", "spouse_itemizes_separately", "dual_status",
+    "mfs_spouse_no_income_not_filing_not_dependent", "net_qualified_disaster_loss"
+  ],
+  "needs_lines": [],
+  "gives_lines": ["household.filing_status", "household.standard_deduction", "household.must_itemize"],
+  "entry_point": "calc/filing_status_dependents.py:run(facts, tax_year)",
+  "not_supported_yet": [
+    "choosing the filing status from the household's facts",
+    "testing who qualifies as a dependent",
+    "standard deduction increased by a qualified disaster loss",
+    "tax year 2026"
+  ]
+}
