@@ -1,5 +1,5 @@
 # Provenance: form-8959, tax year 2025 (final)
 Every line (1-24), the thresholds ($250,000 / $125,000 / $200,000), the 0.9% and 1.45% rates, the self-employment loss rule (line 8: enter 0), and the destinations (line 18 to Schedule 2 line 11, line 24 to Form 1040 line 25c): 2025 Form 8959 (irs.gov/pub/irs-pdf/f8959.pdf, created 4/30/25) and the 2025 Instructions for Form 8959 (irs.gov/instructions/i8959).
 Screening choice (not an IRS rule): when W-2 box 5 isn't given, the skill asks for it if wages + self-employment income + $34,750 per W-2 earner could pass the threshold. $34,750 = 2025 401(k) elective deferral limit $23,500 + age 60-63 catch-up $11,250 (IRS Notice 2024-80).
-Checked: unit tests; nine tax-benchmark households match PolicyEngine-US on Additional Medicare Tax (one $0.04 difference: PolicyEngine doesn't round to whole dollars).
+Checked: unit tests; nine benchmark households (evals/2025) match PolicyEngine-US on Additional Medicare Tax (one $0.04 difference: PolicyEngine doesn't round to whole dollars).
 - **Lines 2 and 3 (2026-12-05):** Form 4137 (2025) line 6 'also enter on Form 8959, line 2'; Form 8919 (2025) line 6 'also enter on Form 8959, line 3'.

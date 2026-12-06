@@ -4,4 +4,4 @@ Line 3e gross income from all sources, line 3f ratio to four places, line 18 (10
 37% top individual rate for the high-tax kickout: IRC §1 as adjusted for 2025 (Rev. Proc. 2024-40).
 Category definitions: Pub. 514.
 Modeling choice: line 3e is the pipeline's IRC §61 gross income sum (stated in SKILL.md).
-Checked by hand: harness/test_pipeline_1116.py in tax-benchmark; PolicyEngine applies no Form 1116 limit, so its FTC is not compared for these households.
+Checked by hand: evals/2025/harness/test_pipeline_1116.py in the Taxman repo; PolicyEngine applies no Form 1116 limit, so its FTC is not compared for these households.

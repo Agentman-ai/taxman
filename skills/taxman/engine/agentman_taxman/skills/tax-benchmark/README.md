@@ -1,37 +1,28 @@
----
-name: "tax-benchmark"
-description: "Benchmark harness for the Agentman free tax skills: runs the built schedule skills in pipeline order on IRS MeF ATS test returns and made-up households, scores the main return line by line (exact, off by rounding, wrong, missing, extra), and cross-checks adjusted gross income, deductions, taxable income and tax against PolicyEngine-US. Holds the fixtures, the scorer and the published scorecard. Use before every release of any tax skill, after any rule or constant change, when adding a schedule skill, and when someone asks how accurate the tax skills are. Beta."
-version: "0.1.0"
-category: "tax-knowledge"
-tags: ["tax", "benchmark", "regression", "irs-ats", "policyengine", "tax-year-2025", "beta"]
-author_name: "Agentman"
-author_url: "https://agentman.ai"
-license: "Apache-2.0"
-related-skills: ["taxman", "form-1040", "filing-status-dependents", "schedule-a", "tax-computation"]
----
-
-# Tax benchmark
+# Benchmark: tax year 2025
 
 Checks that the tax skills produce the right numbers, and publishes how far that check goes. A release ships only when every in-scope line passes and every cross-check difference is explained.
 
 ## Layout
 
 ```
-tax-benchmark/
-  harness/pipeline.py                    Runs the built skills in the order the core skill will use
+evals/2025/
+  harness/pipeline.py                    Runs every form skill in order: the same pipeline the taxman engine uses
+  harness/snapshot.py                    Reruns all 133 returns against the frozen results (*.expected.json, expected-2025-sha256.txt)
   harness/score.py                       Line-by-line scoring
   harness/run_ats.py                     Scores every IRS test return fixture
   harness/cross_check_policyengine.py    Same households through PolicyEngine-US
   fixtures/ats-2025/                     IRS test returns transcribed: facts, handed-over lines, expected lines
   fixtures/households-2025/              Made-up households
-  results/                               Latest scores and the scorecard
+  integration/                           A hand-worked household through four skills
+  results/                               Latest scores, the scorecard and the TurboTax comparison
 ```
 
-The harness expects the schedule skills as sibling folders (`form-1040/`, `filing-status-dependents/`, `schedule-a/`, `tax-computation/`), as in the repository.
+The harness finds the form skills in `skills/` at the top of the repo. Inside the `taxman` engine the same harness runs from `skills/tax-benchmark/`, with the form skills as siblings.
 
 ## Running it
 
 ```bash
+python3 harness/snapshot.py                      # all 133 returns against the frozen results
 python3 harness/run_ats.py                       # IRS test returns
 pip install policyengine-us                      # once
 python3 harness/cross_check_policyengine.py      # independent model

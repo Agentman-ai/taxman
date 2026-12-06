@@ -53,9 +53,9 @@ Line numbers move. For 2025 the business income deduction is line 13a and Schedu
 ## What it does not do
 
 - Any calculation that belongs to another schedule: taxable Social Security, capital gains, credits, self-employment tax, the underpayment penalty itself (form-2210 figures it; this skill only places it on line 38).
-- Deciding the order to run schedules; that is `return-prep-core`.
+- Deciding the order to run schedules; the `taxman` skill's engine does that.
 - Bank details for a refund. The person enters those when filing.
 
 ## Files
 
-`manifest.json`, `rules/2025/lines.json`, `calc/form_1040.py`, `tests/`, `provenance.md`.
+`rules/2025/lines.json`, `calc/form_1040.py`, `tests/`, `provenance.md`.
