@@ -1,0 +1,4 @@
+# Provenance: form-5329, tax year 2025 (final)
+Lines 1-4 and 9-25, the 10% / 25% SIMPLE / 6% rates, exception numbers 01-23 and 99 and which apply to plans or IRAs only, the no-Form-5329 rule for code 1 on the full amount, Schedule 2 line 8: 2025 Form 5329 (irs.gov/pub/irs-prior/f5329--2025.pdf) and 2025 Instructions for Form 5329 (irs.gov/instructions/i5329).
+Roth limit: Pub 590-A (2025) Table 2-1 and Worksheet 2-2 (ratio to at least 3 places, round up to $10, $200 minimum), Worksheet 2-1 MAGI.
+Checked: 18 unit tests, including the Pub. 590-A (2025) excess contribution example (500 excess, 30 tax), its Worksheet 2-2 example (MAGI 151,000: 0.067, 469, reduced limit 6,540; the example's text says 6,530, its worksheet and the round-up rule give 6,540) and Pub. 590-B's 3,000 early distribution (300), and four pipeline households checked by hand. PolicyEngine-US takes this tax as an input (`qualified_retirement_penalty`), so it is not compared.

@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"field_nonzero": ["1099-INT box 6", "1099-DIV box 7"]}, {"fact_present": ["other_foreign_taxes"]}]}

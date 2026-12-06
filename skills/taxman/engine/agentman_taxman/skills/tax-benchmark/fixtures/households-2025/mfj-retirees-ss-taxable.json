@@ -1,0 +1,52 @@
+{
+ "id": "mfj-retirees-ss-taxable",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 68,
+   "ss": 30000,
+   "ira_taxable": 40000
+  },
+  {
+   "age": 66,
+   "ss": 18000,
+   "pension_taxable": 25000,
+   "interest": 2000
+  }
+ ],
+ "facts": {
+  "filing_status": "mfj",
+  "taxpayer_date_of_birth": "1957-04-04",
+  "spouse_date_of_birth": "1959-08-08",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [
+   {
+    "payer": "Example Bank",
+    "box1_interest": 2000
+   }
+  ],
+  "dividends": [],
+  "social_security_benefits": [
+   30000,
+   18000
+  ],
+  "forms_1099r": [
+   {
+    "payer": "Example IRA custodian",
+    "box1_gross": 40000,
+    "box7_codes": "7",
+    "ira_sep_simple": true,
+    "box4_withheld": 4000
+   },
+   {
+    "payer": "Example State Pension",
+    "box1_gross": 25000,
+    "box2a_taxable": 25000,
+    "box7_codes": "7",
+    "box4_withheld": 2500
+   }
+  ]
+ },
+ "handed_over": {}
+}

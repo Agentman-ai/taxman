@@ -1,0 +1,34 @@
+{
+ "id": "single-intl-fund-form-1116",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 40,
+   "wages": 90000,
+   "qdiv": 9000,
+   "odiv": 3000
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 90000,
+  "taxpayer_date_of_birth": "1985-01-01",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [
+   {
+    "payer": "Example international index fund",
+    "box1a_ordinary": 12000,
+    "box1b_qualified": 9000,
+    "box7_foreign_tax": 800,
+    "foreign_source_income": 10000,
+    "foreign_qualified_dividends_and_cgd": 7500
+   }
+  ],
+  "foreign_tax_holding_period_met": true
+ },
+ "handed_over": {},
+ "pe_not_comparable": {
+  "ftc": "PolicyEngine applies no Form 1116 limitation; Form 1116 lines are checked by hand in harness/test_pipeline_1116.py"
+ }
+}

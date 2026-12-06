@@ -1,0 +1,16 @@
+{
+  "tax_year": 2025,
+  "status": "final",
+  "features": {"mortgage_insurance": false, "charity_floor": false, "overall_limit": false, "gambling": "up_to_winnings", "charity_worksheet_2": true},
+  "medical_floor_rate": {"value": "0.075", "source": "2025 Schedule A, line 3 (created 11/20/25)"},
+  "medical_mileage_rate": {"value": "0.21", "source": "2025 Instructions for Schedule A, medical and dental expenses"},
+  "salt_cap": {"value": 40000, "source": "2025 Schedule A, line 5e"},
+  "salt_magi_threshold": {"by_filing_status": {"single": 500000, "mfj": 500000, "qss": 500000, "hoh": 500000, "mfs": 250000}, "source": "2025 Schedule A, line 5e; State and Local Tax Deduction Worksheet, step 5"},
+  "salt_phase_down_rate": {"value": "0.30", "source": "State and Local Tax Deduction Worksheet, 2025 Instructions for Schedule A, step 7"},
+  "salt_floor": {"value": 10000, "source": "same worksheet, step 9"},
+  "salt_small_amount": {"by_filing_status": {"single": 10000, "mfj": 10000, "qss": 10000, "hoh": 10000, "mfs": 5000}, "source": "same worksheet, step 1"},
+  "mortgage_debt_limit_before_2017_12_16": {"by_filing_status": {"single": 1000000, "mfj": 1000000, "qss": 1000000, "hoh": 1000000, "mfs": 500000}, "source": "Pub. 936 (2025), Table 1 line 3: $1,000,000 ($500,000 if married filing separately) for grandfathered debt and home acquisition debt incurred before December 16, 2017"},
+  "mortgage_debt_limit_after_2017": {"by_filing_status": {"single": 750000, "mfj": 750000, "qss": 750000, "hoh": 750000, "mfs": 375000}, "source": "2025 Instructions for Schedule A, line 8"},
+  "charity_simple_case_max_share_of_agi": {"value": "0.20", "source": "Library guard, not a tax rule; unused for 2025, where Pub. 526 Worksheet 2 applies the limits (60% cash, 50% noncash, 30% and 20%, 5-year carryovers)"},
+  "charity_mileage_rate": {"value": "0.14", "source": "2025 Instructions for Schedule A, gifts to charity"}
+}

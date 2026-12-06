@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "statements", "ask": "Share every 1099-R you received for 2025 (IRA, 401(k), pension, annuity, Roth).", "fact": "forms_1099r"},
+ {"id": "rollover", "ask": "Did you move any of that money into another retirement account, directly or within 60 days? How much, and was the new account a Roth?", "fact": "forms_1099r[].rolled_over, rolled_to_roth"},
+ {"id": "qcd", "ask": "Did you have your IRA pay any amount directly to a charity?", "fact": "forms_1099r[].qcd"},
+ {"id": "basis", "ask": "Have you ever made IRA contributions you didn't deduct (Form 8606 filed in an earlier year)?", "fact": "forms_1099r[].nondeductible_basis"}]}

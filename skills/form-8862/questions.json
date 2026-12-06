@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "prior", "ask": "Has the IRS ever reduced or denied your earned income credit, child tax credit, credit for other dependents or American opportunity credit? Which year, and was it only a math error?", "fact": "prior_disallowance[].credit, year, reason"},
+ {"id": "since", "ask": "Since then, did you file Form 8862 and have that credit allowed?", "fact": "prior_disallowance[].allowed_since_after_8862"},
+ {"id": "ban", "ask": "Did the IRS notice say you can't claim the credit for 2 or 10 years? For which year was that decision, and are you contesting it?", "fact": "prior_disallowance[].ban, ban_determination_year, appealing_ban"},
+ {"id": "eic_children_days", "ask": "For each child you claim for the EIC: how many days in 2025 did they live with you in the United States?", "fact": "form_8862_answers.eic_children[].days_lived_in_us"}]}

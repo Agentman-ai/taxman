@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "wages", "ask": "For each business: how much did it pay in W-2 wages in 2025 (for a K-1, the amount on its section 199A statement)?", "fact": "businesses[].w2_wages"},
+ {"id": "ubia", "ask": "What was the original cost of the business's depreciable property still within its depreciation period (UBIA; on a K-1's section 199A statement)?", "fact": "businesses[].ubia"},
+ {"id": "sstb", "ask": "Is the business a specified service business: health, law, accounting, actuarial science, performing arts, consulting, athletics, financial or brokerage services, investing, or one whose main asset is the owner's skill or reputation?", "fact": "businesses[].specified_service"}
+]}

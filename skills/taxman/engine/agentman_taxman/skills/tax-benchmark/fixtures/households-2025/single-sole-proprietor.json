@@ -1,0 +1,37 @@
+{
+ "id": "single-sole-proprietor",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 45,
+   "se_income": 80000,
+   "sehi": 6000
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "taxpayer_date_of_birth": "1980-02-02",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [],
+  "businesses": [
+   {
+    "name": "Example Design Studio",
+    "owner": "taxpayer",
+    "materially_participates": true,
+    "gross_receipts": 100000,
+    "expenses": {
+     "18": 4000,
+     "22": 6000,
+     "25": 3000,
+     "27b": 7000
+    },
+    "health_insurance": {
+     "premiums": 6000,
+     "months_employer_plan_available": 0
+    }
+   }
+  ]
+ },
+ "handed_over": {}
+}

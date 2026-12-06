@@ -1,0 +1,632 @@
+skill,area,test,result
+dependents,Family credits,nephew living in mexico,pass
+dependents,Family credits,turned 17 on december 30,pass
+dependents,Family credits,age boundaries,pass
+dependents,Family credits,child under 17,pass
+dependents,Family credits,counts,pass
+dependents,Family credits,noncustodial,pass
+dependents,Family credits,qualifying relative,pass
+dependents,Family credits,residency and ssn,pass
+earned-income-credit,Family credits,eligibility,pass
+earned-income-credit,Family credits,printed 2025 table rows,pass
+earned-income-credit,Family credits,run,pass
+earned-income-credit,Family credits,table values,pass
+earned-income-credit,Family credits,gate,pass
+earned-income-credit,Family credits,cameron and jordan grey,pass
+earned-income-credit,Family credits,jamie smith,pass
+education-adjustments,Deductions,educator caps per person,pass
+education-adjustments,Deductions,foreign exclusion refers out,pass
+education-adjustments,Deductions,fully phased out,pass
+education-adjustments,Deductions,joint phaseout with educator and other adjustments,pass
+education-adjustments,Deductions,mfs and dependent,pass
+education-adjustments,Deductions,student loan phaseout,pass
+education-adjustments,Deductions,student loan under threshold,pass
+education-adjustments,Deductions,can you claim examples,pass
+education-adjustments,Deductions,example 1 interest 800,pass
+education-adjustments,Deductions,example 2 interest 2750,pass
+filing-status-dependents,Core return,age cutoff,pass
+filing-status-dependents,Core return,basic,pass
+filing-status-dependents,Core return,dependent,pass
+filing-status-dependents,Core return,matches irs chart,pass
+filing-status-dependents,Core return,run,pass
+filing-status-dependents,Core return,unknown year,pass
+filing-status-dependents,Core return,zero cases,pass
+foreign-tax-credit,Credits,election,pass
+foreign-tax-credit,Credits,holding period and deduction,pass
+foreign-tax-credit,Credits,k1 and nonpassive,pass
+foreign-tax-credit,Credits,limited by regular tax,pass
+foreign-tax-credit,Credits,none,pass
+foreign-tax-credit,Credits,over limit needs 1116,pass
+form-1040,Core return,adjustments and loss,pass
+form-1040,Core return,apply to next year,pass
+form-1040,Core return,choose deduction,pass
+form-1040,Core return,income,pass
+form-1040,Core return,lines 2025,pass
+form-1040,Core return,penalty with overpayment,pass
+form-1040,Core return,taxable income floor,pass
+form-1040,Core return,totals owed and credits,pass
+form-1040,Core return,totals refund,pass
+form-1116,Credits,adjustment exception,pass
+form-1116,Credits,limited and excess,pass
+form-1116,Credits,passive ric,pass
+form-1116,Credits,refer outs,pass
+form-1116,Credits,senior deduction added back,pass
+form-1116,Credits,two categories,pass
+form-1116,Credits,zero taxable,pass
+form-2210,Core return,calendar example and weekend rule,pass
+form-2210,Core return,example 1 line 11,pass
+form-2210,Core return,examples 3 and 4 payment application,pass
+form-2210,Core return,table 2 total days,pass
+form-2210,Core return,110 percent and box e,pass
+form-2210,Core return,refer outs,pass
+form-2210,Core return,under 1000 and prior year exceptions,pass
+form-2210,Core return,estimated payment shortens the penalty,pass
+form-2210,Core return,penalty,pass
+form-2210,Core return,return filed by january 31,pass
+form-2210,Core return,waivers,pass
+form-2210,Core return,capital gains refer out,pass
+form-2210,Core return,december income box c,pass
+form-2210,Core return,qbi on annualized amounts,pass
+form-2210,Core return,self employment part ii,pass
+form-2441,Family credits,benefits,pass
+form-2441,Family credits,low income rate and limit,pass
+form-2441,Family credits,mfs and provider,pass
+form-2441,Family credits,spouse earned income limit,pass
+form-2441,Family credits,two kids,pass
+form-2441,Family credits,george benefits reduce limit,pass
+form-2441,Family credits,jim and sharon deemed income,pass
+form-2441,Family credits,randall benefits reduce limit,pass
+form-2441,Family credits,remarried lower earner,pass
+form-2555,Other,line 20 thirty percent,pass
+form-2555,Other,line 29b 276 days,pass
+form-2555,Other,line 31 140 days,pass
+form-2555,Other,full year wages cap,pass
+form-2555,Other,housing deduction self employed,pass
+form-2555,Other,housing exclusion half employer,pass
+form-2555,Other,not qualified,pass
+form-3800,Other,high tax 25 percent,pass
+form-3800,Other,no tax,pass
+form-3800,Other,tentative minimum tax limits,pass
+form-3800,Other,carryback room,pass
+form-3800,Other,carryforwards used first,pass
+form-3800,Other,non specified before specified,pass
+form-3800,Other,specified credit allowed against tentative minimum tax,pass
+form-3800,Other,unused carryforward keeps its year and expiry,pass
+form-3800,Other,passive allowed credits,pass
+form-4137,Other,basic,pass
+form-4137,Other,over wage base,pass
+form-4562,Self-employment,100 percent allowance after jan 19,pass
+form-4562,Self-employment,40 percent allowance then half year,pass
+form-4562,Self-employment,ads mid quarter and heavy suv,pass
+form-4562,Self-employment,amt line 2l 150 percent declining balance,pass
+form-4562,Self-employment,dollar limit phase down,pass
+form-4562,Self-employment,heavy suv 179 cap no auto limit,pass
+form-4562,Self-employment,listed property refers out,pass
+form-4562,Self-employment,mid quarter convention,pass
+form-4562,Self-employment,missing month and acquisition date are questions,pass
+form-4562,Self-employment,passenger car limited by business use,pass
+form-4562,Self-employment,prior year asset line 17,pass
+form-4562,Self-employment,prior year vehicle limit,pass
+form-4562,Self-employment,section 179 business income limit and carryover,pass
+form-4562,Self-employment,vehicle 50 percent or less uses ads line 27,pass
+form-4684,Deductions,federal disaster 100 and 10 percent,pass
+form-4684,Deductions,loss limited to basis,pass
+form-4684,Deductions,net gain refers to schedule d,pass
+form-4684,Deductions,non disaster loss only offsets gains,pass
+form-4684,Deductions,qualified disaster 500 no agi floor,pass
+form-4684,Deductions,unknown kind is a question,pass
+form-4797,"Rentals, K-1s and sales",1245 recapture,pass
+form-4797,"Rentals, K-1s and sales",anniversary is not more than one year,pass
+form-4797,"Rentals, K-1s and sales",building loss goes to part i,pass
+form-4797,"Rentals, K-1s and sales",lookback instructions example,pass
+form-4797,"Rentals, K-1s and sales",refer outs and questions,pass
+form-4797,"Rentals, K-1s and sales",rental sale building and land,pass
+form-4797,"Rentals, K-1s and sales",short term part ii,pass
+form-4797,"Rentals, K-1s and sales",unrecaptured limited to gain,pass
+form-4797,"Rentals, K-1s and sales",open account repayment is part ii ordinary,pass
+form-4797,"Rentals, K-1s and sales",installment lines,pass
+form-4835,Other,capitalized 263a and conservation limit,pass
+form-4835,Other,income,pass
+form-4835,Other,loss is passive activity,pass
+form-4835,Other,refer out,pass
+form-4835,Other,line 40 income and loss,pass
+form-4835,Other,prior unallowed against income,pass
+form-4952,Deductions,election needed,pass
+form-4952,Deductions,election too big,pass
+form-4952,Deductions,fully deductible no form,pass
+form-4952,Deductions,limited and carried,pass
+form-4952,Deductions,short term gain counts without election,pass
+form-5329,Retirement,200 minimum,pass
+form-5329,Retirement,code 1 no form needed,pass
+form-5329,Retirement,code j needs form,pass
+form-5329,Retirement,exception 12 whole amount,pass
+form-5329,Retirement,exception amount,pass
+form-5329,Retirement,hsa excess part vii,pass
+form-5329,Retirement,hsa prior excess absorbed,pass
+form-5329,Retirement,plan only exception rejected for ira,pass
+form-5329,Retirement,roth above range,pass
+form-5329,Retirement,roth partial phaseout excess,pass
+form-5329,Retirement,roth prior excess absorbed,pass
+form-5329,Retirement,roth under range no form,pass
+form-5329,Retirement,simple 25,pass
+form-5329,Retirement,traditional excess,pass
+form-5329,Retirement,traditional excess limited by value,pass
+form-5329,Retirement,excess contribution 6 percent,pass
+form-5329,Retirement,roth worksheet 2 2 illustrated,pass
+form-5329,Retirement,tom jones early distribution,pass
+form-5695,Credits,ctc and part ii reduce part i limit,pass
+form-5695,Credits,fuel cell,pass
+form-5695,Credits,limit and carryforward,pass
+form-5695,Credits,none,pass
+form-5695,Credits,part ii caps,pass
+form-5695,Credits,part ii tax limit and subsidy,pass
+form-5695,Credits,qmid missing and gates,pass
+form-5695,Credits,refer outs,pass
+form-5695,Credits,small battery excluded,pass
+form-5695,Credits,solar and battery,pass
+form-6198,Self-employment,below zero refers out and missing asks,pass
+form-6198,Self-employment,detailed method larger,pass
+form-6198,Self-employment,k1 rental losses on line 4,pass
+form-6198,Self-employment,loss limited and split by item,pass
+form-6198,Self-employment,loss within amount at risk,pass
+form-6198,Self-employment,prior carryover added,pass
+form-6251,Core return,exemption phaseout,pass
+form-6251,Core return,iso triggers amt,pass
+form-6251,Core return,mfs addback and refer,pass
+form-6251,Core return,part iii capital gains,pass
+form-6251,Core return,senior deduction added back,pass
+form-6251,Core return,typical none,pass
+form-6251,Core return,foreign earned income amt capital gain excess,pass
+form-6251,Core return,foreign earned income with schedule d tax worksheet,pass
+form-6251,Core return,foreign earned income worksheet,pass
+form-6251,Core return,foreign earned income worksheet part iii,pass
+form-6251,Core return,part iii with unrecaptured 1250,pass
+form-6251,Core return,investment interest depletion estate depreciation,pass
+form-6251,Core return,nol and atnold 90 percent,pass
+form-6252,"Rentals, K-1s and sales",buyer assumes mortgage,pass
+form-6252,"Rentals, K-1s and sales",gross profit percentage 25,pass
+form-6252,"Rentals, K-1s and sales",mortgage more than basis,pass
+form-6252,"Rentals, K-1s and sales",related party second disposition,pass
+form-6252,"Rentals, K-1s and sales",later year and short term,pass
+form-6252,"Rentals, K-1s and sales",no gain and refer outs,pass
+form-6252,"Rentals, K-1s and sales",section 1245 recapture in year of sale,pass
+form-6781,Other,carryback needs loss,pass
+form-6781,Other,loss and carryback,pass
+form-6781,Other,sixty forty,pass
+form-6781,Other,elections refer out,pass
+form-6781,Other,straddle loss limited by unrecognized gain,pass
+form-7203,"Rentals, K-1s and sales",distribution over basis is capital gain,pass
+form-7203,"Rentals, K-1s and sales",income distribution and ending basis,pass
+form-7203,"Rentals, K-1s and sales",loss limited by stock then debt then carried,pass
+form-7203,"Rentals, K-1s and sales",nondeductible in excess of stock reduces debt,pass
+form-7203,"Rentals, K-1s and sales",prior carryover and debt restoration,pass
+form-7203,"Rentals, K-1s and sales",pro rata between loss items,pass
+form-7203,"Rentals, K-1s and sales",repayment of reduced basis loan,pass
+form-7206,Self-employment,asks and refers,pass
+form-7206,Self-employment,ats12,pass
+form-7206,Self-employment,limited by profit and ltc,pass
+form-7206,Self-employment,optional method uses schedule se line 4b,pass
+form-8283,Deductions,coat thrift value,pass
+form-8283,Deductions,stock held 5 months,pass
+form-8283,Deductions,used car sold by charity,pass
+form-8283,Deductions,vehicle exception uses fmv,pass
+form-8283,Deductions,vehicle proceeds 500 or less,pass
+form-8283,Deductions,appreciated long term property is capital gain property,pass
+form-8283,Deductions,missing columns,pass
+form-8283,Deductions,not good condition,pass
+form-8283,Deductions,section b needs appraisal,pass
+form-8283,Deductions,similar items grouped,pass
+form-8582-cr,Other,all allowed when tax on passive income covers,pass
+form-8582-cr,Other,allocation two activities,pass
+form-8582-cr,Other,mfs living together and prior year,pass
+form-8582-cr,Other,other credit tax on net passive income,pass
+form-8582-cr,Other,post 1989 lihtc special allowance,pass
+form-8582-cr,Other,rental active part ii,pass
+form-8582,"Rentals, K-1s and sales",cap 25000,pass
+form-8582,"Rentals, K-1s and sales",exception no form,pass
+form-8582,"Rentals, K-1s and sales",magi helper,pass
+form-8582,"Rentals, K-1s and sales",magi over 150000,pass
+form-8582,"Rentals, K-1s and sales",mfs lived apart,pass
+form-8582,"Rentals, K-1s and sales",mfs lived together no allowance,pass
+form-8582,"Rentals, K-1s and sales",mixed parts no allowance,pass
+form-8582,"Rentals, K-1s and sales",passive credits go to 8582 cr,pass
+form-8582,"Rentals, K-1s and sales",phaseout half,pass
+form-8582,"Rentals, K-1s and sales",prior loss freed by income,pass
+form-8582,"Rentals, K-1s and sales",two rentals income offsets,pass
+form-8582,"Rentals, K-1s and sales",entire disposition overall gain frees other losses,pass
+form-8582,"Rentals, K-1s and sales",entire disposition overall loss is nonpassive,pass
+form-8582,"Rentals, K-1s and sales",salary 42300 loss 4000,pass
+form-8582,"Rentals, K-1s and sales",wages 40000 loss 3500 with passive income,pass
+form-8606,Retirement,asks for value,pass
+form-8606,Retirement,backdoor clean,pass
+form-8606,Retirement,backdoor pro rata,pass
+form-8606,Retirement,contribution only,pass
+form-8606,Retirement,distribution with basis,pass
+form-8606,Retirement,first home limit,pass
+form-8606,Retirement,line 10 caps at one,pass
+form-8606,Retirement,roth nonqualified,pass
+form-8606,Retirement,roth within basis stops,pass
+form-8606,Retirement,rounding never overstates basis,pass
+form-8606,Retirement,basis below worksheet line 8 uses lines 6 to 15,pass
+form-8606,Retirement,pub 590b rose green,pass
+form-8606,Retirement,amelia ordering,pass
+form-8606,Retirement,hibbard child,pass
+form-8606,Retirement,ishmael first home,pass
+form-8615,Family credits,amanda unearned income,pass
+form-8615,Family credits,persimmon line 12b,pass
+form-8615,Family credits,roger and eleanor line 2,pass
+form-8615,Family credits,who must file,pass
+form-8615,Family credits,interest only child,pass
+form-8615,Family credits,line 5 worksheet 1 qualified dividends,pass
+form-8615,Family credits,refer out,pass
+form-8814,Family credits,fred,pass
+form-8814,Family credits,january 1 birthdays,pass
+form-8814,Family credits,small amounts and limits,pass
+form-8829,Self-employment,deduction limit and depreciation carryover,pass
+form-8829,Self-employment,rene daycare,pass
+form-8829,Self-employment,rene nap room,pass
+form-8829,Self-employment,rene stopped june 24,pass
+form-8829,Self-employment,average examples,pass
+form-8829,Self-employment,daycare rate,pass
+form-8829,Self-employment,worksheet,pass
+form-8829,Self-employment,first year depreciation table,pass
+form-8829,Self-employment,income limit carries operating expenses,pass
+form-8829,Self-employment,refer outs and questions,pass
+form-8829,Self-employment,standard deduction puts interest and taxes on 16 17,pass
+form-8829,Self-employment,7c large taxes excess to line 17,pass
+form-8829,Self-employment,7d assumed without magi,pass
+form-8829,Self-employment,7d under threshold,pass
+form-8829,Self-employment,iteration limit from magi,pass
+form-8835,Other,bonuses and bonds,pass
+form-8835,Other,four year period ends in 2025,pass
+form-8835,Other,not allowed,pass
+form-8835,Other,open loop rate,pass
+form-8835,Other,pre 2022 wind phasedown and 1f,pass
+form-8835,Other,small wind after 2021,pass
+form-8839,Family credits,employer benefits first,pass
+form-8839,Family credits,employer benefits over limit taxable,pass
+form-8839,Family credits,foreign not final,pass
+form-8839,Family credits,full credit split,pass
+form-8839,Family credits,fully phased out,pass
+form-8839,Family credits,mfs without exception,pass
+form-8839,Family credits,needs identifying number,pass
+form-8839,Family credits,phase out special needs,pass
+form-8839,Family credits,prior year credit reduces limit,pass
+form-8839,Family credits,special needs exclusion can exceed box 12,pass
+form-8839,Family credits,tax limit and carryforward,pass
+form-8839,Family credits,two children refundable each,pass
+form-8839,Family credits,credit refundable and carryforward example,pass
+form-8839,Family credits,employer example 1,pass
+form-8839,Family credits,employer example 4 foreign child,pass
+form-8839,Family credits,employer examples 2 and 3,pass
+form-8862,Family credits,bans,pass
+form-8862,Family credits,ctc and aotc,pass
+form-8862,Family credits,eic childless,pass
+form-8862,Family credits,eic with children,pass
+form-8862,Family credits,not needed,pass
+form-8863,Credits,four prior years and gaps,pass
+form-8863,Credits,full aotc,pass
+form-8863,Credits,llc,pass
+form-8863,Credits,not eligible,pass
+form-8863,Credits,partial expenses and assistance,pass
+form-8863,Credits,phaseout,pass
+form-8863,Credits,two students aotc and llc and tax limit,pass
+form-8863,Credits,under 24 restriction,pass
+form-8863,Credits,gate,pass
+form-8863,Credits,bill examples,pass
+form-8863,Credits,jack and kay and phase out,pass
+form-8863,Credits,jane four ways,pass
+form-8863,Credits,judy lifetime learning,pass
+form-8880,Credits,gap and spouse ignored unless joint,pass
+form-8880,Credits,ineligible people and limit,pass
+form-8880,Credits,joint distributions both columns,pass
+form-8880,Credits,single half rate,pass
+form-8880,Credits,table edges,pass
+form-8889,Deductions,distribution after 65 no additional tax,pass
+form-8889,Deductions,distribution taxable with 20 percent,pass
+form-8889,Deductions,employer reduces room,pass
+form-8889,Deductions,married family agreed allocation,pass
+form-8889,Deductions,married family split and catch up,pass
+form-8889,Deductions,needs coverage,pass
+form-8889,Deductions,part iii refers out,pass
+form-8889,Deductions,partial year family 55 unmarried,pass
+form-8889,Deductions,rollover excluded,pass
+form-8889,Deductions,self full year,pass
+form-8889,Deductions,turned 65 in 2025 asks,pass
+form-8889,Deductions,last month rule family,pass
+form-8889,Deductions,medicare mid year,pass
+form-8911,Credits,ats13 charger,pass
+form-8911,Credits,business part to form 3800,pass
+form-8911,Credits,cap and credits first,pass
+form-8911,Credits,not allowed,pass
+form-8911,Credits,tentative minimum tax limits,pass
+form-8915-f,Other,line 1 examples,pass
+form-8915-f,Other,worksheet 2 tables,pass
+form-8915-f,Other,later year repayment,pass
+form-8915-f,Other,limit and election,pass
+form-8915-f,Other,three year spread ira and plan,pass
+form-8915-f,Other,unconfirmed is asked,pass
+form-8919,Other,bad code,pass
+form-8919,Other,basic,pass
+form-8919,Other,wage base with 4137,pass
+form-8936,Credits,acquired after september 30,pass
+form-8936,Credits,change in filing status example,pass
+form-8936,Credits,business use and transfers,pass
+form-8936,Credits,magi limits,pass
+form-8936,Credits,tax limit order,pass
+form-8936,Credits,used credit 30 percent capped at 4000,pass
+form-8959,Self-employment,box5 question,pass
+form-8959,Self-employment,joint two earners no withholding,pass
+form-8959,Self-employment,lines 2 and 3,pass
+form-8959,Self-employment,rrta refers out,pass
+form-8959,Self-employment,self employment threshold reduced by wages,pass
+form-8959,Self-employment,wages over threshold with withholding,pass
+form-8960,Investment income,capital loss and business,pass
+form-8960,Investment income,investment interest line 9a,pass
+form-8960,Investment income,magi excess smaller,pass
+form-8960,Investment income,nii smaller,pass
+form-8960,Investment income,refer outs,pass
+form-8960,Investment income,state tax allocation,pass
+form-8960,Investment income,rental and nonpassive k1,pass
+form-8960,Investment income,form 2555 magi,pass
+form-8960,Investment income,schedule 1 line 4 in line 5a,pass
+form-8962,Credits,monthly partial year,pass
+form-8962,Credits,net credit annual,pass
+form-8962,Credits,not applicable,pass
+form-8962,Credits,poverty line,pass
+form-8962,Credits,premium caps credit,pass
+form-8962,Credits,refer outs and gaps,pass
+form-8962,Credits,repayment limit,pass
+form-8962,Credits,table 2 printed rows,pass
+form-8962,Credits,line 4 family of 11,pass
+form-8962,Credits,line 5 examples,pass
+form-8962,Credits,table 2 values,pass
+form-8962,Credits,table 5,pass
+form-8995-a,Self-employment,above range wage limit,pass
+form-8995-a,Self-employment,asks for wages,pass
+form-8995-a,Self-employment,loss netting and income limit,pass
+form-8995-a,Self-employment,phase in reduction,pass
+form-8995-a,Self-employment,sstb applicable percentage,pass
+form-8995-a,Self-employment,ubia alternative,pass
+form-8995,Self-employment,ats12 as printed by irs,pass
+form-8995,Self-employment,ats12 corrected,pass
+form-8995,Self-employment,income limit and carryforward,pass
+form-8995,Self-employment,over threshold,pass
+form-8995,Self-employment,two businesses se split,pass
+form-8995,Self-employment,rows carry their own se share,pass
+ira-deduction,Retirement,covered above range nondeductible,pass
+ira-deduction,Retirement,determinate bounds ok,pass
+ira-deduction,Retirement,excess over compensation,pass
+ira-deduction,Retirement,indeterminate asks for worksheet 1 1,pass
+ira-deduction,Retirement,joint covered partial 50 plus rounds up,pass
+ira-deduction,Retirement,mfs lived apart is single,pass
+ira-deduction,Retirement,minimum 200,pass
+ira-deduction,Retirement,not covered full,pass
+ira-deduction,Retirement,single partial,pass
+ira-deduction,Retirement,spouse covered range and spousal comp,pass
+ira-deduction,Retirement,pub 590b rose green worksheet,pass
+ira-deduction,Retirement,worksheet settles a phase out,pass
+ira-deduction,Retirement,contribution limits,pass
+ira-deduction,Retirement,covered single over range,pass
+ira-deduction,Retirement,excess contribution example,pass
+ira-deduction,Retirement,worksheet 1 2 example 1 rounding,pass
+ira-deduction,Retirement,worksheet 1 2 example 2 spousal,pass
+ira-deduction,Retirement,worksheet 1 5 prior excess deducted,pass
+irs-pdf-output,Other,8812 boxes,pass
+irs-pdf-output,Other,8949 rows and schedule d,pass
+irs-pdf-output,Other,ats12 1040 lines,pass
+irs-pdf-output,Other,money,pass
+irs-pdf-output,Other,schedule e parentheses printed by form,pass
+retirement-distributions,Retirement,ats8,pass
+retirement-distributions,Retirement,backdoor routes conversion to 8606,pass
+retirement-distributions,Retirement,code 1 after 59 half is exception 12,pass
+retirement-distributions,Retirement,code j and s,pass
+retirement-distributions,Retirement,fully taxable leaves a blank,pass
+retirement-distributions,Retirement,pro rata split across forms and early,pass
+retirement-distributions,Retirement,qcd and indirect rollover,pass
+retirement-distributions,Retirement,qcd too young,pass
+retirement-distributions,Retirement,rollover needs answer and refer,pass
+retirement-distributions,Retirement,rollover to roth is taxable,pass
+retirement-distributions,Retirement,roth recapture refers out,pass
+schedule-1,Core return,ats12,pass
+schedule-1,Core return,farm and foreign exclusion,pass
+schedule-1,Core return,form 4797 line 4,pass
+schedule-1,Core return,hsa educator student loan,pass
+schedule-1,Core return,ira deduction,pass
+schedule-1,Core return,line 8r scholarships,pass
+schedule-1,Core return,loss and other,pass
+schedule-1,Core return,schedule e line 5,pass
+schedule-1a,Deductions,birth date cutoff,pass
+schedule-1a,Deductions,mfs,pass
+schedule-1a,Deductions,seniors joint,pass
+schedule-1a,Deductions,tips need occupation,pass
+schedule-1a,Deductions,tips overtime car,pass
+schedule-2,Core return,8959 8960,pass
+schedule-2,Core return,amt,pass
+schedule-2,Core return,ats12,pass
+schedule-2,Core return,excess aptc,pass
+schedule-2,Core return,line 17c,pass
+schedule-2,Core return,line 8,pass
+schedule-2,Core return,line 9 household,pass
+schedule-2,Core return,lines 5 to 7,pass
+schedule-2,Core return,refer,pass
+schedule-3,Core return,sum,pass
+schedule-3,Core return,lines 1 and 4,pass
+schedule-3,Core return,energy lines,pass
+schedule-3,Core return,line 6a,pass
+schedule-3,Core return,line 6j,pass
+schedule-3,Core return,lines 6c 6d,pass
+schedule-3,Core return,part ii,pass
+schedule-3,Core return,rrta mix refers out,pass
+schedule-3,Core return,single employer overwithheld,pass
+schedule-8812,Family credits,full nonrefundable,pass
+schedule-8812,Family credits,none,pass
+schedule-8812,Family credits,phaseout rounds up,pass
+schedule-8812,Family credits,refundable part,pass
+schedule-8812,Family credits,three children,pass
+schedule-8812,Family credits,gate,pass
+schedule-a,Deductions,gambling up to winnings,pass
+schedule-a,Deductions,household (Y2025),pass
+schedule-a,Deductions,medical,pass
+schedule-a,Deductions,medical miles,pass
+schedule-a,Deductions,no 2026 rules leak,pass
+schedule-a,Deductions,salt (Y2025),pass
+schedule-a,Deductions,household (Y2026),pass
+schedule-a,Deductions,mortgage insurance,pass
+schedule-a,Deductions,overall limit,pass
+schedule-a,Deductions,refers out,pass
+schedule-a,Deductions,salt (Y2026),pass
+schedule-a,Deductions,unknown year,pass
+schedule-a,Deductions,noncash over 500 uses form 8283,pass
+schedule-a,Deductions,average balance from interest,pass
+schedule-a,Deductions,run applies table 1,pass
+schedule-a,Deductions,table 1 mixed older and newer debt,pass
+schedule-a,Deductions,table 1 older debt keeps 1 million limit,pass
+schedule-a,Deductions,table 1 post 2017 over limit,pass
+schedule-a,Deductions,current year first then oldest carryover and 5 years,pass
+schedule-a,Deductions,example 1 cash carryover,pass
+schedule-a,Deductions,example 2 with capital gain carryover,pass
+schedule-a,Deductions,land and private foundation,pass
+schedule-a,Deductions,land with 50 percent election,pass
+schedule-a,Deductions,separate 30 percent limits,pass
+schedule-a,Deductions,funds provided and seller points,pass
+schedule-a,Deductions,line 16 business allocation,pass
+schedule-a,Deductions,mixed use average,pass
+schedule-a,Deductions,paid off early,pass
+schedule-a,Deductions,refinance examples,pass
+schedule-a,Deductions,run points on limited loan and other use,pass
+schedule-a,Deductions,spread over loan,pass
+schedule-b,Investment income,foreign account forces part iii,pass
+schedule-b,Investment income,not required at threshold,pass
+schedule-b,Investment income,rate worksheet flag,pass
+schedule-b,Investment income,refers out,pass
+schedule-b,Investment income,totals,pass
+schedule-c,Self-employment,ats12,pass
+schedule-c,Self-employment,bad line,pass
+schedule-c,Self-employment,cogs miles meals,pass
+schedule-c,Self-employment,line 30 from form 8829,pass
+schedule-c,Self-employment,loss asks at risk,pass
+schedule-c,Self-employment,loss limited by form 6198,pass
+schedule-c,Self-employment,refer out,pass
+schedule-d,Investment income,one year boundary,pass
+schedule-d,Investment income,all twelve,pass
+schedule-d,Investment income,carryover in,pass
+schedule-d,Investment income,carryover when taxable income negative,pass
+schedule-d,Investment income,gaps and refer out,pass
+schedule-d,Investment income,loss limit and carryover,pass
+schedule-d,Investment income,mixed year,pass
+schedule-d,Investment income,only distributions,pass
+schedule-d,Investment income,4797 gain and unrecaptured 1250,pass
+schedule-d,Investment income,unrecaptured reduced by loss carryover,pass
+schedule-d,Investment income,bob and shelly,pass
+schedule-d,Investment income,codes e l n o t,pass
+schedule-d,Investment income,example 4 incorrect basis,pass
+schedule-d,Investment income,form 6252 lines 4 and 11,pass
+schedule-d,Investment income,form 6781 lines 4 and 11,pass
+schedule-d,Investment income,market discount worksheet,pass
+schedule-d,Investment income,unsupported code refers out,pass
+schedule-d,Investment income,basic,pass
+schedule-d,Investment income,fewer shares bought,pass
+schedule-d,Investment income,ira purchase,pass
+schedule-d,Investment income,more shares bought,pass
+schedule-e,"Rentals, K-1s and sales",depreciation capped at basis,pass
+schedule-e,"Rentals, K-1s and sales",first year depreciation mid month,pass
+schedule-e,"Rentals, K-1s and sales",home rented under 15 days,pass
+schedule-e,"Rentals, K-1s and sales",k1 rows,pass
+schedule-e,"Rentals, K-1s and sales",loss limited by 8582,pass
+schedule-e,"Rentals, K-1s and sales",loss without 8582 result asks,pass
+schedule-e,"Rentals, K-1s and sales",low ownership no active participation,pass
+schedule-e,"Rentals, K-1s and sales",passive k1 loss allowed column g,pass
+schedule-e,"Rentals, K-1s and sales",personal use allocation,pass
+schedule-e,"Rentals, K-1s and sales",questions,pass
+schedule-e,"Rentals, K-1s and sales",rental income with depreciation,pass
+schedule-e,"Rentals, K-1s and sales",royalty,pass
+schedule-e,"Rentals, K-1s and sales",s corp loss basis question,pass
+schedule-e,"Rentals, K-1s and sales",trust,pass
+schedule-e,"Rentals, K-1s and sales",vacation home asks itemizing,pass
+schedule-e,"Rentals, K-1s and sales",chapter 3 schedule e,pass
+schedule-e,"Rentals, K-1s and sales",first year examples,pass
+schedule-e,"Rentals, K-1s and sales",personal use day tests,pass
+schedule-e,"Rentals, K-1s and sales",year 6 differs by table rounding,pass
+schedule-e,"Rentals, K-1s and sales",itemizer higher rent,pass
+schedule-e,"Rentals, K-1s and sales",itemizer low rent,pass
+schedule-e,"Rentals, K-1s and sales",line 2b worksheet,pass
+schedule-e,"Rentals, K-1s and sales",standard deduction,pass
+schedule-f,Other,accrual method,pass
+schedule-f,Other,cash method,pass
+schedule-f,Other,loss and crp,pass
+schedule-h,Household employment,credit reduction california,pass
+schedule-h,Household employment,family and student exclusions,pass
+schedule-h,Household employment,income tax withheld only,pass
+schedule-h,Household employment,late contributions worksheet 1,pass
+schedule-h,Household employment,nanny section a,pass
+schedule-h,Household employment,parent exception,pass
+schedule-h,Household employment,quarter question and agency,pass
+schedule-h,Household employment,under threshold only futa,pass
+schedule-h,Household employment,wage base and additional medicare,pass
+schedule-h,Household employment,mary brown and jane oak,pass
+schedule-j,Other,averaging,pass
+schedule-j,Other,base year qdcg,pass
+schedule-j,Other,negative base year and cap,pass
+schedule-j,Other,not better and refer out,pass
+schedule-j,Other,rate schedules,pass
+schedule-j,Other,2b limits,pass
+schedule-j,Other,base year capital loss not netted,pass
+schedule-j,Other,base year sdtw without election,pass
+schedule-j,Other,elected capital gain,pass
+schedule-r,Credits,age 65 cutoff,pass
+schedule-r,Credits,box 1 with social security,pass
+schedule-r,Credits,box 2 tax limited,pass
+schedule-r,Credits,box 6,pass
+schedule-r,Credits,boxes 3 4 5 7,pass
+schedule-r,Credits,credit limit subtracts lines 1 2 6l,pass
+schedule-r,Credits,disabled needs disability income and age answer,pass
+schedule-r,Credits,mfs needs living apart,pass
+schedule-r,Credits,over income zero,pass
+schedule-r,Credits,jesse disabled single,pass
+schedule-r,Credits,joint 66 and 64 no credit,pass
+schedule-r,Credits,riley and parker no credit,pass
+schedule-se,Self-employment,ats12,pass
+schedule-se,Self-employment,farm crp and tips,pass
+schedule-se,Self-employment,loss,pass
+schedule-se,Self-employment,over wage base,pass
+schedule-se,Self-employment,partial base,pass
+schedule-se,Self-employment,under 400,pass
+schedule-se,Self-employment,both methods,pass
+schedule-se,Self-employment,both methods below actual,pass
+schedule-se,Self-employment,farm optional capped,pass
+schedule-se,Self-employment,farm optional not allowed,pass
+schedule-se,Self-employment,farm optional with loss,pass
+schedule-se,Self-employment,nonfarm optional,pass
+schedule-se,Self-employment,nonfarm tests,pass
+self-employed-retirement,Other,age 60 63 catch up and roth,pass
+self-employed-retirement,Other,contribution limited to max,pass
+self-employed-retirement,Other,deferrals share limit with w2 plan,pass
+self-employed-retirement,Other,dollar limit,pass
+self-employed-retirement,Other,pub560 example,pass
+self-employed-retirement,Other,rate table whole percent,pass
+self-employed-retirement,Other,refers out,pass
+self-employed-retirement,Other,solo 401k deferrals and catch up,pass
+social-security-benefits,Retirement,asks and refers,pass
+social-security-benefits,Retirement,ats8 none taxable,pass
+social-security-benefits,Retirement,mfj middle band,pass
+social-security-benefits,Retirement,mfs lived with,pass
+social-security-benefits,Retirement,single 85pct band,pass
+social-security-benefits,Retirement,example 1 single,pass
+social-security-benefits,Retirement,example 2 hopkins none taxable,pass
+social-security-benefits,Retirement,example 3 johnson,pass
+social-security-benefits,Retirement,example 4 mfs lived together,pass
+tax-computation,Core return,any amount in a band gives the band tax,pass
+tax-computation,Core return,at and above table limit,pass
+tax-computation,Core return,gains all at 15,pass
+tax-computation,Core return,gains in zero band,pass
+tax-computation,Core return,gains reach 20,pass
+tax-computation,Core return,rows printed in the 2025 tax table,pass
+tax-computation,Core return,run,pass
+tax-computation,Core return,schedule continuity,pass
+tax-computation,Core return,same as gains worksheet without line 19,pass
+tax-computation,Core return,unrecaptured 1250 at 25 percent,pass
+tax-computation,Core return,unrecaptured 1250 below 25 percent bracket,pass
+tax-computation,Core return,capital gain excess,pass
+tax-computation,Core return,stacking,pass
+tax-computation,Core return,capital gain excess with schedule d tax worksheet,pass

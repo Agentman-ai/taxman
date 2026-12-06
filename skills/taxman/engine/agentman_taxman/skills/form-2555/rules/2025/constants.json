@@ -1,0 +1,10 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "max_exclusion": {"value": 130000, "source": "2025 Instructions for Form 2555, What's New, and Form 2555 (2025) line 37"},
+ "days_in_year": {"value": 365, "source": "2025 calendar year; Form 2555 (2025) line 39 and Limit on Housing Expenses Worksheet line 2"},
+ "housing_base": {"full_year": 20800, "per_day": "56.99", "source": "Form 2555 (2025) line 32: number of days on line 31 times $56.99 ($20,800 if 365 days), 16% of $130,000"},
+ "housing_limit": {"full_year": 39000, "per_day": "106.85", "source": "2025 Instructions for Form 2555, line 29b: $39,000 (30% of $130,000) for a full year, or $106.85 per day; higher limits for locations listed in Notice 2025-16"},
+ "physical_presence_days": {"value": 330, "source": "2025 Instructions for Form 2555, Part III: at least 330 full days during any period of 12 months in a row"},
+ "capital_business_share": {"value": "0.30", "source": "2025 Instructions for Form 2555, line 20: no more than 30% of your share of net profits after the deduction for the employer-equivalent portion of self-employment tax, when both services and capital are material income-producing factors"}
+}

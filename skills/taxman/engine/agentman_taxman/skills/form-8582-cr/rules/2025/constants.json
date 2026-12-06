@@ -1,0 +1,7 @@
+{"tax_year": 2025, "status": "final",
+ "revision": {"value": "Form 8582-CR (Rev. December 2024); Instructions for Form 8582-CR (Rev. December 2025)", "source": "irs.gov/pub/irs-pdf/f8582cr.pdf, i8582cr.pdf"},
+ "part_ii_phaseout_start": {"value": {"other": 150000, "mfs": 75000}, "source": "Form 8582-CR line 9 ($150,000; $75,000 married filing separately and lived apart, line 9 instructions)"},
+ "part_iii_phaseout_start": {"value": {"other": 250000, "mfs": 125000}, "source": "Form 8582-CR line 21 ($250,000; $125,000 married filing separately and lived apart)"},
+ "phaseout_rate": {"value": "0.50", "source": "Form 8582-CR lines 12 and 24"},
+ "max_special_allowance": {"value": {"other": 25000, "mfs": 12500}, "source": "Form 8582-CR lines 12, 24 and the line 35 worksheet, line C"},
+ "part_iii_skip_magi": {"value": {"other": 100000, "mfs": 50000}, "source": "Instructions for Form 8582-CR, line 21: skip lines 21-26 and enter line 15 on line 27 if Part II was completed with MAGI of $100,000 or less ($50,000)"}}

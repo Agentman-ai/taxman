@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"fact_present": ["social_security_benefits"]}, {"document": ["SSA-1099", "RRB-1099"]}], "runs_after": ["schedule-1", "retirement-distributions", "schedule-b", "schedule-d"]}

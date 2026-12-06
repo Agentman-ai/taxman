@@ -1,0 +1,1 @@
+{"tax_year":2025,"run_when_any":[{"fact":"nondeductible traditional IRA contribution (ira-deduction)"},{"fact":"traditional IRA basis from a prior Form 8606"},{"document":["Form 1099-R with a conversion to a Roth IRA","Form 1099-R code J or T"]}]}

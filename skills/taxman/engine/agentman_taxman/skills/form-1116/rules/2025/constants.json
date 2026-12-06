@@ -1,0 +1,12 @@
+{"tax_year": 2025, "status": "final",
+ "source": "2025 Form 1116 (irs.gov/pub/irs-prior/f1116--2025.pdf) and 2025 Instructions for Form 1116 (irs.gov/instructions/i1116); Pub. 514",
+ "categories_built": ["passive", "general"],
+ "part_iv_line": {"section_951a": "25", "foreign_branch": "26", "passive": "27", "general": "28", "section_901j": "29", "treaty_resourced": "30", "lump_sum": "31"},
+ "adjustment_exception": {"qdcgtw_line5_max": {"mfj": 394600, "qss": 394600, "other": 197300}, "foreign_qd_plus_cgd_under": 20000},
+ "interest_allocation_threshold": 5000,
+ "line_3f_decimals": 4,
+ "high_tax_kickout_rate": "0.37",
+ "high_tax_kickout_note": "Passive income whose foreign tax rate exceeds the highest U.S. rate is reclassified (line 13); 37% is the 2025 top individual rate.",
+ "line_18": "Form 1040 line 11b minus line 14, plus Schedule 1-A line 37 (zero or less -> 0)",
+ "line_20": "Form 1040 line 16 plus Schedule 2 line 1z, less Form 4972 tax on line 16",
+ "to": "schedule_3.line_1"}

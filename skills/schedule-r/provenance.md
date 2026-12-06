@@ -1,0 +1,5 @@
+# Provenance: schedule-r, tax year 2025 (final)
+Part I boxes, line 10 ($5,000/$7,500/$3,750), line 11 (box 6: $5,000 plus the under-65 spouse's disability income), lines 13-22, 15%, Schedule 3 line 6d: 2025 Schedule R (irs.gov/pub/irs-prior/f1040sr--2025.pdf).
+Credit Limit Worksheet (Form 1040 line 18 − Schedule 3 lines 1, 2, 6l), Table 1, the age-65 rule (born January 1, 1961 is 65 at the end of 2025), line 13 inclusions, mandatory retirement age, physician's statement, MFS lived apart: 2025 Instructions for Schedule R (irs.gov/pub/irs-prior/i1040sr--2025.pdf).
+Design choice: line 17 and line 20 are rounded half up to whole dollars.
+Checked: 12 unit tests (one uses the instructions' box 6 example; three are Pub. 524's examples: the joint 66/64 return with AGI 14,630 (line 19 0), Jesse (900 x 15% = 135, limited to tax 46) and Riley and Parker (line 19 0). The online Pub. 524 is the 2023 edition; the Schedule R amounts are fixed in the law, so they're the same for 2025) and two pipeline households; PolicyEngine-US `elderly_disabled_credit` matches (one $1 difference from the tax table, since the credit is limited by tax).

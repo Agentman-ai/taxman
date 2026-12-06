@@ -1,0 +1,8 @@
+{"tax_year": 2025, "questions": [
+ {"id": "use", "ask": "Do you use part of your home regularly and only for the business (or for daycare, or to store inventory)? Which business?", "fact": "businesses[].home"},
+ {"id": "area", "ask": "How many square feet is the business area, and how many is the whole home? Did that change during the year?", "fact": "home.business_square_feet, home_square_feet, monthly_square_feet"},
+ {"id": "method", "ask": "Do you want the simplified method ($5 a square foot, up to 300) or actual expenses (Form 8829)? We can work out both and compare.", "fact": "home.method"},
+ {"id": "daycare", "ask": "If it's a daycare not used only for the business: how many hours was it used for daycare in 2025?", "fact": "home.daycare_not_exclusive, daycare_hours"},
+ {"id": "costs", "ask": "For the whole home in 2025: mortgage interest, real estate taxes, insurance, rent, repairs, utilities; and anything spent only on the business area?", "fact": "home.mortgage_interest_paid, real_estate_taxes, indirect, direct"},
+ {"id": "basis", "ask": "If you own the home: what did it cost (or what was it worth when business use began, if less), how much of that is land, and when did business use begin?", "fact": "home.basis, land_value, first_business_use"},
+ {"id": "carryover", "ask": "Did last year's Form 8829 show carryovers on lines 43 or 44?", "fact": "home.prior_operating_carryover, prior_depreciation_carryover"}]}

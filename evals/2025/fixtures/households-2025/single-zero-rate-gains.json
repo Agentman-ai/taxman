@@ -1,0 +1,39 @@
+{
+ "id": "single-zero-rate-gains",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 35,
+   "wages": 30000,
+   "qdiv": 6000,
+   "ltcg": 8000
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 30000,
+  "taxpayer_date_of_birth": "1990-06-15",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [
+   {
+    "payer": "Example Index Fund",
+    "box1a_ordinary": 6000,
+    "box1b_qualified": 6000
+   }
+  ],
+  "sales": [
+   {
+    "description": "Example index fund shares",
+    "date_acquired": "2018-04-02",
+    "date_sold": "2025-05-15",
+    "proceeds": 18000,
+    "basis": 10000,
+    "basis_reported": true,
+    "reported_on": "1099-B"
+   }
+  ]
+ },
+ "handed_over": {},
+ "handed_over_note": "Nothing handed over: interest and dividends run through schedule-b, the sale through schedule-d."
+}

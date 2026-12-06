@@ -1,0 +1,28 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "filing_threshold": {
+  "value": 500,
+  "source": "Instructions for Form 8283 (Rev. 12/2025), Who Must File: deduction for an item or group of similar items over $500"
+ },
+ "section_b_threshold": {
+  "value": 5000,
+  "source": "Same, Section B: more than $5,000 per item or group of similar items; a qualified appraisal is required"
+ },
+ "attach_appraisal_over": {
+  "value": 500000,
+  "source": "Same, deduction over $500,000 for an item or group: attach the qualified appraisal"
+ },
+ "art_attach_appraisal_at": {
+  "value": 20000,
+  "source": "Same, art valued at $20,000 or more: attach a complete copy of the signed appraisal"
+ },
+ "vehicle_small_cap": {
+  "value": 500,
+  "source": "Pub. 526 (2025): vehicle, gross proceeds $500 or less: the smaller of $500 or FMV"
+ },
+ "long_term_holding": {
+  "value": "more than 1 year",
+  "source": "Pub. 526 (2025), ordinary income property (held 1 year or less) vs capital gain property"
+ }
+}

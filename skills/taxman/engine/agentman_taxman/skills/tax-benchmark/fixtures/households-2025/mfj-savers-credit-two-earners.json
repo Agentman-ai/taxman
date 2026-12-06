@@ -1,0 +1,49 @@
+{
+ "id": "mfj-savers-credit-two-earners",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 35,
+   "wages": 31000
+  },
+  {
+   "age": 33,
+   "wages": 18000
+  }
+ ],
+ "pe_person_overrides": {
+  "p0": {
+   "roth_ira_contributions_desired": 2000
+  },
+  "p1": {
+   "roth_ira_contributions_desired": 1000
+  }
+ },
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 49000,
+  "wages_taxpayer": 31000,
+  "wages_spouse": 18000,
+  "taxpayer_date_of_birth": "1990-03-03",
+  "spouse_date_of_birth": "1992-04-04",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": [],
+  "retirement_savers": [
+   {
+    "who": "taxpayer",
+    "date_of_birth": "1990-03-03",
+    "student": false,
+    "ira_and_able_contributions": 2000
+   },
+   {
+    "who": "spouse",
+    "date_of_birth": "1992-04-04",
+    "student": false,
+    "ira_and_able_contributions": 1000
+   }
+  ]
+ },
+ "handed_over": {}
+}

@@ -1,0 +1,54 @@
+{
+ "id": "single-solar-battery-heat-pump",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 42,
+   "wages": 140000
+  }
+ ],
+ "pe_tax_unit_overrides": {
+  "solar_electric_property_expenditures": 25000,
+  "qualified_battery_storage_technology_expenditures": 10000,
+  "heat_pump_expenditures": 12000,
+  "energy_efficient_window_expenditures": 2500,
+  "energy_efficient_insulation_expenditures": 1000,
+  "capped_heat_pump_rebate": 0,
+  "capped_insulation_air_sealing_ventilation_rebate": 0
+ },
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 140000,
+  "taxpayer_date_of_birth": "1983-01-01",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [],
+  "clean_energy": {
+   "solar_electric": 25000,
+   "battery_storage": 10000,
+   "battery_kwh": 13.5
+  },
+  "home_improvements": {
+   "main_home": true,
+   "original_user": true,
+   "lasts_5_years": true,
+   "insulation": 1000,
+   "windows": [
+    {
+     "description": "Energy Star windows",
+     "cost": 2500,
+     "qmid": "W123"
+    }
+   ],
+   "heat_pumps": [
+    {
+     "description": "Air-source heat pump",
+     "cost": 12000,
+     "qmid": "H456"
+    }
+   ]
+  }
+ },
+ "handed_over": {},
+ "pe_note": "PolicyEngine otherwise imputes Inflation Reduction Act home energy rebates these households didn't receive; set to 0."
+}

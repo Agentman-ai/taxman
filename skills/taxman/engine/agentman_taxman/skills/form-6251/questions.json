@@ -1,0 +1,3 @@
+{"tax_year": 2025, "questions": [
+ {"id": "iso", "ask": "Did you exercise incentive stock options (ISOs) in 2025 and keep the shares past December 31? If so, share Form 3921.", "fact": "iso_bargain_element", "prefill_from": ["Form 3921: (box 4 fair market value - box 3 exercise price) x box 5 shares"]},
+ {"id": "pab", "ask": "Do any of your statements show private activity bond interest (1099-INT box 9 or 1099-DIV box 13)?", "fact": "private_activity_bond_interest"}]}

@@ -1,0 +1,86 @@
+# Taxman by Agentman
+
+**Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return.** Taxman interviews you, computes Form 1040 with its schedules and about 45 supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
+
+- **Tax year:** 2025 (this release: `2025.1.0`)
+- **Benchmarked:** against IRS test returns, PolicyEngine-US and TurboTax 2025 ([results](evals/2025/results/scorecard-2025.md))
+- **Private:** runs entirely inside your agent session; nothing you enter is sent to Agentman
+- **Status:** beta, and not tax advice ([DISCLAIMER](DISCLAIMER.md), [SCOPE](SCOPE.md))
+
+## Install
+
+| Where | How |
+|---|---|
+| **Claude Code** | `/plugin marketplace add agentman-ai/taxman` then `/plugin install taxman` |
+| **Claude (web, desktop)** | Add the connector `https://taxman.agentman.ai/mcp`, or download `taxman.zip` from [Releases](https://github.com/agentman-ai/taxman/releases) and upload it under Customize → Skills |
+| **Agentman** | [agentman.ai/agentskills/plugin/agentman-taxman](https://agentman.ai/agentskills/plugin/agentman-taxman): attach to an agent, or use it through the Agentman skills connector |
+| **Any agent that reads skills** | `npx skills add agentman-ai/taxman`, or clone this repo and copy `skills/*` into your agent's skills folder |
+| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2025.1.0"` |
+
+Taxman runs Python, so the agent must be able to run code: Claude, Claude Code, or any agent with a code sandbox. A chat with no code execution can read the skills but can't prepare a return.
+
+## Use it
+
+Ask your agent: *"Help me do my 2025 taxes."* The `taxman` skill takes it from there:
+
+1. **Install and check the engine:** `taxman verify` reruns all 133 benchmark returns and must report `0 differ`.
+2. **Interview:** you share W-2s, 1099s and other documents; it asks only what they don't show.
+3. **Compute:** every figure comes from the engine. The agent never does the tax math itself.
+4. **Deliver:** you get a summary (AGI, tax, refund or amount owed), anything out of scope, and `return-packet.pdf`: the official IRS forms, filled, in attachment order.
+
+```
+taxman check facts.json               # flags fact keys the engine would ignore
+taxman prepare facts.json --out out   # out/result.json and out/return-packet.pdf
+taxman questions                      # every intake question, by form
+taxman examples dividends             # how a fact is filled in
+```
+
+## What's covered
+
+| Area | Skills |
+|---|---|
+| Start here | `taxman`, `taxman-intake` |
+| Main return | `form-1040`, `filing-status-dependents`, `dependents`, `tax-computation`, `schedule-1`, `schedule-1a`, `schedule-2`, `schedule-3` |
+| Wages and investments | `schedule-b`, `schedule-d` (with Form 8949), `form-6781`, `form-6252`, `form-4952`, `form-8814`, `form-8615` |
+| Retirement and benefits | `retirement-distributions`, `ira-deduction`, `form-8606`, `form-5329`, `form-8915-f`, `social-security-benefits`, `form-8889` |
+| Self-employment and business | `schedule-c`, `schedule-se`, `form-4562`, `form-8829`, `form-7206`, `self-employed-retirement`, `form-8995`, `form-8995-a`, `form-6198`, `form-4137`, `form-8919` |
+| Rentals, farms, K-1s | `schedule-e`, `form-8582`, `form-8582-cr`, `form-4797`, `form-7203`, `schedule-f`, `form-4835`, `schedule-j` |
+| Deductions | `schedule-a`, `form-8283`, `form-4684`, `education-adjustments` |
+| Credits | `schedule-8812`, `earned-income-credit`, `form-8862`, `form-2441`, `form-8863`, `form-8880`, `form-5695`, `form-8936`, `form-8911`, `form-8835`, `form-3800`, `form-8839`, `schedule-r`, `foreign-tax-credit`, `form-1116`, `form-8962` |
+| Other taxes | `form-6251` (AMT), `form-8959`, `form-8960`, `schedule-h`, `form-2210`, `form-2555` |
+| Output | `irs-forms` (59 official IRS PDFs and field maps), `irs-pdf-output` |
+
+Each form skill says what it does, cites its IRS sources in `provenance.md`, holds its 2025 amounts in `rules/2025/`, and ships hand-worked tests.
+
+**Not covered:** state returns, e-file, amended returns, other tax years, business entity returns. See [SCOPE.md](SCOPE.md).
+
+## Accuracy
+
+| Check | Result |
+|---|---|
+| IRS Assurance Testing System scenarios 8, 12, 13 | 38 of 52 lines equal the IRS test returns. The other 14 differ on purpose, each documented: a draft using pre-2025 law, and skipped QBI reductions that the 2025 instructions require |
+| Benchmark returns | 133 made-up households, frozen by hash; `taxman verify` reruns them |
+| PolicyEngine-US | Compared on 130 of the 133 benchmark returns; differences and their reasons are in the scorecard |
+| TurboTax 2025 Desktop | Four households compared line by line |
+| Unit tests | 724, every one hand-worked from the rule it tests |
+
+Everything is in [`evals/2025`](evals/2025): fixtures, expected results, the harness and the scorecard.
+
+## Repository
+
+```
+skills/            71 skills: taxman (self-contained, with the engine), taxman-intake, 67 form skills, irs-forms, irs-pdf-output
+evals/2025/        benchmark: fixtures, frozen results and hashes, harness, scorecard
+scripts/           build_engine.py (copies the form skills into the taxman engine), validate-skills.sh
+docs/              install and contributor guides
+```
+
+One release line per tax year: `2025.x.y` covers tax year 2025 only. The 2026 line starts in January 2027.
+
+## Contributing
+
+Corrections must cite an official source: the Code, regulations, the IRS forms, instructions or publications. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). IRS forms are U.S. government works. AGENTMAN® is a registered trademark of Chain of Agents, Inc.; see [TRADEMARKS.md](TRADEMARKS.md).

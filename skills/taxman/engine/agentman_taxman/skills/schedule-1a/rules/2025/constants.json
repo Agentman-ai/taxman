@@ -1,0 +1,6 @@
+{"tax_year": 2025, "status": "final", "source": "2025 Schedule 1-A (Form 1040), irs.gov/pub/irs-prior/f1040s1a--2025.pdf",
+ "tips": {"cap": 25000, "threshold": {"mfj": 300000, "other": 150000}, "per_1000_over": 100, "round": "down"},
+ "overtime": {"cap": {"mfj": 25000, "other": 12500}, "threshold": {"mfj": 300000, "other": 150000}, "per_1000_over": 100, "round": "down"},
+ "car_loan_interest": {"cap": 10000, "threshold": {"mfj": 200000, "other": 100000}, "per_1000_over": 200, "round": "up"},
+ "seniors": {"amount": 6000, "threshold": {"mfj": 150000, "other": 75000}, "rate": "0.06", "born_before": "1961-01-02"},
+ "mfs_not_allowed": {"value": ["tips", "overtime", "seniors"], "source": "Schedule 1-A Parts II, III and V: married taxpayers must file jointly"}}

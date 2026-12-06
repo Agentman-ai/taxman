@@ -1,0 +1,16 @@
+{
+  "tax_year": 2026,
+  "questions": [
+    {"id": "medical", "ask": "How much did you pay out of pocket for medical and dental care in 2026, after insurance?", "why": "Only the part above 7.5% of your income counts, so small amounts will not change your tax.", "fact": "medical_expense", "skip_if": "amount is clearly under 7.5% of income"},
+    {"id": "state_tax", "ask": "How much state and local income tax did you pay in 2026? Include withholding, estimated payments, and any balance paid for an earlier year.", "why": "These count toward the state and local tax deduction, which is capped.", "fact": "state_income_or_sales_tax", "prefill_from": ["W-2 state withholding", "estimated payment records"]},
+    {"id": "property_tax", "ask": "How much property tax did you pay on your home and any other real estate you own for personal use?", "fact": "real_estate_tax", "prefill_from": ["lender statement", "county tax bill"]},
+    {"id": "vehicle_tax", "ask": "Did you pay a yearly vehicle fee based on the car's value? If so, how much was the value-based part?", "fact": "personal_property_tax"},
+    {"id": "mortgage", "ask": "Do you have a home loan? Share the lender's year-end interest statement.", "fact": "mortgage_interest_1098", "prefill_from": ["lender statement"]},
+    {"id": "mortgage_balance", "ask": "Roughly what was the average balance of all your home loans during 2026, and were they all used to buy, build or improve the home?", "why": "Interest is fully deductible only up to a loan limit and only for loans used on the home.", "fact": ["mortgage_average_balance", "mortgage_not_all_for_home"]},
+    {"id": "mortgage_insurance", "ask": "Did you pay mortgage insurance premiums in 2026?", "why": "These are deductible again starting in 2026, for incomes up to a limit.", "fact": "mortgage_insurance_premiums", "prefill_from": ["lender statement"]},
+    {"id": "charity_cash", "ask": "How much did you give to charities by cash, check or card in 2026? Do you have a receipt for every gift of $250 or more?", "why": "For 2026, only giving above 0.5% of your income is deductible.", "fact": "charitable_cash"},
+    {"id": "charity_goods", "ask": "Did you give goods, stock or other property to charity? What was it worth?", "fact": "charitable_noncash"},
+    {"id": "charity_special", "ask": "Were any gifts of stock or property that had gone up in value, gifts to a private foundation, or amounts carried over from earlier years?", "fact": ["charity_special_gifts", "charity_carryover"]},
+    {"id": "other", "ask": "Did you have gambling losses, a loss from a declared disaster, or interest paid to borrow for investments?", "fact": ["gambling_losses", "investment_interest"]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tax_year": 2025,
+  "form": "Form 7203 (Rev. December 2022), used for 2025",
+  "loss_lines": {"35": "ordinary", "36": "rental_real_estate", "37": "other_rental", "38": "capital", "39": "section_1231", "40": "other_loss", "41": "section_179", "42": "charitable", "43": "investment_interest", "44": "section_59e", "45": "other_deductions", "46": "foreign_taxes"},
+  "income_lines": {"3a": "ordinary", "3b": "rental_real_estate", "3c": "other_rental", "3d": "interest", "3e": "dividends", "3f": "royalties", "3g": "capital_gain", "3h": "section_1231", "3i": "other_income", "3j": "excess_depletion", "3k": "tax_exempt", "3l": "credit_recapture", "3m": "other_increases"},
+  "source": "Form 7203 (Rev. 12-2022) Parts I-III; i7203 (Rev. 12-2022): basis decreases applied in order (nondeductible items before losses) unless the Regs. 1.1367-1(g) election is made; losses limited by stock basis then debt basis, allocated pro rata, excess carried forward indefinitely; distributions above stock basis are capital gain (Form 8949); gain on repayment of a reduced-basis loan is capital for a formal note, ordinary (Form 4797) for open account debt."
+}

@@ -1,0 +1,6 @@
+{
+  "tax_year": 2025,
+  "status": "final",
+  "part_iii_threshold": {"value": 1500, "source": "2025 Schedule B, notes under lines 4 and 6 and Part III heading (created 4/23/25)"},
+  "schedule_b_required_threshold": {"value": 1500, "source": "Same: Schedule B is required when taxable interest or ordinary dividends are over $1,500, or for foreign accounts or trusts"}
+}

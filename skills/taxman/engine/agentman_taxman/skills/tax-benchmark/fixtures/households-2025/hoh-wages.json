@@ -1,0 +1,34 @@
+{
+ "id": "hoh-wages",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 38,
+   "wages": 78000,
+   "interest": 150
+  }
+ ],
+ "facts": {
+  "filing_status": "hoh",
+  "wages_w2": 78000,
+  "taxpayer_date_of_birth": "1987-06-15",
+  "taxpayer_blind": false,
+  "interest": [
+   {
+    "payer": "Example Bank",
+    "box1_interest": 150
+   }
+  ],
+  "dividends": [],
+  "dependents": [
+   {
+    "name": "Example child",
+    "relationship": "son",
+    "date_of_birth": "2015-03-03",
+    "months_lived_with_you": 12
+   }
+  ]
+ },
+ "handed_over": {},
+ "handed_over_note": ""
+}

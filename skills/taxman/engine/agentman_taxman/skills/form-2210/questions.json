@@ -1,0 +1,6 @@
+{"tax_year": 2025, "questions": [
+ {"id": "prior_year", "ask": "What was your total tax and AGI on your 2024 return (Form 1040 lines 22-24 and 11)? Was it a full 12-month year, and did you file jointly?", "fact": "prior_year.tax, prior_year.agi, prior_year.full_year, prior_year.no_liability, prior_year.joint"},
+ {"id": "payments", "ask": "List each 2025 estimated tax payment with its date, and any 2024 overpayment you applied to 2025.", "fact": "estimated_tax_payments [{date, amount}], prior_year_overpayment_applied"},
+ {"id": "filing_date", "ask": "When will you file and pay the balance (by April 15, 2026)?", "fact": "return_filed_date"},
+ {"id": "waiver", "ask": "Did you retire after age 62 or become disabled in 2024 or 2025, or did a casualty or disaster cause the underpayment? You can ask for a waiver.", "fact": "estimated_tax_penalty_waiver"}
+]}

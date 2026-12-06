@@ -1,0 +1,6 @@
+{"tax_year": 2025,
+ "run_when_any": [{"fact_present": ["interest", "dividends"]}],
+ "required_when_any": [
+  {"condition": "taxable interest > 1500 or ordinary dividends > 1500"},
+  {"condition": "foreign_account or foreign_trust"}],
+ "note": "Always run when any 1099-INT or 1099-DIV exists; the main return needs the totals even when Schedule B itself is not filed."}

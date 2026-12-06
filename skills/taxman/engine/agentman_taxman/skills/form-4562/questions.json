@@ -1,0 +1,9 @@
+{"tax_year": 2025, "questions": [
+ {"id": "assets", "ask": "What equipment did the business buy in 2025? For each: what it is, the cost, the month you started using it, and the share of use that's for business.", "fact": "businesses[].depreciation.assets_2025"},
+ {"id": "acquired", "ask": "For each item: did you buy it (sign the contract) after January 19, 2025? That decides whether 100% or 40% can be written off right away.", "fact": "assets_2025[].acquired_after_2025_01_19"},
+ {"id": "class", "ask": "What kind of property is each item (computers and cars are 5-year, office furniture and most machinery 7-year)? We can look it up from the description.", "fact": "assets_2025[].cls"},
+ {"id": "s179", "ask": "Do you want to expense any of it under section 179 instead?", "fact": "assets_2025[].section_179"},
+ {"id": "prior", "ask": "Are you still depreciating things bought before 2025? Last year's depreciation schedule or Form 4562 has what's needed.", "fact": "businesses[].depreciation.prior_assets"},
+ {"id": "vehicles", "ask": "Did the business start using a car, truck or SUV in 2025? For each: cost, month first used, total miles and business miles for the year, the gross vehicle weight rating, and whether you keep a mileage log.", "fact": "assets_2025[].vehicle, business_miles, total_miles, gvw_pounds, written_evidence"},
+ {"id": "elections", "ask": "Do you want to skip the bonus write-off for any class of property, or take 40% instead of 100%?", "fact": "elect_out_special_allowance_classes, elect_40_percent"}
+]}

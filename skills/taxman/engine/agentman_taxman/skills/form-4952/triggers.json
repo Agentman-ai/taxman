@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "an itemizer paid interest on money borrowed to buy investments (margin interest, investment loans) or has a 2024 investment interest carryover"}, {"document": ["brokerage statement showing margin interest", "2024 Form 4952 (line 7 carryover)"]}]}

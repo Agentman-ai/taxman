@@ -1,0 +1,8 @@
+{"tax_year": 2025, "questions": [
+ {"id": "form_1095a", "ask": "Please share every Form 1095-A you received for 2025 (one per Marketplace policy). It shows the monthly premium, the benchmark (SLCSP) premium and the advance payments.", "fact": "marketplace.policies"},
+ {"id": "state", "ask": "Which state did you live in? (Alaska and Hawaii use higher poverty lines.)", "fact": "marketplace.state"},
+ {"id": "other_coverage", "ask": "In any month you had Marketplace coverage, was anyone on it eligible for coverage through a job, Medicaid, CHIP or Medicare?", "fact": "marketplace.other_coverage_eligible"},
+ {"id": "shared_policy", "ask": "Did any policy also cover someone who isn't on your return (for example, a former spouse or a child someone else claims)?", "fact": "policies[].shared_with_another_taxpayer"},
+ {"id": "unpaid", "ask": "Were any monthly premiums still unpaid on April 15, 2026?", "fact": "policies[].premiums_unpaid_months"},
+ {"id": "dependents_magi", "ask": "Did any dependent have to file their own return? If so, what was their modified AGI?", "fact": "marketplace.dependents_magi"},
+ {"id": "mfs_exception", "ask": "If you're married filing separately: are you a victim of domestic abuse or spousal abandonment?", "fact": "marketplace.mfs_exception"}]}

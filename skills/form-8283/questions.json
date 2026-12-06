@@ -1,0 +1,7 @@
+{"tax_year": 2025, "questions": [
+ {"id": "what", "ask": "What did you give, to which charity, and on what date?", "fact": "noncash_gifts[].description, donee, date_contributed"},
+ {"id": "value", "ask": "What was it worth then (for used goods, what a thrift shop would charge), and how did you decide that value?", "fact": "noncash_gifts[].fmv, fmv_method"},
+ {"id": "condition", "ask": "For clothing and household items: were they in good used condition or better?", "fact": "noncash_gifts[].good_used_condition"},
+ {"id": "acquired", "ask": "When and how did you get it (bought, gift, inheritance), and what did it cost you?", "fact": "noncash_gifts[].date_acquired, how_acquired, basis"},
+ {"id": "vehicle", "ask": "For a vehicle: did the charity send Form 1098-C, and did it sell the vehicle (for how much) or keep using it?", "fact": "noncash_gifts[].gross_proceeds, vehicle_exception, acknowledgment_attached"},
+ {"id": "appraisal", "ask": "For anything over $5,000: do you have a qualified appraisal?", "fact": "noncash_gifts[].qualified_appraisal"}]}

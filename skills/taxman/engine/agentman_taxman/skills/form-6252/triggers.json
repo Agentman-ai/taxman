@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "sold property and received (or will receive) at least one payment after the year of sale"}, {"rule": "received a payment in 2025 on an installment sale from an earlier year"}], "document": ["sale contract or closing statement", "prior years' Forms 6252 (gross profit percentage)", "Form 1099-S or 1098 interest records"]}

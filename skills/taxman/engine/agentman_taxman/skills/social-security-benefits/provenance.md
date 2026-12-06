@@ -1,0 +1,3 @@
+# Provenance: social-security-benefits, tax year 2025 (final)
+Social Security Benefits Worksheet, lines 1-18, base amounts $25,000 / $32,000, $9,000 / $12,000, 50% and 85%, line 6c and 6d: 2025 Instructions for Form 1040, lines 6a-6d (irs.gov/pub/irs-prior/i1040gi--2025.pdf).
+Checked: 9 unit tests, including the four Worksheet 1 examples in Pub. 915 (2025) line by line (single 2,990; Hopkins 0; Johnson 6,275; Kris Jones, separate and living together, 3,400). The skill's worksheet keys run one behind the 2025 worksheet from line 5, because its excluded-income line is referred out. Not built: the lump-sum election (Terry Jackson).

@@ -1,0 +1,5 @@
+{"tax_year": 2025,
+ "run_when_any": [{"fact_present": ["sales", "capital_gain_distributions", "short_term_carryover", "long_term_carryover", "k1_short_term", "k1_long_term", "other_short_term", "other_long_term"]}],
+ "required_when_any": [{"condition": "any sale, carryover, K-1 or other-form gain"},
+                       {"condition": "capital gain distributions include unrecaptured 1250, 1202 or collectibles gain"}],
+ "not_required_when": "only capital gain distributions with none of the special-rate boxes; report on 1040 line 7a and check the box"}

@@ -1,0 +1,2 @@
+# Provenance: schedule-8812, tax year 2025 (final)
+$2,200 per child, $500 per other dependent, $400,000 / $200,000 threshold, $50 per $1,000 rounded up, $1,700 refundable per child, $2,500 earned income floor, 15%, three-child test at $5,100: 2025 Schedule 8812 (irs.gov/pub/irs-prior/f1040s8--2025.pdf). Credit Limit Worksheet A and earned income: 2025 Instructions for Schedule 8812. Statute: P.L. 119-21 (credit raised to $2,200 for 2025).

@@ -1,0 +1,4 @@
+{"tax_year": 2025, "questions": [
+ {"id": "contributions", "ask": "In 2025 (or by April 15, 2026 for IRAs), did you or your spouse put money into an IRA (traditional or Roth), an ABLE account, or a workplace plan such as a 401(k), 403(b), 457(b) or TSP? How much each?", "fact": "retirement_savers[].ira_and_able_contributions, elective_deferrals"},
+ {"id": "distributions", "ask": "Since January 1, 2023, did either of you take money out of a retirement plan or IRA (not counting rollovers, plan loans or inherited IRAs)? How much?", "fact": "retirement_savers[].distributions"},
+ {"id": "student", "ask": "Was the person who contributed a full-time student during part of 5 or more months of 2025, or claimed as someone else's dependent?", "fact": "retirement_savers[].student, claimed_as_dependent"}]}

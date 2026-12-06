@@ -1,0 +1,3 @@
+{"tax_year": 2025, "run_when_any": [{"condition": "any Schedule C, Schedule E or K-1 business income"}, {"fact_present": ["dividends[].box5_section_199a"]}],
+ "required_when_any": [{"condition": "deduction > 0"}, {"condition": "QBI or REIT/PTP loss to carry forward"}],
+ "use_8995a_when": "taxable income before QBI deduction > 197,300 (394,600 mfj), or cooperative patron"}

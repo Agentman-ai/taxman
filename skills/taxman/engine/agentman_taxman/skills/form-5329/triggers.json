@@ -1,0 +1,1 @@
+{"tax_year":2025,"run_when_any":[{"document":["Form 1099-R code 1, S or J"]},{"rule":"IRA contributions over the limit (ira-deduction excess, or Roth over the MAGI-reduced limit)"},{"fact":"2024 Form 5329 line 16 or 24 above 0"}]}

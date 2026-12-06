@@ -1,0 +1,15 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "source": "2025 Form 6251 and Instructions (irs.gov/pub/irs-prior/f6251--2025.pdf, i6251--2025.pdf)",
+ "exemption": {"by_filing_status": {"single": 88100, "hoh": 88100, "mfj": 137000, "qss": 137000, "mfs": 68500}},
+ "phaseout_start": {"by_filing_status": {"single": 626350, "hoh": 626350, "mfj": 1252700, "qss": 1252700, "mfs": 626350}},
+ "phaseout_rate": {"value": "0.25", "source": "Line 5 Exemption Worksheet line 5"},
+ "mfs_addback": {"start": 900350, "full_at": 1174350, "max": 68500, "rate": "0.25", "source": "Instructions, line 4, married filing separately"},
+ "rate_breakpoint": {"by_filing_status": {"single": 239100, "hoh": 239100, "mfj": 239100, "qss": 239100, "mfs": 119550}},
+ "rate_breakpoint_subtract": {"by_filing_status": {"single": 4782, "hoh": 4782, "mfj": 4782, "qss": 4782, "mfs": 2391}},
+ "rates": {"low": "0.26", "high": "0.28", "cg15": "0.15", "cg20": "0.20", "unrecaptured_1250": "0.25"},
+ "zero_rate_max": {"by_filing_status": {"single": 48350, "mfs": 48350, "mfj": 96700, "qss": 96700, "hoh": 64750}, "source": "Form 6251 line 19"},
+ "fifteen_rate_max": {"by_filing_status": {"single": 533400, "mfs": 300000, "mfj": 600050, "qss": 600050, "hoh": 566700}, "source": "Form 6251 line 25"},
+ "atnold_limit": {"value": "0.90", "source": "Instructions for Form 6251 (2025), line 2f: the ATNOLD can't be more than 90% of AMTI figured without it"}
+}

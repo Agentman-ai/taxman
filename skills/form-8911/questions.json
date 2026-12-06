@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "charger", "ask": "Did you install an EV charger (or other alternative fuel refueling equipment) that started working in 2025? What is it and on what date was it working?", "fact": "properties[].description, placed_in_service"},
+ {"id": "home", "ask": "Is it at your main home? Is any of it used for a business?", "fact": "properties[].main_home, business_use_pct"},
+ {"id": "cost", "ask": "What did it cost, including installation?", "fact": "properties[].cost"},
+ {"id": "tract", "ask": "What is the 11-digit census tract GEOID for that address (from the Census Bureau's census tract lookup), and is it listed in Appendix B of the Form 8911 instructions?", "fact": "properties[].geoid, eligible_census_tract"}]}

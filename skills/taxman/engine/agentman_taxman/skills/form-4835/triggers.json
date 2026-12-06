@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "farmland rented to a tenant for a share of the crops or livestock (not flat cash rent)"}, {"rule": "a landowner who didn't materially participate received crop-share proceeds"}], "document": ["crop-share lease", "elevator or sale settlement statements", "1099-PATR", "CCC and crop insurance statements"]}

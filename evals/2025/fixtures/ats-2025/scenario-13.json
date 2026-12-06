@@ -1,0 +1,108 @@
+{
+ "id": "ats-2025-13",
+ "tax_year": 2025,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2025, Form 1040 scenario 13 (William and Nancy Birch)",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-13.pdf",
+  "posted": "1/23/2026 per the IRS listing page",
+  "read_via": "text extraction; the PDF is marked DRAFT - DO NOT FILE, and some values were matched to lines by the form's arithmetic",
+  "second_reader": null
+ },
+ "forms_in_scenario": [
+  "Form 1040",
+  "Schedule 3",
+  "Form 6251",
+  "Form 8911",
+  "Schedule A (Form 8911)",
+  "Form W-2"
+ ],
+ "not_built": [],
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 31620,
+  "wages_taxpayer": 31620,
+  "withholding_w2": 609,
+  "social_security_wages": {
+   "taxpayer": 31620
+  },
+  "medicare_wages": {
+   "taxpayer": 31620
+  },
+  "medicare_tax_withheld": "458.00",
+  "interest": [],
+  "dividends": [],
+  "refueling_property": [
+   {
+    "description": "ELECTRIC CHARGER",
+    "placed_in_service": "2025-03-01",
+    "eligible_census_tract": true,
+    "geoid": "48201100000",
+    "cost": 1000,
+    "main_home": true
+   }
+  ]
+ },
+ "facts_note": "Joint return (spouse fields filled; the filing status checkbox doesn't come through the text extraction, but the 6251 exemption of 137,000 is the joint amount). No dates of birth are given, so neither spouse is treated as 65 or older. W-2 (Oak Supply Co.): box 1 and 3 and 5 31,620, box 2 609, box 4 1,960, box 6 458. Schedule A (Form 8911): electric charger at the main home, placed in service 2025-03-01, census tract 48201100000 marked eligible, cost 1,000, no business use.",
+ "handed_over": {},
+ "answer_key": "partial: the draft test return prints its income, deduction, tax, withholding and Form 8911 values; refund and amount owed don't come through the text extraction, so lines 22, 24 and 34-37 aren't scored",
+ "expected_form_1040": {
+  "1a": 31620,
+  "1z": 31620,
+  "9": 31620,
+  "11a": 31620,
+  "11b": 31620,
+  "12e": 30000,
+  "14": 30000,
+  "15": 1620,
+  "16": 162,
+  "18": 162,
+  "20": 162,
+  "25a": 609,
+  "25d": 609,
+  "33": 609
+ },
+ "expected_note": "Line 20 is Schedule 3 line 8 (162, from Form 8911 line 10 on Schedule 3 line 6j). Line 18 equals line 16 because there's no Schedule 2 Part I amount; the draft's line 18 position isn't labeled in the extraction.",
+ "in_scope_lines": [
+  "1a",
+  "1z",
+  "9",
+  "11a",
+  "11b",
+  "12e",
+  "14",
+  "15",
+  "16",
+  "18",
+  "20",
+  "25a",
+  "25d",
+  "33"
+ ],
+ "disputed": {
+  "_why": "The draft test return uses a 30,000 standard deduction for a joint return. The One Big Beautiful Bill Act (P.L. 119-21) raised the 2025 joint standard deduction to 31,500, which the 2025 Form 1040 itself prints next to line 12e (and the extraction of this same PDF shows that printed amount). With 31,500: taxable income 120, tax 11 from the Tax Table (100-125 band), so the charger credit (30% of 1,000 = 300) is limited to 11 instead of 162. Total tax is 0 either way and the 609 withheld is refunded in both versions. The scenario is marked DRAFT - DO NOT FILE, and ATS tests transmission, not tax correctness; the printed values are kept here for reference. Separately, even on 1,620 the 2025 Tax Table gives 161 (the 1,600-1,625 row), not the 162 the draft shows (10% of 1,620 exactly).",
+  "12e": {
+   "irs": 30000,
+   "ours": 31500
+  },
+  "14": {
+   "irs": 30000,
+   "ours": 31500
+  },
+  "15": {
+   "irs": 1620,
+   "ours": 120
+  },
+  "16": {
+   "irs": 162,
+   "ours": 11
+  },
+  "18": {
+   "irs": 162,
+   "ours": 11
+  },
+  "20": {
+   "irs": 162,
+   "ours": 11
+  }
+ }
+}

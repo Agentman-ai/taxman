@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "event", "ask": "What happened, when, and where? Was the area declared a federal disaster area (FEMA lists declarations by county)?", "fact": "casualties[].description, kind"},
+ {"id": "property", "ask": "For each thing damaged or stolen: what you paid for it (plus improvements), what it was worth just before and just after, and what insurance paid or will pay.", "fact": "casualties[].properties[]"},
+ {"id": "claim", "ask": "Did you file an insurance claim? If you were insured and didn't file, the covered part can't be deducted.", "fact": "properties[].reimbursement"}
+]}

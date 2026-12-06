@@ -1,0 +1,6 @@
+{"tax_year": 2025, "questions": [
+ {"id": "property", "ask": "What did you sell, when did you buy it and sell it, and was it business, rental, or personal property?", "fact": "installment_sales[].description, date_acquired, date_sold, kind, section"},
+ {"id": "price", "ask": "What was the selling price, any mortgage the buyer took over, your cost or basis, depreciation taken, and selling expenses?", "fact": "installment_sales[].selling_price, liabilities_assumed, cost_basis, depreciation, selling_expenses"},
+ {"id": "payments", "ask": "How much principal did you receive in 2025 (not counting interest)? For an older sale, what was the gross profit percentage?", "fact": "installment_sales[].payments_this_year, gross_profit_percentage"},
+ {"id": "related", "ask": "Was the buyer a family member or a business you control?", "fact": "installment_sales[].related_party"}
+]}

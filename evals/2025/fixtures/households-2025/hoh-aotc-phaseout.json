@@ -1,0 +1,55 @@
+{
+ "id": "hoh-aotc-phaseout",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 47,
+   "wages": 85000
+  }
+ ],
+ "pe_dependents": [
+  20
+ ],
+ "pe_person_overrides": {
+  "kid0": {
+   "qualified_tuition_expenses": 5000,
+   "is_full_time_student": true,
+   "attends_eligible_educational_institution_for_american_opportunity_credit": true,
+   "is_enrolled_at_least_half_time_for_american_opportunity_credit": true,
+   "is_pursuing_credential_for_american_opportunity_credit": true,
+   "has_american_opportunity_credit_1098_t_or_exception": true,
+   "has_american_opportunity_credit_institution_ein": true
+  }
+ },
+ "facts": {
+  "filing_status": "hoh",
+  "wages_w2": 85000,
+  "taxpayer_date_of_birth": "1978-02-02",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [],
+  "dependents": [
+   {
+    "name": "Example student",
+    "relationship": "daughter",
+    "date_of_birth": "2005-09-09",
+    "months_lived_with_you": 12,
+    "full_time_student": true
+   }
+  ],
+  "students": [
+   {
+    "name": "Example student",
+    "relationship": "dependent",
+    "tuition_and_fees_paid": 5000,
+    "half_time_in_degree_program": true,
+    "received_1098t": true,
+    "institution": {
+     "name": "Example University",
+     "ein": "00-0000000"
+    }
+   }
+  ]
+ },
+ "handed_over": {}
+}

@@ -1,0 +1,54 @@
+---
+name: taxman
+description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individual income tax return (Form 1040 with its schedules and about 45 supporting forms) and fills the official IRS PDFs, ready to print, sign and mail. Use whenever someone wants to do, check, estimate or understand their 2025 federal taxes. Start here; it runs the intake and every form.
+license: Apache-2.0
+metadata:
+  version: "2025.1.0"
+  tax_year: 2025
+  source: https://github.com/agentman-ai/taxman
+---
+# Taxman by Agentman
+
+Free, open-source federal return preparation for **tax year 2025**, from Agentman®. Beta. Not tax advice; the person is responsible for what they file. See `DISCLAIMER.md` in the repo.
+
+## Scope
+- **Does:** federal Form 1040 for 2025, with Schedules 1, 1-A, 2, 3, A, B, C, D, E, EIC, F, H, J, R, SE, 8812 and about 45 supporting forms. Output is the official IRS PDFs, filled and flattened, for print-and-mail filing.
+- **Does not:** state returns, e-file, amended returns, other tax years, or business entity returns (1065, 1120, 1120-S, 1041). When the engine flags something as out of scope, say so plainly and suggest a tax professional for that part.
+- **Wrong year:** if the person is filing for a year other than 2025, stop and say this release covers 2025 only. Point them to the release for their year in the repo's tags.
+- **Privacy:** everything runs in this session. Nothing the person shares is sent to Agentman. Keep SSNs only in `facts.json`, never in file names or messages.
+
+## Running the engine
+All arithmetic comes from the engine. **Never compute tax figures yourself**, not even to check them. You need Python 3.10+ and the ability to run code.
+
+1. **Set up**, using whichever case applies:
+   - **This skill's files are on disk** (Claude Code plugin, an uploaded skill, a clone):
+     run `pip install pypdf pikepdf`, then run every command below as
+     `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call.
+   - **You only see this text** (through a connector):
+     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.0"`
+   Add `--break-system-packages` if pip asks.
+2. **Verify:** `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
+3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`.
+4. **Check:** `taxman check facts.json`. Fix every warning (usually a misspelled key) before going on.
+5. **Compute and fill:** `taxman prepare facts.json --out taxman-out`. This writes:
+   - `taxman-out/result.json`: every line of every form.
+   - `taxman-out/return-packet.pdf`: the forms in IRS attachment order.
+   - Separate PDFs for each form.
+6. **Report to the person:**
+   - AGI, taxable income, total tax, payments, and the refund or amount owed.
+   - The `out_of_scope`, `skipped` and `facts_warnings` lists, in plain words.
+   - Give them the packet PDF.
+7. **Before they file:** they check the packet against their documents, write in any SSNs left blank, sign and date, attach W-2s and any 1099s showing withholding, and mail it to the address in the Form 1040 instructions for their state.
+
+## Explaining results
+- **"Why is line X this number?"** Read `result.json`, then the form's own skill (`schedule-d`, `form-8863` and so on): its SKILL.md explains the steps and `provenance.md` cites the IRS source.
+- **"What if…"** questions: change `facts.json` and rerun `prepare`. Compare the results; don't estimate.
+
+## Verified (release 2025.1.0)
+- **IRS Assurance Testing System (ATS) scenarios 8, 12 and 13:** 38 of 52 lines equal the IRS test returns. The other 14 differ on purpose, and each difference is documented with its reason:
+  - The scenario 13 draft uses the pre-2025 joint standard deduction.
+  - Scenario 12 skips the QBI reductions that the 2025 Form 8995 instructions require.
+- **133 frozen test returns**, rechecked by `taxman verify`.
+- **Cross-checked** against PolicyEngine-US, and against TurboTax 2025 on four households.
+
+Source and benchmark: github.com/agentman-ai/taxman. AGENTMAN is a registered trademark of Chain of Agents, Inc.

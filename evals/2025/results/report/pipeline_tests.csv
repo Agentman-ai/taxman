@@ -1,0 +1,85 @@
+suite,test,result
+1116,mfj wages and fund,pass
+1116,single fund,pass
+4797,rental sale gain,pass
+4797,sale overall loss frees all,pass
+5695,home improvement before child tax credit,pass
+5695,solar battery heat pump,pass
+5695,tax limited carryforward,pass
+8829,form 8829 itemizer,pass
+8829,simplified,pass
+8829,car and clothes,pass
+8829,vacation home itemizer,pass
+8862,all yes matches no disallowance,pass
+8862,ctc child fails line 14,pass
+8862,eic ban,pass
+8862,eic child short residency,pass
+8889 education,educators and student loan,pass
+8889 education,hsa employer and excess,pass
+8889 education,hsa family split catch up,pass
+8889 education,hsa nonqualified distribution,pass
+8889 education,student loan phaseout,pass
+8959 8960,single high wages,pass
+8959 8960,two earners underwithheld,pass
+8959 8960,wages and business,pass
+8962,excess aptc raises line 18,pass
+8962,excess ss and extension,pass
+8962,net ptc,pass
+8962,partial year monthly,pass
+batch10,2210 penalty on line 38,pass
+batch10,6252 and 8949 codes,pass
+batch10,8615 child,pass
+batch10,8814 parents,pass
+batch10,8936 credits,pass
+batch11,2555 joint housing and child,pass
+batch11,2555 single,pass
+batch11,3800,pass
+batch11,4137 and 8919,pass
+batch11,6781,pass
+batch11,8915f,pass
+batch11,schedule f,pass
+batch12,3800 carryforward,pass
+batch12,4835 income,pass
+batch12,4835 loss special allowance,pass
+batch12,8835 specified credit,pass
+batch12,feitw with qualified dividends,pass
+batch12,schedule j,pass
+batch13,farm optional method,pass
+batch13,feitw with schedule d tax worksheet,pass
+batch13,lihtc 8582cr,pass
+batch13,nonfarm optional method,pass
+batch13,passive wind credit against rental income,pass
+batch13,schedule j with capital gain,pass
+batch14,ads car,pass
+batch14,amt investment interest and depreciation,pass
+batch14,form 7206 optional method,pass
+batch14,k1 rental loss at risk,pass
+batch14,schedule ai,pass
+ira,backdoor clean,pass
+ira,backdoor pro rata,pass
+ira,conversion with phase out worksheet 1 1,pass
+ira,early code 1 no form,pass
+ira,early roth,pass
+ira,exception and simple,pass
+ira,excess roth,pass
+ira,partial deduction,pass
+ira,prior excess deducted worksheet 1 5,pass
+ira,spousal,pass
+pub970,bill,pass
+pub970,jane table,pass
+r 8839,adoption carryforward,pass
+r 8839,adoption employer benefits,pass
+r 8839,adoption full,pass
+r 8839,adoption phaseout special needs,pass
+r 8839,schedule r box 2 limited by tax,pass
+r 8839,schedule r box 6 no tax,pass
+schedule e,k1 se and qbi,pass
+schedule e,new rental first year,pass
+schedule e,no allowance carryforward,pass
+schedule e,passive k1 rental royalty niit,pass
+schedule e,personal use days,pass
+schedule e,phaseout,pass
+schedule e,rental income with depreciation,pass
+schedule e,trust es payment,pass
+schedule h,nanny,pass
+schedule h,student sitter and cleaner,pass

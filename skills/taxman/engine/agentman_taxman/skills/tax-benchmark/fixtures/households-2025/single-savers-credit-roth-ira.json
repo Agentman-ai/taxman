@@ -1,0 +1,32 @@
+{
+ "id": "single-savers-credit-roth-ira",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 30,
+   "wages": 22000
+  }
+ ],
+ "pe_person_overrides": {
+  "p0": {
+   "roth_ira_contributions_desired": 2500
+  }
+ },
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 22000,
+  "taxpayer_date_of_birth": "1995-06-01",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [],
+  "retirement_savers": [
+   {
+    "who": "taxpayer",
+    "date_of_birth": "1995-06-01",
+    "student": false,
+    "ira_and_able_contributions": 2500
+   }
+  ]
+ },
+ "handed_over": {}
+}

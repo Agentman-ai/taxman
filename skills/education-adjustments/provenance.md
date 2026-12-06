@@ -1,0 +1,4 @@
+# Provenance: education-adjustments, tax year 2025 (final)
+Line 11: $300 per educator ($600 joint, $300 each), K-12 and 900 hours, qualified expenses and reductions: 2025 Instructions for Form 1040, Schedule 1 line 11.
+Line 21: Student Loan Interest Deduction Worksheet ($2,500; Form 1040 line 9 less Schedule 1 lines 11-20, 23, 25; $85,000 / $170,000; $15,000 / $30,000; at least 3 places; not MFS or a dependent; Pub. 970 with Form 2555/4563/Puerto Rico): 2025 Instructions for Form 1040, Schedule 1 line 21 (irs.gov/pub/irs-prior/i1040gi--2025.pdf).
+Checked: 10 unit tests, including the Pub. 970 (2025) chapter 4 examples (joint, MAGI 185,000: 800 of interest gives 400, 2,750 gives 1,250; 600 claimed in full; none when claimed as a dependent); PolicyEngine-US matches the educator deduction exactly and the student loan deduction exactly on one household and within $1.33 on the other (PolicyEngine doesn't round the phase-out ratio to 3 places, as the worksheet requires).

@@ -1,0 +1,5 @@
+# Provenance: form-8839, tax year 2025 (final)
+$17,280 per child, $259,190 phase-out start, $40,000 divisor, $5,000 per child refundable (line 13 → Form 1040 line 30), line 18 → Schedule 3 line 6c, Part III lines 19-31 (line 31 → Form 1040 line 1f): 2025 Form 8839 (irs.gov/pub/irs-prior/f8839--2025.pdf).
+Part III before Part II, expense timing, special-needs rule, MAGI (lines 7 and 25), Credit Limit Worksheet (line 19 + Schedule 3 lines 1-4, 5b, 6d, 6f, 6g, 6l, 6m), 5-year carryforward never refundable, MFS exception, eligible child, identifying number: 2025 Instructions for Form 8839 (irs.gov/pub/irs-prior/i8839--2025.pdf).
+Design choices: lines 9 and 27 to 3 places half-up; line 5 for a non-special-needs child = expenses less that child's Part III exclusion (reimbursed expenses don't count).
+Checked: 16 unit tests, four of them the worked examples in the 2025 instructions (employer benefits examples 1-4 and the refundable/carryforward example: 5,000 refundable, 10,000 nonrefundable, 2,280 carried forward, 2,720 never claimable), and four pipeline households by hand. PolicyEngine-US has no federal adoption credit, so it isn't compared.

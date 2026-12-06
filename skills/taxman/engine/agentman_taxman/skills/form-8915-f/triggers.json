@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "a retirement plan or IRA distribution taken because of a federally declared (FEMA) disaster"}, {"rule": "income spread from a qualified disaster distribution in 2023 or 2024"}, {"rule": "repaying a qualified disaster distribution"}], "document": ["1099-R", "FEMA disaster number (DR-xxxx)", "last year's Form 8915-F"]}

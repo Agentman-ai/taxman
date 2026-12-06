@@ -1,0 +1,47 @@
+{
+ "id": "ats8-retiree-mfs-lived-apart",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 72,
+   "ira_taxable": 0,
+   "pension_taxable": 10300,
+   "ss": 1000,
+   "cg_dist": 7500
+  }
+ ],
+ "facts": {
+  "filing_status": "mfs",
+  "lived_with_spouse": false,
+  "taxpayer_date_of_birth": "1953-10-29",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [
+   {
+    "payer": "REIT (scenario summary)",
+    "box1a_ordinary": 0,
+    "box2a_cap_gain_dist": 7500
+   }
+  ],
+  "social_security_benefits": [
+   1000
+  ],
+  "forms_1099r": [
+   {
+    "payer": "Liberty Trust Company",
+    "box1_gross": 35800,
+    "box2a_taxable": 0,
+    "box7_codes": "Q"
+   },
+   {
+    "payer": "Jubilee Retirement Fund",
+    "box1_gross": 20300,
+    "box2a_taxable": 10300,
+    "box4_withheld": 2555,
+    "box7_codes": "G",
+    "rolled_over": 10000
+   }
+  ]
+ },
+ "handed_over": {}
+}

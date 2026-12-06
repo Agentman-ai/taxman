@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"condition": "always"}], "required_when_any": [{"condition": "line 7 > line 10"}, {"condition": "general business credit, Form 8834, 8911 personal use, or Form 8801 claimed"}], "runs_after": ["tax-computation", "schedule-a", "schedule-1a"]}

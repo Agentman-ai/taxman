@@ -1,0 +1,21 @@
+{
+  "tax_year": 2025,
+  "status": "final",
+  "rate_schedule": {
+    "source": "Rev. Proc. 2024-40 sec. 2.01, Tables 1 to 4. Each row: income over, base tax, rate on the excess",
+    "by_filing_status": {
+      "mfj": [[0, "0", "0.10"], [23850, "2385", "0.12"], [96950, "11157", "0.22"], [206700, "35302", "0.24"], [394600, "80398", "0.32"], [501050, "114462", "0.35"], [751600, "202154.50", "0.37"]],
+      "hoh": [[0, "0", "0.10"], [17000, "1700", "0.12"], [64850, "7442", "0.22"], [103350, "15912", "0.24"], [197300, "38460", "0.32"], [250500, "55484", "0.35"], [626350, "187031.50", "0.37"]],
+      "single": [[0, "0", "0.10"], [11925, "1192.50", "0.12"], [48475, "5578.50", "0.22"], [103350, "17651", "0.24"], [197300, "40199", "0.32"], [250525, "57231", "0.35"], [626350, "188769.75", "0.37"]],
+      "mfs": [[0, "0", "0.10"], [11925, "1192.50", "0.12"], [48475, "5578.50", "0.22"], [103350, "17651", "0.24"], [197300, "40199", "0.32"], [250525, "57231", "0.35"], [375800, "101077.25", "0.37"]]
+    }
+  },
+  "table_limit": {"value": 100000, "source": "2025 Form 1040 instructions, line 16: Tax Table under $100,000, otherwise Tax Computation Worksheet"},
+  "table_bands": {"value": [[0, 5, 5], [5, 25, 10], [25, 3000, 25], [3000, 100000, 50]], "source": "2025 Tax Table: from, to, band width. Tax is the tax on the middle of the band, rounded to the dollar"},
+  "zero_rate_max": {"by_filing_status": {"single": 48350, "mfs": 48350, "mfj": 96700, "qss": 96700, "hoh": 64750}, "source": "Qualified Dividends and Capital Gain Tax Worksheet, line 6; Rev. Proc. 2024-40 sec. 2.03"},
+  "fifteen_rate_max": {"by_filing_status": {"single": 533400, "mfs": 300000, "mfj": 600050, "qss": 600050, "hoh": 566700}, "source": "same worksheet, line 13; Rev. Proc. 2024-40 sec. 2.03"},
+  "gain_rates": {"value": ["0.15", "0.20"], "source": "same worksheet, lines 18 and 21"},
+  "sdtw_line_19": {"by_filing_status": {"single": 197300, "mfs": 197300, "mfj": 394600, "qss": 394600, "hoh": 197300}, "source": "2025 Instructions for Schedule D, Schedule D Tax Worksheet line 19"},
+  "unrecaptured_1250_rate": {"value": "0.25", "source": "Schedule D Tax Worksheet line 40"},
+  "collectibles_rate": {"value": "0.28", "source": "Schedule D Tax Worksheet line 43"}
+}

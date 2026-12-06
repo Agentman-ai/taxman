@@ -1,0 +1,12 @@
+{
+  "tax_year": 2026,
+  "run_when_any": [
+    {"fact_present": ["mortgage_interest_1098", "mortgage_interest_other", "real_estate_tax", "state_income_or_sales_tax", "charitable_cash", "charitable_noncash", "medical_expense"]}
+  ],
+  "required_when_any": [
+    {"condition": "schedule_a.total_itemized_deductions > standard deduction for the household", "decided_by": "filing-status-dependents"},
+    {"condition": "married filing separately and spouse itemizes", "note": "Standard deduction is not allowed"},
+    {"condition": "taxpayer elects to itemize although the total is lower", "note": "Line 19 checkbox"}
+  ],
+  "note": "The core skill always runs this schedule when any listed fact is present, then compares the total with the standard deduction and keeps the better result."
+}

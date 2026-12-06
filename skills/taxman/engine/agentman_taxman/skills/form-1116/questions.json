@@ -1,0 +1,7 @@
+{"tax_year": 2025, "questions": [
+ {"id": "country", "ask": "Which country was each foreign tax paid to? (If a fund only says 'various' or 'RIC', that's fine.)", "fact": "country"},
+ {"id": "category", "ask": "Is each foreign income item investment income (dividends, interest) or pay for work done abroad (wages)? Anything else, such as business, rental or K-1 income, needs a different Form 1116.", "fact": "category"},
+ {"id": "foreign_tax_amount", "ask": "How much foreign tax did you actually pay on each item, in U.S. dollars? Don't include tax you can get refunded.", "fact": "foreign_tax"},
+ {"id": "holding_period", "ask": "Did you hold each fund or stock that paid foreign tax for at least 16 days within the 31 days starting 15 days before its ex-dividend date?", "fact": "foreign_tax_holding_period_met"},
+ {"id": "carryover", "ask": "Do you have unused foreign tax carried over from a prior year's Form 1116?", "fact": "prior_carryover"},
+ {"id": "foreign_earned_income_exclusion", "ask": "Are you excluding any foreign earnings on Form 2555?", "fact": "form_2555"}]}

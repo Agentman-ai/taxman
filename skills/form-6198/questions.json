@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "at_risk", "ask": "Was all the money in this activity your own, or borrowed money you're personally liable to repay? If not, how much did you have at risk at the start of 2025 (cash and property you put in, plus debt you're personally liable for)?", "fact": "at_risk.simplified.6"},
+ {"id": "changes", "ask": "During 2025, how much did you add (more money, property, or your share of income) and take out (withdrawals, your share of losses)?", "fact": "at_risk.simplified.7, 9"},
+ {"id": "prior", "ask": "Do you have losses from this activity that weren't allowed last year because of the at-risk rules (2024 Form 6198)?", "fact": "at_risk.prior_disallowed"}
+]}

@@ -1,0 +1,31 @@
+{
+ "id": "mfj-solar-tax-limited-carryforward",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 38,
+   "wages": 60000
+  },
+  {
+   "age": 37
+  }
+ ],
+ "pe_tax_unit_overrides": {
+  "solar_electric_property_expenditures": 30000
+ },
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 60000,
+  "wages_taxpayer": 60000,
+  "taxpayer_date_of_birth": "1987-01-01",
+  "spouse_date_of_birth": "1988-01-01",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": [],
+  "clean_energy": {
+   "solar_electric": 30000
+  }
+ },
+ "handed_over": {}
+}

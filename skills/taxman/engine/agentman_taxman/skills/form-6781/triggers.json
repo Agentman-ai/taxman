@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "a 1099-B shows an amount in box 11 (aggregate profit or loss on section 1256 contracts)"}, {"rule": "futures, broad-based index options or foreign currency contracts held or closed in 2025"}, {"rule": "offsetting positions (a straddle) with a loss"}], "document": ["1099-B with boxes 8-11", "straddle position statements"]}

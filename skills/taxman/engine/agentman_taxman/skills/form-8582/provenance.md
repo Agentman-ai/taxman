@@ -1,0 +1,13 @@
+# Provenance: form-8582, tax year 2025 (final)
+- **Line layout:** 2025 Form 8582, irs.gov/pub/irs-pdf/f8582.pdf. Covers lines 1a-11 and Parts IV-IX; for 2025 the worksheets became Parts IV-IX of the form.
+- **Instructions:** 2025 Instructions for Form 8582, irs.gov/pub/irs-pdf/i8582.pdf.
+  - Who Must File (the exception).
+  - Special allowance: $25,000 / $12,500; $100,000-$150,000 / $50,000-$75,000; 10% ownership.
+  - Line 5 and line 8 for married filing separately.
+  - Line 6 MAGI exclusions, with the example $92,000 − $5,500 = $86,500.
+  - Parts IV-VIII columns.
+- **Part VII unallowed total** (line 3 loss less line 9): the instructions' Part IX example ("Part I, line 3 ($3,130) less ... Part II, line 9 (-0-)").
+- **Checked:** 11 unit tests, including the instructions' MAGI example. PolicyEngine-US doesn't apply the passive loss limits (rental loss is an input), so the limits are checked by hand.
+- **Entire dispositions:** 2025 Instructions for Form 8582, Dispositions. With an overall gain, the sale gain goes in column (a), as in the instructions' example ($15,525 gain in column (a), $2,800 current loss in (b), $12,650 prior-year loss in (c)). With an overall loss, the losses are nonpassive and the overall loss counts in modified AGI. Two more unit tests (13 in total).
+- **Pub. 527 (2025) special allowance examples** (2 unit tests): wages 40,000 with 2,000 of passive income and a 3,500 rental loss (all deducted); salary 42,300 plus 1,700 of interest and dividends and a 4,000 loss (all deducted). 15 unit tests in total.
+- **2026-12-06:** passive activity credits no longer refer out; form-8582-cr limits them (Instructions for Form 8582-CR, Rev. December 2025, lines 6, 13, 25 and the line 35 worksheet use Form 8582 lines 3 and 9).

@@ -1,0 +1,7 @@
+{"tax_year": 2025, "questions": [
+ {"id": "stock", "ask": "What was your stock basis in the S corporation at the start of 2025 (line 15 of last year's Form 7203), and did you put in more money or buy more stock in 2025?", "fact": "partnerships[].form_7203.beginning_stock_basis, contributions"},
+ {"id": "loan", "ask": "Have you lent the company money yourself (not guaranteed a bank loan)? The balance at the start and end of 2025, any repayments, last year's ending debt basis, and whether there's a signed note.", "fact": "form_7203.loan"},
+ {"id": "dates", "ask": "When did you acquire the stock, and when were distributions paid? When did you make each loan, and when was it repaid? A distribution above basis, or a repayment above the loan's basis, is a gain whose holding period depends on these.", "fact": "form_7203.stock_acquired, distribution_date, loan.date_made, loan.repayment_date"},
+ {"id": "carryover", "ask": "Do you have losses that couldn't be deducted in earlier years because of basis (column e of last year's Form 7203)?", "fact": "form_7203.carryover"},
+ {"id": "at_risk", "ask": "Is all of your investment at risk - no nonrecourse loans, guarantees or stop-loss arrangements protecting you?", "fact": "partnerships[].amounts_at_risk_equal_basis"}
+]}

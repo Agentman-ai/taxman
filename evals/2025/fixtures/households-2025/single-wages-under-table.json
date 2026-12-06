@@ -1,0 +1,20 @@
+{
+ "id": "single-wages-under-table",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 30,
+   "wages": 52000
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 52000,
+  "taxpayer_date_of_birth": "1995-06-15",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": []
+ },
+ "handed_over": {},
+ "handed_over_note": ""
+}

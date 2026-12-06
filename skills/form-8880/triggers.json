@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"fact_present": ["retirement_savers"]}, {"document": ["Form 5498", "Form W-2 box 12 retirement plan deferrals"]}], "skip_when": [{"agi_over": {"mfj": 79000, "hoh": 59250, "other": 39500}}]}

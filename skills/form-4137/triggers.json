@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "tips received but not reported to the employer"}, {"rule": "W-2 box 8 shows allocated tips"}], "document": ["W-2 (boxes 1, 3, 5, 7, 8)", "daily tip record (Form 4070A)"]}

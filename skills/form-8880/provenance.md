@@ -1,0 +1,2 @@
+# Provenance: form-8880, tax year 2025 (final)
+Lines 1-12, the line 9 decimal table ($23,750 / $25,500 / $35,625 / $38,250 / $39,500 / $47,500 / $51,000 / $59,250 / $79,000), the $2,000 cap, the caution (born after January 1, 2008; dependent; student), the line 4 window and exclusions, both columns on a joint return, the Credit Limit Worksheet (Form 1040 line 18 less Schedule 3 lines 1-3, 6d, 6l), and line 12 to Schedule 3 line 4: 2025 Form 8880 with its instructions (irs.gov/pub/irs-prior/f8880--2025.pdf).

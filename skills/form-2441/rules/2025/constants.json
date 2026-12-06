@@ -1,0 +1,5 @@
+{"tax_year": 2025, "status": "final", "source": "2025 Form 2441 and Instructions (irs.gov/pub/irs-prior/f2441--2025.pdf)",
+ "expense_limit": {"one": 3000, "two_or_more": 6000},
+ "decimal_table": {"rows": [[15000, "0.35"], [17000, "0.34"], [19000, "0.33"], [21000, "0.32"], [23000, "0.31"], [25000, "0.30"], [27000, "0.29"], [29000, "0.28"], [31000, "0.27"], [33000, "0.26"], [35000, "0.25"], [37000, "0.24"], [39000, "0.23"], [41000, "0.22"], [43000, "0.21"]], "row_format": ["agi_not_over", "decimal"], "over_last": "0.20"},
+ "benefit_exclusion": {"value": 5000, "mfs": 2500},
+ "deemed_earned_income_student_or_disabled_spouse": {"one": 250, "two_or_more": 500, "per": "month", "source": "2025 Instructions for Form 2441, lines 4 and 5"}}

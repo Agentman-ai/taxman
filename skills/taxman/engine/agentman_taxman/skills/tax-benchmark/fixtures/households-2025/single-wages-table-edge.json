@@ -1,0 +1,26 @@
+{
+ "id": "single-wages-table-edge",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 41,
+   "wages": 115700,
+   "interest": 300
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 115700,
+  "taxpayer_date_of_birth": "1984-06-15",
+  "taxpayer_blind": false,
+  "interest": [
+   {
+    "payer": "Example Bank",
+    "box1_interest": 300
+   }
+  ],
+  "dividends": []
+ },
+ "handed_over": {},
+ "handed_over_note": ""
+}

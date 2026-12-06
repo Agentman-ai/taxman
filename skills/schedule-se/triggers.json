@@ -1,0 +1,3 @@
+{"tax_year": 2025, "run_when_any": [{"condition": "schedule_c net profit for a person > 0"}, {"fact_present": ["church_employee_income", "k1_box14_code_a"]}],
+ "required_when_any": [{"condition": "net earnings (profit x 92.35%) >= 400"}, {"condition": "church employee income >= 108.28"}],
+ "inputs_from": {"W-2 box 3 + box 7": "social_security_wages", "W-2 box 5": "medicare_wages"}}

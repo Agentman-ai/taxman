@@ -1,0 +1,128 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "loss_limit": {
+  "by_filing_status": {
+   "single": 3000,
+   "mfj": 3000,
+   "qss": 3000,
+   "hoh": 3000,
+   "mfs": 1500
+  },
+  "source": "2025 Schedule D, line 21"
+ },
+ "long_term_after_years": {
+  "value": 1,
+  "source": "2025 Instructions for Schedule D: long-term generally more than 1 year"
+ },
+ "boxes": {
+  "source": "2025 Form 8949 Part I and II checkboxes; Schedule D lines 1b-3 and 8b-10",
+  "rows": [
+   [
+    "A",
+    "short",
+    "1099-B",
+    true,
+    "1b"
+   ],
+   [
+    "B",
+    "short",
+    "1099-B",
+    false,
+    "2"
+   ],
+   [
+    "C",
+    "short",
+    "none-securities",
+    null,
+    "3"
+   ],
+   [
+    "G",
+    "short",
+    "1099-DA",
+    true,
+    "1b"
+   ],
+   [
+    "H",
+    "short",
+    "1099-DA",
+    false,
+    "2"
+   ],
+   [
+    "I",
+    "short",
+    "none-digital",
+    null,
+    "3"
+   ],
+   [
+    "D",
+    "long",
+    "1099-B",
+    true,
+    "8b"
+   ],
+   [
+    "E",
+    "long",
+    "1099-B",
+    false,
+    "9"
+   ],
+   [
+    "F",
+    "long",
+    "none-securities",
+    null,
+    "10"
+   ],
+   [
+    "J",
+    "long",
+    "1099-DA",
+    true,
+    "8b"
+   ],
+   [
+    "K",
+    "long",
+    "1099-DA",
+    false,
+    "9"
+   ],
+   [
+    "L",
+    "long",
+    "none-digital",
+    null,
+    "10"
+   ]
+  ],
+  "row_format": [
+   "box",
+   "term",
+   "reported_on",
+   "basis_reported",
+   "schedule_d_line"
+  ]
+ },
+ "supported_adjustment_codes": {
+  "value": [
+   "B",
+   "D",
+   "E",
+   "L",
+   "M",
+   "N",
+   "O",
+   "T",
+   "W"
+  ],
+  "source": "2025 Instructions for Form 8949, How To Complete Form 8949, Columns (f) and (g): B (basis on the statement is incorrect; Worksheet for Basis Adjustments in Column (g) for basis reported to the IRS), D (accrued market discount worksheet; the ordinary part is reported as interest), E (selling expenses or option premiums not reflected), L (nondeductible loss other than W), M (multiple transactions on a row), N (nominee: column (h) zero), O (other adjustment), T (type of gain shown is incorrect: report on the correct part, -0- in column (g)), W (wash sale: nondeductible loss as a positive number). Codes in alphabetical order."
+ }
+}

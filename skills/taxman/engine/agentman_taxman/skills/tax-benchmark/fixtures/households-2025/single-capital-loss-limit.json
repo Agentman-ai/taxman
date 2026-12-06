@@ -1,0 +1,53 @@
+{
+ "id": "single-capital-loss-limit",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 40,
+   "wages": 90000,
+   "interest": 400,
+   "stcg": -9000,
+   "ltcg": 2500
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 90000,
+  "taxpayer_date_of_birth": "1985-03-01",
+  "taxpayer_blind": false,
+  "interest": [
+   {
+    "payer": "Example Bank",
+    "box1_interest": 400
+   }
+  ],
+  "dividends": [],
+  "sales": [
+   {
+    "description": "Example tech stock",
+    "date_acquired": "2025-01-06",
+    "date_sold": "2025-09-30",
+    "proceeds": 11000,
+    "basis": 20000,
+    "basis_reported": true,
+    "reported_on": "1099-B"
+   },
+   {
+    "description": "Example bond fund",
+    "date_acquired": "2016-07-01",
+    "date_sold": "2025-09-30",
+    "proceeds": 12500,
+    "basis": 10000,
+    "basis_reported": false,
+    "reported_on": "1099-B"
+   }
+  ]
+ },
+ "handed_over": {},
+ "handed_over_note": "Net loss of 6,500: 3,000 allowed this year, 3,500 short-term carried to 2026.",
+ "expect": {
+  "capital_gain": -3000,
+  "carryover_short_term": 3500,
+  "carryover_long_term": 0
+ }
+}

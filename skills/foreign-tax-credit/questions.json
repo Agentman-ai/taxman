@@ -1,0 +1,4 @@
+{"tax_year": 2025, "questions": [
+ {"id": "holding_period", "ask": "Did you hold each fund or stock that paid foreign tax for at least 16 days within the 31 days starting 15 days before its ex-dividend date? (Holding it all year meets this.)", "fact": "foreign_tax_holding_period_met"},
+ {"id": "other_foreign_tax", "ask": "Did you pay any foreign tax that isn't on a Form 1099-DIV or 1099-INT (for example, on a K-1, foreign wages or foreign rental property)?", "fact": "other_foreign_taxes"},
+ {"id": "deduct_instead", "ask": "If you itemize, would you rather deduct the foreign tax on Schedule A instead of taking the credit? (The credit is usually worth more.)", "fact": "deduct_foreign_tax_on_schedule_a"}]}

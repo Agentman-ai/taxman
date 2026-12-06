@@ -1,0 +1,9 @@
+{"tax_year": 2025, "status": "final",
+ "source": "Form 8911 (Rev. December 2025) and Schedule A (Form 8911), irs.gov/pub/irs-pdf/f8911.pdf; Instructions for Form 8911 (Rev. December 2025), irs.gov/instructions/i8911",
+ "personal_rate": {"value": "0.30", "source": "Instructions, Credit Amounts: personal-use property 30% of cost"},
+ "personal_max_per_item": {"value": 1000, "source": "Instructions, Credit Amounts: $1,000 per item"},
+ "business_rate_base": {"value": "0.06", "source": "Instructions, Credit Amounts: 6% without prevailing wage and apprenticeship"},
+ "business_rate_pwa": {"value": "0.30", "source": "Instructions, Credit Amounts: 30% with prevailing wage and apprenticeship"},
+ "business_max_per_item": {"value": 100000, "source": "Instructions, Credit Amounts: $100,000 per item"},
+ "last_placed_in_service": {"value": "2026-06-30", "source": "Instructions, Termination Date (P.L. 119-21): no credit for property placed in service after June 30, 2026"},
+ "to": {"line_10": "schedule_3.line_6j", "line_3": "form_3800 (not built)"}}

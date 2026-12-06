@@ -1,0 +1,21 @@
+{
+ "id": "single-iso-exercise-amt",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 38,
+   "wages": 150000
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 150000,
+  "taxpayer_date_of_birth": "1987-06-06",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [],
+  "iso_bargain_element": 200000
+ },
+ "handed_over": {},
+ "note": "Exercised incentive stock options with a 200,000 spread and held the shares at year end."
+}

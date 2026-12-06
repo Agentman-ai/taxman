@@ -1,0 +1,6 @@
+{
+  "tax_year": 2025,
+  "form": "Form 6198 (Rev. November 2025)",
+  "lines": ["1", "2a", "2b", "2c", "3", "4", "5", "6", "7", "8", "9", "10a", "10b", "11", "12", "13", "14", "15", "16", "17", "18", "19a", "19b", "20", "21"],
+  "source": "Form 6198 (Rev. 11-2025): line 5 = lines 1 + 2a-2c + 3 - 4; Part II lines 6-10b (simplified); Part III lines 11-19b (detailed; line 15b from the prior year's line 19b); line 20 = larger of 10b or 19b; line 21 = smaller of the line 5 loss or line 20. Instructions for Form 6198 (11/2025): each loss item is allowed in proportion to its share of the line 5 loss; the rest is carried over to next year; an amount at risk below zero at year end may mean recapture income (Pub. 925)."
+}

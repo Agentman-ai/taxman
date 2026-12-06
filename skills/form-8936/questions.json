@@ -1,0 +1,7 @@
+{"tax_year": 2025, "questions": [
+ {"id": "vehicle", "ask": "Was the vehicle new or used? On what date did you sign the contract and make a payment or trade-in, and when did you take delivery?", "fact": "clean_vehicles[].kind, acquired"},
+ {"id": "report", "ask": "What does the dealer's clean vehicle report show: the maximum credit (new) or the sales price and model year (used)? Did the dealer apply the credit to the price?", "fact": "clean_vehicles[].tentative_credit, sales_price, model_year, transferred_to_dealer"},
+ {"id": "use", "ask": "Do you use the vehicle for business? What share of the miles?", "fact": "clean_vehicles[].business_use_percent"},
+ {"id": "prior_magi", "ask": "If your 2025 income is over the limit: what was your 2024 AGI and filing status?", "fact": "prior_year.agi, filing_status_2024"},
+ {"id": "used_rules", "ask": "For a used vehicle: did you claim a used clean vehicle credit for another vehicle in the 3 years before this purchase?", "fact": "clean_vehicles[].prior_used_credit_within_3_years"}
+]}

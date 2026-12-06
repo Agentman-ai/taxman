@@ -1,0 +1,1 @@
+{"id": "single-ev-credit-carryforward-3800", "tax_year": 2025, "people": [{"age": 40, "wages": 100000}], "facts": {"filing_status": "single", "wages_w2": 100000, "taxpayer_date_of_birth": "1985-08-08", "taxpayer_blind": false, "interest": [], "dividends": [], "gbc_carryforwards": [{"line": "1y", "year": 2024, "amount": 2500}]}, "handed_over": {}}

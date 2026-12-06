@@ -1,0 +1,8 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "social_security_wage_base": {"value": 176100, "source": "Form 4137 (2025) line 7: maximum amount of combined wages and tips subject to social security tax"},
+ "social_security_rate": {"value": "0.062", "source": "Form 4137 (2025) line 11: multiply line 10 by 0.062"},
+ "medicare_rate": {"value": "0.0145", "source": "Form 4137 (2025) line 12: multiply line 6 by 0.0145"},
+ "monthly_reporting_floor": {"value": 20, "source": "Form 4137 (2025) line 5 and instructions: cash and charge tips under $20 in a calendar month with one employer weren't required to be reported"}
+}

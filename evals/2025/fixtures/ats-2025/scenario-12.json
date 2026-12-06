@@ -1,0 +1,152 @@
+{
+  "id": "ats-2025-12",
+  "tax_year": 2025,
+  "source": {
+    "document": "IRS MeF ATS Tax Year 2025, Form 1040 scenario 12 (Sam Gardenia)",
+    "url": "https://www.irs.gov/pub/irs-efile/ty25-1040-mef-ats-scenario-12.pdf",
+    "posted": "10/26/2026 per the IRS listing page",
+    "read_via": "text extraction; values matched to lines by printed order",
+    "second_reader": null
+  },
+  "forms_in_scenario": [
+    "Form 1040",
+    "Schedule 1",
+    "Schedule 2",
+    "Schedule C",
+    "Schedule SE",
+    "Form 7206",
+    "Form 7217",
+    "Form 8995",
+    "Form W-2"
+  ],
+  "not_built": [
+    "form-7217 (informational, no tax effect)"
+  ],
+  "facts": {
+    "filing_status": "single",
+    "wages_w2": 100836,
+    "withholding_w2": 14444,
+    "social_security_wages": {
+      "taxpayer": 105878
+    },
+    "medicare_wages": {
+      "taxpayer": 105878
+    },
+    "businesses": [
+      {
+        "name": "Energy Build",
+        "business_code": "541310",
+        "owner": "taxpayer",
+        "materially_participates": true,
+        "gross_receipts": 35235,
+        "expenses": {
+          "15": 550,
+          "17": 125,
+          "27b": 10232
+        },
+        "health_insurance": {
+          "premiums": 1000,
+          "months_employer_plan_available": 0
+        }
+      }
+    ]
+  },
+  "handed_over": {},
+  "handed_over_note": "Nothing handed over. Schedules C, SE, 1, 2 and Forms 7206 and 8995 are computed.",
+  "expected_form_1040": {
+    "1a": 100836,
+    "1z": 100836,
+    "8": 24328,
+    "9": 125164,
+    "10": 2719,
+    "11a": 122445,
+    "11b": 122445,
+    "12e": 15750,
+    "13a": "4865.60",
+    "14": "20615.6",
+    "15": 101829,
+    "16": 17316,
+    "18": 17316,
+    "22": 17316,
+    "23": 3438,
+    "24": 20754,
+    "25a": 14444,
+    "25d": 14444,
+    "33": 14444,
+    "37": 6310
+  },
+  "in_scope_lines": [
+    "1a",
+    "1z",
+    "8",
+    "9",
+    "10",
+    "11a",
+    "11b",
+    "12e",
+    "13a",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "22",
+    "23",
+    "24",
+    "25a",
+    "25d",
+    "33",
+    "34",
+    "35a",
+    "37"
+  ],
+  "facts_note": "Schedule C lines 15 (550) and 17 (125) are certain. Four more expense amounts (1,000; 2,500; 6,532; 200) could not be matched to their lines from the text extraction, so they are entered together on line 27b. The total (10,907) and net profit (24,328) are unaffected. W-2 box 3 and 5 are 105,878 (box 1 is 100,836). Material participation assumed yes. Form 7217 (property distributed by a partnership, gain 0) and W-2 box 12 code DD are informational and do not change the return.",
+  "disputed": {
+    "_why": "The IRS test return figures QBI as Schedule C line 31 (24,328) with no reductions. The 2025 Form 8995 instructions say QBI must take into account the deductible part of SE tax (1,719) and the SE health insurance deduction (1,000) attributable to the business (Reg. 1.199A-3(b)(1)(vi)), giving QBI 21,609 and a deduction of 4,321.80. PolicyEngine-US 2.154.1 independently gives QBI 21,609.28, deduction 4,321.86, taxable income 102,373 and tax 17,436. ATS tests e-file transmission, not tax correctness; the scenario's printed values are kept here for reference.",
+    "13a": {
+      "irs": "4865.60",
+      "ours": "4321.8"
+    },
+    "14": {
+      "irs": "20615.6",
+      "ours": "20071.8"
+    },
+    "15": {
+      "irs": 101829,
+      "ours": 102373
+    },
+    "16": {
+      "irs": 17316,
+      "ours": 17436
+    },
+    "18": {
+      "irs": 17316,
+      "ours": 17436
+    },
+    "22": {
+      "irs": 17316,
+      "ours": 17436
+    },
+    "24": {
+      "irs": 20754,
+      "ours": 20874
+    },
+    "37": {
+      "irs": 6310,
+      "ours": 6430
+    }
+  },
+  "other_irs_errata": [
+    "Schedule SE line 9 prints 62,722; 176,100 - 105,878 = 70,222. Line 10 is unaffected (based on line 6)."
+  ],
+  "commercial_software": {
+    "turbotax_2025_desktop": {
+      "_why": "Same inputs entered in TurboTax 2025 Desktop on 2026-12-06. Every line matches ours except 13a: TurboTax's QBI Component Worksheet reduces QBI by the SE health insurance deduction (1,000) but not by the deductible part of SE tax (1,719), giving QBI 23,328. Amount owed is line 24 minus line 25a.",
+      "13a": 4666,
+      "15": 102029,
+      "16": 17360,
+      "24": 20798,
+      "37": 6354
+    }
+  }
+}

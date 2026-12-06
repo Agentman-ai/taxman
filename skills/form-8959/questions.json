@@ -1,0 +1,4 @@
+{"tax_year": 2025, "questions": [
+ {"id": "box5", "ask": "What's in box 5 (Medicare wages and tips) of each W-2? It can be higher than box 1 because it includes 401(k) contributions.", "fact": "medicare_wages"},
+ {"id": "box6", "ask": "What's in box 6 (Medicare tax withheld) of each W-2?", "fact": "medicare_tax_withheld"},
+ {"id": "rrta", "ask": "Did you or your spouse work for a railroad (RRTA compensation in W-2 box 14)?", "fact": "rrta_compensation"}]}

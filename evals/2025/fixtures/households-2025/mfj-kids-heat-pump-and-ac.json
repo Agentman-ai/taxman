@@ -1,0 +1,68 @@
+{
+ "id": "mfj-kids-heat-pump-and-ac",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 40,
+   "wages": 120000
+  },
+  {
+   "age": 39
+  }
+ ],
+ "pe_dependents": [
+  6,
+  9
+ ],
+ "pe_tax_unit_overrides": {
+  "heat_pump_expenditures": 9000,
+  "energy_efficient_central_air_conditioner_expenditures": 5000,
+  "capped_heat_pump_rebate": 0,
+  "capped_insulation_air_sealing_ventilation_rebate": 0
+ },
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 120000,
+  "wages_taxpayer": 120000,
+  "taxpayer_date_of_birth": "1985-01-01",
+  "spouse_date_of_birth": "1986-01-01",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": [],
+  "dependents": [
+   {
+    "name": "Example child A",
+    "relationship": "daughter",
+    "date_of_birth": "2019-03-03",
+    "months_lived_with_you": 12
+   },
+   {
+    "name": "Example child B",
+    "relationship": "son",
+    "date_of_birth": "2016-03-03",
+    "months_lived_with_you": 12
+   }
+  ],
+  "home_improvements": {
+   "main_home": true,
+   "original_user": true,
+   "central_ac": [
+    {
+     "description": "Central air conditioner (CEE top tier)",
+     "cost": 5000,
+     "qmid": "C789"
+    }
+   ],
+   "heat_pumps": [
+    {
+     "description": "Heat pump",
+     "cost": 9000,
+     "qmid": "H012"
+    }
+   ]
+  }
+ },
+ "handed_over": {},
+ "pe_note": "PolicyEngine otherwise imputes Inflation Reduction Act home energy rebates these households didn't receive; set to 0."
+}

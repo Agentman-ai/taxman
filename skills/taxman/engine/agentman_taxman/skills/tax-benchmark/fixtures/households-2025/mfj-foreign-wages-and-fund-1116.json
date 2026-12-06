@@ -1,0 +1,46 @@
+{
+ "id": "mfj-foreign-wages-and-fund-1116",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 45,
+   "wages": 150000,
+   "qdiv": 4000
+  },
+  {
+   "age": 44
+  }
+ ],
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 150000,
+  "wages_taxpayer": 150000,
+  "taxpayer_date_of_birth": "1980-01-01",
+  "spouse_date_of_birth": "1981-01-01",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": [
+   {
+    "payer": "Example international index fund",
+    "box1a_ordinary": 4000,
+    "box1b_qualified": 4000,
+    "box7_foreign_tax": 250,
+    "foreign_source_income": 3500,
+    "foreign_qualified_dividends_and_cgd": 3500
+   }
+  ],
+  "foreign_wages": [
+   {
+    "country": "UK",
+    "gross_income": 30000,
+    "foreign_tax": 6000
+   }
+  ],
+  "foreign_tax_holding_period_met": true
+ },
+ "handed_over": {},
+ "pe_not_comparable": {
+  "ftc": "PolicyEngine applies no Form 1116 limitation; Form 1116 lines are checked by hand in harness/test_pipeline_1116.py"
+ }
+}

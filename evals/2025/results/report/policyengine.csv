@@ -1,0 +1,796 @@
+household,measure,ours,policyengine,difference,result,why
+ats8-retiree-mfs-lived-apart,AGI,17800.0,17800.0,0.0,exact,
+ats8-retiree-mfs-lived-apart,Deduction,17350.0,17350.0,0.0,exact,
+ats8-retiree-mfs-lived-apart,Taxable income,450.0,450.0,0.0,exact,
+ats8-retiree-mfs-lived-apart,AMT income (before ISO/PAB),17800.0,17800.0,0.0,exact,
+hoh-age-and-blind-high-income,AGI,260000.0,260000.0,0.0,exact,
+hoh-age-and-blind-high-income,Deduction,27625.0,27625.0,0.0,exact,
+hoh-age-and-blind-high-income,Taxable income,232375.0,232375.0,0.0,exact,
+hoh-age-and-blind-high-income,Regular tax,49684.0,49684.0,0.0,exact,
+hoh-age-and-blind-high-income,Additional Medicare tax,540.0,540.0,0.0,exact,
+hoh-age-and-blind-high-income,AMT income (before ISO/PAB),260000.0,260000.0,0.0,exact,
+hoh-aotc-phaseout,AGI,85000.0,85000.0,0.0,exact,
+hoh-aotc-phaseout,Deduction,23625.0,23625.0,0.0,exact,
+hoh-aotc-phaseout,Taxable income,61375.0,61375.0,0.0,exact,
+hoh-aotc-phaseout,Regular tax,7025.0,7025.0,0.0,exact,
+hoh-aotc-phaseout,Child tax credit / ODC,500.0,500.0,0.0,exact,
+hoh-aotc-phaseout,AOTC refundable,500.0,500.0,0.0,exact,
+hoh-aotc-phaseout,Education credits,750.0,750.0,0.0,exact,
+hoh-aotc-phaseout,AMT income (before ISO/PAB),85000.0,85000.0,0.0,exact,
+hoh-farmer-loss-farm-optional-method,AGI,7541.0,8000.0,0.0,not compared,PolicyEngine doesn't model the Schedule SE farm optional method (deductible half of 918 SE tax)
+hoh-farmer-loss-farm-optional-method,Deduction,23625.0,23625.0,0.0,exact,
+hoh-farmer-loss-farm-optional-method,SE tax,918.0,0.0,0.0,not compared,"farm optional method: 918 on 6,000 of net earnings; PolicyEngine has no SE tax on a farm loss"
+hoh-farmer-loss-farm-optional-method,Additional child tax credit,1700.0,825.0,0.0,not compared,farm optional method raises earned income for the ACTC
+hoh-farmer-loss-farm-optional-method,Earned income credit,4328.0,2720.0,0.0,not compared,"farm optional method raises earned income to 15,541 (EIC Worksheet B line 1e); PolicyEngine uses 8,000"
+hoh-farmer-loss-farm-optional-method,AMT income (before ISO/PAB),7541.0,8000.0,0.0,not compared,follows AGI (farm optional method)
+hoh-two-kids-eic-child-care,AGI,22000.0,22000.0,0.0,exact,
+hoh-two-kids-eic-child-care,Deduction,23625.0,23625.0,0.0,exact,
+hoh-two-kids-eic-child-care,Additional child tax credit,2925.0,2925.0,0.0,exact,
+hoh-two-kids-eic-child-care,Earned income credit,7152.0,7152.0,0.0,exact,
+hoh-two-kids-eic-child-care,AMT income (before ISO/PAB),22000.0,22000.0,0.0,exact,
+hoh-wages,AGI,78150.0,78150.0,0.0,exact,
+hoh-wages,Deduction,23625.0,23625.0,0.0,exact,
+hoh-wages,Taxable income,54525.0,54525.0,0.0,exact,
+hoh-wages,Regular tax,6203.0,6203.0,0.0,exact,
+hoh-wages,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+hoh-wages,AMT income (before ISO/PAB),78150.0,78150.0,0.0,exact,
+mfj-adoption-employer-benefits,AGI,120000.0,120000.0,0.0,exact,
+mfj-adoption-employer-benefits,Deduction,31500.0,31500.0,0.0,exact,
+mfj-adoption-employer-benefits,Taxable income,88500.0,88500.0,0.0,exact,
+mfj-adoption-employer-benefits,Regular tax,10146.0,10143.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-adoption-employer-benefits,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-adoption-employer-benefits,AMT income (before ISO/PAB),120000.0,120000.0,0.0,exact,
+mfj-adoption-full-credit,AGI,150000.0,150000.0,0.0,exact,
+mfj-adoption-full-credit,Deduction,31500.0,31500.0,0.0,exact,
+mfj-adoption-full-credit,Taxable income,118500.0,118500.0,0.0,exact,
+mfj-adoption-full-credit,Regular tax,15898.0,15898.0,0.0,exact,
+mfj-adoption-full-credit,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-adoption-full-credit,AMT income (before ISO/PAB),150000.0,150000.0,0.0,exact,
+mfj-adoption-phaseout-special-needs,AGI,279190.0,279190.0,0.0,exact,
+mfj-adoption-phaseout-special-needs,Deduction,31500.0,31500.0,0.0,exact,
+mfj-adoption-phaseout-special-needs,Taxable income,247690.0,247690.0,0.0,exact,
+mfj-adoption-phaseout-special-needs,Regular tax,45140.0,45139.6,0.4,rounding,PolicyEngine doesn't round to whole dollars
+mfj-adoption-phaseout-special-needs,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-adoption-phaseout-special-needs,Additional Medicare tax,263.0,262.71,0.29,rounding,PolicyEngine doesn't round to whole dollars
+mfj-adoption-phaseout-special-needs,AMT income (before ISO/PAB),279190.0,279190.0,0.0,exact,
+mfj-adoption-tax-limited-carryforward,AGI,60000.0,60000.0,0.0,exact,
+mfj-adoption-tax-limited-carryforward,Deduction,31500.0,31500.0,0.0,exact,
+mfj-adoption-tax-limited-carryforward,Taxable income,28500.0,28500.0,0.0,exact,
+mfj-adoption-tax-limited-carryforward,Regular tax,2946.0,2943.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-adoption-tax-limited-carryforward,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-adoption-tax-limited-carryforward,AMT income (before ISO/PAB),60000.0,60000.0,0.0,exact,
+mfj-box6-schedule-r-no-tax,AGI,20000.0,20000.0,0.0,exact,
+mfj-box6-schedule-r-no-tax,Deduction,33100.0,33100.0,0.0,exact,
+mfj-box6-schedule-r-no-tax,Earned income credit,473.0,475.35,-2.35,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-box6-schedule-r-no-tax,AMT income (before ISO/PAB),20000.0,20000.0,0.0,exact,
+mfj-charity-appreciated-stock-30-percent,AGI,100000.0,100000.0,0.0,exact,
+mfj-charity-appreciated-stock-30-percent,Deduction,54000.0,54000.0,0.0,exact,
+mfj-charity-appreciated-stock-30-percent,Taxable income,46000.0,46000.0,0.0,exact,
+mfj-charity-appreciated-stock-30-percent,Regular tax,5046.0,5043.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-charity-appreciated-stock-30-percent,AMT income (before ISO/PAB),59000.0,59000.0,0.0,exact,
+mfj-college-student-aotc,AGI,120000.0,120000.0,0.0,exact,
+mfj-college-student-aotc,Deduction,31500.0,31500.0,0.0,exact,
+mfj-college-student-aotc,Taxable income,88500.0,88500.0,0.0,exact,
+mfj-college-student-aotc,Regular tax,10146.0,10143.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-college-student-aotc,Child tax credit / ODC,500.0,500.0,0.0,exact,
+mfj-college-student-aotc,AOTC refundable,1000.0,1000.0,0.0,exact,
+mfj-college-student-aotc,Education credits,1500.0,1500.0,0.0,exact,
+mfj-college-student-aotc,AMT income (before ISO/PAB),120000.0,120000.0,0.0,exact,
+mfj-crop-share-loss-4835-active,AGI,82500.0,82500.0,0.0,exact,
+mfj-crop-share-loss-4835-active,Deduction,31500.0,31500.0,0.0,exact,
+mfj-crop-share-loss-4835-active,Taxable income,51000.0,51000.0,0.0,exact,
+mfj-crop-share-loss-4835-active,Regular tax,5646.0,5643.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-crop-share-loss-4835-active,AMT income (before ISO/PAB),82500.0,82500.0,0.0,exact,
+mfj-disaster-ira-spread-8915f,AGI,75000.0,75000.0,0.0,exact,
+mfj-disaster-ira-spread-8915f,Deduction,31500.0,31500.0,0.0,exact,
+mfj-disaster-ira-spread-8915f,Taxable income,43500.0,43500.0,0.0,exact,
+mfj-disaster-ira-spread-8915f,Regular tax,4746.0,4743.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-disaster-ira-spread-8915f,AMT income (before ISO/PAB),75000.0,75000.0,0.0,exact,
+mfj-early-roth-nonqualified,AGI,110000.0,110000.0,0.0,exact,
+mfj-early-roth-nonqualified,Deduction,31500.0,31500.0,0.0,exact,
+mfj-early-roth-nonqualified,Taxable income,78500.0,78500.0,0.0,exact,
+mfj-early-roth-nonqualified,Regular tax,8946.0,8943.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-early-roth-nonqualified,AMT income (before ISO/PAB),110000.0,110000.0,0.0,exact,
+mfj-educators-and-student-loan,AGI,179093.0,179091.67,1.33,explained,PolicyEngine doesn't round the student loan phase-out ratio to 3 places
+mfj-educators-and-student-loan,Deduction,31500.0,31500.0,0.0,exact,
+mfj-educators-and-student-loan,Taxable income,147593.0,147591.67,1.33,explained,PolicyEngine doesn't round the student loan phase-out ratio to 3 places
+mfj-educators-and-student-loan,Regular tax,22298.0,22298.17,-0.17,rounding,PolicyEngine doesn't round to whole dollars
+mfj-educators-and-student-loan,Student loan interest,1607.0,1608.33,-1.33,explained,PolicyEngine doesn't round the student loan phase-out ratio to 3 places
+mfj-educators-and-student-loan,Educator expenses,600.0,600.0,0.0,exact,
+mfj-educators-and-student-loan,AMT income (before ISO/PAB),179093.0,179091.67,1.33,explained,PolicyEngine doesn't round the student loan phase-out ratio to 3 places
+mfj-expats-housing-exclusion-child-2555,AGI,75560.0,75560.0,0.0,exact,
+mfj-expats-housing-exclusion-child-2555,Deduction,31500.0,31500.0,0.0,exact,
+mfj-expats-housing-exclusion-child-2555,Taxable income,44060.0,44060.0,0.0,exact,
+mfj-expats-housing-exclusion-child-2555,Regular tax,10574.0,10574.4,-0.4,rounding,PolicyEngine doesn't round to whole dollars
+mfj-expats-housing-exclusion-child-2555,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-expats-housing-exclusion-child-2555,AMT income (before ISO/PAB),75560.0,75560.0,0.0,exact,
+mfj-foreign-wages-and-fund-1116,AGI,154000.0,154000.0,0.0,exact,
+mfj-foreign-wages-and-fund-1116,Deduction,31500.0,31500.0,0.0,exact,
+mfj-foreign-wages-and-fund-1116,Taxable income,122500.0,122500.0,0.0,exact,
+mfj-foreign-wages-and-fund-1116,Regular tax,16498.0,16498.0,0.0,exact,
+mfj-foreign-wages-and-fund-1116,Foreign tax credit,3464.0,0.0,0.0,not compared,PolicyEngine applies no Form 1116 limitation; Form 1116 lines are checked by hand in harness/test_pipeline_1116.py
+mfj-foreign-wages-and-fund-1116,AMT income (before ISO/PAB),154000.0,154000.0,0.0,exact,
+mfj-home-office-8829-itemizer,AGI,170889.0,170889.47,-0.47,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-8829-itemizer,Deduction,34000.0,34000.0,0.0,exact,
+mfj-home-office-8829-itemizer,Taxable income,126711.0,126711.58,-0.58,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-8829-itemizer,Regular tax,17704.0,17704.55,-0.55,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-8829-itemizer,SE tax,7738.0,7737.06,0.94,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-8829-itemizer,QBI deduction,10177.8,10177.89,-0.09,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-8829-itemizer,AMT income (before ISO/PAB),134961.0,134961.58,-0.58,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,AGI,350889.0,350889.47,-0.47,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,Deduction,65750.0,65750.0,0.0,exact,
+mfj-home-office-line-11-worksheet-salt-over-cap,Taxable income,274961.0,274961.56,-0.56,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,Regular tax,51685.0,51684.77,0.23,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,SE tax,7738.0,7737.06,0.94,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,QBI deduction,10177.8,10177.89,-0.09,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,Additional Medicare tax,905.0,905.12,-0.12,rounding,PolicyEngine doesn't round to whole dollars
+mfj-home-office-line-11-worksheet-salt-over-cap,AMT income (before ISO/PAB),314961.0,314961.56,-0.56,rounding,PolicyEngine doesn't round to whole dollars
+mfj-hsa-family-55-catch-up,AGI,120450.0,120450.0,0.0,exact,
+mfj-hsa-family-55-catch-up,Deduction,31500.0,31500.0,0.0,exact,
+mfj-hsa-family-55-catch-up,Taxable income,88950.0,88950.0,0.0,exact,
+mfj-hsa-family-55-catch-up,Regular tax,10200.0,10197.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-hsa-family-55-catch-up,AMT income (before ISO/PAB),120450.0,120450.0,0.0,exact,
+mfj-itemizer-iso-and-gains-amt,AGI,350000.0,350000.0,0.0,exact,
+mfj-itemizer-iso-and-gains-amt,Deduction,60000.0,60000.0,0.0,exact,
+mfj-itemizer-iso-and-gains-amt,Taxable income,290000.0,290000.0,0.0,exact,
+mfj-itemizer-iso-and-gains-amt,Regular tax,50794.0,50794.0,0.0,exact,
+mfj-itemizer-iso-and-gains-amt,Schedule 2 Part I (AMT),61964.0,0.0,61964.0,explained,PolicyEngine doesn't model the incentive stock option adjustment; checked by hand
+mfj-itemizer-iso-and-gains-amt,Additional Medicare tax,450.0,450.0,0.0,exact,
+mfj-itemizer-iso-and-gains-amt,NIIT,1764.0,1900.0,-136.0,explained,Form 8960 line 9b state tax allocation; PolicyEngine doesn't subtract it
+mfj-itemizer-iso-and-gains-amt,AMT income (before ISO/PAB),330000.0,330000.0,0.0,exact,
+mfj-itemizer-noncash-car-and-clothes,AGI,150000.0,150000.0,0.0,exact,
+mfj-itemizer-noncash-car-and-clothes,Deduction,35500.0,35500.0,0.0,exact,
+mfj-itemizer-noncash-car-and-clothes,Taxable income,114500.0,114500.0,0.0,exact,
+mfj-itemizer-noncash-car-and-clothes,Regular tax,15018.0,15018.0,0.0,exact,
+mfj-itemizer-noncash-car-and-clothes,AMT income (before ISO/PAB),129500.0,129500.0,0.0,exact,
+mfj-itemizers,AGI,185200.0,185200.0,0.0,exact,
+mfj-itemizers,Deduction,43000.0,43000.0,0.0,exact,
+mfj-itemizers,Taxable income,142200.0,142200.0,0.0,exact,
+mfj-itemizers,Regular tax,20867.0,20867.0,0.0,exact,
+mfj-itemizers,AMT income (before ISO/PAB),163200.0,163200.0,0.0,exact,
+mfj-kid-marketplace-excess-aptc,AGI,95000.0,95000.0,0.0,exact,
+mfj-kid-marketplace-excess-aptc,Deduction,31500.0,31500.0,0.0,exact,
+mfj-kid-marketplace-excess-aptc,Taxable income,63500.0,63500.0,0.0,exact,
+mfj-kid-marketplace-excess-aptc,Regular tax,7146.0,7143.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-kid-marketplace-excess-aptc,Schedule 2 Part I (AMT),2796.0,0.0,2796.0,explained,"Our column is all of Schedule 2 Part I, which includes the excess premium tax credit repayment (line 1a); AMT itself is 0 in both"
+mfj-kid-marketplace-excess-aptc,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-kid-marketplace-excess-aptc,Premium tax credit,10704.0,10708.75,-4.75,explained,PolicyEngine doesn't round the applicable figure to the printed Table 2
+mfj-kid-marketplace-excess-aptc,AMT income (before ISO/PAB),95000.0,95000.0,0.0,exact,
+mfj-kids-heat-pump-and-ac,AGI,120000.0,120000.0,0.0,exact,
+mfj-kids-heat-pump-and-ac,Deduction,31500.0,31500.0,0.0,exact,
+mfj-kids-heat-pump-and-ac,Taxable income,88500.0,88500.0,0.0,exact,
+mfj-kids-heat-pump-and-ac,Regular tax,10146.0,10143.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-kids-heat-pump-and-ac,Child tax credit / ODC,4400.0,4400.0,0.0,exact,
+mfj-kids-heat-pump-and-ac,Home improvement credit,2600.0,2600.0,0.0,exact,
+mfj-kids-heat-pump-and-ac,AMT income (before ISO/PAB),120000.0,120000.0,0.0,exact,
+mfj-nanny-schedule-h,AGI,220000.0,220000.0,0.0,exact,
+mfj-nanny-schedule-h,Deduction,31500.0,31500.0,0.0,exact,
+mfj-nanny-schedule-h,Taxable income,188500.0,188500.0,0.0,exact,
+mfj-nanny-schedule-h,Regular tax,31298.0,31298.0,0.0,exact,
+mfj-nanny-schedule-h,AMT income (before ISO/PAB),220000.0,220000.0,0.0,exact,
+mfj-new-ev-credit-and-kids-8936,AGI,120000.0,120000.0,0.0,exact,
+mfj-new-ev-credit-and-kids-8936,Deduction,31500.0,31500.0,0.0,exact,
+mfj-new-ev-credit-and-kids-8936,Taxable income,88500.0,88500.0,0.0,exact,
+mfj-new-ev-credit-and-kids-8936,Regular tax,10146.0,10143.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-new-ev-credit-and-kids-8936,Child tax credit / ODC,2646.0,2643.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-new-ev-credit-and-kids-8936,Additional child tax credit,1754.0,1757.0,-3.0,explained,Mirrors the tax-table difference in the nonrefundable child tax credit (the additional child tax credit is the rest of the credit)
+mfj-new-ev-credit-and-kids-8936,AMT income (before ISO/PAB),120000.0,120000.0,0.0,exact,
+mfj-new-ev-credit-and-kids-8936,Clean vehicle credits,7500.0,7500.0,0.0,exact,
+mfj-one-spouse-blind,AGI,90000.0,90000.0,0.0,exact,
+mfj-one-spouse-blind,Deduction,33100.0,33100.0,0.0,exact,
+mfj-one-spouse-blind,Taxable income,56900.0,56900.0,0.0,exact,
+mfj-one-spouse-blind,Regular tax,6354.0,6351.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-one-spouse-blind,AMT income (before ISO/PAB),90000.0,90000.0,0.0,exact,
+mfj-parents-elect-8814-child-dividends,AGI,124300.0,124300.0,0.0,exact,
+mfj-parents-elect-8814-child-dividends,Deduction,31500.0,31500.0,0.0,exact,
+mfj-parents-elect-8814-child-dividends,Taxable income,92800.0,92800.0,0.0,exact,
+mfj-parents-elect-8814-child-dividends,Regular tax,10575.0,10437.6,137.4,explained,"Form 8814 line 15 (10% of the child's income between $1,350 and $2,700, here $135) is part of Form 1040 line 16; PolicyEngine doesn't model Form 8814"
+mfj-parents-elect-8814-child-dividends,Child tax credit / ODC,2200.0,2200.0,0.0,exact,
+mfj-parents-elect-8814-child-dividends,AMT income (before ISO/PAB),124300.0,124300.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,AGI,345000.0,345000.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,Deduction,31500.0,31500.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,Taxable income,313500.0,313500.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,Regular tax,60934.0,60934.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,Additional Medicare tax,450.0,450.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,NIIT,1710.0,1710.0,0.0,exact,
+mfj-passive-k1-rental-royalty-niit,AMT income (before ISO/PAB),345000.0,345000.0,0.0,exact,
+mfj-passive-wind-credit-rental-income-8582cr,AGI,170000.0,170000.0,0.0,exact,
+mfj-passive-wind-credit-rental-income-8582cr,Deduction,31500.0,31500.0,0.0,exact,
+mfj-passive-wind-credit-rental-income-8582cr,Taxable income,138500.0,138500.0,0.0,exact,
+mfj-passive-wind-credit-rental-income-8582cr,Regular tax,20298.0,20298.0,0.0,exact,
+mfj-passive-wind-credit-rental-income-8582cr,AMT income (before ISO/PAB),170000.0,170000.0,0.0,exact,
+mfj-rental-loss-phaseout,AGI,105000.0,105000.0,0.0,exact,
+mfj-rental-loss-phaseout,Deduction,31500.0,31500.0,0.0,exact,
+mfj-rental-loss-phaseout,Taxable income,73500.0,73500.0,0.0,exact,
+mfj-rental-loss-phaseout,Regular tax,8346.0,8343.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-rental-loss-phaseout,AMT income (before ISO/PAB),105000.0,105000.0,0.0,exact,
+mfj-rental-sale-overall-loss-frees-suspended,AGI,145000.0,145000.0,0.0,exact,
+mfj-rental-sale-overall-loss-frees-suspended,Deduction,31500.0,31500.0,0.0,exact,
+mfj-rental-sale-overall-loss-frees-suspended,Taxable income,113500.0,113500.0,0.0,exact,
+mfj-rental-sale-overall-loss-frees-suspended,Regular tax,14798.0,14798.0,0.0,exact,
+mfj-rental-sale-overall-loss-frees-suspended,AMT income (before ISO/PAB),145000.0,145000.0,0.0,exact,
+mfj-retirees-ss-taxable,AGI,107800.0,107800.0,0.0,exact,
+mfj-retirees-ss-taxable,Deduction,34700.0,34700.0,0.0,exact,
+mfj-retirees-ss-taxable,Taxable income,61100.0,61100.0,0.0,exact,
+mfj-retirees-ss-taxable,Regular tax,6858.0,6855.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-retirees-ss-taxable,AMT income (before ISO/PAB),107800.0,107800.0,0.0,exact,
+mfj-salt-phase-down,AGI,565000.0,565000.0,0.0,exact,
+mfj-salt-phase-down,Deduction,65500.0,65500.0,0.0,exact,
+mfj-salt-phase-down,Taxable income,499500.0,499500.0,0.0,exact,
+mfj-salt-phase-down,Regular tax,113966.0,113966.0,0.0,exact,
+mfj-salt-phase-down,Additional Medicare tax,2790.0,2790.0,0.0,exact,
+mfj-salt-phase-down,NIIT,185.0,190.0,-5.0,explained,Form 8960 line 9b state tax allocation; PolicyEngine doesn't subtract it
+mfj-salt-phase-down,AMT income (before ISO/PAB),520000.0,520000.0,0.0,exact,
+mfj-savers-credit-two-earners,AGI,49000.0,49000.0,0.0,exact,
+mfj-savers-credit-two-earners,Deduction,31500.0,31500.0,0.0,exact,
+mfj-savers-credit-two-earners,Taxable income,17500.0,17500.0,0.0,exact,
+mfj-savers-credit-two-earners,Regular tax,1753.0,1750.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-savers-credit-two-earners,Saver's credit,600.0,600.0,0.0,exact,
+mfj-savers-credit-two-earners,AMT income (before ISO/PAB),49000.0,49000.0,0.0,exact,
+mfj-solar-tax-limited-carryforward,AGI,60000.0,60000.0,0.0,exact,
+mfj-solar-tax-limited-carryforward,Deduction,31500.0,31500.0,0.0,exact,
+mfj-solar-tax-limited-carryforward,Taxable income,28500.0,28500.0,0.0,exact,
+mfj-solar-tax-limited-carryforward,Regular tax,2946.0,2943.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-solar-tax-limited-carryforward,Clean energy credit,2946.0,2943.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-solar-tax-limited-carryforward,AMT income (before ISO/PAB),60000.0,60000.0,0.0,exact,
+mfj-spousal-ira-spouse-covered,AGI,235800.0,235800.0,0.0,exact,
+mfj-spousal-ira-spouse-covered,Deduction,31500.0,31500.0,0.0,exact,
+mfj-spousal-ira-spouse-covered,Taxable income,204300.0,204300.0,0.0,exact,
+mfj-spousal-ira-spouse-covered,Regular tax,34774.0,34774.0,0.0,exact,
+mfj-spousal-ira-spouse-covered,IRA deduction,4200.0,4200.0,0.0,exact,
+mfj-spousal-ira-spouse-covered,AMT income (before ISO/PAB),235800.0,235800.0,0.0,exact,
+mfj-three-kids-and-teen-actc,AGI,35000.0,35000.0,0.0,exact,
+mfj-three-kids-and-teen-actc,Deduction,31500.0,31500.0,0.0,exact,
+mfj-three-kids-and-teen-actc,Taxable income,3500.0,3500.0,0.0,exact,
+mfj-three-kids-and-teen-actc,Regular tax,353.0,350.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-three-kids-and-teen-actc,Child tax credit / ODC,353.0,350.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-three-kids-and-teen-actc,Additional child tax credit,4875.0,4875.0,0.0,exact,
+mfj-three-kids-and-teen-actc,Earned income credit,7087.0,7091.98,-4.98,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+mfj-three-kids-and-teen-actc,AMT income (before ISO/PAB),35000.0,35000.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,AGI,350000.0,350000.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,Deduction,31500.0,31500.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,Taxable income,318500.0,318500.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,Regular tax,60334.0,60334.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,Additional Medicare tax,720.0,720.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,NIIT,760.0,760.0,0.0,exact,
+mfj-two-earners-admt-underwithheld,AMT income (before ISO/PAB),350000.0,350000.0,0.0,exact,
+mfj-two-employers-excess-ss,AGI,210000.0,210000.0,0.0,exact,
+mfj-two-employers-excess-ss,Deduction,31500.0,31500.0,0.0,exact,
+mfj-two-employers-excess-ss,Taxable income,178500.0,178500.0,0.0,exact,
+mfj-two-employers-excess-ss,Regular tax,29098.0,29098.0,0.0,exact,
+mfj-two-employers-excess-ss,AMT income (before ISO/PAB),210000.0,210000.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,AGI,420000.0,420000.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,Deduction,31500.0,31500.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,Taxable income,388500.0,388500.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,Regular tax,78934.0,78934.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,Child tax credit / ODC,3400.0,3400.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,Child care credit,1200.0,1200.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,Additional Medicare tax,1530.0,1530.0,0.0,exact,
+mfj-two-kids-ctc-phaseout-child-care,AMT income (before ISO/PAB),420000.0,420000.0,0.0,exact,
+mfj-two-rentals-no-allowance-carryforward,AGI,200000.0,200000.0,0.0,exact,
+mfj-two-rentals-no-allowance-carryforward,Deduction,31500.0,31500.0,0.0,exact,
+mfj-two-rentals-no-allowance-carryforward,Taxable income,168500.0,168500.0,0.0,exact,
+mfj-two-rentals-no-allowance-carryforward,Regular tax,26898.0,26898.0,0.0,exact,
+mfj-two-rentals-no-allowance-carryforward,AMT income (before ISO/PAB),200000.0,200000.0,0.0,exact,
+mfj-vacation-home-worksheet-5-1,AGI,156700.0,156700.0,0.0,exact,
+mfj-vacation-home-worksheet-5-1,Deduction,35000.0,35000.0,0.0,exact,
+mfj-vacation-home-worksheet-5-1,Taxable income,121700.0,121700.0,0.0,exact,
+mfj-vacation-home-worksheet-5-1,Regular tax,16602.0,16602.0,0.0,exact,
+mfj-vacation-home-worksheet-5-1,AMT income (before ISO/PAB),134700.0,134700.0,0.0,exact,
+mfj-wages-and-business-admt,AGI,308642.0,308641.69,0.31,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-business-admt,Deduction,31500.0,31500.0,0.0,exact,
+mfj-wages-and-business-admt,Taxable income,260414.0,260413.34,0.66,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-business-admt,Regular tax,48193.0,48193.2,-0.2,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-business-admt,SE tax,12716.0,12716.59,-0.59,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-business-admt,QBI deduction,16728.4,16728.34,0.06,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-business-admt,Additional Medicare tax,478.0,478.04,-0.04,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-business-admt,NIIT,190.0,190.0,0.0,exact,
+mfj-wages-and-business-admt,AMT income (before ISO/PAB),291914.0,291913.34,0.66,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-side-business,AGI,187174.0,187174.09,-0.09,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-side-business,Deduction,31500.0,31500.0,0.0,exact,
+mfj-wages-and-side-business,Taxable income,148239.0,148239.28,-0.28,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-side-business,Regular tax,22441.0,22440.64,0.36,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-side-business,SE tax,5652.0,5651.82,0.18,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-side-business,QBI deduction,7434.8,7434.82,-0.02,rounding,PolicyEngine doesn't round to whole dollars
+mfj-wages-and-side-business,AMT income (before ISO/PAB),179739.0,179739.28,-0.28,rounding,PolicyEngine doesn't round to whole dollars
+mfs-wages-dividends,AGI,145000.0,145000.0,0.0,exact,
+mfs-wages-dividends,Deduction,15750.0,15750.0,0.0,exact,
+mfs-wages-dividends,Taxable income,129250.0,129250.0,0.0,exact,
+mfs-wages-dividends,Regular tax,23507.0,23507.0,0.0,exact,
+mfs-wages-dividends,Additional Medicare tax,135.0,135.0,0.0,exact,
+mfs-wages-dividends,NIIT,190.0,190.0,0.0,exact,
+mfs-wages-dividends,AMT income (before ISO/PAB),145000.0,145000.0,0.0,exact,
+pub970-bill-4000-included,AGI,43250.0,43250.0,0.0,exact,
+pub970-bill-4000-included,Deduction,15750.0,15750.0,0.0,exact,
+pub970-bill-4000-included,Taxable income,27500.0,27500.0,0.0,exact,
+pub970-bill-4000-included,Regular tax,3065.0,3061.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+pub970-bill-4000-included,AOTC refundable,1000.0,1000.0,0.0,exact,
+pub970-bill-4000-included,Education credits,1500.0,1500.0,0.0,exact,
+pub970-bill-4000-included,AMT income (before ISO/PAB),43250.0,43250.0,0.0,exact,
+pub970-bill-no-scholarship,AGI,39250.0,39250.0,0.0,exact,
+pub970-bill-no-scholarship,Deduction,15750.0,15750.0,0.0,exact,
+pub970-bill-no-scholarship,Taxable income,23500.0,23500.0,0.0,exact,
+pub970-bill-no-scholarship,Regular tax,2585.0,2581.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+pub970-bill-no-scholarship,AOTC refundable,1000.0,1000.0,0.0,exact,
+pub970-bill-no-scholarship,Education credits,1500.0,1500.0,0.0,exact,
+pub970-bill-no-scholarship,AMT income (before ISO/PAB),39250.0,39250.0,0.0,exact,
+pub970-jane-scholarship-1500-included,AGI,25625.0,25625.0,0.0,exact,
+pub970-jane-scholarship-1500-included,Deduction,23625.0,23625.0,0.0,exact,
+pub970-jane-scholarship-1500-included,Taxable income,2000.0,2000.0,0.0,exact,
+pub970-jane-scholarship-1500-included,Regular tax,201.0,200.0,1.0,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-1500-included,Additional child tax credit,1700.0,1700.0,0.0,exact,
+pub970-jane-scholarship-1500-included,Earned income credit,3964.0,3964.46,-0.46,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-1500-included,AOTC refundable,800.0,800.0,0.0,exact,
+pub970-jane-scholarship-1500-included,Education credits,201.0,200.0,1.0,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-1500-included,AMT income (before ISO/PAB),25625.0,25625.0,0.0,exact,
+pub970-jane-scholarship-3500-included,AGI,27625.0,27625.0,0.0,exact,
+pub970-jane-scholarship-3500-included,Deduction,23625.0,23625.0,0.0,exact,
+pub970-jane-scholarship-3500-included,Taxable income,4000.0,4000.0,0.0,exact,
+pub970-jane-scholarship-3500-included,Regular tax,403.0,400.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+pub970-jane-scholarship-3500-included,Additional child tax credit,1700.0,1700.0,0.0,exact,
+pub970-jane-scholarship-3500-included,Earned income credit,3645.0,3644.85,0.15,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-3500-included,AOTC refundable,1000.0,1000.0,0.0,exact,
+pub970-jane-scholarship-3500-included,Education credits,403.0,400.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+pub970-jane-scholarship-3500-included,AMT income (before ISO/PAB),27625.0,27625.0,0.0,exact,
+pub970-jane-scholarship-all-included,AGI,29625.0,29625.0,0.0,exact,
+pub970-jane-scholarship-all-included,Deduction,23625.0,23625.0,0.0,exact,
+pub970-jane-scholarship-all-included,Taxable income,6000.0,6000.0,0.0,exact,
+pub970-jane-scholarship-all-included,Regular tax,603.0,600.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+pub970-jane-scholarship-all-included,Additional child tax credit,1700.0,1700.0,0.0,exact,
+pub970-jane-scholarship-all-included,Earned income credit,3325.0,3325.26,-0.26,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-all-included,AOTC refundable,1000.0,1000.0,0.0,exact,
+pub970-jane-scholarship-all-included,Education credits,603.0,600.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+pub970-jane-scholarship-all-included,AMT income (before ISO/PAB),29625.0,29625.0,0.0,exact,
+pub970-jane-scholarship-excluded,AGI,24125.0,24125.0,0.0,exact,
+pub970-jane-scholarship-excluded,Deduction,23625.0,23625.0,0.0,exact,
+pub970-jane-scholarship-excluded,Taxable income,500.0,500.0,0.0,exact,
+pub970-jane-scholarship-excluded,Regular tax,51.0,50.0,1.0,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-excluded,Additional child tax credit,1700.0,1700.0,0.0,exact,
+pub970-jane-scholarship-excluded,Earned income credit,4204.0,4204.15,-0.15,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-excluded,AOTC refundable,200.0,200.0,0.0,exact,
+pub970-jane-scholarship-excluded,Education credits,51.0,50.0,1.0,rounding,PolicyEngine doesn't round to whole dollars
+pub970-jane-scholarship-excluded,AMT income (before ISO/PAB),24125.0,24125.0,0.0,exact,
+single-backdoor-roth-clean,AGI,200010.0,200010.0,0.0,exact,
+single-backdoor-roth-clean,Deduction,15750.0,15750.0,0.0,exact,
+single-backdoor-roth-clean,Taxable income,184260.0,184260.0,0.0,exact,
+single-backdoor-roth-clean,Regular tax,37069.0,37069.4,-0.4,rounding,PolicyEngine doesn't round to whole dollars
+single-backdoor-roth-clean,AMT income (before ISO/PAB),200010.0,200010.0,0.0,exact,
+single-backdoor-roth-pro-rata,AGI,206300.0,206300.0,0.0,exact,
+single-backdoor-roth-pro-rata,Deduction,15750.0,15750.0,0.0,exact,
+single-backdoor-roth-pro-rata,Taxable income,190550.0,190550.0,0.0,exact,
+single-backdoor-roth-pro-rata,Regular tax,38579.0,38579.0,0.0,exact,
+single-backdoor-roth-pro-rata,AMT income (before ISO/PAB),206300.0,206300.0,0.0,exact,
+single-broker-adjustments-8949-codes,AGI,112000.0,112000.0,0.0,exact,
+single-broker-adjustments-8949-codes,Deduction,15750.0,15750.0,0.0,exact,
+single-broker-adjustments-8949-codes,Taxable income,96250.0,96250.0,0.0,exact,
+single-broker-adjustments-8949-codes,Regular tax,15976.0,15970.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-broker-adjustments-8949-codes,AMT income (before ISO/PAB),112000.0,112000.0,0.0,exact,
+single-business-ev-3800,AGI,83642.0,83641.7,0.3,rounding,PolicyEngine doesn't round to whole dollars
+single-business-ev-3800,Deduction,15750.0,15750.0,0.0,exact,
+single-business-ev-3800,Taxable income,54314.0,54313.36,0.64,rounding,PolicyEngine doesn't round to whole dollars
+single-business-ev-3800,Regular tax,6866.0,6862.94,3.06,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-business-ev-3800,SE tax,12716.0,12716.59,-0.59,rounding,PolicyEngine doesn't round to whole dollars
+single-business-ev-3800,QBI deduction,13578.4,13578.34,0.06,rounding,PolicyEngine doesn't round to whole dollars
+single-business-ev-3800,AMT income (before ISO/PAB),70064.0,70063.36,0.64,rounding,PolicyEngine doesn't round to whole dollars
+single-business-ev-3800,Clean vehicle credits,3000.0,6862.94,0.0,not compared,PolicyEngine doesn't split the new clean vehicle credit by business use: the 60% business part goes through Form 3800
+single-capital-loss-limit,AGI,87400.0,87400.0,0.0,exact,
+single-capital-loss-limit,Deduction,15750.0,15750.0,0.0,exact,
+single-capital-loss-limit,Taxable income,71650.0,71650.0,0.0,exact,
+single-capital-loss-limit,Regular tax,10683.0,10677.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-capital-loss-limit,AMT income (before ISO/PAB),87400.0,87400.0,0.0,exact,
+single-child-kiddie-tax-8615,AGI,10000.0,10000.0,0.0,exact,
+single-child-kiddie-tax-8615,Deduction,1350.0,1350.0,0.0,exact,
+single-child-kiddie-tax-8615,Taxable income,8650.0,8650.0,0.0,exact,
+single-child-kiddie-tax-8615,Regular tax,1299.0,265.0,0.0,not compared,"PolicyEngine doesn't model Form 8615 (its regular tax is the child's own rate, line 17: 265 vs 266 here); line 18 checked by hand"
+single-child-kiddie-tax-8615,AMT income (before ISO/PAB),10000.0,10000.0,0.0,exact,
+single-childless-eic,AGI,12000.0,12000.0,0.0,exact,
+single-childless-eic,Deduction,15750.0,15750.0,0.0,exact,
+single-childless-eic,Earned income credit,542.0,543.43,-1.43,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-childless-eic,AMT income (before ISO/PAB),12000.0,12000.0,0.0,exact,
+single-condo-personal-use-days,AGI,80300.0,80300.0,0.0,exact,
+single-condo-personal-use-days,Deduction,15750.0,15750.0,0.0,exact,
+single-condo-personal-use-days,Taxable income,64550.0,64550.0,0.0,exact,
+single-condo-personal-use-days,Regular tax,9121.0,9115.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-condo-personal-use-days,AMT income (before ISO/PAB),80300.0,80300.0,0.0,exact,
+single-consultant-late-year-income-schedule-ai-2210,AGI,65054.0,65054.66,-0.66,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-late-year-income-schedule-ai-2210,Deduction,15750.0,15750.0,0.0,exact,
+single-consultant-late-year-income-schedule-ai-2210,Taxable income,39443.0,39443.73,-0.73,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-late-year-income-schedule-ai-2210,Regular tax,4493.0,4494.75,-1.75,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-consultant-late-year-income-schedule-ai-2210,SE tax,9891.0,9890.68,0.32,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-late-year-income-schedule-ai-2210,QBI deduction,9860.8,9860.93,-0.13,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-late-year-income-schedule-ai-2210,AMT income (before ISO/PAB),55193.0,55193.73,-0.73,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-nonfarm-optional-method,AGI,21194.0,21394.03,0.0,not compared,PolicyEngine doesn't model the Schedule SE nonfarm optional method (deductible half of 612 SE tax instead of 106)
+single-consultant-nonfarm-optional-method,Deduction,15750.0,15750.0,0.0,exact,
+single-consultant-nonfarm-optional-method,Taxable income,5205.0,5365.22,0.0,not compared,follows AGI
+single-consultant-nonfarm-optional-method,Regular tax,523.0,536.52,0.0,not compared,follows taxable income
+single-consultant-nonfarm-optional-method,SE tax,612.0,211.94,0.0,not compared,"nonfarm optional method: 612 on 4,000 of net earnings; PolicyEngine 212 on 1,385"
+single-consultant-nonfarm-optional-method,QBI deduction,238.8,278.81,0.0,not compared,"the QBI deduction uses the deductible part of SE tax, which the optional method changes"
+single-consultant-nonfarm-optional-method,Earned income credit,0.0,0.0,0.0,not compared,nonfarm optional method changes earned income (EIC Worksheet B line 1e)
+single-consultant-nonfarm-optional-method,AMT income (before ISO/PAB),20955.0,21115.22,0.0,not compared,follows AGI (nonfarm optional method)
+single-consultant-sep-health-insurance-ira,AGI,132018.0,132018.27,-0.27,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sep-health-insurance-ira,Deduction,15750.0,15750.0,0.0,exact,
+single-consultant-sep-health-insurance-ira,Taxable income,99864.0,99864.61,-0.61,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sep-health-insurance-ira,Regular tax,16887.0,16884.21,2.79,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-consultant-sep-health-insurance-ira,SE tax,16956.0,16955.46,0.54,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sep-health-insurance-ira,QBI deduction,16403.6,16403.65,-0.05,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sep-health-insurance-ira,AMT income (before ISO/PAB),115614.0,115614.61,-0.61,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sstb-phase-in-8995-a,AGI,235734.0,235734.11,-0.11,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sstb-phase-in-8995-a,Deduction,15750.0,15750.0,0.0,exact,
+single-consultant-sstb-phase-in-8995-a,Taxable income,205912.0,205912.52,-0.52,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sstb-phase-in-8995-a,Regular tax,42955.0,42955.0,-0.0,exact,
+single-consultant-sstb-phase-in-8995-a,SE tax,28531.0,28531.78,-0.78,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sstb-phase-in-8995-a,QBI deduction,14071.7,14071.59,0.11,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sstb-phase-in-8995-a,Additional Medicare tax,278.0,277.88,0.12,rounding,PolicyEngine doesn't round to whole dollars
+single-consultant-sstb-phase-in-8995-a,AMT income (before ISO/PAB),221662.0,221662.52,-0.52,rounding,PolicyEngine doesn't round to whole dollars
+single-conversion-phaseout-worksheet-1-1,AGI,79710.0,79710.0,0.0,exact,
+single-conversion-phaseout-worksheet-1-1,Deduction,15750.0,15750.0,0.0,exact,
+single-conversion-phaseout-worksheet-1-1,Taxable income,63960.0,63960.0,0.0,exact,
+single-conversion-phaseout-worksheet-1-1,Regular tax,8989.0,8985.2,3.8,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-conversion-phaseout-worksheet-1-1,IRA deduction,3830.0,3830.0,0.0,exact,
+single-conversion-phaseout-worksheet-1-1,AMT income (before ISO/PAB),79710.0,79710.0,0.0,exact,
+single-crop-share-landlord-4835,AGI,94000.0,94000.0,0.0,exact,
+single-crop-share-landlord-4835,Deduction,15750.0,15750.0,0.0,exact,
+single-crop-share-landlord-4835,Taxable income,78250.0,78250.0,0.0,exact,
+single-crop-share-landlord-4835,Regular tax,12135.0,12129.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-crop-share-landlord-4835,AMT income (before ISO/PAB),94000.0,94000.0,0.0,exact,
+single-designer-nonfarm-optional-health-insurance-7206,AGI,17500.0,20000.0,0.0,not compared,"PolicyEngine doesn't model the Schedule SE nonfarm optional method; Form 7206 line 4 then uses Schedule SE line 4b (4,000), so the self-employed health insurance deduction is 3,694 here"
+single-designer-nonfarm-optional-health-insurance-7206,Deduction,15750.0,15750.0,0.0,exact,
+single-designer-nonfarm-optional-health-insurance-7206,Taxable income,1750.0,4250.0,0.0,not compared,follows AGI
+single-designer-nonfarm-optional-health-insurance-7206,Regular tax,176.0,425.0,0.0,not compared,follows taxable income
+single-designer-nonfarm-optional-health-insurance-7206,SE tax,612.0,211.94,0.0,not compared,"nonfarm optional method: 612 on 4,000 of net earnings; PolicyEngine 212 on 1,385"
+single-designer-nonfarm-optional-health-insurance-7206,QBI deduction,0.0,0.0,0.0,not compared,"the QBI deduction uses the deductible part of SE tax, which the optional method changes"
+single-designer-nonfarm-optional-health-insurance-7206,Earned income credit,0.0,0.0,0.0,not compared,nonfarm optional method changes earned income (EIC Worksheet B line 1e)
+single-designer-nonfarm-optional-health-insurance-7206,AMT income (before ISO/PAB),17500.0,20000.0,0.0,not compared,follows AGI (nonfarm optional method)
+single-disabled-schedule-r,AGI,16000.0,16000.0,0.0,exact,
+single-disabled-schedule-r,Deduction,15750.0,15750.0,0.0,exact,
+single-disabled-schedule-r,Taxable income,250.0,250.0,0.0,exact,
+single-disabled-schedule-r,Regular tax,26.0,25.0,1.0,rounding,PolicyEngine doesn't round to whole dollars
+single-disabled-schedule-r,Earned income credit,236.0,237.43,-1.43,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-disabled-schedule-r,Elderly/disabled credit,26.0,25.0,1.0,rounding,PolicyEngine doesn't round to whole dollars
+single-disabled-schedule-r,AMT income (before ISO/PAB),16000.0,16000.0,0.0,exact,
+single-early-exception-and-simple,AGI,69000.0,69000.0,0.0,exact,
+single-early-exception-and-simple,Deduction,15750.0,15750.0,0.0,exact,
+single-early-exception-and-simple,Taxable income,53250.0,53250.0,0.0,exact,
+single-early-exception-and-simple,Regular tax,6635.0,6629.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-early-exception-and-simple,AMT income (before ISO/PAB),69000.0,69000.0,0.0,exact,
+single-early-ira-distribution,AGI,70000.0,70000.0,0.0,exact,
+single-early-ira-distribution,Deduction,15750.0,15750.0,0.0,exact,
+single-early-ira-distribution,Taxable income,54250.0,54250.0,0.0,exact,
+single-early-ira-distribution,Regular tax,6855.0,6849.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-early-ira-distribution,AMT income (before ISO/PAB),70000.0,70000.0,0.0,exact,
+single-ev-credit-carryforward-3800,AGI,100000.0,100000.0,0.0,exact,
+single-ev-credit-carryforward-3800,Deduction,15750.0,15750.0,0.0,exact,
+single-ev-credit-carryforward-3800,Taxable income,84250.0,84250.0,0.0,exact,
+single-ev-credit-carryforward-3800,Regular tax,13455.0,13449.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-ev-credit-carryforward-3800,AMT income (before ISO/PAB),100000.0,100000.0,0.0,exact,
+single-excess-roth-contribution,AGI,158000.0,158000.0,0.0,exact,
+single-excess-roth-contribution,Deduction,15750.0,15750.0,0.0,exact,
+single-excess-roth-contribution,Taxable income,142250.0,142250.0,0.0,exact,
+single-excess-roth-contribution,Regular tax,26987.0,26987.0,0.0,exact,
+single-excess-roth-contribution,AMT income (before ISO/PAB),158000.0,158000.0,0.0,exact,
+single-expat-building-sale-feitw-sdtw,AGI,100000.0,100000.0,0.0,exact,
+single-expat-building-sale-feitw-sdtw,Deduction,15750.0,15750.0,0.0,exact,
+single-expat-building-sale-feitw-sdtw,Taxable income,84250.0,84250.0,0.0,exact,
+single-expat-building-sale-feitw-sdtw,Regular tax,15720.0,15720.0,0.0,exact,
+single-expat-building-sale-feitw-sdtw,NIIT,1140.0,1140.0,0.0,exact,
+single-expat-building-sale-feitw-sdtw,AMT income (before ISO/PAB),100000.0,100000.0,0.0,exact,
+single-expat-dividends-feitw-amt,AGI,50000.0,50000.0,0.0,exact,
+single-expat-dividends-feitw-amt,Deduction,15750.0,15750.0,0.0,exact,
+single-expat-dividends-feitw-amt,Taxable income,34250.0,34250.0,0.0,exact,
+single-expat-dividends-feitw-amt,Regular tax,6420.0,6420.0,0.0,exact,
+single-expat-dividends-feitw-amt,AMT income (before ISO/PAB),50000.0,50000.0,0.0,exact,
+single-expat-wages-feie-2555,AGI,32000.0,32000.0,0.0,exact,
+single-expat-wages-feie-2555,Deduction,15750.0,15750.0,0.0,exact,
+single-expat-wages-feie-2555,Taxable income,16250.0,16250.0,0.0,exact,
+single-expat-wages-feie-2555,Regular tax,3900.0,3900.0,0.0,exact,
+single-expat-wages-feie-2555,AMT income (before ISO/PAB),32000.0,32000.0,0.0,exact,
+single-farm-equipment-2016-amt-depreciation-2l,AGI,99347.0,99347.76,-0.76,rounding,PolicyEngine doesn't round to whole dollars
+single-farm-equipment-2016-amt-depreciation-2l,Deduction,15750.0,15750.0,0.0,exact,
+single-farm-equipment-2016-amt-depreciation-2l,Taxable income,66878.0,66878.2,-0.2,rounding,PolicyEngine doesn't round to whole dollars
+single-farm-equipment-2016-amt-depreciation-2l,Regular tax,9627.0,9627.21,-0.21,rounding,PolicyEngine doesn't round to whole dollars
+single-farm-equipment-2016-amt-depreciation-2l,SE tax,15105.0,15104.49,0.51,rounding,PolicyEngine doesn't round to whole dollars
+single-farm-equipment-2016-amt-depreciation-2l,QBI deduction,16719.4,16719.55,-0.15,rounding,PolicyEngine doesn't round to whole dollars
+single-farm-equipment-2016-amt-depreciation-2l,AMT income (before ISO/PAB),78248.0,82628.2,0.0,not compared,"PolicyEngine doesn't model the Form 6251 line 2l depreciation adjustment (-4,380: 150% instead of 200% declining balance on 10-year property placed in service in 2016 that wasn't special allowance property)"
+single-farmer-income-averaging-schj,AGI,139403.0,139402.84,0.16,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-income-averaging-schj,Deduction,15750.0,15750.0,0.0,exact,
+single-farmer-income-averaging-schj,Taxable income,98922.0,98922.27,-0.27,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-income-averaging-schj,Regular tax,11688.0,16676.9,0.0,not compared,PolicyEngine doesn't model income averaging (Schedule J); the regular tax before Schedule J is compared in the pipeline test
+single-farmer-income-averaging-schj,SE tax,21194.0,21194.32,-0.32,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-income-averaging-schj,QBI deduction,24730.6,24730.57,0.03,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-income-averaging-schj,AMT income (before ISO/PAB),114672.0,114672.27,-0.27,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schedule-f,AGI,57620.0,57619.84,0.16,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schedule-f,Deduction,15750.0,15750.0,0.0,exact,
+single-farmer-schedule-f,Taxable income,33496.0,33495.87,0.13,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schedule-f,Regular tax,3779.0,3781.0,-2.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-farmer-schedule-f,SE tax,8760.0,8760.32,-0.32,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schedule-f,QBI deduction,8374.0,8373.97,0.03,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schedule-f,AMT income (before ISO/PAB),49246.0,49245.87,0.13,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schj-capital-gain,AGI,189403.0,189402.84,0.16,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schj-capital-gain,Deduction,15750.0,15750.0,0.0,exact,
+single-farmer-schj-capital-gain,Taxable income,148922.0,148922.28,-0.28,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schj-capital-gain,Regular tax,18562.0,26788.35,0.0,not compared,PolicyEngine doesn't model income averaging (Schedule J); the regular tax before Schedule J is compared in the pipeline test
+single-farmer-schj-capital-gain,SE tax,21194.0,21194.32,-0.32,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schj-capital-gain,QBI deduction,24730.6,24730.57,0.03,rounding,PolicyEngine doesn't round to whole dollars
+single-farmer-schj-capital-gain,AMT income (before ISO/PAB),164672.0,164672.28,-0.28,rounding,PolicyEngine doesn't round to whole dollars
+single-federal-disaster-casualty-itemizer,AGI,90000.0,90000.0,0.0,exact,
+single-federal-disaster-casualty-itemizer,Deduction,48900.0,18000.0,0.0,not compared,"PolicyEngine-US turns the casualty loss deduction off for 2018 onward (casualty/active.yaml), without the federally declared disaster exception"
+single-federal-disaster-casualty-itemizer,Taxable income,41100.0,72000.0,0.0,not compared,follows the deduction
+single-federal-disaster-casualty-itemizer,Regular tax,4697.0,10754.0,0.0,not compared,follows the deduction
+single-federal-disaster-casualty-itemizer,AMT income (before ISO/PAB),50100.0,81000.0,0.0,not compared,follows the deduction
+single-fund-foreign-tax-election,AGI,62000.0,62000.0,0.0,exact,
+single-fund-foreign-tax-election,Deduction,15750.0,15750.0,0.0,exact,
+single-fund-foreign-tax-election,Taxable income,46250.0,46250.0,0.0,exact,
+single-fund-foreign-tax-election,Regular tax,5075.0,5071.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-fund-foreign-tax-election,Foreign tax credit,140.0,140.0,0.0,exact,
+single-fund-foreign-tax-election,AMT income (before ISO/PAB),62000.0,62000.0,0.0,exact,
+single-futures-1256-6781,AGI,90000.0,90000.0,0.0,exact,
+single-futures-1256-6781,Deduction,15750.0,15750.0,0.0,exact,
+single-futures-1256-6781,Taxable income,74250.0,74250.0,0.0,exact,
+single-futures-1256-6781,Regular tax,10835.0,10829.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-futures-1256-6781,AMT income (before ISO/PAB),90000.0,90000.0,0.0,exact,
+single-grad-student-llc,AGI,40000.0,40000.0,0.0,exact,
+single-grad-student-llc,Deduction,15750.0,15750.0,0.0,exact,
+single-grad-student-llc,Taxable income,24250.0,24250.0,0.0,exact,
+single-grad-student-llc,Regular tax,2675.0,2671.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-grad-student-llc,Education credits,2000.0,2000.0,0.0,exact,
+single-grad-student-llc,AMT income (before ISO/PAB),40000.0,40000.0,0.0,exact,
+single-high-income-8995-a-wage-limit,AGI,383725.0,383725.5,-0.5,rounding,PolicyEngine doesn't round to whole dollars
+single-high-income-8995-a-wage-limit,Deduction,15750.0,15750.0,0.0,exact,
+single-high-income-8995-a-wage-limit,Taxable income,347975.0,347975.5,-0.5,rounding,PolicyEngine doesn't round to whole dollars
+single-high-income-8995-a-wage-limit,Regular tax,91339.0,91338.67,0.33,rounding,PolicyEngine doesn't round to whole dollars
+single-high-income-8995-a-wage-limit,SE tax,32549.0,32549.0,0.0,exact,
+single-high-income-8995-a-wage-limit,QBI deduction,20000.0,20000.0,0.0,exact,
+single-high-income-8995-a-wage-limit,Additional Medicare tax,1525.0,1524.6,0.4,rounding,PolicyEngine doesn't round to whole dollars
+single-high-income-8995-a-wage-limit,AMT income (before ISO/PAB),363725.0,363725.5,-0.5,rounding,PolicyEngine doesn't round to whole dollars
+single-high-wages-admt-niit,AGI,360000.0,360000.0,0.0,exact,
+single-high-wages-admt-niit,Deduction,15750.0,15750.0,0.0,exact,
+single-high-wages-admt-niit,Taxable income,344250.0,344250.0,0.0,exact,
+single-high-wages-admt-niit,Regular tax,81035.0,81034.75,0.25,rounding,PolicyEngine doesn't round to whole dollars
+single-high-wages-admt-niit,Additional Medicare tax,900.0,900.0,0.0,exact,
+single-high-wages-admt-niit,NIIT,2280.0,2280.0,0.0,exact,
+single-high-wages-admt-niit,AMT income (before ISO/PAB),360000.0,360000.0,0.0,exact,
+single-home-office-simplified,AGI,45305.0,45305.92,-0.92,rounding,PolicyEngine doesn't round to whole dollars
+single-home-office-simplified,Deduction,15750.0,15750.0,0.0,exact,
+single-home-office-simplified,Taxable income,23644.0,23644.74,-0.74,rounding,PolicyEngine doesn't round to whole dollars
+single-home-office-simplified,Regular tax,2597.0,2598.87,-1.87,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-home-office-simplified,SE tax,6889.0,6888.16,0.84,rounding,PolicyEngine doesn't round to whole dollars
+single-home-office-simplified,QBI deduction,5911.0,5911.18,-0.18,rounding,PolicyEngine doesn't round to whole dollars
+single-home-office-simplified,AMT income (before ISO/PAB),39394.0,39394.74,-0.74,rounding,PolicyEngine doesn't round to whole dollars
+single-hsa-employer-excess,AGI,67200.0,67200.0,0.0,exact,
+single-hsa-employer-excess,Deduction,15750.0,15750.0,0.0,exact,
+single-hsa-employer-excess,Taxable income,51450.0,51450.0,0.0,exact,
+single-hsa-employer-excess,Regular tax,6239.0,6233.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-hsa-employer-excess,AMT income (before ISO/PAB),67200.0,67200.0,0.0,exact,
+single-hsa-nonqualified-distribution,AGI,52000.0,52000.0,0.0,exact,
+single-hsa-nonqualified-distribution,Deduction,15750.0,15750.0,0.0,exact,
+single-hsa-nonqualified-distribution,Taxable income,36250.0,36250.0,0.0,exact,
+single-hsa-nonqualified-distribution,Regular tax,4115.0,4111.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-hsa-nonqualified-distribution,AMT income (before ISO/PAB),52000.0,52000.0,0.0,exact,
+single-intl-fund-form-1116,AGI,102000.0,102000.0,0.0,exact,
+single-intl-fund-form-1116,Deduction,15750.0,15750.0,0.0,exact,
+single-intl-fund-form-1116,Taxable income,86250.0,86250.0,0.0,exact,
+single-intl-fund-form-1116,Regular tax,13265.0,13259.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-intl-fund-form-1116,Foreign tax credit,800.0,0.0,0.0,not compared,PolicyEngine applies no Form 1116 limitation; Form 1116 lines are checked by hand in harness/test_pipeline_1116.py
+single-intl-fund-form-1116,AMT income (before ISO/PAB),102000.0,102000.0,0.0,exact,
+single-investment-interest-4952-election,AGI,159000.0,159000.0,0.0,exact,
+single-investment-interest-4952-election,Deduction,34000.0,37000.0,-3000.0,explained,"PolicyEngine deducts all investment interest; Form 4952 limits it to net investment income (9,000 here, 3,000 carried to 2026)"
+single-investment-interest-4952-election,Taxable income,125000.0,122000.0,3000.0,explained,"PolicyEngine deducts all investment interest; Form 4952 limits it to net investment income (9,000 here, 3,000 carried to 2026)"
+single-investment-interest-4952-election,Regular tax,22847.0,22127.0,720.0,explained,"PolicyEngine deducts all investment interest; Form 4952 limits it to net investment income (9,000 here, 3,000 carried to 2026)"
+single-investment-interest-4952-election,AMT income (before ISO/PAB),140000.0,137000.0,3000.0,explained,"PolicyEngine deducts all investment interest; Form 4952 limits it to net investment income (9,000 here, 3,000 carried to 2026)"
+single-investment-interest-private-activity-bonds-amt-4952,AGI,265000.0,265000.0,0.0,exact,
+single-investment-interest-private-activity-bonds-amt-4952,Deduction,46000.0,53000.0,0.0,not compared,"PolicyEngine deducts all 12,000 of investment interest; Form 4952 allows 5,000 (net investment income) and carries 7,000 to 2026"
+single-investment-interest-private-activity-bonds-amt-4952,Taxable income,219000.0,212000.0,0.0,not compared,"PolicyEngine deducts all 12,000 of investment interest; Form 4952 limits it to 5,000 of net investment income (7,000 carried to 2026)"
+single-investment-interest-private-activity-bonds-amt-4952,Regular tax,47143.0,44903.0,0.0,not compared,follows taxable income (Form 4952 limit)
+single-investment-interest-private-activity-bonds-amt-4952,Additional Medicare tax,540.0,540.0,0.0,exact,
+single-investment-interest-private-activity-bonds-amt-4952,NIIT,0.0,190.0,0.0,not compared,"Form 8960 line 9a subtracts the 5,000 of investment interest allowed by Form 4952, so net investment income is 0; PolicyEngine taxes the 5,000 of interest (190)"
+single-investment-interest-private-activity-bonds-amt-4952,AMT income (before ISO/PAB),236000.0,235000.0,0.0,not compared,"Form 4952 limit; and the AMT Form 4952 (i6251 line 2c) allows 11,000 with the 6,000 of private activity bond interest as AMT investment income"
+single-ira-deduction-partial,AGI,80500.0,80500.0,0.0,exact,
+single-ira-deduction-partial,Deduction,15750.0,15750.0,0.0,exact,
+single-ira-deduction-partial,Taxable income,64750.0,64750.0,0.0,exact,
+single-ira-deduction-partial,Regular tax,9165.0,9159.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-ira-deduction-partial,IRA deduction,3500.0,3500.0,0.0,exact,
+single-ira-deduction-partial,AMT income (before ISO/PAB),80500.0,80500.0,0.0,exact,
+single-ira-not-covered-full,AGI,52000.0,52000.0,0.0,exact,
+single-ira-not-covered-full,Deduction,15750.0,15750.0,0.0,exact,
+single-ira-not-covered-full,Taxable income,36250.0,36250.0,0.0,exact,
+single-ira-not-covered-full,Regular tax,4115.0,4111.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-ira-not-covered-full,IRA deduction,8000.0,8000.0,0.0,exact,
+single-ira-not-covered-full,AMT income (before ISO/PAB),52000.0,52000.0,0.0,exact,
+single-iso-exercise-amt,AGI,150000.0,150000.0,0.0,exact,
+single-iso-exercise-amt,Deduction,15750.0,15750.0,0.0,exact,
+single-iso-exercise-amt,Taxable income,134250.0,134250.0,0.0,exact,
+single-iso-exercise-amt,Regular tax,25067.0,25067.0,0.0,exact,
+single-iso-exercise-amt,Schedule 2 Part I (AMT),43483.0,0.0,43483.0,explained,PolicyEngine doesn't model the incentive stock option adjustment; checked by hand
+single-iso-exercise-amt,AMT income (before ISO/PAB),150000.0,150000.0,0.0,exact,
+single-k1-partner-se-and-s-corp-qbi,AGI,75761.0,75761.13,-0.13,rounding,PolicyEngine doesn't round to whole dollars
+single-k1-partner-se-and-s-corp-qbi,Deduction,15750.0,15750.0,0.0,exact,
+single-k1-partner-se-and-s-corp-qbi,Taxable income,48009.0,48008.91,0.09,rounding,PolicyEngine doesn't round to whole dollars
+single-k1-partner-se-and-s-corp-qbi,Regular tax,5525.0,5522.57,2.43,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-k1-partner-se-and-s-corp-qbi,SE tax,8478.0,8477.73,0.27,rounding,PolicyEngine doesn't round to whole dollars
+single-k1-partner-se-and-s-corp-qbi,QBI deduction,12002.2,12002.23,-0.03,rounding,PolicyEngine doesn't round to whole dollars
+single-k1-partner-se-and-s-corp-qbi,AMT income (before ISO/PAB),63759.0,63758.91,0.09,rounding,PolicyEngine doesn't round to whole dollars
+single-land-installment-sale-6252,AGI,120000.0,120000.0,0.0,exact,
+single-land-installment-sale-6252,Deduction,15750.0,15750.0,0.0,exact,
+single-land-installment-sale-6252,Taxable income,104250.0,104250.0,0.0,exact,
+single-land-installment-sale-6252,Regular tax,15755.0,15749.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-land-installment-sale-6252,AMT income (before ISO/PAB),120000.0,120000.0,0.0,exact,
+single-lihtc-k1-8582cr,AGI,135000.0,135000.0,0.0,exact,
+single-lihtc-k1-8582cr,Deduction,15750.0,15750.0,0.0,exact,
+single-lihtc-k1-8582cr,Taxable income,119250.0,119250.0,0.0,exact,
+single-lihtc-k1-8582cr,Regular tax,21467.0,21467.0,0.0,exact,
+single-lihtc-k1-8582cr,AMT income (before ISO/PAB),135000.0,135000.0,0.0,exact,
+single-lp-rental-loss-at-risk-6198,AGI,90000.0,90000.0,0.0,exact,
+single-lp-rental-loss-at-risk-6198,Deduction,15750.0,15750.0,0.0,exact,
+single-lp-rental-loss-at-risk-6198,Taxable income,74250.0,74250.0,0.0,exact,
+single-lp-rental-loss-at-risk-6198,Regular tax,11255.0,11249.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-lp-rental-loss-at-risk-6198,AMT income (before ISO/PAB),90000.0,90000.0,0.0,exact,
+single-marketplace-net-ptc,AGI,40000.0,40000.0,0.0,exact,
+single-marketplace-net-ptc,Deduction,15750.0,15750.0,0.0,exact,
+single-marketplace-net-ptc,Taxable income,24250.0,24250.0,0.0,exact,
+single-marketplace-net-ptc,Regular tax,2675.0,2671.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-marketplace-net-ptc,Premium tax credit,5360.0,5360.0,0.0,exact,
+single-marketplace-net-ptc,AMT income (before ISO/PAB),40000.0,40000.0,0.0,exact,
+single-medical-itemizer,AGI,60000.0,60000.0,0.0,exact,
+single-medical-itemizer,Deduction,20500.0,20500.0,0.0,exact,
+single-medical-itemizer,Taxable income,39500.0,39500.0,0.0,exact,
+single-medical-itemizer,Regular tax,4505.0,4501.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-medical-itemizer,AMT income (before ISO/PAB),48500.0,48500.0,0.0,exact,
+single-misclassified-worker-8919,AGI,42000.0,42000.0,0.0,exact,
+single-misclassified-worker-8919,Deduction,15750.0,15750.0,0.0,exact,
+single-misclassified-worker-8919,Taxable income,26250.0,26250.0,0.0,exact,
+single-misclassified-worker-8919,Regular tax,2915.0,2911.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-misclassified-worker-8919,AMT income (before ISO/PAB),42000.0,42000.0,0.0,exact,
+single-new-rental-first-year-loss,AGI,54333.0,54333.0,0.0,exact,
+single-new-rental-first-year-loss,Deduction,15750.0,15750.0,0.0,exact,
+single-new-rental-first-year-loss,Taxable income,38583.0,38583.0,0.0,exact,
+single-new-rental-first-year-loss,Regular tax,4391.0,4391.46,-0.46,rounding,PolicyEngine doesn't round to whole dollars
+single-new-rental-first-year-loss,AMT income (before ISO/PAB),54333.0,54333.0,0.0,exact,
+single-partial-year-marketplace,AGI,70000.0,70000.0,0.0,exact,
+single-partial-year-marketplace,Deduction,15750.0,15750.0,0.0,exact,
+single-partial-year-marketplace,Taxable income,54250.0,54250.0,0.0,exact,
+single-partial-year-marketplace,Regular tax,6855.0,6849.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-partial-year-marketplace,Schedule 2 Part I (AMT),876.0,0.0,876.0,explained,"Our column is all of Schedule 2 Part I, which includes the excess premium tax credit repayment (line 1a); AMT itself is 0 in both"
+single-partial-year-marketplace,Premium tax credit,924.0,121.3,0.0,not compared,Six months of Marketplace coverage; PolicyEngine figures the credit for a full year. Checked by hand in harness/test_pipeline_8962.py
+single-partial-year-marketplace,AMT income (before ISO/PAB),70000.0,70000.0,0.0,exact,
+single-prior-excess-deducted-worksheet-1-5,AGI,44000.0,44000.0,0.0,exact,
+single-prior-excess-deducted-worksheet-1-5,Deduction,15750.0,15750.0,0.0,exact,
+single-prior-excess-deducted-worksheet-1-5,Taxable income,28250.0,28250.0,0.0,exact,
+single-prior-excess-deducted-worksheet-1-5,Regular tax,3155.0,3151.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-prior-excess-deducted-worksheet-1-5,IRA deduction,6000.0,6000.0,0.0,exact,
+single-prior-excess-deducted-worksheet-1-5,AMT income (before ISO/PAB),44000.0,44000.0,0.0,exact,
+single-qualified-disaster-standard-deduction,AGI,70000.0,70000.0,0.0,exact,
+single-qualified-disaster-standard-deduction,Deduction,28250.0,15750.0,0.0,not compared,PolicyEngine does not add a net qualified disaster loss to the standard deduction (Form 1040 line 12e)
+single-qualified-disaster-standard-deduction,Taxable income,41750.0,54250.0,0.0,not compared,follows the deduction
+single-qualified-disaster-standard-deduction,Regular tax,4775.0,6849.0,0.0,not compared,follows the deduction
+single-qualified-disaster-standard-deduction,AMT income (before ISO/PAB),70000.0,70000.0,0.0,exact,
+single-rental-income-depreciation,AGI,70300.0,70300.0,0.0,exact,
+single-rental-income-depreciation,Deduction,15750.0,15750.0,0.0,exact,
+single-rental-income-depreciation,Taxable income,54550.0,54550.0,0.0,exact,
+single-rental-income-depreciation,Regular tax,6921.0,6915.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-rental-income-depreciation,AMT income (before ISO/PAB),70300.0,70300.0,0.0,exact,
+single-rental-sale-unrecaptured-1250,AGI,278617.0,278617.0,0.0,exact,
+single-rental-sale-unrecaptured-1250,Deduction,15750.0,15750.0,0.0,exact,
+single-rental-sale-unrecaptured-1250,Taxable income,262867.0,262867.0,0.0,exact,
+single-rental-sale-unrecaptured-1250,Regular tax,47115.0,47115.08,-0.08,rounding,PolicyEngine doesn't round to whole dollars
+single-rental-sale-unrecaptured-1250,NIIT,2987.0,2987.45,-0.45,rounding,PolicyEngine doesn't round to whole dollars
+single-rental-sale-unrecaptured-1250,AMT income (before ISO/PAB),278617.0,278617.0,0.0,exact,
+single-s-corp-distribution-over-basis-note-repayment,AGI,102000.0,102000.0,0.0,exact,
+single-s-corp-distribution-over-basis-note-repayment,Deduction,15750.0,15750.0,0.0,exact,
+single-s-corp-distribution-over-basis-note-repayment,Taxable income,85250.0,85250.0,0.0,exact,
+single-s-corp-distribution-over-basis-note-repayment,Regular tax,13185.0,13179.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-s-corp-distribution-over-basis-note-repayment,QBI deduction,1000.0,1000.0,0.0,exact,
+single-s-corp-distribution-over-basis-note-repayment,AMT income (before ISO/PAB),101000.0,101000.0,0.0,exact,
+single-s-corp-loss-limited-by-basis-7203,AGI,95000.0,95000.0,0.0,exact,
+single-s-corp-loss-limited-by-basis-7203,Deduction,15750.0,15750.0,0.0,exact,
+single-s-corp-loss-limited-by-basis-7203,Taxable income,79250.0,79250.0,0.0,exact,
+single-s-corp-loss-limited-by-basis-7203,Regular tax,12355.0,12349.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-s-corp-loss-limited-by-basis-7203,AMT income (before ISO/PAB),95000.0,95000.0,0.0,exact,
+single-savers-credit-roth-ira,AGI,22000.0,22000.0,0.0,exact,
+single-savers-credit-roth-ira,Deduction,15750.0,15750.0,0.0,exact,
+single-savers-credit-roth-ira,Taxable income,6250.0,6250.0,0.0,exact,
+single-savers-credit-roth-ira,Regular tax,628.0,625.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-savers-credit-roth-ira,Saver's credit,628.0,625.0,3.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-savers-credit-roth-ira,AMT income (before ISO/PAB),22000.0,22000.0,0.0,exact,
+single-server-unreported-tips-4137,AGI,36400.0,36400.0,0.0,exact,
+single-server-unreported-tips-4137,Deduction,15750.0,15750.0,0.0,exact,
+single-server-unreported-tips-4137,Taxable income,20650.0,20650.0,0.0,exact,
+single-server-unreported-tips-4137,Regular tax,2243.0,2239.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-server-unreported-tips-4137,AMT income (before ISO/PAB),36400.0,36400.0,0.0,exact,
+single-small-wind-8835-3800,AGI,161152.0,161152.23,-0.23,rounding,PolicyEngine doesn't round to whole dollars
+single-small-wind-8835-3800,Deduction,15750.0,15750.0,0.0,exact,
+single-small-wind-8835-3800,Taxable income,143172.0,143171.78,0.22,rounding,PolicyEngine doesn't round to whole dollars
+single-small-wind-8835-3800,Regular tax,27208.0,27208.23,-0.23,rounding,PolicyEngine doesn't round to whole dollars
+single-small-wind-8835-3800,SE tax,1695.0,1695.55,-0.55,rounding,PolicyEngine doesn't round to whole dollars
+single-small-wind-8835-3800,QBI deduction,2230.4,2230.45,-0.05,rounding,PolicyEngine doesn't round to whole dollars
+single-small-wind-8835-3800,AMT income (before ISO/PAB),158922.0,158921.78,0.22,rounding,PolicyEngine doesn't round to whole dollars
+single-solar-battery-heat-pump,AGI,140000.0,140000.0,0.0,exact,
+single-solar-battery-heat-pump,Deduction,15750.0,15750.0,0.0,exact,
+single-solar-battery-heat-pump,Taxable income,124250.0,124250.0,0.0,exact,
+single-solar-battery-heat-pump,Regular tax,22667.0,22667.0,0.0,exact,
+single-solar-battery-heat-pump,Clean energy credit,10500.0,10500.0,0.0,exact,
+single-solar-battery-heat-pump,Home improvement credit,2900.0,2900.0,0.0,exact,
+single-solar-battery-heat-pump,AMT income (before ISO/PAB),140000.0,140000.0,0.0,exact,
+single-sole-proprietor-car-4562-part-v,AGI,67731.0,67731.2,-0.2,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-4562-part-v,Deduction,15750.0,15750.0,0.0,exact,
+single-sole-proprietor-car-4562-part-v,Taxable income,41585.0,41584.96,0.04,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-4562-part-v,Regular tax,4751.0,4751.69,-0.69,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-4562-part-v,SE tax,10298.0,10297.62,0.38,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-4562-part-v,QBI deduction,10396.2,10396.24,-0.04,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-4562-part-v,AMT income (before ISO/PAB),57335.0,57334.96,0.04,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-ads-40-percent-4562,AGI,77136.0,77136.23,-0.23,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-ads-40-percent-4562,Deduction,15750.0,15750.0,0.0,exact,
+single-sole-proprietor-car-ads-40-percent-4562,Taxable income,49109.0,49108.99,0.01,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-ads-40-percent-4562,Regular tax,5722.0,5717.98,4.02,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-sole-proprietor-car-ads-40-percent-4562,SE tax,11728.0,11727.53,0.47,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-ads-40-percent-4562,QBI deduction,12277.2,12277.25,-0.05,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-car-ads-40-percent-4562,AMT income (before ISO/PAB),64859.0,64858.99,0.01,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-equipment-4562,AGI,53838.0,53838.3,-0.3,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-equipment-4562,Deduction,15750.0,15750.0,0.0,exact,
+single-sole-proprietor-equipment-4562,Taxable income,30470.0,30470.64,-0.64,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-equipment-4562,Regular tax,3419.0,3417.98,1.02,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-sole-proprietor-equipment-4562,SE tax,8185.0,8185.39,-0.39,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-equipment-4562,QBI deduction,7617.6,7617.66,-0.06,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-equipment-4562,AMT income (before ISO/PAB),46220.0,46220.64,-0.64,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-loss-at-risk-6198,AGI,72000.0,72000.0,0.0,exact,
+single-sole-proprietor-loss-at-risk-6198,Deduction,15750.0,15750.0,0.0,exact,
+single-sole-proprietor-loss-at-risk-6198,Taxable income,56250.0,56250.0,0.0,exact,
+single-sole-proprietor-loss-at-risk-6198,Regular tax,7295.0,7289.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-sole-proprietor-loss-at-risk-6198,AMT income (before ISO/PAB),72000.0,72000.0,0.0,exact,
+single-sole-proprietor-underpaid-2210-penalty,AGI,105054.0,105054.66,-0.66,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-underpaid-2210-penalty,Deduction,15750.0,15750.0,0.0,exact,
+single-sole-proprietor-underpaid-2210-penalty,Taxable income,76293.0,76293.73,-0.73,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-underpaid-2210-penalty,Regular tax,11695.0,11698.62,-3.62,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-sole-proprietor-underpaid-2210-penalty,SE tax,9891.0,9890.68,0.32,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-underpaid-2210-penalty,QBI deduction,13010.8,13010.93,-0.13,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor-underpaid-2210-penalty,AMT income (before ISO/PAB),92043.0,92043.73,-0.73,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor,AGI,68348.0,68348.18,-0.18,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor,Deduction,15750.0,15750.0,0.0,exact,
+single-sole-proprietor,Taxable income,42078.0,42078.54,-0.54,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor,Regular tax,4811.0,4810.93,0.07,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor,SE tax,11304.0,11303.64,0.36,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor,QBI deduction,10519.6,10519.64,-0.04,rounding,PolicyEngine doesn't round to whole dollars
+single-sole-proprietor,AMT income (before ISO/PAB),57828.0,57828.54,-0.54,rounding,PolicyEngine doesn't round to whole dollars
+single-student-loan-phaseout,AGI,91500.0,91500.0,0.0,exact,
+single-student-loan-phaseout,Deduction,15750.0,15750.0,0.0,exact,
+single-student-loan-phaseout,Taxable income,75750.0,75750.0,0.0,exact,
+single-student-loan-phaseout,Regular tax,11585.0,11579.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-student-loan-phaseout,Student loan interest,1000.0,1000.0,0.0,exact,
+single-student-loan-phaseout,AMT income (before ISO/PAB),91500.0,91500.0,0.0,exact,
+single-teen-sitter-and-cleaner-futa-only,AGI,80000.0,80000.0,0.0,exact,
+single-teen-sitter-and-cleaner-futa-only,Deduction,15750.0,15750.0,0.0,exact,
+single-teen-sitter-and-cleaner-futa-only,Taxable income,64250.0,64250.0,0.0,exact,
+single-teen-sitter-and-cleaner-futa-only,Regular tax,9055.0,9049.0,6.0,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-teen-sitter-and-cleaner-futa-only,AMT income (before ISO/PAB),80000.0,80000.0,0.0,exact,
+single-top-bracket-gains,AGI,820000.0,820000.0,0.0,exact,
+single-top-bracket-gains,Deduction,65000.0,65000.0,0.0,exact,
+single-top-bracket-gains,Taxable income,755000.0,755000.0,0.0,exact,
+single-top-bracket-gains,Regular tax,208297.0,208297.25,-0.25,rounding,PolicyEngine doesn't round to whole dollars
+single-top-bracket-gains,Additional Medicare tax,4050.0,4050.0,0.0,exact,
+single-top-bracket-gains,NIIT,6401.0,6460.0,-59.0,explained,Form 8960 line 9b state tax allocation; PolicyEngine doesn't subtract it
+single-top-bracket-gains,AMT income (before ISO/PAB),765000.0,765000.0,0.0,exact,
+single-trust-k1-estimated-payment,AGI,54000.0,54000.0,0.0,exact,
+single-trust-k1-estimated-payment,Deduction,15750.0,15750.0,0.0,exact,
+single-trust-k1-estimated-payment,Taxable income,38250.0,38250.0,0.0,exact,
+single-trust-k1-estimated-payment,Regular tax,4355.0,4351.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-trust-k1-estimated-payment,AMT income (before ISO/PAB),54000.0,54000.0,0.0,exact,
+single-used-ev-credit-8936,AGI,60000.0,60000.0,0.0,exact,
+single-used-ev-credit-8936,Deduction,15750.0,15750.0,0.0,exact,
+single-used-ev-credit-8936,Taxable income,44250.0,44250.0,0.0,exact,
+single-used-ev-credit-8936,Regular tax,5075.0,5071.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-used-ev-credit-8936,AMT income (before ISO/PAB),60000.0,60000.0,0.0,exact,
+single-used-ev-credit-8936,Clean vehicle credits,4000.0,4000.0,0.0,exact,
+single-wages-table-edge,AGI,116000.0,116000.0,0.0,exact,
+single-wages-table-edge,Deduction,15750.0,15750.0,0.0,exact,
+single-wages-table-edge,Taxable income,100250.0,100250.0,0.0,exact,
+single-wages-table-edge,Regular tax,16969.0,16969.0,0.0,exact,
+single-wages-table-edge,AMT income (before ISO/PAB),116000.0,116000.0,0.0,exact,
+single-wages-under-table,AGI,52000.0,52000.0,0.0,exact,
+single-wages-under-table,Deduction,15750.0,15750.0,0.0,exact,
+single-wages-under-table,Taxable income,36250.0,36250.0,0.0,exact,
+single-wages-under-table,Regular tax,4115.0,4111.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-wages-under-table,AMT income (before ISO/PAB),52000.0,52000.0,0.0,exact,
+single-zero-rate-gains,AGI,44000.0,44000.0,0.0,exact,
+single-zero-rate-gains,Deduction,15750.0,15750.0,0.0,exact,
+single-zero-rate-gains,Taxable income,28250.0,28250.0,0.0,exact,
+single-zero-rate-gains,Regular tax,1475.0,1471.5,3.5,explained,IRS tax or EIC table ($50 bands) vs PolicyEngine's exact formula
+single-zero-rate-gains,AMT income (before ISO/PAB),44000.0,44000.0,0.0,exact,

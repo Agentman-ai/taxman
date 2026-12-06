@@ -1,0 +1,9 @@
+{"tax_year": 2025, "status": "final",
+ "rate": {"value": "0.20", "source": "2025 Form 8995-A, lines 3, 31 and 36"},
+ "wage_rate": {"value": "0.50", "source": "2025 Form 8995-A, line 5"},
+ "wage_rate_alt": {"value": "0.25", "source": "2025 Form 8995-A, line 6"},
+ "ubia_rate": {"value": "0.025", "source": "2025 Form 8995-A, line 8"},
+ "threshold": {"by_filing_status": {"single": 197300, "hoh": 197300, "qss": 197300, "mfs": 197300, "mfj": 394600}, "source": "2025 Form 8995-A, top of form and line 21"},
+ "phase_in_range": {"by_filing_status": {"single": 50000, "hoh": 50000, "qss": 50000, "mfs": 50000, "mfj": 100000}, "source": "2025 Form 8995-A, line 23; Part III applies above $197,300 and not above $247,300 ($394,600 and $494,600 joint)"},
+ "sstb_applicable_percentage": {"source": "IRC 199A(d)(3)(B): applicable percentage = 100% minus (taxable income over the threshold / phase-in range); applied to an SSTB's QBI, W-2 wages and UBIA (Schedule A). 2025 Instructions for Form 8995-A: above $247,300 ($494,600 joint) an SSTB doesn't qualify; at or below the threshold it is a qualified trade or business."},
+ "loss_netting": {"source": "2025 Instructions for Form 8995-A, Schedule C: a qualified business loss is apportioned among all trades or businesses with QBI in proportion to their QBI; a net loss carries forward"}}

@@ -1,0 +1,8 @@
+{"tax_year": 2025, "questions": [
+ {"id": "workers", "ask": "Did you pay anyone to work in or around your home in 2025 (nanny, babysitter, housekeeper, caregiver, yard worker)? For each: name, how they're related to you, and whether an agency controls their work.", "fact": "employees"},
+ {"id": "quarters", "ask": "How much cash did you pay each of them in each quarter of 2025 (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)? Don't count food, lodging or other non-cash pay.", "fact": "employees[].quarterly_cash_wages"},
+ {"id": "age", "ask": "Was any of them under 18 at any time in 2025? If so, were they a student, or is household work their main job?", "fact": "employees[].under_18"},
+ {"id": "withheld", "ask": "Did you withhold federal income tax from their pay (they gave you a Form W-4)?", "fact": "employees[].federal_income_tax_withheld"},
+ {"id": "q2024", "ask": "In any quarter of 2024, did you pay $1,000 or more in total cash wages to household workers (not counting your spouse, children under 21 or parents)?", "fact": "quarter_2024_over_1000"},
+ {"id": "state_ui", "ask": "Which state did you pay unemployment contributions to for them, how much, when (all by April 15, 2026?), and at what experience rate?", "fact": "states"},
+ {"id": "ein", "ask": "Do you have an employer identification number (EIN) for your household employer account?", "fact": "has_ein"}]}

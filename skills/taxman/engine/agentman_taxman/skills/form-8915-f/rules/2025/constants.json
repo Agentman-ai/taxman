@@ -1,0 +1,7 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "per_disaster_limit": {"value": 22000, "pre_2021_value": 100000, "source": "Form 8915-F (Rev. December 2025) line 1a(ii) and 1d: $22,000 per disaster for 2021 and later disasters ($100,000 for 2020 disasters)"},
+ "spread_years": {"value": "3.0", "source": "Form 8915-F (Rev. December 2025) lines 11 and 22: the taxable amount divided by 3.0 unless you elect to include it all this year"},
+ "worksheet_years": {"value": 2, "source": "Instructions for Form 8915-F (Rev. December 2025), Worksheets 2 and 4 Supplemental Information: line 1 is last year's line 11/22 and line 2 the year before, for forms filed for the disaster year through two years after it"}
+}

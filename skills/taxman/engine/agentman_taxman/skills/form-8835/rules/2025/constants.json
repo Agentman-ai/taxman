@@ -1,0 +1,15 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "rates_after_2021": {"value": {"wind": "0.006", "closed_loop_biomass": "0.006", "geothermal": "0.006", "solar": "0.006", "offshore_wind": "0.006", "open_loop_biomass": "0.003", "landfill_gas": "0.003", "trash": "0.003", "hydropower": "0.003", "marine_hydrokinetic": "0.003"}, "source": "Form 8835 (2025) Part II line 1 column (b); 2025 Instructions for Form 8835, Credit rates: facilities placed in service after 2021"},
+ "rates_hydro_marine_after_2022": {"value": "0.006", "source": "Form 8835 (2025) line 1i-1j footnote **: $0.006 for hydropower and marine and hydrokinetic facilities placed in service after 2022"},
+ "rates_before_2022": {"value": {"wind": "0.030", "closed_loop_biomass": "0.030", "geothermal": "0.030", "offshore_wind": "0.030", "open_loop_biomass": "0.015", "landfill_gas": "0.015", "trash": "0.015", "hydropower": "0.015", "marine_hydrokinetic": "0.015"}, "source": "2025 Instructions for Form 8835, Credit rates: placed in service before 2022, 3.0 cents (wind, closed-loop biomass, geothermal) and 1.5 cents (open-loop biomass, landfill gas, trash, hydropower, marine and hydrokinetic)"},
+ "phaseout_line_3": {"value": 0, "source": "2025 Instructions for Form 8835, line 3: calendar year filers enter -0-"},
+ "increased_credit_multiplier": {"value": 5, "source": "Form 8835 (2025) line 9: multiply line 8 by 5.0 if a Part I question 8 box is Yes (facilities placed in service after 2021)"},
+ "bonus_rate": {"value": "0.10", "source": "Form 8835 (2025) lines 10 and 11: domestic content and energy community bonuses, 10% of line 9 each"},
+ "bond_reduction_cap": {"value": "0.15", "source": "Form 8835 (2025) line 5c: 15% of line 4"},
+ "wind_phasedown": {"value": {"2017": "0.20", "2018": "0.40", "2020": "0.40", "2021": "0.40", "2019": "0.60"}, "source": "Form 8835 (2025) lines 7a-7f: wind facilities placed in service before 2022 by year construction began"},
+ "credit_period_years": {"value": 10, "source": "2025 Instructions for Form 8835, Credit Period table: 10 years from the placed-in-service date"},
+ "construction_began_before": {"value": "2025-01-01", "source": "2025 Instructions for Form 8835, Qualified facility: construction begins before 2025"},
+ "specified_credit_years": {"value": 4, "source": "Form 8835 (2025) line 15: electricity produced during the 4-year period beginning on the placed-in-service date goes to Form 3800 Part III line 4e; other production to line 1f"}
+}

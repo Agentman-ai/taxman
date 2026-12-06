@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"document": ["Form 1095-A"]}, {"fact_present": ["marketplace"]}, {"answer_yes": ["Did anyone in your household have health insurance through healthcare.gov or a state Marketplace in 2025?"]}]}

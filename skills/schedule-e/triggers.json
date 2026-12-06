@@ -1,0 +1,1 @@
+{"tax_year":2025,"run_when_any":[{"document":["Schedule K-1 (Form 1065)","Schedule K-1 (Form 1120-S)","Schedule K-1 (Form 1041)","Form 1099-MISC box 1 or 2"]},{"fact":"rents out real estate"},{"fact":"royalties"}]}

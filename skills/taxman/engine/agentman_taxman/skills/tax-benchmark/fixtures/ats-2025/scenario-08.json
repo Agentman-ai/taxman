@@ -1,0 +1,92 @@
+{
+ "id": "ats-2025-08",
+ "tax_year": 2025,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2025, Form 1040 scenario 8 (Carter Lewis)",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-8-10212025.pdf",
+  "read_via": "text extraction; 1099-R box mapping inferred from printed order",
+  "second_reader": null
+ },
+ "answer_key": "None: every Form 1040 line is blank in the IRS scenario. Expected values below are computed by hand from the 2025 instructions and checked against PolicyEngine-US (see households-2025/ats8-retiree-mfs-lived-apart.json).",
+ "forms_in_scenario": [
+  "Form 1040",
+  "Form 1099-R (2)"
+ ],
+ "facts": {
+  "filing_status": "mfs",
+  "lived_with_spouse": false,
+  "taxpayer_date_of_birth": "1953-10-29",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [
+   {
+    "payer": "REIT (scenario summary)",
+    "box1a_ordinary": 0,
+    "box2a_cap_gain_dist": 7500
+   }
+  ],
+  "social_security_benefits": [
+   1000
+  ],
+  "forms_1099r": [
+   {
+    "payer": "Liberty Trust Company",
+    "box1_gross": 35800,
+    "box2a_taxable": 0,
+    "box7_codes": "Q"
+   },
+   {
+    "payer": "Jubilee Retirement Fund",
+    "box1_gross": 20300,
+    "box2a_taxable": 10300,
+    "box4_withheld": 2555,
+    "box7_codes": "G",
+    "rolled_over": 10000
+   }
+  ]
+ },
+ "facts_note": "Scenario states: lived apart from spouse all year (MFS, line 6d), born 10/29/1953, $1,000 Social Security with $0 taxable, $7,500 REIT capital gain distribution with Schedule D not required, enhanced senior deduction not claimed (not available to MFS). 1099-R #2: code G direct rollover with box 2a 10,300; assumed 10,000 rolled over and 10,300 taxable, as box 2a states. The 2,555 withheld on a direct rollover is unusual; kept as printed.",
+ "handed_over": {},
+ "expected_form_1040": {
+  "4a": 35800,
+  "4b": 0,
+  "5a": 20300,
+  "5b": 10300,
+  "6a": 1000,
+  "6b": 0,
+  "7a": 7500,
+  "9": 17800,
+  "11a": 17800,
+  "12e": 17350,
+  "15": 450,
+  "16": 0,
+  "24": 0,
+  "25b": 2555,
+  "25d": 2555,
+  "33": 2555,
+  "34": 2555,
+  "35a": 2555
+ },
+ "expected_note": "12e = 15,750 MFS + 1,600 age 65 or older. Taxable income 450 is all net capital gain (the 7,500 distribution), taxed at 0%.",
+ "in_scope_lines": [
+  "4a",
+  "4b",
+  "5a",
+  "5b",
+  "6a",
+  "6b",
+  "7a",
+  "9",
+  "11a",
+  "12e",
+  "15",
+  "16",
+  "24",
+  "25b",
+  "25d",
+  "33",
+  "34",
+  "35a",
+  "37"
+ ]
+}

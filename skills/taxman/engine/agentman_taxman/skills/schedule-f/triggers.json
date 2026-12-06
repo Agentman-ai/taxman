@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "income from farming, ranching, raising livestock or crops, or forestry"}, {"rule": "Forms 1099-PATR, 1099-G (agricultural payments) or CCC-1099-G"}], "document": ["farm sales records", "1099-PATR, 1099-G, CCC-1099-G, 1099-A", "farm expense records and depreciation schedule"]}

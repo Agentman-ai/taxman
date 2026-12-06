@@ -1,0 +1,9 @@
+{
+  "tax_year": 2025,
+  "form": "Form 4684 (2025), Section A",
+  "per_casualty_reduction": 100,
+  "per_casualty_reduction_qualified_disaster": 500,
+  "agi_share": 0.10,
+  "qualified_disaster_window": "Major disasters declared January 1, 2020 to September 2, 2025, incident period beginning on or after December 28, 2019 and on or before July 4, 2025, ending no later than August 3, 2025 (not COVID-19-only declarations).",
+  "source": "Form 4684 (2025) lines 11 ($100, $500 for qualified disaster losses), 15, 16, 17 (10% of Form 1040 line 11b), 18 (to Schedule A line 15); i4684 (2025): personal losses deductible only if attributable to a federally declared disaster, except to the extent of personal casualty gains; net qualified disaster loss to Schedule A line 16, and for non-itemizers added to the standard deduction on Form 1040 line 12e."
+}

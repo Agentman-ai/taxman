@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "age", "ask": "What is the child's date of birth? Full-time student in 2025? Did earned income pay for more than half of their support?", "fact": "date_of_birth, full_time_student, earned_income_over_half_support"},
+ {"id": "parent", "ask": "Which parent's return applies, and what are that parent's filing status, taxable income, qualified dividends and net capital gain?", "fact": "kiddie_tax.parent_*"},
+ {"id": "siblings", "ask": "Do other children of the same parent have net unearned income (Form 8615 line 5)?", "fact": "kiddie_tax.other_children_line_5"}
+]}

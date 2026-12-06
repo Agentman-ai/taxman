@@ -1,0 +1,23 @@
+{
+  "tax_year": 2026,
+  "status": "draft_rules",
+  "features": {"mortgage_insurance": true, "charity_floor": true, "overall_limit": true, "gambling": "not_supported"},
+  "medical_floor_rate": {"value": "0.075", "source": "2026 draft Schedule A, line 3 (created 5/12/26)"},
+  "medical_mileage_rate": {"value": null, "source": "2026 rate not yet confirmed from an official source; ask for actual cost"},
+  "salt_cap": {"value": 40400, "source": "2026 draft Schedule A, line 5e"},
+  "salt_magi_threshold": {"by_filing_status": {"single": 505000, "mfj": 505000, "qss": 505000, "hoh": 505000, "mfs": 252500}, "source": "2026 draft Schedule A, line 5e"},
+  "salt_phase_down_rate": {"value": "0.30", "source": "2025 worksheet, step 7; 2026 worksheet not yet published"},
+  "salt_floor": {"value": 10000, "source": "2025 worksheet, step 9; 2026 worksheet not yet published"},
+  "salt_small_amount": {"by_filing_status": {"single": 10000, "mfj": 10000, "qss": 10000, "hoh": 10000, "mfs": 5000}, "source": "2025 worksheet, step 1; 2026 worksheet not yet published"},
+  "mortgage_debt_limit_before_2017_12_16": {"by_filing_status": {"single": 1000000, "mfj": 1000000, "qss": 1000000, "hoh": 1000000, "mfs": 500000}, "source": "Pub. 936 (2025), Table 1 line 3: $1,000,000 ($500,000 if married filing separately) for grandfathered debt and home acquisition debt incurred before December 16, 2017"},
+  "mortgage_debt_limit_after_2017": {"by_filing_status": {"single": 750000, "mfj": 750000, "qss": 750000, "hoh": 750000, "mfs": 375000}, "source": "2025 Instructions for Schedule A, line 8"},
+  "mip_agi_threshold": {"by_filing_status": {"single": 100000, "mfj": 100000, "qss": 100000, "hoh": 100000, "mfs": 50000}, "source": "IRC 163(h)(3)(E)(ii) as restored by P.L. 119-21 sec. 70108", "confidence": "statute_via_secondary"},
+  "mip_step": {"by_filing_status": {"single": 1000, "mfj": 1000, "qss": 1000, "hoh": 1000, "mfs": 500}, "source": "same", "confidence": "statute_via_secondary"},
+  "mip_step_rate": {"value": "0.10", "source": "same", "confidence": "statute_via_secondary"},
+  "charity_floor_rate": {"value": "0.005", "source": "IRC 170(b)(1)(I), added by P.L. 119-21 sec. 70425; IRS worksheet for 2026 not yet published"},
+  "charity_simple_case_max_share_of_agi": {"value": "0.20", "source": "Library guard, not a tax rule"},
+  "charity_mileage_rate": {"value": "0.14", "source": "2025 Instructions for Schedule A"},
+  "overall_limit_screen": {"value": 384350, "source": "2026 draft Schedule A, line 18"},
+  "overall_limit_fraction": {"value": "2/37", "source": "IRC 68(a) as amended by P.L. 119-21 sec. 70111"},
+  "top_bracket_start": {"by_filing_status": {"single": 640600, "hoh": 640600, "mfj": 768700, "qss": 768700, "mfs": 384350}, "source": "Rev. Proc. 2025-32, read through summaries; re-check against the text", "confidence": "confirm"}
+}

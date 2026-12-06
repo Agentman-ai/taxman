@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"fact_present": ["clean_energy", "home_improvements", "residential_clean_energy_carryforward_2024"]}, {"document": ["contractor invoice for solar, battery, heat pump, windows, doors, insulation, HVAC or water heater", "2024 Form 5695 with an amount on line 16"]}]}

@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "W-2 box 5 + Schedule SE line 6 could exceed $200,000 ($250,000 joint, $125,000 separate)"}, {"document": ["Form W-2 with box 6 above 1.45% of box 5"]}]}

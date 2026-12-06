@@ -1,0 +1,38 @@
+{
+  "skill": "schedule-a",
+  "title": "Itemized deductions",
+  "version": "0.4.0",
+  "release": "R1",
+  "tax_years": {"2025": "final", "2026": "draft_rules"},
+  "needs_facts": [
+    "filing_status", "medical_expense", "medical_miles",
+    "state_income_or_sales_tax", "real_estate_tax", "personal_property_tax", "other_taxes",
+    "excluded_foreign_income",
+    "mortgage_interest_1098", "mortgage_interest_other", "points_not_on_1098",
+    "mortgage_insurance_premiums", "mortgage_average_balance", "mortgage_not_all_for_home",
+    "mortgage_avg_grandfathered", "mortgage_avg_before_2017_12_16", "mortgage_avg_after_2017_12_15",
+    "mortgage_avg_other_use", "mortgage_proceeds_use", "points",
+    "investment_interest", "form_4952_completed",
+    "charitable_cash", "charitable_noncash", "charitable_capital_gain_50", "charitable_capital_gain_50_basis", "charity_elect_50_percent_limit",
+    "charitable_cash_other_orgs", "charitable_noncash_other_orgs", "charitable_for_use_of", "charitable_capital_gain_other_orgs", "charitable_capital_gain_for_use_of",
+    "form_8283_completed", "charity_carryovers", "charity_special_gifts", "net_qualified_disaster_loss",
+    "gambling_losses", "gambling_winnings", "other_itemized_deductions"
+  ],
+  "needs_lines": [
+    "form_1040.adjusted_gross_income -> adjusted_gross_income",
+    "form_1040.additional_deductions_schedule_1a -> additional_deductions_schedule_1a",
+    "form_1040.business_income_deduction -> business_income_deduction",
+    "form_4684.schedule_a.line_15 -> casualty_loss_from_form_4684",
+    "form_4684.schedule_a.line_16_net_qualified_disaster_loss -> net_qualified_disaster_loss",
+    "form_4952.schedule_a.investment_interest -> investment_interest"
+  ],
+  "gives_lines": ["schedule_a.total_itemized_deductions", "schedule_c.home_loan_interest_for_business", "schedule_e.home_loan_interest_for_rental"],
+  "may_require": ["form-8283", "form-4952", "form-4684"],
+  "entry_point": "calc/schedule_a.py:run(facts, tax_year)",
+  "not_supported_yet": [
+    "the monthly mixed-use balance worksheet beyond mixed_use_average (give the averages)",
+    "qualified conservation contributions (Pub. 526 Worksheet 2 lines 1-2, 42-51)",
+    "gambling losses for 2026", "the less common listed deductions",
+    "electing sales tax using the optional tables"
+  ]
+}

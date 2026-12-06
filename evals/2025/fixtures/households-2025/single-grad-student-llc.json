@@ -1,0 +1,43 @@
+{
+ "id": "single-grad-student-llc",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 28,
+   "wages": 40000
+  }
+ ],
+ "pe_person_overrides": {
+  "p0": {
+   "qualified_tuition_expenses": 12000,
+   "is_full_time_student": true,
+   "american_opportunity_credit_claimed_prior_years": 4,
+   "attends_eligible_educational_institution_for_lifetime_learning_credit": true,
+   "has_lifetime_learning_credit_1098_t_or_exception": true
+  }
+ },
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 40000,
+  "taxpayer_date_of_birth": "1997-04-04",
+  "taxpayer_blind": false,
+  "interest": [],
+  "dividends": [],
+  "students": [
+   {
+    "name": "Example filer",
+    "relationship": "self",
+    "tuition_and_fees_paid": 12000,
+    "half_time_in_degree_program": true,
+    "received_1098t": true,
+    "institution": {
+     "name": "Example University",
+     "ein": "00-0000000"
+    },
+    "completed_first_4_years": true,
+    "aotc_claimed_prior_years": 4
+   }
+  ]
+ },
+ "handed_over": {}
+}

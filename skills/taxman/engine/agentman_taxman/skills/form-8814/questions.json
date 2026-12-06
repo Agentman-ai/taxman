@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "child", "ask": "What is the child's date of birth? Is the child a full-time student?", "fact": "form_8814_children[].date_of_birth, full_time_student"},
+ {"id": "income", "ask": "What does the child's 1099-INT and 1099-DIV show: taxable and tax-exempt interest, ordinary and qualified dividends, capital gain distributions?", "fact": "form_8814_children[].taxable_interest, tax_exempt_interest, ordinary_dividends, qualified_dividends, capital_gain_distributions"},
+ {"id": "other", "ask": "Did the child have any other income, federal withholding, or estimated tax payments?", "fact": "form_8814_children[].other_income, withholding, estimated_payments"}
+]}

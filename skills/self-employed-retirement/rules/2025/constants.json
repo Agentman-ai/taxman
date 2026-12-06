@@ -1,0 +1,10 @@
+{"tax_year": 2025, "status": "final",
+ "compensation_limit": {"value": 350000, "source": "Pub. 560 (2025), Deduction Worksheet for Self-Employed step 6 and What's New"},
+ "contribution_dollar_limit": {"value": 70000, "source": "Pub. 560 (2025), Deduction Worksheet for Self-Employed step 8"},
+ "elective_deferral_limit": {"value": 23500, "source": "Pub. 560 (2025), Deduction Worksheet for Self-Employed step 9; Limit on Elective Deferrals"},
+ "catch_up_limit": {"value": 7500, "source": "Pub. 560 (2025), Catch-up contributions ($7,500 for 2025)"},
+ "catch_up_limit_age_60_63": {"value": 11250, "source": "Pub. 560 (2025), What's New: higher catch-up limit for ages 60 to 63 ($11,250 for 2025), SECURE 2.0 Act section 109"},
+ "rate_table": {"value": {"1": "0.009901", "2": "0.019608", "3": "0.029126", "4": "0.038462", "5": "0.047619", "6": "0.056604", "7": "0.065421", "8": "0.074074", "9": "0.082569", "10": "0.090909", "11": "0.099099", "12": "0.107143", "13": "0.115044", "14": "0.122807", "15": "0.130435", "16": "0.137931", "17": "0.145299", "18": "0.152542", "19": "0.159664", "20": "0.166667", "21": "0.173554", "22": "0.180328", "23": "0.186992", "24": "0.193548", "25": "0.200000"}, "source": "Pub. 560 (2025), Rate Table for Self-Employed"},
+ "max_plan_rate": {"value": "0.25", "source": "Pub. 560 (2025), Rate Table footnote: employer contributions other than elective deferrals can't be more than 20% of net earnings (25% plan rate)"},
+ "rate_worksheet_places": {"value": 3, "source": "Pub. 560 (2025), Rate Worksheet for Self-Employed line 3 (rounded to at least 3 decimal places; the example gives 0.085 -> 0.078)"}
+}

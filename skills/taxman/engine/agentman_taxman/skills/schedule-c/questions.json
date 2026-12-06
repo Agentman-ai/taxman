@@ -1,0 +1,9 @@
+{"tax_year": 2025, "questions": [
+ {"id": "business", "ask": "What does the business do, and what is its name?", "fact": "businesses[].name, business_code"},
+ {"id": "income", "ask": "How much did the business take in during 2025, before expenses? Share any 1099-NEC, 1099-K or 1099-MISC forms.", "fact": "gross_receipts"},
+ {"id": "expenses", "ask": "List the business expenses by type (advertising, supplies, software, phone and internet, insurance, professional fees, rent, travel, meals, contractors).", "fact": "expenses, meals_full_cost"},
+ {"id": "vehicle", "ask": "Did you drive your own car for the business (not commuting)? How many business miles, and do you have a written log?", "fact": "business_miles, vehicle_records_written"},
+ {"id": "equipment", "ask": "Did you buy equipment, computers or furniture for the business that will last more than a year?", "fact": "refer_out depreciation"},
+ {"id": "home_office", "ask": "Do you use part of your home only and regularly for the business?", "fact": "home_office"},
+ {"id": "participation", "ask": "Did you work in the business regularly and substantially during the year?", "fact": "materially_participates"},
+ {"id": "health_insurance", "ask": "Did you pay for your own health insurance in 2025? Could you or your spouse have joined an employer's plan in any month?", "fact": "health_insurance"}]}

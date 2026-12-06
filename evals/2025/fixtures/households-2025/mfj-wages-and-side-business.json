@@ -1,0 +1,43 @@
+{
+ "id": "mfj-wages-and-side-business",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 50,
+   "wages": 150000
+  },
+  {
+   "age": 48,
+   "se_income": 40000
+  }
+ ],
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 150000,
+  "taxpayer_date_of_birth": "1975-05-05",
+  "spouse_date_of_birth": "1977-07-07",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": [],
+  "social_security_wages": {
+   "taxpayer": 150000
+  },
+  "medicare_wages": {
+   "taxpayer": 150000
+  },
+  "businesses": [
+   {
+    "name": "Example Tutoring",
+    "owner": "spouse",
+    "materially_participates": true,
+    "gross_receipts": 46000,
+    "expenses": {
+     "22": 2000,
+     "18": 4000
+    }
+   }
+  ]
+ },
+ "handed_over": {}
+}

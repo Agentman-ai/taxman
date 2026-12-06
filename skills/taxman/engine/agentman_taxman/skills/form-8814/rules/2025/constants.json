@@ -1,0 +1,26 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "base_amount": {
+  "value": 2700,
+  "source": "2025 Form 8814, line 5"
+ },
+ "not_taxed": {
+  "value": 1350,
+  "source": "2025 Form 8814, line 13"
+ },
+ "rate": {
+  "value": "0.10",
+  "max_tax": 135,
+  "source": "2025 Form 8814, line 15: 10% of line 14, or $135 if line 14 is $1,350 or more"
+ },
+ "gross_income_limit": {
+  "value": 13500,
+  "source": "2025 Form 8814, line 4 and 2025 Instructions for Form 8814: the child's gross income must be less than $13,500"
+ },
+ "age_limit": {
+  "value": 19,
+  "student_value": 24,
+  "source": "2025 Instructions for Form 8814: under age 19 (under 24 if a full-time student) at the end of 2025; born January 1, 2007 is 19 and January 1, 2002 is 24"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "mfj-three-kids-and-teen-actc",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 40,
+   "wages": 35000
+  },
+  {
+   "age": 38
+  }
+ ],
+ "pe_dependents": [
+  3,
+  8,
+  15,
+  17
+ ],
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 35000,
+  "ss_medicare_withheld": 2678,
+  "taxpayer_date_of_birth": "1985-05-05",
+  "spouse_date_of_birth": "1987-07-07",
+  "taxpayer_blind": false,
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": [],
+  "dependents": [
+   {
+    "name": "Example child A",
+    "relationship": "daughter",
+    "date_of_birth": "2022-01-01",
+    "months_lived_with_you": 12
+   },
+   {
+    "name": "Example child B",
+    "relationship": "daughter",
+    "date_of_birth": "2017-01-01",
+    "months_lived_with_you": 12
+   },
+   {
+    "name": "Example child C",
+    "relationship": "son",
+    "date_of_birth": "2010-01-01",
+    "months_lived_with_you": 12
+   },
+   {
+    "name": "Example teen",
+    "relationship": "son",
+    "date_of_birth": "2008-01-01",
+    "months_lived_with_you": 12
+   }
+  ]
+ },
+ "handed_over": {}
+}

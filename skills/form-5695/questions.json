@@ -1,0 +1,9 @@
+{"tax_year": 2025, "questions": [
+ {"id": "clean_energy", "ask": "In 2025 did you pay for solar panels, solar water heating, a small wind turbine, a geothermal heat pump, a home battery or a fuel cell for a home you live in? How much, including installation?", "fact": "clean_energy"},
+ {"id": "battery_kwh", "ask": "What is the battery's capacity in kWh? (It must be at least 3 kWh.)", "fact": "clean_energy.battery_kwh"},
+ {"id": "carryforward", "ask": "Did your 2024 Form 5695 show an unused credit on line 16?", "fact": "residential_clean_energy_carryforward_2024"},
+ {"id": "improvements", "ask": "In 2025 did you pay for insulation, exterior doors, windows or skylights, central air, a water heater, a furnace or boiler, a heat pump, an electrical panel upgrade or a home energy audit for your main home?", "fact": "home_improvements"},
+ {"id": "main_home", "ask": "Is that your main home, in the United States, and an existing home (not one being built)?", "fact": "home_improvements.main_home"},
+ {"id": "qmid", "ask": "For each door, window, central air unit, water heater, furnace, panel, heat pump or biomass stove, what is its 4-character QMID (Qualified Manufacturer Identification Number)? It's on the manufacturer's certification or your contractor's invoice.", "fact": "home_improvements.<item>.qmid"},
+ {"id": "subsidy", "ask": "Did a utility or government program pay part of any of these costs, or give you a rebate?", "fact": "<item>.subsidy"},
+ {"id": "audit", "ask": "Was the home energy audit done by a certified Qualified Home Energy Auditor, with an inspection and a written report?", "fact": "home_improvements.audit.certified_auditor_written_report"}]}

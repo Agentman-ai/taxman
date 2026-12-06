@@ -1,0 +1,7 @@
+{"tax_year": 2025, "status": "final", "source": "2025 Form 8863 (irs.gov/pub/irs-prior/f8863--2025.pdf) and 2025 Instructions for Form 8863 (irs.gov/instructions/i8863)",
+ "aotc": {"expense_cap_per_student": 4000, "full_rate_portion": 2000, "second_tier_rate": "0.25", "max_per_student": 2500, "refundable_rate": "0.40", "max_prior_years_claimed": 3},
+ "llc": {"expense_cap_per_return": 10000, "rate": "0.20", "max_per_return": 2000},
+ "phaseout": {"upper": {"mfj": 180000, "other": 90000}, "range": {"mfj": 20000, "other": 10000}, "lines": "2/13 and 5/16", "decimal_places": 3},
+ "refundable_restriction_age": {"under": 24, "measured": "at the end of 2025", "conditions": ["under 18", "age 18 and earned income less than half of support", "over 18 and under 24, full-time student, earned income less than half of support"], "also_requires": ["at least one parent alive at end of 2025", "not filing a joint return"]},
+ "to": {"line_8": "form_1040.line_29", "line_19": "schedule_3.line_3"},
+ "credit_limit_worksheet": {"line_4": "Form 1040 line 18", "line_5": "Schedule 3 lines 1, 2, 6d and 6l"}}

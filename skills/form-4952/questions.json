@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "paid", "ask": "How much interest did you pay in 2025 on money borrowed to buy investments (for example margin interest)?", "fact": "investment_interest.investment_interest_paid"},
+ {"id": "carryover", "ask": "Did you have investment interest you couldn't deduct last year (2024 Form 4952 line 7)?", "fact": "investment_interest.prior_carryover"},
+ {"id": "election", "ask": "If your interest is more than your interest and ordinary dividend income, do you want to count qualified dividends or capital gains as investment income? You'd deduct more interest but those amounts lose the lower tax rate. Choose none, only what's needed, or an amount.", "fact": "investment_interest.election_4g"}
+]}

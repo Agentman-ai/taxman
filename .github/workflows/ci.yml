@@ -1,0 +1,14 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest pypdf pikepdf pdfplumber
+      - run: ./scripts/validate-skills.sh
+      - run: python -m pytest -q skills/*/tests evals/2025/harness evals/2025/integration
+      - run: python evals/2025/harness/snapshot.py
+      - run: pip install . && taxman verify

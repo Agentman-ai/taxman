@@ -1,0 +1,1 @@
+{"tax_year": 2025, "run_when_any": [{"rule": "an S corporation shareholder has a K-1 loss or deduction, received a non-dividend distribution, was repaid a loan by the company, or sold or disposed of stock"}, {"document": ["Schedule K-1 (Form 1120-S)", "2024 Form 7203 (ending stock and debt basis, column e carryovers)"]}]}

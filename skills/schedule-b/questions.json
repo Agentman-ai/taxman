@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "statements", "ask": "Share every year-end interest and dividend statement for 2025 (bank, brokerage, fund, Treasury).", "fact": "interest, dividends", "prefill_from": ["1099-INT", "1099-DIV", "consolidated brokerage 1099"]},
+ {"id": "foreign_account", "ask": "At any time in 2025, did you have money in, or signing authority over, a bank or investment account outside the U.S.?", "fact": "foreign_account"},
+ {"id": "foreign_trust", "ask": "In 2025, did you receive money from, set up, or transfer money to a trust outside the U.S.?", "fact": "foreign_trust"},
+ {"id": "adjustments", "ask": "Did any statement show interest that belongs to someone else, interest you paid when buying a bond, or bond premium?", "fact": "interest_adjustments"}]}

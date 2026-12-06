@@ -1,0 +1,6 @@
+{"tax_year": 2025, "questions": [
+ {"id": "people", "ask": "Who lived with you in 2025, and who else did you support (children, parents, other relatives)? For each: relationship, date of birth, and how many months they lived with you.", "fact": "dependents"},
+ {"id": "ids", "ask": "Does each person have a Social Security number valid for work? If not, an ITIN or adoption number?", "fact": "dependents[].id_type"},
+ {"id": "students", "ask": "Was anyone aged 19 to 23 a full-time student for at least 5 months of the year? Is anyone permanently and totally disabled?", "fact": "dependents[].full_time_student, permanently_disabled"},
+ {"id": "custody", "ask": "For children of separated or divorced parents: who did the child live with most nights, and has either parent signed Form 8332?", "fact": "dependents[].released_to_you_8332"},
+ {"id": "relatives", "ask": "For a relative who isn't your child: what was their gross income, and did you pay more than half of their living costs?", "fact": "dependents[].gross_income, you_provided_over_half_support"}]}

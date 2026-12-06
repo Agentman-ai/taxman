@@ -1,0 +1,11 @@
+{
+  "tax_year": 2025,
+  "status": "final",
+  "basic_standard_deduction": {"by_filing_status": {"single": 15750, "mfs": 15750, "mfj": 31500, "qss": 31500, "hoh": 23625}, "source": "2025 Form 1040, page 2 margin; IRS page on the 2025 law changes"},
+  "additional_amount": {"by_filing_status": {"single": 2000, "hoh": 2000, "mfj": 1600, "mfs": 1600, "qss": 1600}, "source": "2025 Form 1040 instructions, Standard Deduction Worksheet for Dependents line 4b; Rev. Proc. 2024-40 sec. 2.15(3)"},
+  "dependent_minimum": {"value": 1350, "source": "Standard Deduction Worksheet for Dependents, line 2; Rev. Proc. 2024-40 sec. 2.15(2)"},
+  "dependent_earned_income_add_on": {"value": 450, "source": "same"},
+  "dependent_earned_income_test": {"value": 900, "source": "Standard Deduction Worksheet for Dependents, line 2"},
+  "age_65_born_before": {"value": "1961-01-02", "source": "2025 Form 1040, line 12d"},
+  "chart_check": {"single": [17750, 19750], "mfj": [33100, 34700, 36300, 37900], "qss": [33100, 34700], "mfs": [17350, 18950, 20550, 22150], "hoh": [25625, 27625], "source": "2025 Form 1040 instructions, Standard Deduction Chart for People Born Before January 2, 1961, or Blind"}
+}

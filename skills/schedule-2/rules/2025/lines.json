@@ -1,0 +1,32 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "source": "2025 Schedule 2 (Form 1040)",
+ "built": {
+  "4": "Self-employment tax (Schedule SE)",
+  "2": "Alternative minimum tax (Form 6251)",
+  "1a": "Excess advance premium tax credit repayment (Form 8962)",
+  "1z": "Total additions to tax (lines 1a through 1y; 1a, 1b and 1c built)",
+  "11": "Additional Medicare Tax (Form 8959) (form-8959 line 18)",
+  "12": "Net investment income tax (Form 8960) (form-8960 line 17)",
+  "21": "Total other taxes (lines 4, 7 through 16, 18 and 19; only 4, 7, 8, 9, 11, 12 and 18 built)",
+  "8": "Additional tax on IRAs and other tax-favored accounts (form-5329); checkbox when Form 5329 isn't required",
+  "17c": "Additional tax on HSA distributions (form-8889 line 17b)",
+  "18": "Total additional taxes (lines 17a-17z; only 17c built)",
+  "9": "Household employment taxes (schedule-h line 26)",
+  "1b": "Repayment of a new clean vehicle credit transferred to a dealer (form-8936, Schedule A line 4a)",
+  "1c": "Repayment of a previously owned clean vehicle credit transferred to a dealer (form-8936, Schedule A line 4a)",
+  "5": "Social security and Medicare tax on unreported tip income (form-4137 line 13)",
+  "6": "Uncollected social security and Medicare tax on wages (form-8919 line 13)",
+  "7": "Total additional social security and Medicare tax (lines 5 and 6)"
+ },
+ "not_built": {
+  "1y": "Other additions to tax",
+  "13": "Uncollected tax on tips or group-term life (W-2 box 12)",
+  "17": "Other additional taxes (lines 17a-17z, except 17c)"
+ },
+ "to_form_1040": {
+  "3": "17",
+  "21": "23"
+ }
+}

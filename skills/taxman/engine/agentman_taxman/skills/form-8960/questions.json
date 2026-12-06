@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "material_participation", "ask": "Did you materially participate in your business in 2025 (for example, worked in it more than 500 hours)? If not, its income may be net investment income.", "fact": "businesses[].materially_participates"},
+ {"id": "rental_k1", "ask": "Did you have rental or royalty income, or a K-1 from a partnership, S corporation, estate or trust?", "fact": "rental_royalty_farm_k1"},
+ {"id": "investment_interest", "ask": "Did you pay interest on money borrowed to buy investments (for example, margin interest)?", "fact": "investment_interest_expense"},
+ {"id": "annuity", "ask": "Did you receive a Form 1099-R with code D in box 7 (a nonqualified annuity)?", "fact": "annuities_subject_to_niit"}]}

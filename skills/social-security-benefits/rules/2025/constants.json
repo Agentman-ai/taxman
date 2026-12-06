@@ -1,0 +1,6 @@
+{"tax_year": 2025, "status": "final",
+ "base_amount": {"by_filing_status": {"mfj": 32000, "single": 25000, "hoh": 25000, "qss": 25000, "mfs_lived_apart": 25000, "mfs_lived_with": 0}, "source": "2025 Instructions for Form 1040, Social Security Benefits Worksheet line 8"},
+ "adjustment_amount": {"by_filing_status": {"mfj": 12000, "single": 9000, "hoh": 9000, "qss": 9000, "mfs_lived_apart": 9000, "mfs_lived_with": 0}, "source": "Same worksheet, line 10"},
+ "half": {"value": "0.50", "source": "Worksheet lines 2 and 13"},
+ "max_share": {"value": "0.85", "source": "Worksheet lines 15 and 17"},
+ "worksheet_adjustments_lines": {"value": ["11","12","13","14","15","16","17","18","19a","20","23","25"], "source": "Worksheet line 6: Schedule 1 lines 11 through 20, 23 and 25 (21 and 22 excluded)"}}

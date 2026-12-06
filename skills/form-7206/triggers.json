@@ -1,0 +1,3 @@
+{"tax_year": 2025, "run_when_any": [{"fact_present": ["businesses[].health_insurance"]}],
+ "required_when_any": [{"condition": "more than one business, long-term care premiums, or Form 2555"}],
+ "note": "Otherwise the Form 1040 instructions worksheet may be used; the arithmetic is the same."}

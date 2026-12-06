@@ -1,0 +1,57 @@
+{
+ "id": "mfj-itemizers",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 50,
+   "wages": 180000,
+   "interest": 1200,
+   "qdiv": 2500,
+   "odiv": 500,
+   "ltcg": 1000
+  },
+  {
+   "age": 48
+  }
+ ],
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 180000,
+  "taxpayer_date_of_birth": "1975-06-15",
+  "taxpayer_blind": false,
+  "spouse_date_of_birth": "1977-06-15",
+  "spouse_blind": false,
+  "itemized_facts": {
+   "state_income_or_sales_tax": 12000,
+   "real_estate_tax": 9000,
+   "mortgage_interest_1098": 18000,
+   "charitable_cash": 4000
+  },
+  "interest": [
+   {
+    "payer": "Example Bank",
+    "box1_interest": 1200
+   }
+  ],
+  "dividends": [
+   {
+    "payer": "Example Index Fund",
+    "box1a_ordinary": 3000,
+    "box1b_qualified": 2500
+   }
+  ],
+  "sales": [
+   {
+    "description": "Example index fund shares",
+    "date_acquired": "2018-04-02",
+    "date_sold": "2025-05-15",
+    "proceeds": 11000,
+    "basis": 10000,
+    "basis_reported": true,
+    "reported_on": "1099-B"
+   }
+  ]
+ },
+ "handed_over": {},
+ "handed_over_note": "Nothing handed over: interest and dividends run through schedule-b, the sale through schedule-d."
+}

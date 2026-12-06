@@ -1,0 +1,335 @@
+[
+ {
+  "id": "ats-2025-08",
+  "passed": true,
+  "rows": [
+   {
+    "line": "4a",
+    "expected": 35800,
+    "got": 35800,
+    "verdict": "exact"
+   },
+   {
+    "line": "4b",
+    "expected": 0,
+    "got": 0,
+    "verdict": "exact"
+   },
+   {
+    "line": "5a",
+    "expected": 20300,
+    "got": 20300,
+    "verdict": "exact"
+   },
+   {
+    "line": "5b",
+    "expected": 10300,
+    "got": 10300,
+    "verdict": "exact"
+   },
+   {
+    "line": "6a",
+    "expected": 1000,
+    "got": 1000,
+    "verdict": "exact"
+   },
+   {
+    "line": "6b",
+    "expected": 0,
+    "got": 0,
+    "verdict": "exact"
+   },
+   {
+    "line": "7a",
+    "expected": 7500,
+    "got": 7500,
+    "verdict": "exact"
+   },
+   {
+    "line": "9",
+    "expected": 17800,
+    "got": 17800,
+    "verdict": "exact"
+   },
+   {
+    "line": "11a",
+    "expected": 17800,
+    "got": 17800,
+    "verdict": "exact"
+   },
+   {
+    "line": "12e",
+    "expected": 17350,
+    "got": 17350,
+    "verdict": "exact"
+   },
+   {
+    "line": "15",
+    "expected": 450,
+    "got": 450,
+    "verdict": "exact"
+   },
+   {
+    "line": "16",
+    "expected": 0,
+    "got": 0,
+    "verdict": "exact"
+   },
+   {
+    "line": "24",
+    "expected": 0,
+    "got": 0,
+    "verdict": "exact"
+   },
+   {
+    "line": "25b",
+    "expected": 2555,
+    "got": 2555,
+    "verdict": "exact"
+   },
+   {
+    "line": "25d",
+    "expected": 2555,
+    "got": 2555,
+    "verdict": "exact"
+   },
+   {
+    "line": "33",
+    "expected": 2555,
+    "got": 2555,
+    "verdict": "exact"
+   },
+   {
+    "line": "34",
+    "expected": 2555,
+    "got": 2555,
+    "verdict": "exact"
+   },
+   {
+    "line": "35a",
+    "expected": 2555,
+    "got": 2555,
+    "verdict": "exact"
+   }
+  ],
+  "refer_out": []
+ },
+ {
+  "id": "ats-2025-12",
+  "passed": true,
+  "rows": [
+   {
+    "line": "1a",
+    "expected": 100836,
+    "got": 100836,
+    "verdict": "exact"
+   },
+   {
+    "line": "1z",
+    "expected": 100836,
+    "got": 100836,
+    "verdict": "exact"
+   },
+   {
+    "line": "8",
+    "expected": 24328,
+    "got": 24328,
+    "verdict": "exact"
+   },
+   {
+    "line": "9",
+    "expected": 125164,
+    "got": 125164,
+    "verdict": "exact"
+   },
+   {
+    "line": "10",
+    "expected": 2719,
+    "got": 2719,
+    "verdict": "exact"
+   },
+   {
+    "line": "11a",
+    "expected": 122445,
+    "got": 122445,
+    "verdict": "exact"
+   },
+   {
+    "line": "11b",
+    "expected": 122445,
+    "got": 122445,
+    "verdict": "exact"
+   },
+   {
+    "line": "12e",
+    "expected": 15750,
+    "got": 15750,
+    "verdict": "exact"
+   },
+   {
+    "line": "13a",
+    "expected": "4321.8",
+    "got": "4321.8",
+    "verdict": "exact"
+   },
+   {
+    "line": "14",
+    "expected": "20071.8",
+    "got": "20071.8",
+    "verdict": "exact"
+   },
+   {
+    "line": "15",
+    "expected": 102373,
+    "got": 102373,
+    "verdict": "exact"
+   },
+   {
+    "line": "16",
+    "expected": 17436,
+    "got": 17436,
+    "verdict": "exact"
+   },
+   {
+    "line": "18",
+    "expected": 17436,
+    "got": 17436,
+    "verdict": "exact"
+   },
+   {
+    "line": "22",
+    "expected": 17436,
+    "got": 17436,
+    "verdict": "exact"
+   },
+   {
+    "line": "23",
+    "expected": 3438,
+    "got": 3438,
+    "verdict": "exact"
+   },
+   {
+    "line": "24",
+    "expected": 20874,
+    "got": 20874,
+    "verdict": "exact"
+   },
+   {
+    "line": "25a",
+    "expected": 14444,
+    "got": 14444,
+    "verdict": "exact"
+   },
+   {
+    "line": "25d",
+    "expected": 14444,
+    "got": 14444,
+    "verdict": "exact"
+   },
+   {
+    "line": "33",
+    "expected": 14444,
+    "got": 14444,
+    "verdict": "exact"
+   },
+   {
+    "line": "37",
+    "expected": 6430,
+    "got": 6430,
+    "verdict": "exact"
+   }
+  ],
+  "refer_out": []
+ },
+ {
+  "id": "ats-2025-13",
+  "passed": true,
+  "rows": [
+   {
+    "line": "1a",
+    "expected": 31620,
+    "got": 31620,
+    "verdict": "exact"
+   },
+   {
+    "line": "1z",
+    "expected": 31620,
+    "got": 31620,
+    "verdict": "exact"
+   },
+   {
+    "line": "9",
+    "expected": 31620,
+    "got": 31620,
+    "verdict": "exact"
+   },
+   {
+    "line": "11a",
+    "expected": 31620,
+    "got": 31620,
+    "verdict": "exact"
+   },
+   {
+    "line": "11b",
+    "expected": 31620,
+    "got": 31620,
+    "verdict": "exact"
+   },
+   {
+    "line": "12e",
+    "expected": 31500,
+    "got": 31500,
+    "verdict": "exact"
+   },
+   {
+    "line": "14",
+    "expected": 31500,
+    "got": 31500,
+    "verdict": "exact"
+   },
+   {
+    "line": "15",
+    "expected": 120,
+    "got": 120,
+    "verdict": "exact"
+   },
+   {
+    "line": "16",
+    "expected": 11,
+    "got": 11,
+    "verdict": "exact"
+   },
+   {
+    "line": "18",
+    "expected": 11,
+    "got": 11,
+    "verdict": "exact"
+   },
+   {
+    "line": "20",
+    "expected": 11,
+    "got": 11,
+    "verdict": "exact"
+   },
+   {
+    "line": "25a",
+    "expected": 609,
+    "got": 609,
+    "verdict": "exact"
+   },
+   {
+    "line": "25d",
+    "expected": 609,
+    "got": 609,
+    "verdict": "exact"
+   },
+   {
+    "line": "33",
+    "expected": 609,
+    "got": 609,
+    "verdict": "exact"
+   }
+  ],
+  "refer_out": []
+ }
+]

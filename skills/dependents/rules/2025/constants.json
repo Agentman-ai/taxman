@@ -1,0 +1,10 @@
+{"tax_year": 2025, "status": "final",
+ "year_end": "2025-12-31",
+ "qc_age_limit": {"value": 19, "student": 24, "source": "Pub. 501 (2025), Qualifying child, age test; IRC 152(c)(3)"},
+ "ctc_age_limit": {"value": 17, "source": "2025 Instructions for Schedule 8812: under age 17 at the end of 2025"},
+ "eic_qc_age_limit": {"value": 19, "student": 24, "source": "Pub. 596 (2025), qualifying child age test (same as 152(c)(3))"},
+ "care_age_limit": {"value": 13, "source": "2025 Instructions for Form 2441, qualifying person: under age 13 when care was provided"},
+ "qr_gross_income_limit": {"value": 5200, "source": "Pub. 501 (2025): gross income must be less than $5,200"},
+ "qc_relationships": {"value": ["son", "daughter", "stepchild", "foster_child", "adopted_child", "brother", "sister", "half_brother", "half_sister", "stepbrother", "stepsister", "grandchild", "niece", "nephew", "descendant_of_above"], "source": "IRC 152(c)(2); Pub. 501"},
+ "qr_relatives_not_living_with": {"value": ["son", "daughter", "stepchild", "adopted_child", "grandchild", "descendant_of_above", "brother", "sister", "half_brother", "half_sister", "stepbrother", "stepsister", "father", "mother", "grandparent", "stepfather", "stepmother", "aunt", "uncle", "niece", "nephew", "son_in_law", "daughter_in_law", "father_in_law", "mother_in_law", "brother_in_law", "sister_in_law"], "source": "IRC 152(d)(2); Pub. 501, relatives who don't have to live with you"},
+ "residency_countries_ok": {"value": ["us_citizen", "us_national", "us_resident_alien", "canada_resident", "mexico_resident"], "source": "Pub. 501, citizen or resident test"}}

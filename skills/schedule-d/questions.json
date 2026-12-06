@@ -1,0 +1,6 @@
+{"tax_year": 2025, "questions": [
+ {"id": "sales", "ask": "Did you sell any stocks, funds, bonds, crypto or other investments in 2025? Share each brokerage or exchange year-end statement.", "fact": "sales", "prefill_from": ["1099-B", "1099-DA", "consolidated brokerage 1099"]},
+ {"id": "carryover", "ask": "Did your 2024 return carry a capital loss forward? Share your 2024 return, or the carryover amounts.", "fact": "short_term_carryover, long_term_carryover", "prefill_from": ["2024 Schedule D", "2024 Capital Loss Carryover Worksheet"]},
+ {"id": "missing_cost", "ask": "For sales where the statement shows no cost: what did you pay, including commissions? For inherited assets, the value on the date of death.", "fact": "sales[].basis"},
+ {"id": "home_sale", "ask": "Did you sell your home or any real estate in 2025?", "fact": "refer_out", "note": "Home sale exclusion and real estate are not built yet."},
+ {"id": "collectibles", "ask": "Did any sale involve art, coins, precious metals or a fund that holds physical metals?", "fact": "sales[].collectible"}]}

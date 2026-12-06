@@ -1,0 +1,26 @@
+{
+ "id": "mfj-one-spouse-blind",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 52,
+   "wages": 90000,
+   "blind": true
+  },
+  {
+   "age": 51
+  }
+ ],
+ "facts": {
+  "filing_status": "mfj",
+  "wages_w2": 90000,
+  "taxpayer_date_of_birth": "1973-06-15",
+  "taxpayer_blind": true,
+  "spouse_date_of_birth": "1974-06-15",
+  "spouse_blind": false,
+  "interest": [],
+  "dividends": []
+ },
+ "handed_over": {},
+ "handed_over_note": ""
+}

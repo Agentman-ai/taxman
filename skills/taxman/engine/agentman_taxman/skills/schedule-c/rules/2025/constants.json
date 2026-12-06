@@ -1,0 +1,5 @@
+{"tax_year": 2025, "status": "final",
+ "expense_lines": {"value": ["8","9","10","11","12","13","14","15","16a","16b","17","18","19","20a","20b","21","22","23","24a","24b","25","26","27a","27b"], "source": "2025 Schedule C, Part II"},
+ "not_built_lines": {"value": {"12": "Depletion", "13": "Depreciation and section 179 (Form 4562)", "27a": "Energy efficient commercial buildings deduction (Form 7205)"}, "source": "2025 Schedule C"},
+ "business_mileage_rate": {"value": "0.70", "source": "Notice 2025-5 (IR-2024-312): 70 cents per mile for business use in 2025"},
+ "meals_deductible_share": {"value": "0.50", "source": "IRC 274(n)(1); 2025 Instructions for Schedule C, line 24b"}}

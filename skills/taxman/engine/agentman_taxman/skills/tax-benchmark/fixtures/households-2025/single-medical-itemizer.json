@@ -1,0 +1,26 @@
+{
+ "id": "single-medical-itemizer",
+ "tax_year": 2025,
+ "people": [
+  {
+   "age": 45,
+   "wages": 60000
+  }
+ ],
+ "facts": {
+  "filing_status": "single",
+  "wages_w2": 60000,
+  "taxpayer_date_of_birth": "1980-06-15",
+  "taxpayer_blind": false,
+  "itemized_facts": {
+   "medical_expense": 9000,
+   "state_income_or_sales_tax": 3000,
+   "real_estate_tax": 6000,
+   "mortgage_interest_1098": 7000
+  },
+  "interest": [],
+  "dividends": []
+ },
+ "handed_over": {},
+ "handed_over_note": ""
+}

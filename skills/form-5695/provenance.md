@@ -1,0 +1,6 @@
+# Provenance: form-5695, tax year 2025 (final)
+Line structure, 30% rate, caps on lines 18b ($1,200), 19c ($250), 19h ($500), 20d, 22d, 23d, 24d, 25e ($600), 26c ($150), 28 ($1,200), 29h ($2,000), destinations (line 15 to Schedule 3 line 5a, line 32 to line 5b): 2025 Form 5695 (irs.gov/pub/irs-pdf/f5695.pdf, created 3/20/25).
+Eligible property, 3 kWh battery minimum, fuel cell $1,000 per kW in half-kW steps (at least 0.5 kW, main home only), QMID requirement, main home / existing home / original user rules for Part II, utility subsidies reduce cost, Residential Clean Energy Credit Limit Worksheet (line 14) and Energy Efficient Home Improvement Credit Limit Worksheet (line 31), line 16 carryforward to 2026, termination after December 31, 2025 (P.L. 119-21): 2025 Instructions for Form 5695 (irs.gov/instructions/i5695).
+Business use over 20% referred out: IRC §25C and §25D allow the full cost only when the home is used at least 80% for nonbusiness purposes.
+Not taken from the instructions text available: line 12 instructions; the skill takes line 16 of the 2024 Form 5695 as the form says.
+Checked: unit tests; three households in tax-benchmark match PolicyEngine-US on both credits (one $3 difference from the tax table).

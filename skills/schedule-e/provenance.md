@@ -1,0 +1,19 @@
+# Provenance: schedule-e, tax year 2025 (final)
+- **Form layout:** 2025 Schedule E (Form 1040), irs.gov/pub/irs-pdf/f1040se.pdf. Covers line labels, property types 1-8, lines 21-26, 29a-32, 34a-37 and 41.
+- **Line instructions:** 2025 Instructions for Schedule E, irs.gov/instructions/i1040se.
+  - Line 2: the 14 days / 10% home test, the fewer-than-15-days rule, and allocating expenses by days (7 personal and 63 rented means 10% not deductible).
+  - Line 6: 70 cents a mile.
+  - Line 18: Form 4562 is required for property placed in service in 2025.
+  - Line 22: Form 8582 or the exception.
+  - Line 28: columns, PYA and UPE rows.
+  - Part III: ES payments.
+  - Activities that belong on Schedule C instead.
+- **Depreciation:** Pub. 946 (2025), irs.gov/publications/p946.
+  - GDS recovery periods 27.5 / 39 years, straight line, mid-month convention.
+  - Formula method: the example $100,000 ÷ 39 = 0.02564, with 11.5 of 12 months in January.
+- **Active participation, the 10% ownership rule and Parts IV/V:** 2025 Instructions for Form 8582, irs.gov/pub/irs-pdf/i8582.pdf.
+- **Checked:** 19 unit tests. PolicyEngine-US matches AGI on the rental households (`rental_income` as input), and line 22 is checked by hand. See tax-benchmark.
+- **Year-of-sale depreciation** (months before the month of sale plus half): Pub. 946 (2025), Sale or Other Disposition Before the Recovery Period Ends ($3,636 × 2.5/12 example).
+- **Pub. 527 (2025) examples** (4 unit tests): first-year depreciation 5,091, 1,241 and 2,005 match. Pub. 527 uses the Table 2-2d percentages; this skill figures depreciation itself, which Pub. 946 allows ("you can figure it yourself"), so a full year can be $1 higher: the February 2020 house is 4,364 here, 4,363 in Pub. 527, and that example's Schedule E loss is (214) here, (213) there. The personal-use day examples (cottage, basement, guest bedroom, resort condo) are all treated as homes and run through Worksheet 5-1.
+- **Pub. 527 (2025) Worksheet 5-1** (Part I line F, lines 1-7b, the Line 2b Worksheet lines 1-10 at $40,000 / $20,000, standard-deduction filers putting interest and taxes on 4b and 4c, line 2d direct expenses, allocating 4f and 6e as you choose) and IRC 469(j)(10) (a home rented out isn't a passive activity): 4 unit tests worked by hand from the worksheet lines, since Pub. 527 prints no filled-in worksheet. The 4f amount is allocated to interest, taxes, then operating lines in Schedule E order, then last year's carryover (line 19). 23 unit tests in total, plus a pipeline household (Schedule E -3,300; itemized deductions keep only the personal shares) that matches PolicyEngine-US.
+- **Line 40 and line 42 from Form 4835 (2026-12-06):** 2025 Form 4835 lines 7, 32 and 34c; 2025 Instructions for Form 8582 (Form 4835 losses with active participation; "PAL" on line 32 when prior-year losses are allowed against income). Two unit tests in form-4835.

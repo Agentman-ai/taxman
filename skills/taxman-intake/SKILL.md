@@ -1,0 +1,63 @@
+---
+name: taxman-intake
+description: Interview and document checklist for Taxman by Agentman. Gathers what a 2025 federal return needs (W-2s, 1099s, dependents, deductions, payments) and writes facts.json for the taxman engine. Use as step 2 of the taxman skill, or when someone asks what documents they need for their 2025 taxes.
+license: Apache-2.0
+---
+# Taxman intake
+
+Builds `facts.json` from the person's documents and answers. Beta. Not tax advice.
+
+## How to interview
+- **Documents first, questions second.** Ask for their documents (photos, PDFs or typed values) and read the figures off them. Ask only what the documents can't show.
+- **One topic at a time, in plain words.** Don't ask about forms they plainly don't need. If they have no business, skip business questions.
+- **Never guess a figure.** If something is missing, ask. If they don't know, mark it in your notes and tell them it affects the result.
+- **SSNs are optional for the computation.** Without them the engine leaves those boxes blank for the person to write in. Store SSNs only in `facts.json`, never in file names.
+
+## Checklist, in this order
+1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, and the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false).
+2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student.
+3. **Wages:** every W-2, entered box by box (see below).
+4. **Investments:**
+   - 1099-INT and 1099-DIV.
+   - 1099-B and other sales, one row per sale, or summary rows when the broker reported basis.
+   - Any foreign accounts.
+5. **Retirement and benefits:** 1099-R, SSA-1099, IRA contributions and IRA basis.
+6. **Self-employment, rentals, farms, K-1s:** only if they have them. Use `taxman examples businesses` (and `properties`, `farms`, `partnerships`) to see the shape.
+7. **Deductions and credits:**
+   - Mortgage interest (1098), property and state taxes, gifts to charity, medical costs.
+   - Student loan interest, education costs (1098-T), child or dependent care, HSA.
+   - Marketplace health coverage (1095-A), energy improvements, clean vehicles.
+8. **Payments:** estimated payments made for 2025 (date and amount), any extension payment, and last year's refund applied to 2025.
+
+For anything beyond this list:
+- `taxman questions` prints every question the form skills ask (234 questions across 52 skills), grouped by skill.
+- `taxman examples KEY` shows exactly how benchmarked returns fill in a fact.
+
+## facts.json essentials
+```json
+{
+ "filing_status": "mfj",
+ "names": {"taxpayer_first": "Alex", "taxpayer_last": "Doe", "spouse_first": "Sam"},
+ "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "1 Main St", "city": "Oakland", "state": "CA", "zip": "94601"},
+ "digital_assets": false,
+ "taxpayer_date_of_birth": "1985-04-02", "taxpayer_blind": false,
+ "spouse_date_of_birth": "1987-09-10", "spouse_blind": false,
+ "w2s": [{"person": "taxpayer", "employer": "Acme", "box1": 98000, "box2": 9100, "box3": 105000,
+          "box4": 6510, "box5": 105000, "box6": 1522.5, "box12": [{"code": "D", "amount": 7000}]}],
+ "interest": [{"payer": "Bank", "box1_interest": 420}],
+ "dividends": [{"payer": "Broker", "box1a_ordinary": 1200, "box1b_qualified": 900, "box2a_cap_gain_dist": 0}],
+ "dependents": [{"first_name": "Riley", "last_name": "Doe", "date_of_birth": "2016-05-01",
+                 "relationship": "daughter", "months_lived_with_you": 12}],
+ "itemized_facts": {"mortgage_interest_1098": 14000, "real_estate_tax": 6000,
+                    "state_income_or_sales_tax": 9000, "charitable_cash": 2500, "medical_expense": 0},
+ "estimated_tax_payments": [{"date": "2025-04-15", "amount": 1000}]
+}
+```
+- **Money:** plain numbers, with no `$` or commas.
+- **Dates:** `YYYY-MM-DD`.
+- **W-2s:** enter each one as printed. The engine adds them up, splits them by spouse, and works out excess Social Security. Box 12 is kept for reference only: an HSA contribution (code W) or a retirement deferral that matters goes in its own fact (`taxman examples hsa`).
+- **Keys:** use only the keys `taxman examples` lists.
+
+## Before handing off
+Run `taxman check facts.json`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments) and fix anything they correct before running `taxman prepare`.
