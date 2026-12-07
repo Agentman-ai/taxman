@@ -1,4 +1,4 @@
-# Scope: release 2025.1.1 (tax year 2025)
+# Scope: release 2025.1.2 (tax year 2025)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.

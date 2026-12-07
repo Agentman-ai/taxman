@@ -14,7 +14,7 @@ W=1200; top=150; rh=92; H=top+rh*len(rows)+70
 o=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">',
  f'<rect width="{W}" height="{H}" rx="16" fill="#ffffff"/>',
  f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="16" fill="none" stroke="#d0d7de"/>',
- '<text x="48" y="64" font-size="30" font-weight="700" fill="#1f2328">Taxman 2025.1.1 benchmark</text>',
+ '<text x="48" y="64" font-size="30" font-weight="700" fill="#1f2328">Taxman benchmark, tax year 2025</text>',
  '<text x="48" y="98" font-size="17" fill="#59636e">Tax year 2025 federal return. Every result is reproducible from evals/2025 in this repo.</text>',
  f'<line x1="48" y1="{top-14}" x2="{W-48}" y2="{top-14}" stroke="#d0d7de"/>',
  f'<text x="48" y="{top-24}" font-size="13" font-weight="600" fill="#59636e" letter-spacing="1">CHECK</text>',

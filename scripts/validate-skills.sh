@@ -12,6 +12,8 @@ done
 grep -rl "tax-knowledge-standards\|tax-contracts" skills/*/SKILL.md && { echo "dangling skill reference"; fail=1; }
 diff <(sed -n '/^---$/,/^---$/!p' skills/taxman-intake/SKILL.md | sed '/^$/d') <(tail -n +2 skills/taxman/intake.md | sed '/^$/d') >/dev/null \
   || { echo "skills/taxman/intake.md differs from skills/taxman-intake/SKILL.md"; fail=1; }
+cmp -s DISCLAIMER.md skills/taxman/DISCLAIMER.md \
+  || { echo "skills/taxman/DISCLAIMER.md differs from DISCLAIMER.md (copy the root file into the skill)"; fail=1; }
 python3 scripts/check_references.py || fail=1
 python3 scripts/build_engine.py --check || fail=1
 [ $fail = 0 ] && echo "all skills valid"; exit $fail
