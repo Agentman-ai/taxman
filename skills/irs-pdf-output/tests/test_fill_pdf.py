@@ -27,6 +27,14 @@ class FillTests(unittest.TestCase):
         d = tempfile.mkdtemp()
         return r, fp.fill_return(r, fx["facts"], 2025, d, "t")
 
+    def test_small_interest_skips_schedule_b_and_8812_stops_at_16a(self):
+        # households-2025/hoh-wages: $150 interest (Schedule B not required), one child, CTC fully used (16a = 0)
+        r, out = self.run_fx("households-2025/hoh-wages.json")
+        names = [os.path.basename(f) for f in out["files"]]
+        self.assertFalse(any("schedule_b" in n for n in names), names)
+        f = fields(next(os.path.join(os.path.dirname(out["packet"]), n) for n in names if "schedule_8812" in n))
+        self.assertIn(f.get("f2_4[0]"), (None, ""))   # 16b blank: the form says stop at 16a
+
     def test_money(self):
         self.assertEqual(fp.money(4321.8), "4,322")
         self.assertEqual(fp.money(-2000), "(2,000)")

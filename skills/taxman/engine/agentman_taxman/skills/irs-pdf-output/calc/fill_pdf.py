@@ -209,9 +209,24 @@ def simple(key):
     return build
 
 
+def _schedule_b_required(v, facts, Y):
+    """Schedule B is filed only when interest (line 4) or dividends (line 6) are over the threshold
+    ($1,500 for 2025), or there is a foreign account or trust (Schedule B instructions)."""
+    if "required" in v:
+        return bool(v["required"])
+    path = os.path.join(ROOT, "..", "schedule-b", "rules", str(Y), "constants.json")
+    try:
+        limit = json.load(open(path))["schedule_b_required_threshold"]["value"]
+    except (OSError, KeyError, ValueError):
+        return True   # can't tell: include it, which is never wrong
+    return (v.get("4") or 0) > limit or (v.get("6") or 0) > limit or bool(facts.get("foreign_account") or facts.get("foreign_trust"))
+
+
 def schedule_b(result, facts, Y):
     v = result["forms"].get("schedule_b")
     if not v or not any(v.values()):
+        return []
+    if not _schedule_b_required(v, facts, Y):
         return []
     f = Form(load_map("schedule_b", Y), Y)
     _header(f, facts)
@@ -387,6 +402,8 @@ def schedule_8812(result, facts, Y):
         return []
     f = Form(load_map("schedule_8812", Y), Y)
     _header(f, facts)
+    if not v.get("16a"):   # line 16a is zero: "stop here", so Part II-A, II-B and II-C stay blank
+        v = {k: x for k, x in v.items() if not re.fullmatch(r"(1[6-9]|2[0-7])[a-z]?", str(k)) or k == "16a"}
     f.lines(v)
     if v.get("12") is not None:
         f.check("12.yes" if v.get("12", 0) > 0 else "12.no")

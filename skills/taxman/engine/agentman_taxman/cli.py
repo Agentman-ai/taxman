@@ -171,6 +171,11 @@ def check(facts):
     warn = [f"'{p}' is not used by any benchmarked return; the engine may ignore it. Check the spelling against `taxman examples`." for p in unknown]
     if "filing_status" not in facts:
         warn.insert(0, "filing_status is missing (single, mfj, mfs, hoh or qss).")
+    if "digital_assets" not in facts:
+        warn.append("digital_assets is missing: every Form 1040 must answer the digital asset question (true or false). Ask the person.")
+    for i, d in enumerate(facts.get("dependents") or []):
+        if not (d.get("first_name") or d.get("name")):
+            warn.append(f"dependents[{i}] has no name: ask for it (don't use the relationship as a name). The person writes the SSN in by hand.")
     return warn
 
 
