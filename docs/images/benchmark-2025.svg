@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="772" viewBox="0 0 1200 772" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1200" height="772" rx="16" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="1199" height="771" rx="16" fill="none" stroke="#d0d7de"/>
+<text x="48" y="64" font-size="30" font-weight="700" fill="#1f2328">Taxman 2025.1.0 benchmark</text>
+<text x="48" y="98" font-size="17" fill="#59636e">Tax year 2025 federal return. Every result is reproducible from evals/2025 in this repo.</text>
+<line x1="48" y1="136" x2="1152" y2="136" stroke="#d0d7de"/>
+<text x="48" y="126" font-size="13" font-weight="600" fill="#59636e" letter-spacing="1">CHECK</text>
+<text x="500" y="126" font-size="13" font-weight="600" fill="#59636e" letter-spacing="1">RESULT</text>
+<rect x="24" y="146" width="1152" height="88" rx="8" fill="#f6f8fa"/>
+<text x="48" y="184" font-size="20" font-weight="600" fill="#1f2328">Regression suite</text>
+<text x="48" y="212" font-size="15" fill="#59636e">133 complete sample returns, frozen by hash</text>
+<text x="500" y="190" font-size="30" font-weight="700" fill="#1a7f37">133/133</text>
+<rect x="650" y="172" width="500" height="12" rx="6" fill="#d8dee4"/>
+<rect x="650" y="172" width="500.0" height="12" rx="6" fill="#2da44e"/>
+<text x="650" y="212" font-size="15" fill="#1f2328">reproduce exactly (taxman verify: 0 differ)</text>
+<text x="48" y="276" font-size="20" font-weight="600" fill="#1f2328">IRS e-file test scenarios</text>
+<text x="48" y="304" font-size="15" fill="#59636e">ATS 8, 12, 13: 52 Form 1040 lines</text>
+<text x="500" y="282" font-size="30" font-weight="700" fill="#1a7f37">38/52</text>
+<rect x="650" y="264" width="500" height="12" rx="6" fill="#d8dee4"/>
+<rect x="650" y="264" width="365.4" height="12" rx="6" fill="#2da44e"/>
+<text x="650" y="304" font-size="15" fill="#1f2328">match the IRS; the other 14 are errors in the IRS drafts, documented</text>
+<rect x="24" y="330" width="1152" height="88" rx="8" fill="#f6f8fa"/>
+<text x="48" y="368" font-size="20" font-weight="600" fill="#1f2328">PolicyEngine-US</text>
+<text x="48" y="396" font-size="15" fill="#59636e">Independent open-source engine, 130 households</text>
+<text x="500" y="374" font-size="30" font-weight="700" fill="#1a7f37">126/127</text>
+<rect x="650" y="356" width="500" height="12" rx="6" fill="#d8dee4"/>
+<rect x="650" y="356" width="496.1" height="12" rx="6" fill="#2da44e"/>
+<text x="650" y="396" font-size="15" fill="#1f2328">AGI within $1; tax within $6 on 120/122 (IRS tax-table bands)</text>
+<text x="48" y="460" font-size="20" font-weight="600" fill="#1f2328">TurboTax 2025 Desktop</text>
+<text x="48" y="488" font-size="15" fill="#59636e">4 returns entered line by line</text>
+<text x="500" y="466" font-size="30" font-weight="700" fill="#1a7f37">2/4</text>
+<rect x="650" y="448" width="500" height="12" rx="6" fill="#d8dee4"/>
+<rect x="650" y="448" width="250.0" height="12" rx="6" fill="#2da44e"/>
+<text x="650" y="488" font-size="15" fill="#1f2328">match every line; 2 differ only on QBI (TurboTax skips a 2025 step)</text>
+<rect x="24" y="514" width="1152" height="88" rx="8" fill="#f6f8fa"/>
+<text x="48" y="552" font-size="20" font-weight="600" fill="#1f2328">IRS worked examples</text>
+<text x="48" y="580" font-size="15" fill="#59636e">Pub. 970 Bill and Jane, as full returns</text>
+<text x="500" y="558" font-size="30" font-weight="700" fill="#1a7f37">6/6</text>
+<rect x="650" y="540" width="500" height="12" rx="6" fill="#d8dee4"/>
+<rect x="650" y="540" width="500.0" height="12" rx="6" fill="#2da44e"/>
+<text x="650" y="580" font-size="15" fill="#1f2328">match every figure the publication prints</text>
+<text x="48" y="644" font-size="20" font-weight="600" fill="#1f2328">Unit tests</text>
+<text x="48" y="672" font-size="15" fill="#59636e">Hand-worked from the rule each one tests</text>
+<text x="500" y="650" font-size="30" font-weight="700" fill="#1a7f37">724/724</text>
+<rect x="650" y="632" width="500" height="12" rx="6" fill="#d8dee4"/>
+<rect x="650" y="632" width="500.0" height="12" rx="6" fill="#2da44e"/>
+<text x="650" y="672" font-size="15" fill="#1f2328">pass</text>
+<text x="48" y="740" font-size="14" fill="#59636e">Run 2026-12-06 · PolicyEngine-US 2.154.1 · Details and every explained difference: evals/2025/results/scorecard-2025.md</text>
+</svg>
