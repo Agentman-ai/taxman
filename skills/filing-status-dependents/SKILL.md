@@ -56,5 +56,5 @@ result = run(facts, 2025)
 
 ## Files
 
-- `manifest.json`, `questions.json`, `rules/2025/constants.json`, `calc/filing_status_dependents.py`, `tests/`, `provenance.md`.
+- `contract.json`, `questions.json`, `rules/2025/constants.json`, `calc/filing_status_dependents.py`, `tests/`, `provenance.md`.
 - The tests check every amount in the official chart for people 65 or older or blind.

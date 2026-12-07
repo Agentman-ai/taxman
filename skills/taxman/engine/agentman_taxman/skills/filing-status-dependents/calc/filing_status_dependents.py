@@ -1,7 +1,7 @@
 """Standard deduction for the household. Rules per year in rules/{year}/.
 
 Filing status and dependents are taken as stated by the taxpayer in this
-version; the qualifying tests are not built yet (see manifest.json).
+version; the qualifying tests are not built yet (see contract.json).
 """
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP

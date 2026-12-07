@@ -30,7 +30,7 @@ Run it whenever the household has any of: mortgage interest, property tax, state
 ## How to run it
 
 1. Ask the questions in `questions.json`, pre-filling from documents where it says so. Skip any the facts already answer.
-2. Build the input from the facts and the shared lines listed in `manifest.json`.
+2. Build the input from the facts and the shared lines listed in `contract.json`.
 3. Run, always passing the tax year:
    ```python
    from calc.schedule_a import run
@@ -91,13 +91,13 @@ Run it whenever the household has any of: mortgage interest, property tax, state
 ## What this skill does not do
 
 - Decide standard versus itemized; it supplies the total and `form-1040` compares.
-- Anything listed under `not_supported_yet` in `manifest.json`.
+- Anything listed under `not_supported_yet` in `contract.json`.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `manifest.json` | Facts and shared lines needed, the line produced, what isn't supported |
+| `contract.json` | Facts and shared lines needed, the line produced, what isn't supported |
 | `triggers.json` | When to run this schedule and when itemizing is required |
 | `rules/2025/lines.json` | The 2025 line layout: official number, plain name, where the value comes from |
 | `rules/2025/constants.json` | The 2025 limits, rates and feature switches, each with its source |

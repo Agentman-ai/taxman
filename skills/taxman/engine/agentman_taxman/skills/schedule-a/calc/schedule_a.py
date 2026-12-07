@@ -260,7 +260,7 @@ def overall_limit(total_before, income_before_itemized, status, c):
 
 
 def run(facts, tax_year):
-    """facts: plain dict (see manifest.json). Returns values by plain name,
+    """facts: plain dict (see contract.json). Returns values by plain name,
     the same values by official line number, and anything referred out."""
     c, lines_def = load_rules(tax_year)
     status = facts["filing_status"]

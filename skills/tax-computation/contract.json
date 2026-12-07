@@ -1,4 +1,5 @@
 {
+  "_about": "Tax interface for this skill: facts and shared lines it needs and gives. Not an Agent Skills manifest.",
   "skill": "tax-computation",
   "title": "Tax on taxable income",
   "version": "0.2.0",

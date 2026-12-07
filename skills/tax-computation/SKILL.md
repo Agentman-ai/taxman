@@ -50,7 +50,7 @@ Each of these changes the method, so the skill refers the return out with a plai
 
 ## Files
 
-`manifest.json`, `rules/2025/constants.json`, `calc/tax_computation.py`, `tests/`, `provenance.md`. The tests include 48 amounts read from the official 2025 tax table.
+`contract.json`, `rules/2025/constants.json`, `calc/tax_computation.py`, `tests/`, `provenance.md`. The tests include 48 amounts read from the official 2025 tax table.
 
 ## Foreign Earned Income Tax Worksheet (Form 2555)
 Pass `foreign_earned_income_tax_worksheet: {"2a": Form 2555 lines 45 + 50 (both spouses), "2b": disallowed itemized deductions}`. Line 3 = taxable income + 2c; line 4 = tax on line 3 (gains worksheet when there are qualified dividends or gains, after taking any capital gain excess, its line 4 over Form 1040 line 15, off worksheet line 3 and then line 2); line 5 = tax on 2c by the Tax Table or Tax Computation Worksheet; line 6 = 4 − 5 → Form 1040 line 16. When the Schedule D Tax Worksheet applies, line 4 uses it on line 3: capital gain excess = its line 10 less Form 1040 line 15; with an excess, a second worksheet takes it off line 9, then line 6, and off Schedule D lines 18 and 19. Its first lines 6, 9, 10 and final lines 14, 21 go to form-6251. The excluded income still sets the bracket the rest is taxed in.

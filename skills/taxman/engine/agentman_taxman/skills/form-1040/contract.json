@@ -1,4 +1,5 @@
 {
+  "_about": "Tax interface for this skill: facts and shared lines it needs and gives. Not an Agent Skills manifest.",
   "skill": "form-1040",
   "title": "Main return",
   "version": "0.1.0",

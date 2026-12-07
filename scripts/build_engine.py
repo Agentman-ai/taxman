@@ -14,7 +14,9 @@ SKILLS = os.path.join(REPO, "skills")
 YEAR = "2025"
 DEST = os.path.join(SKILLS, "taxman", "engine", "agentman_taxman", "skills")
 SKIP_SKILLS = {"taxman", "taxman-intake"}
-IGNORE = shutil.ignore_patterns("__pycache__", ".pytest_cache", "tests", "test_*.py", "*.expected.json", "results", "integration")
+# SKILL.md is left out so skill importers that scan the repo find each skill once, in skills/<slug>.
+# The engine never reads SKILL.md.
+IGNORE = shutil.ignore_patterns("SKILL.md", "__pycache__", ".pytest_cache", "tests", "test_*.py", "*.expected.json", "results", "integration")
 
 
 def sources():

@@ -1,4 +1,5 @@
 {
+  "_about": "Tax interface for this skill: facts and shared lines it needs and gives. Not an Agent Skills manifest.",
   "skill": "filing-status-dependents",
   "title": "Filing status, dependents and the standard deduction",
   "version": "0.1.0",
