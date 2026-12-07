@@ -21,7 +21,7 @@ Open [the Taxman plugin](https://agentman.ai/agentskills/plugin/agentman-taxman)
 
 ## Engine only
 ```
-pip install "git+https://github.com/agentman-ai/taxman@2025.1.0"
+pip install "git+https://github.com/agentman-ai/taxman@2025.1.1"
 taxman verify
 taxman prepare facts.json --out out
 ```

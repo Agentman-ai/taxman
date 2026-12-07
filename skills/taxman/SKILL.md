@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2025.1.0"
+  version: "2025.1.1"
   tax_year: 2025
   source: https://github.com/agentman-ai/taxman
 ---
@@ -26,7 +26,7 @@ All arithmetic comes from the engine. **Never compute tax figures yourself**, no
      run `pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call.
    - **You only see this text** (through a connector):
-     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.0"`
+     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.1"`
    Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
 3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`.
@@ -45,7 +45,7 @@ All arithmetic comes from the engine. **Never compute tax figures yourself**, no
 - **"Why is line X this number?"** Read `result.json`, then the form's own skill (`schedule-d`, `form-8863` and so on): its SKILL.md explains the steps and `provenance.md` cites the IRS source.
 - **"What if…"** questions: change `facts.json` and rerun `prepare`. Compare the results; don't estimate.
 
-## Verified (release 2025.1.0)
+## Verified (release 2025.1.1)
 - **IRS Assurance Testing System (ATS) scenarios 8, 12 and 13:** 38 of 52 lines equal the IRS test returns. The other 14 differ on purpose, and each difference is documented with its reason:
   - The scenario 13 draft uses the pre-2025 joint standard deduction.
   - Scenario 12 skips the QBI reductions that the 2025 Form 8995 instructions require.
