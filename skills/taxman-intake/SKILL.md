@@ -2,6 +2,8 @@
 name: taxman-intake
 description: Interview and document checklist for Taxman by Agentman. Gathers what a 2025 federal return needs (W-2s, 1099s, dependents, deductions, payments) and writes facts.json for the taxman engine. Use as step 2 of the taxman skill, or when someone asks what documents they need for their 2025 taxes.
 license: Apache-2.0
+metadata:
+  display_name: "Taxman Intake"
 ---
 # Taxman intake
 

@@ -2,6 +2,8 @@
 name: form-8919
 description: Uncollected social security and Medicare tax on wages (Form 8919, 2025) - for a worker paid as an independent contractor who was really an employee, with reason code A, C, G or H; the pay is wages on Form 1040 line 1g and the worker owes only the employee half (6.2% up to the wage base and 1.45%) on Schedule 2 line 6 instead of self-employment tax. One form per person. Use when someone got a 1099-NEC for work done as an employee.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8919"
 ---
 # Form 8919: uncollected social security and Medicare tax on wages
 

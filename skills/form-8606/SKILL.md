@@ -2,6 +2,8 @@
 name: form-8606
 description: Nondeductible IRAs (Form 8606, 2025), one per person - basis from nondeductible traditional IRA contributions, the pro-rata taxable part of traditional IRA distributions and Roth conversions (backdoor Roth), and the taxable part of nonqualified Roth IRA distributions. Lines 15c, 18 and 25c to Form 1040 line 4b. Use whenever someone made a nondeductible IRA contribution, has IRA basis, converted to a Roth, or took a Roth IRA distribution that isn't qualified.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8606"
 ---
 # Form 8606: nondeductible IRAs
 

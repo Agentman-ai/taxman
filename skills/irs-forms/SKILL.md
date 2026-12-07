@@ -2,6 +2,8 @@
 name: irs-forms
 description: Library of the official blank IRS 2025 fillable PDFs (Form 1040, its schedules and 40 supporting forms, 59 files) with a field map for each, locked to the exact IRS revision by sha256, plus the tools to download and map the next year's forms. Use when filling or reading an IRS form; irs-pdf-output fills from here. Holds no tax logic.
 license: Apache-2.0
+metadata:
+  display_name: "IRS Forms"
 ---
 
 # IRS forms library

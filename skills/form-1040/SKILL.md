@@ -8,6 +8,8 @@ author_name: "Agentman"
 author_url: "https://agentman.ai"
 license: "Apache-2.0"
 related-skills: ["taxman", "filing-status-dependents", "schedule-a", "tax-computation"]
+metadata:
+  display_name: "Form 1040"
 ---
 
 # Form 1040: the main return

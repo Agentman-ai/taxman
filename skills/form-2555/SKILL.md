@@ -2,6 +2,8 @@
 name: form-2555
 description: Foreign earned income exclusion and foreign housing exclusion or deduction (Form 2555, 2025) - the tax home, bona fide residence and physical presence (330 days) tests, up to $130,000 excluded (prorated by qualifying days), the housing amount over the $20,800 base and under the $39,000 limit, line 45 to Schedule 1 line 8d and the housing deduction to line 24j. Also hands the Foreign Earned Income Tax Worksheets their line 2a. One form per person. Use when a U.S. citizen or resident worked abroad.
 license: Apache-2.0
+metadata:
+  display_name: "Form 2555"
 ---
 # Form 2555: foreign earned income
 

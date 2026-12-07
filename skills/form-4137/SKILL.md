@@ -2,6 +2,8 @@
 name: form-4137
 description: Social security and Medicare tax on unreported tip income (Form 4137, 2025) - cash and charge tips not reported to the employer, less tips under $20 a month that didn't need reporting, taxed at 6.2% up to the $176,100 wage base after W-2 wages and 1.45%. Tips go on Form 1040 line 1c, tax on Schedule 2 line 5, Medicare tips to Form 8959 line 2. One form per person. Use when a worker received tips they didn't report to their employer, or W-2 box 8 shows allocated tips.
 license: Apache-2.0
+metadata:
+  display_name: "Form 4137"
 ---
 # Form 4137: tax on unreported tips
 

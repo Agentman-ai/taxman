@@ -2,6 +2,8 @@
 name: form-8615
 description: Kiddie tax (Form 8615, 2025) - figures the child's tax when unearned income is over $2,700 and the child is under 18, or 18 or a full-time student under 24 whose earned income isn't more than half of their support, at least one parent alive, and not filing jointly. Net unearned income taxed at the parent's rate (with other children's amounts), using the Child's Unearned Income Worksheet, Line 5 Worksheets and the capital gain worksheet. Goes on the child's Form 1040 line 16. Use whenever a child or student dependent has investment income over $2,700.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8615"
 ---
 # Form 8615: tax for certain children with unearned income
 

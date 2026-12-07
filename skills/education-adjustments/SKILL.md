@@ -2,6 +2,8 @@
 name: education-adjustments
 description: Educator expenses (Schedule 1 line 11) and the student loan interest deduction (Schedule 1 line 21, 2025 worksheet with the $85,000-$100,000 / $170,000-$200,000 phase-out). Use when either spouse is a K-12 educator with classroom expenses, or anyone paid interest on a qualified student loan (Form 1098-E).
 license: Apache-2.0
+metadata:
+  display_name: "Education Adjustments"
 ---
 # Education adjustments: Schedule 1 lines 11 and 21
 

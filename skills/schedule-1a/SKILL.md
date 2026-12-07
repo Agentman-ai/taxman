@@ -2,6 +2,8 @@
 name: schedule-1a
 description: Additional deductions on Schedule 1-A (2025, Form 1040 line 13b) - no tax on tips, no tax on overtime, car loan interest, and the enhanced $6,000 deduction for seniors born before January 2, 1961 - with each phase-out. Run on every return; the senior deduction applies automatically by date of birth.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule 1-A"
 ---
 # Schedule 1-A: additional deductions
 

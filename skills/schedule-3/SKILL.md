@@ -2,6 +2,8 @@
 name: schedule-3
 description: Additional credits and payments (Schedule 3, 2025). Adds the foreign tax credit, child and dependent care credit, education credits, saver's credit, the two Form 5695 energy credits, the adoption credit, the credit for the elderly or disabled, the home EV charger credit (Form 8911), the clean vehicle credits (Form 8936), the general business credit (Form 3800, line 6a), the net premium tax credit, extension payments and excess social security withheld, and refers out the credits and payments not built yet. Use whenever foreign tax, Form 2441, Form 8863, Form 8880, Form 5695, Form 8839, Schedule R, Form 8911, Form 8936, Form 8962, an extension payment, two or more employers' W-2s, or any other Schedule 3 item applies.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule 3"
 ---
 # Schedule 3: additional credits and payments
 

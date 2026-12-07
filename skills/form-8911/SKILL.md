@@ -2,6 +2,8 @@
 name: form-8911
 description: Alternative fuel vehicle refueling property credit (Form 8911, Rev. December 2025, for 2025) - mainly a home EV charger - 30% of the cost of personal-use property at your main home, up to $1,000 per item, only in an eligible census tract and only for property placed in service by June 30, 2026, limited by tax after other credits and the tentative minimum tax, to Schedule 3 line 6j. Business-use part goes to Form 3800 line 1s (form-3800). Use whenever someone installed an EV charger or other alternative fuel refueling equipment in 2025.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8911"
 ---
 # Form 8911: alternative fuel vehicle refueling property credit
 

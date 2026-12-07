@@ -2,6 +2,8 @@
 name: form-3800
 description: General business credit (Form 3800, 2025) for individuals - takes the renewable electricity production credit (Form 8835, lines 1f and 4e), the business-use parts of the clean vehicle and refueling property credits (lines 1y and 1s), non-passive carryforwards from earlier years (Part IV) and passive activity credits allowed by form-8582-cr (Part I lines 2-3, Part II lines 32-33), applies Part II Sections A and C (specified credits are allowed against tentative minimum tax), uses carryforwards first, and gives line 38 for Schedule 3 line 6a with the carryback to 2024 and carryforward to 2026. Use when a household has a general business credit or a carryforward of one.
 license: Apache-2.0
+metadata:
+  display_name: "Form 3800"
 ---
 # Form 3800: general business credit
 

@@ -2,6 +2,8 @@
 name: schedule-b
 description: Interest and ordinary dividends (Schedule B, 2025). Totals 1099-INT and 1099-DIV statements, decides whether Schedule B must be filed, and passes taxable interest, dividends, qualified dividends and capital gain distributions to the main return and to schedule-d. Use whenever the household has any interest or dividend statement.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule B"
 ---
 # Schedule B: interest and ordinary dividends
 

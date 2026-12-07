@@ -2,6 +2,8 @@
 name: form-8995
 description: Qualified business income deduction, simplified (Form 8995, 2025). Figures QBI per business after the deductible half of SE tax, SE health insurance and retirement contributions, adds REIT dividends, applies the 20% taxable income limit and carryforwards. Use when there is business income or section 199A dividends and taxable income before the deduction is at or below $197,300 ($394,600 joint).
 license: Apache-2.0
+metadata:
+  display_name: "Form 8995"
 ---
 # Form 8995: qualified business income deduction
 

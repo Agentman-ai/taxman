@@ -2,6 +2,8 @@
 name: form-4562
 description: Depreciation and section 179 for a sole proprietor's equipment, tax year 2025 - Form 4562 Part I (section 179, $2,500,000 limit reduced above $4,000,000, business income limit, carryover), Part II special depreciation allowance (100% for property acquired after January 19, 2025, 40% before, election out or to use 40%), and Part III MACRS for 3- to 20-year property with the half-year or mid-quarter convention (Pub. 946 Tables A-1 to A-5). Part V vehicles (Rev. Proc. 2025-16 passenger automobile limits times business use; $31,300 SUV section 179 cap; 50% or less business use on line 27 with ADS straight line), and the Form 6251 line 2l AMT depreciation adjustment. Line 22 goes to Schedule C line 13. Use whenever a business bought equipment or keeps depreciating assets from earlier years.
 license: Apache-2.0
+metadata:
+  display_name: "Form 4562"
 ---
 # Form 4562: depreciation and section 179 (equipment)
 

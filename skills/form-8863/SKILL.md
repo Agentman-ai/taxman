@@ -2,6 +2,8 @@
 name: form-8863
 description: Education credits (Form 8863, 2025) - American opportunity credit (up to $2,500 per student for the first 4 years of college, 40% refundable) and lifetime learning credit (20% of up to $10,000 per return, nonrefundable), phased out between $80,000-$90,000 MAGI ($160,000-$180,000 joint). Use when the filer, spouse or a claimed dependent paid college or other postsecondary tuition.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8863"
 ---
 # Form 8863: education credits
 

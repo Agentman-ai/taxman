@@ -2,6 +2,8 @@
 name: form-8880
 description: Saver's credit (Form 8880, 2025) - credit of 50%, 20% or 10% of up to $2,000 per person of IRA, ABLE and workplace retirement contributions, reduced by distributions since 2023, for AGI up to $39,500 single ($59,250 head of household, $79,000 joint). Use when anyone on the return contributed to an IRA, 401(k), 403(b), 457(b), TSP or ABLE account.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8880"
 ---
 # Form 8880: credit for qualified retirement savings contributions (saver's credit)
 

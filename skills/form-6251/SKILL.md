@@ -2,6 +2,8 @@
 name: form-6251
 description: Alternative minimum tax (Form 6251, 2025). Runs on every return - adds back the standard deduction or state and local taxes, the senior deduction, incentive stock option spreads and private activity bond interest, the investment interest, depletion, NOL/ATNOLD, estate K-1 and depreciation adjustments, applies the 2025 exemption and phase-out, the 26%/28% rates and the capital gain rates in Part III and the Form 2555 Foreign Earned Income Tax Worksheet for line 7, and gives Schedule 2 line 2. Use on every return; most households owe nothing.
 license: Apache-2.0
+metadata:
+  display_name: "Form 6251"
 ---
 # Form 6251: alternative minimum tax
 

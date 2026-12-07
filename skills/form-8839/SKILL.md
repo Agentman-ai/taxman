@@ -2,6 +2,8 @@
 name: form-8839
 description: Adoption credit and employer adoption benefits (Form 8839, 2025). Part III excludes employer-paid benefits (W-2 box 12 code T) and sends any taxable excess to Form 1040 line 1f; Part II figures the credit up to $17,280 per child with the MAGI phase-out, up to $5,000 per child refundable (Form 1040 line 30), the rest nonrefundable (Schedule 3 line 6c) with a 5-year carryforward. Use whenever someone paid qualified adoption expenses or received employer adoption benefits.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8839"
 ---
 # Form 8839: qualified adoption expenses
 

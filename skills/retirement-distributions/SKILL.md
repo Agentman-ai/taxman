@@ -2,6 +2,8 @@
 name: retirement-distributions
 description: IRA, pension, annuity and Roth distributions from Form 1099-R (2025) to Form 1040 lines 4a-4c and 5a-5c. Handles fully taxable distributions, qualified and nonqualified Roth distributions, Roth conversions and backdoor Roths (with form-8606), direct and 60-day rollovers, qualified charitable distributions, early distributions (hands form-5329 the amounts subject to the 10% or 25% tax) and withholding. Use whenever the household has any Form 1099-R.
 license: Apache-2.0
+metadata:
+  display_name: "Retirement Distributions"
 ---
 # Retirement distributions (Form 1099-R)
 

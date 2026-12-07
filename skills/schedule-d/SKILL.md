@@ -2,6 +2,8 @@
 name: schedule-d
 description: Capital gains and losses (Schedule D with Form 8949, 2025). Sorts each sale into its Form 8949 box, figures wash sale adjustments from purchases (Pub. 550) and the Form 8949 adjustment codes (B, D, E, L, M, N, O, T, W), nets short- and long-term results, applies the $3,000 loss limit and carryovers, and gives 1040 line 7a and the net capital gain the tax computation needs. Takes Form 4797 gains on line 11, Form 6252 installment gains and Form 6781 section 1256 gains on lines 4 and 11, and figures unrecaptured section 1250 gain (line 19). Use whenever the household sold stock, funds, digital assets or other capital assets, has a loss carryover, or received capital gain distributions.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule D"
 ---
 # Schedule D and Form 8949: capital gains and losses
 

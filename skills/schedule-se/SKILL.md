@@ -2,6 +2,8 @@
 name: schedule-se
 description: Self-employment tax (Schedule SE, 2025). Figures net earnings from self-employment, social security tax up to the 2025 wage base after W-2 wages, Medicare tax, and the deductible half. Run once per person with self-employment income. Takes farm profit (Schedule F, with CRP payments on line 1b), Form 4137 and 8919 amounts on lines 8b and 8c, and the farm and nonfarm optional methods (Part II). Use whenever Schedule C, Schedule F or partnership self-employment earnings show a profit.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule SE"
 ---
 # Schedule SE: self-employment tax
 

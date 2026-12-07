@@ -2,6 +2,8 @@
 name: form-7206
 description: Self-employed health insurance deduction (Form 7206, 2025). Limits health, dental, vision and qualified long-term care premiums to business profit less the deductible half of SE tax and retirement contributions, and excludes months an employer-subsidized plan was available; with a Schedule SE optional method, uses Schedule SE line 4b in place of profit. Use when a self-employed person paid their own health insurance.
 license: Apache-2.0
+metadata:
+  display_name: "Form 7206"
 ---
 # Form 7206: self-employed health insurance
 

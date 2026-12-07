@@ -2,6 +2,8 @@
 name: form-5695
 description: Residential energy credits (Form 5695, 2025) - Part I residential clean energy credit (30% of solar, small wind, geothermal heat pump, battery storage of 3 kWh or more, fuel cell) to Schedule 3 line 5a with carryforward, and Part II energy efficient home improvement credit (insulation, doors, windows, central air, water heaters, furnaces, panelboards, energy audits; heat pumps and biomass up to $2,000) to Schedule 3 line 5b. Use when anyone paid for home solar, batteries or energy efficiency improvements in 2025, or has a 2024 Form 5695 carryforward.
 license: Apache-2.0
+metadata:
+  display_name: "Form 5695"
 ---
 # Form 5695: residential energy credits
 

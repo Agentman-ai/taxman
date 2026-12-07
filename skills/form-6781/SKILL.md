@@ -2,6 +2,8 @@
 name: form-6781
 description: Section 1256 contracts and straddles (Form 6781, 2025) - futures, nonequity options and foreign currency contracts marked to market at year end and split 40% short-term and 60% long-term whatever the holding period (to Schedule D lines 4 and 11), the net section 1256 loss carryback election (box D), and straddle losses limited by unrecognized gain on offsetting positions. Use when a 1099-B shows box 11 aggregate profit or loss on regulated futures or index options.
 license: Apache-2.0
+metadata:
+  display_name: "Form 6781"
 ---
 # Form 6781: section 1256 contracts and straddles
 

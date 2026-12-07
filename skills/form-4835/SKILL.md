@@ -2,6 +2,8 @@
 name: form-4835
 description: Farm rental income and expenses (Form 4835, 2025) for a landowner or sub-lessor paid in crop or livestock shares who didn't materially participate - gross farm rental income (lines 1-7), expenses (lines 8-31, with the 25% conservation limit and section 263A amounts on line 30g), net income or loss to Schedule E line 40 and line 7 to Schedule E line 42. A loss is a passive rental loss handled through form-8582 (Part IV with active participation). Not subject to self-employment tax. Use when someone rents farmland for a share of the crop or livestock.
 license: Apache-2.0
+metadata:
+  display_name: "Form 4835"
 ---
 # Form 4835: farm rental income and expenses
 

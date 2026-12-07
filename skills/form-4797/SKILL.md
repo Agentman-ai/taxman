@@ -2,6 +2,8 @@
 name: form-4797
 description: Sales of business and rental property (Form 4797, 2025) - a sold rental's building in Part III (section 1250, straight line so no ordinary recapture), its land in Part I, appliances and furnishings in Part III (section 1245, depreciation recaptured as ordinary income), property held a year or less in Part II, the 5-year lookback of section 1231 losses (line 8), and lines 1-9 of the Unrecaptured Section 1250 Gain Worksheet. Gives the gain to Schedule D line 11, the ordinary amount to Schedule 1 line 4, the unrecaptured section 1250 gain to schedule-d, and each property's gain to schedule-e and form-8582. Takes Form 6252 installment gains on lines 4 and 10 and year-of-sale recapture on line 13. Also takes an S corporation open account loan repaid above its basis (Form 7203 line 34) as an ordinary gain on Part II line 10. Use whenever someone sold a rental property or property used in a business.
 license: Apache-2.0
+metadata:
+  display_name: "Form 4797"
 ---
 # Form 4797: sales of business property
 

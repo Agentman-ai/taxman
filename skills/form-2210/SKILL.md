@@ -2,6 +2,8 @@
 name: form-2210
 description: Underpayment of estimated tax by individuals (Form 2210, 2025) - the required annual payment (90% of 2025 tax or 100%/110% of 2024 tax), the $1,000 test, which Part II boxes apply, the four installments with withholding spread evenly, and the penalty worksheet at 7% a year counted day by day, with payments applied to the oldest underpayment first, and Schedule AI (annualized income, box C) when income came late in the year. Gives Form 1040 line 38. Use whenever a return owes $1,000 or more, has estimated tax payments, or the person asks about the underpayment penalty.
 license: Apache-2.0
+metadata:
+  display_name: "Form 2210"
 ---
 # Form 2210: underpayment of estimated tax
 

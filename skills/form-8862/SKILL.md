@@ -2,6 +2,8 @@
 name: form-8862
 description: Form 8862 (Rev. December 2025) - claiming the earned income credit, child tax credit / additional child tax credit / credit for other dependents, or American opportunity credit again after the IRS reduced or disallowed it for a reason other than a math or clerical error. Decides whether the form is needed, applies 2-year and 10-year bans, and fills its yes/no questions. Use whenever an IRS notice disallowed one of those credits in an earlier year.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8862"
 ---
 # Form 8862: information to claim certain credits after disallowance
 

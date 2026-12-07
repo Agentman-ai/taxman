@@ -8,6 +8,8 @@ author_name: "Agentman"
 author_url: "https://agentman.ai"
 related-skills:
   - form-1040
+metadata:
+  display_name: "Tax Computation"
 ---
 
 # Tax computation

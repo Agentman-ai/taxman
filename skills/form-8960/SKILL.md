@@ -2,6 +2,8 @@
 name: form-8960
 description: Net investment income tax (Form 8960, 2025) for individuals - 3.8% of the smaller of net investment income (interest, dividends, capital gains, rents and royalties, passive business and K-1 income from schedule-e) or modified AGI over $200,000 ($250,000 joint, $125,000 separate). Line 17 to Schedule 2 line 12. Use whenever AGI is over the threshold and there is any interest, dividends or capital gain.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8960"
 ---
 # Form 8960: net investment income tax (individuals)
 

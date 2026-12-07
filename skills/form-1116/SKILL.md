@@ -2,6 +2,8 @@
 name: form-1116
 description: Form 1116 foreign tax credit (2025) for individuals - passive category (funds, foreign dividends and interest) and general category (foreign wages) income, with the Part III limit and Part IV total to Schedule 3 line 1. Use when foreign-tax-credit hands off because the election to skip Form 1116 does not apply (over $300 / $600 of foreign tax, foreign wages, tax not on a 1099) or the filer chooses Form 1116.
 license: Apache-2.0
+metadata:
+  display_name: "Form 1116"
 ---
 # Form 1116 (individual)
 

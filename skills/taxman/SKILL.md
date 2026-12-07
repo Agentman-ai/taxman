@@ -3,6 +3,7 @@ name: taxman
 description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individual income tax return (Form 1040 with its schedules and about 45 supporting forms) and fills the official IRS PDFs, ready to print, sign and mail. Use whenever someone wants to do, check, estimate or understand their 2025 federal taxes. Start here; it runs the intake and every form.
 license: Apache-2.0
 metadata:
+  display_name: "Taxman"
   version: "2025.1.0"
   tax_year: 2025
   source: https://github.com/agentman-ai/taxman

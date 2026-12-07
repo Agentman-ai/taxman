@@ -2,6 +2,8 @@
 name: form-8959
 description: Additional Medicare Tax (Form 8959, 2025) - 0.9% on Medicare wages and self-employment income above $200,000 ($250,000 joint, $125,000 separate), with the withholding reconciliation that credits the extra 0.9% employers withheld. Line 18 to Schedule 2 line 11; line 24 to Form 1040 line 25c. Use when wages (W-2 box 5) plus self-employment earnings could pass the threshold.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8959"
 ---
 # Form 8959: Additional Medicare Tax
 

@@ -2,6 +2,8 @@
 name: schedule-e
 description: Schedule E (Form 1040, 2025) - rental real estate and royalties (Part I, per property, with the personal-use day tests and building depreciation by GDS straight line, mid-month), partnership and S corporation K-1s (Part II, passive and nonpassive columns), estate and trust K-1s (Part III), farm rental from Form 4835 (line 40), and the line 41 total to Schedule 1 line 5. Passive losses go through form-8582. Hands K-1 self-employment earnings to schedule-se, rental and K-1 income to form-8960 and QBI items to form-8995. Use whenever someone rents out property, receives royalties, or gets a Schedule K-1 (1065, 1120-S or 1041).
 license: Apache-2.0
+metadata:
+  display_name: "Schedule E"
 ---
 # Schedule E: supplemental income and loss
 

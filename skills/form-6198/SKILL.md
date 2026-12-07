@@ -2,6 +2,8 @@
 name: form-6198
 description: At-risk limitations (Form 6198, Rev. November 2025), tax year 2025 - limits a loss from a business, K-1 activity or rental to the amount you have at risk (cash and property put in, and debt you're personally liable for), using the simplified (Part II) or detailed (Part III) computation, splits the allowed loss across the loss items, and carries the rest to 2026. Use whenever an activity has a loss and some of the investment isn't at risk (nonrecourse loans, guarantees, stop-loss arrangements).
 license: Apache-2.0
+metadata:
+  display_name: "Form 6198"
 ---
 # Form 6198: at-risk limitations
 

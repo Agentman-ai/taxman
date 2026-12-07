@@ -2,6 +2,8 @@
 name: schedule-f
 description: Profit or loss from farming (Schedule F, 2025) - cash method (Part I) or accrual method (Part III) income including resale livestock, cooperative distributions, agricultural program payments, CCC loans and crop insurance (with the deferral election), farm expenses (Part II), and net profit or loss to Schedule 1 line 6 and Schedule SE line 1a, with CRP payments off Schedule SE line 1b for social security recipients. One per farm. Use when someone runs a farm, ranch or other agricultural business.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule F"
 ---
 # Schedule F: profit or loss from farming
 

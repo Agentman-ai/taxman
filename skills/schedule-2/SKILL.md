@@ -2,6 +2,8 @@
 name: schedule-2
 description: Additional taxes (Schedule 2, 2025). Adds excess advance premium tax credit repayment, repayment of clean vehicle credits transferred to a dealer (lines 1b and 1c), alternative minimum tax, self-employment tax, the additional tax on IRAs (Form 5329), household employment taxes (Schedule H), tax on unreported tips (Form 4137) and uncollected tax on wages (Form 8919), Additional Medicare Tax and net investment income tax, and refers out the other taxes not built yet. Use whenever Form 8962, Form 8936, Schedule SE, Form 6251, Form 5329, Schedule H, Form 8959 or Form 8960 applies, or any other additional tax may apply.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule 2"
 ---
 # Schedule 2: additional taxes
 

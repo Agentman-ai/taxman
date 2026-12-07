@@ -2,6 +2,8 @@
 name: form-2441
 description: Child and dependent care credit and employer dependent care benefits (Form 2441, 2025) - up to $3,000 of expenses for one qualifying person or $6,000 for two, limited by each spouse's earned income, at 35% down to 20% by AGI; benefits exclusion up to $5,000. Nonrefundable. Use when the household paid for care so they could work.
 license: Apache-2.0
+metadata:
+  display_name: "Form 2441"
 ---
 # Form 2441: child and dependent care
 

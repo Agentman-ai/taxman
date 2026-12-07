@@ -2,6 +2,8 @@
 name: schedule-r
 description: Credit for the elderly or the disabled (Schedule R, 2025) - picks the Part I box from ages, disability and filing status, figures lines 10-22 and the credit limit, and hands the credit to Schedule 3 line 6d. Use when the taxpayer or spouse was 65 or older (born before January 2, 1961) or under 65 and retired on permanent and total disability with taxable disability income.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule R"
 ---
 # Schedule R: credit for the elderly or the disabled
 

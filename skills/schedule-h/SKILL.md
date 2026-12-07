@@ -2,6 +2,8 @@
 name: schedule-h
 description: Household employment taxes (Schedule H, 2025) for someone who pays a nanny, housekeeper, caregiver, babysitter or other household worker - social security and Medicare when one employee's cash wages reach $2,800, federal income tax withheld, Additional Medicare Tax withholding over $200,000, and FUTA when total cash wages reach $1,000 in any quarter of 2024 or 2025 (Section A at 0.6%, or Section B with late contributions and the California and Virgin Islands credit reductions). Line 26 to Schedule 2 line 9. Use whenever someone paid a person to work in or around their home.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule H"
 ---
 # Schedule H: household employment taxes
 

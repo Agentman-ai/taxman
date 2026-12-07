@@ -2,6 +2,8 @@
 name: form-8814
 description: Parents' election to report a child's interest and dividends (Form 8814, 2025) - who qualifies (child under 19, or under 24 and a full-time student, only interest/dividends/capital gain distributions totaling under $13,500, no estimated payments or withholding), the $2,700 amount added to the parent's income (Schedule 1 line 8z, split between qualified dividends and capital gain distributions), and the tax of 10% of the next $1,350 (up to $135) added to Form 1040 line 16. One form per child. Use when a parent asks about putting a child's investment income on their own return.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8814"
 ---
 # Form 8814: child's interest and dividends on the parent's return
 

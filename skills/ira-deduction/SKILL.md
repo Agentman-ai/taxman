@@ -2,6 +2,8 @@
 name: ira-deduction
 description: Traditional IRA deduction (Schedule 1 line 20, 2025) with the workplace-plan phase-out (Pub 590-A Worksheets 1-1 and 1-2, and Pub 590-B Worksheet 1-1 when this year's distributions or conversions decide it) and the spousal IRA rule. Hands the nondeductible part to Form 8606 line 1 and any contribution over the limit to Form 5329. Use whenever anyone contributed to a traditional IRA for 2025, including a backdoor Roth.
 license: Apache-2.0
+metadata:
+  display_name: "IRA Deduction"
 ---
 # IRA deduction (Schedule 1 line 20)
 

@@ -2,6 +2,8 @@
 name: form-8962
 description: Premium tax credit (Form 8962, 2025) - reconciles Marketplace advance payments (APTC) from Form 1095-A against the credit allowed by household income, giving the net premium tax credit (Schedule 3 line 9) or the excess advance payment to repay, with the repayment limit (Schedule 2 line 1a). Use whenever anyone in the tax family had Marketplace (healthcare.gov or state exchange) coverage in 2025 or received a Form 1095-A.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8962"
 ---
 # Form 8962: premium tax credit
 

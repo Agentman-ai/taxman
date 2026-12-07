@@ -2,6 +2,8 @@
 name: form-4952
 description: Investment interest expense deduction, tax year 2025 - Form 4952 lines 1-8. Limits interest on money borrowed to buy investments to net investment income, carries the rest to 2026, and handles the election to treat qualified dividends and net capital gain as investment income (line 4g), which the Schedule D Tax Worksheet then taxes at ordinary rates. Use whenever an itemizer paid margin interest or other interest on investment loans.
 license: Apache-2.0
+metadata:
+  display_name: "Form 4952"
 ---
 # Form 4952: investment interest expense
 

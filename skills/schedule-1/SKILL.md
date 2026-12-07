@@ -2,6 +2,8 @@
 name: schedule-1
 description: Additional income and adjustments (Schedule 1, 2025). Adds business income, unemployment, the deductible half of SE tax, SEP and solo 401(k) contributions for yourself (line 16), SE health insurance, the early withdrawal penalty, Form 4797 ordinary gains and losses, rental, royalty, partnership, S corporation and trust income (schedule-e line 41), the IRA deduction, the HSA deduction and taxable HSA distributions, taxable scholarships (line 8r), a child's interest and dividends elected on Form 8814 (line 8z), farm income (line 6), the Form 2555 exclusion (line 8d) and housing deduction (line 24j), educator expenses and student loan interest handed over by other skills, and refers out lines not built. Use whenever any Schedule 1 line applies.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule 1"
 ---
 # Schedule 1: additional income and adjustments
 

@@ -2,6 +2,8 @@
 name: schedule-c
 description: Profit or loss from a sole proprietorship or single-member business (Schedule C, 2025). Totals income, cost of goods sold and expenses by line, applies the 2025 business mileage rate and the 50% meals limit, and gives net profit to Schedule 1, Schedule SE, Form 7206 and Form 8995. Use for any freelance, 1099-NEC, side business or self-employed income.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule C"
 ---
 # Schedule C: business profit or loss
 

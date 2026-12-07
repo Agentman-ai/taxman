@@ -2,6 +2,8 @@
 name: form-8829
 description: Business use of your home for a sole proprietor (Schedule C line 30), tax year 2025 - either Form 8829 (business percentage, daycare hours, the gross income limit, operating expenses, depreciation at 2.564% or the 2025 month table, carryovers in and out) or the simplified method ($5 a square foot, up to 300 square feet, averaged by month). Moves an itemizer's business share of mortgage interest and real estate taxes off Schedule A. Use whenever a self-employed person works from home, runs a home daycare or stores inventory at home.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8829"
 ---
 # Form 8829: business use of your home
 

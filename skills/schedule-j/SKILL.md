@@ -2,6 +2,8 @@
 name: schedule-j
 description: Income averaging for farmers and fishermen (Schedule J, 2025) - spreads elected farm income over 2022-2024, taxing a third in each base year at that year's Tax Rate Schedules (or its Qualified Dividends and Capital Gain or Schedule D Tax Worksheet, which elected capital gain requires), and gives Form 1040 line 16 only when it is lower than the regular tax; Form 6251 line 10 keeps the tax figured without Schedule J. Use when someone with Schedule F, Form 4835 or fishing income had lower taxable income in 2022-2024.
 license: Apache-2.0
+metadata:
+  display_name: "Schedule J"
 ---
 # Schedule J: income averaging for farming or fishing
 

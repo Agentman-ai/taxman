@@ -2,6 +2,8 @@
 name: foreign-tax-credit
 description: Foreign tax credit on Schedule 3 line 1 (2025) using the election to claim it without Form 1116 - for foreign tax of $300 or less ($600 joint) shown on Forms 1099-DIV and 1099-INT from passive income such as international funds. Anything else is routed to form-1116. Use when any 1099 or other statement shows foreign tax paid.
 license: Apache-2.0
+metadata:
+  display_name: "Foreign Tax Credit"
 ---
 # Foreign tax credit without Form 1116
 

@@ -2,6 +2,8 @@
 name: irs-pdf-output
 description: Fills the official IRS 2025 fillable PDFs (Form 1040, Schedules 1, 1-A, 2, 3, A, B, C, D, E, EIC, F, H, J, R, SE, 8812, and 42 other forms from 1116 to 8995-A) from a finished return computed by the taxman engine, and builds one flattened packet to review, print, sign and mail. Use after the return is computed; it does no tax math.
 license: Apache-2.0
+metadata:
+  display_name: "IRS PDF Output"
 ---
 
 # IRS PDF output (tax year 2025)

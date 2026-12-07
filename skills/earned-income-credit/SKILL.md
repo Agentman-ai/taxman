@@ -2,6 +2,8 @@
 name: earned-income-credit
 description: Earned income credit (Form 1040 line 27a, Schedule EIC, 2025) using the IRS EIC Table method, with the eligibility rules - valid SSNs, investment income limit $11,950, age 25-64 without a qualifying child, married filing separately only when living apart, and children counted by the dependents skill. Use on every return with earned income.
 license: Apache-2.0
+metadata:
+  display_name: "Earned Income Credit"
 ---
 # Earned income credit
 

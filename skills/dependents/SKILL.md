@@ -2,6 +2,8 @@
 name: dependents
 description: Decides who is a dependent for 2025 and what each person qualifies for - qualifying child or qualifying relative, child tax credit, credit for other dependents, earned income credit child, child care qualifying person, head of household qualifying person. Use whenever the household lists children or other people they support.
 license: Apache-2.0
+metadata:
+  display_name: "Dependents"
 ---
 # Dependents
 

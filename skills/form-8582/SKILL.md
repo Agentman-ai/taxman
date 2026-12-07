@@ -2,6 +2,8 @@
 name: form-8582
 description: Passive activity loss limits (Form 8582, 2025) - Part I nets rental real estate with active participation (Part IV) and other passive activities (Part V), Part II gives the $25,000 special allowance ($12,500 married filing separately, lived apart) phased out by 50% of modified AGI over $100,000 ($50,000), Parts VI-VIII allocate the special allowance and the unallowed loss to each activity and give the 2026 carryforward. Also decides whether the form is required (the rental-only exception). Use after schedule-e lists its passive activities.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8582"
 ---
 # Form 8582: passive activity loss limitations
 

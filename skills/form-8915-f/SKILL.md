@@ -2,6 +2,8 @@
 name: form-8915-f
 description: Qualified disaster retirement plan distributions and repayments (Form 8915-F, Rev. December 2025) for 2021 and later federally declared disasters - up to $22,000 per disaster, no 10% early withdrawal tax, income spread over 3 years unless you elect otherwise, repayments within 3 years reduce it, with Worksheets 2-5 for amounts carried from earlier years. Gives the taxable amounts for Form 1040 lines 4b and 5b. One form per person per disaster year. Use when someone took a retirement or IRA distribution because of a FEMA-declared disaster.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8915-F"
 ---
 # Form 8915-F: qualified disaster retirement distributions
 

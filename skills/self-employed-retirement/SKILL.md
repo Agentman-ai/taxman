@@ -2,6 +2,8 @@
 name: self-employed-retirement
 description: Self-employed SEP and solo 401(k) contributions for yourself (Schedule 1 line 16, 2025) by the Pub. 560 Deduction Worksheet for Self-Employed, Rate Table and Rate Worksheet. Use when a sole proprietor or farmer contributed to a SEP-IRA or a one-participant 401(k) for themselves. Feeds Form 7206, Form 8995 QBI and the IRA deduction.
 license: Apache-2.0
+metadata:
+  display_name: "Self-Employed Retirement"
 ---
 # Self-employed SEP and solo 401(k): Schedule 1 line 16
 

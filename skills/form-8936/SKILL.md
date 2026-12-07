@@ -2,6 +2,8 @@
 name: form-8936
 description: Clean vehicle credits (Form 8936 and Schedule A, 2025) - the new clean vehicle credit (the dealer report's amount, personal part on Schedule 3 line 6f) and the previously owned clean vehicle credit (30% of the price up to $4,000, line 6m), for vehicles acquired before October 1, 2025; MAGI limits for 2025 or 2024, the tax limit (unused credit is lost), and credits transferred to the dealer, repaid on Schedule 2 lines 1b and 1c when you don't qualify. Use whenever someone bought an electric or fuel cell vehicle in 2025.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8936"
 ---
 # Form 8936: clean vehicle credits
 

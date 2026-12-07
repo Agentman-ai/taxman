@@ -2,6 +2,8 @@
 name: form-8283
 description: Noncash charitable contributions (Form 8283, Rev. December 2025) for a 2025 return - values each gift by the Pub. 526 rules (used clothing and household items in good condition, vehicles at the charity's sale price from Form 1098-C, property held a year or less limited to basis, appreciated long-term property at value as capital gain property for the 30% limit), groups similar items, decides Section A or B, checks the required columns, appraisals and attachments, and gives Schedule A line 12. Use whenever someone gives goods, a car, stock or other property to charity.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8283"
 ---
 # Form 8283: noncash charitable contributions
 

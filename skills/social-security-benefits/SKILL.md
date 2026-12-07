@@ -2,6 +2,8 @@
 name: social-security-benefits
 description: Taxable Social Security and tier 1 railroad benefits (Form 1040 lines 6a-6d, 2025) using the Social Security Benefits Worksheet, including the married-filing-separately lived-apart and lived-together rules. Use whenever the household has an SSA-1099 or RRB-1099.
 license: Apache-2.0
+metadata:
+  display_name: "Social Security Benefits"
 ---
 # Social Security benefits
 

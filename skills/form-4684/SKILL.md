@@ -2,6 +2,8 @@
 name: form-4684
 description: Casualty and theft losses of personal-use property, tax year 2025 - Form 4684 Section A. Deductible only for federally declared disasters ($100 per casualty and 10% of AGI, to Schedule A line 15) or qualified disasters ($500, no 10% floor, Schedule A line 16 or added to the standard deduction), with other losses only up to casualty gains. Use whenever a home, car or belongings were damaged, destroyed or stolen.
 license: Apache-2.0
+metadata:
+  display_name: "Form 4684"
 ---
 # Form 4684 Section A: personal casualty and theft losses
 

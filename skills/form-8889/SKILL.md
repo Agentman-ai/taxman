@@ -2,6 +2,8 @@
 name: form-8889
 description: Health savings accounts (Form 8889, 2025), one per person with an HSA - the contribution limit ($4,300 self-only, $8,550 family, +$1,000 at 55+) prorated by eligible months with the last-month rule, the family split between spouses, employer contributions (W-2 box 12 code W), the deduction to Schedule 1 line 13, taxable distributions to Schedule 1 line 8f and the 20% tax to Schedule 2 line 17c. Hands excess contributions to form-5329 Part VII. Use whenever anyone had an HSA, HDHP coverage with HSA contributions, or a Form 1099-SA.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8889"
 ---
 # Form 8889: health savings accounts
 

@@ -2,6 +2,8 @@
 name: form-8995-a
 description: Qualified business income deduction above the simplified-form threshold, tax year 2025 - Form 8995-A Parts II-IV. Applies the W-2 wage and property (UBIA) limit, the phase-in between $197,300 and $247,300 ($394,600-$494,600 joint), the specified service business applicable percentage (Schedule A), loss netting across businesses (Schedule C), and the income limitation. Use whenever taxable income before the QBI deduction is over $197,300 ($394,600 joint) and there is business, K-1 or REIT income.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8995-A"
 ---
 # Form 8995-A: QBI deduction above the threshold
 

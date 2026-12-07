@@ -13,6 +13,8 @@ related-skills:
   - slug: filing-status-dependents
   - slug: form-8283
   - slug: form-8829
+metadata:
+  display_name: "Schedule A"
 ---
 
 # Schedule A: itemized deductions

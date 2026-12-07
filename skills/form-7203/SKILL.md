@@ -2,6 +2,8 @@
 name: form-7203
 description: S corporation shareholder stock and debt basis, tax year 2025 - Form 7203 (Rev. 12-2022). Figures stock basis (income, distributions, nondeductible expenses), debt basis for a shareholder loan (restoration, repayments and the gain on repaying a reduced-basis loan), and how much of the K-1 losses and deductions are allowed this year, pro rata, with the rest carried forward. Use whenever an S corporation shareholder has a K-1 loss, takes distributions, repays a loan from the company or sells stock.
 license: Apache-2.0
+metadata:
+  display_name: "Form 7203"
 ---
 # Form 7203: S corporation stock and debt basis
 

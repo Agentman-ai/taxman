@@ -2,6 +2,8 @@
 name: form-5329
 description: Additional taxes on IRAs and retirement plans (Form 5329, 2025), one per person - 10% on early distributions (25% for SIMPLE IRA within 2 years) with the exception numbers, 6% on excess traditional and Roth IRA contributions (with the Roth MAGI phase-out), and 6% on excess HSA contributions. Total to Schedule 2 line 8. Use when a 1099-R shows code 1, S or J, or IRA or HSA contributions may be over the limit.
 license: Apache-2.0
+metadata:
+  display_name: "Form 5329"
 ---
 # Form 5329: additional tax on IRAs and plans
 

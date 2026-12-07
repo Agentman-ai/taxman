@@ -2,6 +2,8 @@
 name: form-8582-cr
 description: Passive activity credit limits (Form 8582-CR, Rev. December 2024, for 2025) - sorts credits from passive activities into Worksheets 1-4, allows them up to the tax on net passive income plus the special allowances for rental real estate with active participation (phased out from $150,000 MAGI), rehabilitation and pre-1990 low-income housing (from $250,000) and post-1989 low-income housing (no phase-out), allocates allowed and unallowed credit by activity (Worksheets 5-9) and hands the allowed credit to Form 3800 lines 3 and 33. Use when a K-1 or a business you don't materially participate in has a general business credit, or there are prior-year unallowed passive credits.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8582-CR"
 ---
 # Form 8582-CR: passive activity credit limitations
 

@@ -2,6 +2,8 @@
 name: form-8835
 description: Renewable electricity production credit (Form 8835, 2025) for an individual who owns a qualified wind, biomass, geothermal, solar, landfill gas, trash, hydropower or marine facility whose construction began before 2025 - kWh sold times the 2025 rate (0.6 or 0.3 cents after 2021, 3.0 or 1.5 cents before 2022), the 5x increased credit, domestic content and energy community bonuses, the tax-exempt bond reduction and the wind phase-down, within the 10-year credit period; production in the first 4 years goes to Form 3800 line 4e (a specified credit), the rest to line 1f. Use when someone sells electricity from a facility they own.
 license: Apache-2.0
+metadata:
+  display_name: "Form 8835"
 ---
 # Form 8835: renewable electricity production credit
 

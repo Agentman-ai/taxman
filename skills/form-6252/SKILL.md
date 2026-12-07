@@ -2,6 +2,8 @@
 name: form-6252
 description: Installment sale income (Form 6252, 2025) - one form per sale where at least one payment comes after the year of sale; gross profit percentage (gross profit / contract price, with a mortgage assumed over basis counted as a payment), the part of each year's payments that is taxable gain, section 1245 recapture in the year of sale, and where the gain goes (Schedule D short or long term, or Form 4797 lines 4 and 10, recapture on 13). Use whenever someone sold property in 2025 or earlier and got or is getting payments over time.
 license: Apache-2.0
+metadata:
+  display_name: "Form 6252"
 ---
 # Form 6252: installment sale income
 

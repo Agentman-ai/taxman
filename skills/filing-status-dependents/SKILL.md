@@ -8,6 +8,8 @@ author_name: "Agentman"
 author_url: "https://agentman.ai"
 license: "Apache-2.0"
 related-skills: ["taxman", "form-1040", "schedule-a"]
+metadata:
+  display_name: "Filing Status and Standard Deduction"
 ---
 
 # Filing status, dependents and the standard deduction
