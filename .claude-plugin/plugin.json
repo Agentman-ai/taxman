@@ -1,7 +1,7 @@
 {
   "name": "taxman",
   "displayName": "Taxman by Agentman",
-  "version": "2025.1.7",
+  "version": "2025.1.8",
   "description": "Taxman by Agentman: prepares a 2025 U.S. federal Form 1040 with its schedules and supporting forms, and fills the official IRS PDFs.",
   "author": {
     "name": "Agentman",

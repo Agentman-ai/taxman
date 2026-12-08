@@ -41,7 +41,8 @@ IDENTITY_PATHS = {"names", "names.taxpayer_first", "names.taxpayer_last", "names
                   "main_home_in_us", "businesses[].principal_business", "businesses[].accounting_method", "businesses[].ein",
                   "businesses[].made_1099_payments", "businesses[].filed_required_1099s", "businesses[].other_expenses_detail",
                   "businesses[].other_expenses_detail[]", "businesses[].other_expenses_detail[].description",
-                  "businesses[].other_expenses_detail[].amount"}
+                  "businesses[].other_expenses_detail[].amount",
+                  "_test_scenario"}
 W2_PATHS = {"w2s", "w2s[]", "w2s[].person", "w2s[].employer", "w2s[].box1", "w2s[].box2", "w2s[].box3", "w2s[].box4",
             "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount"}
 
@@ -127,6 +128,9 @@ LINE_NAMES = {"1a": "W-2 wages", "1z": "Total wages", "2b": "Taxable interest", 
               "37": "Amount you owe", "38": "Estimated tax penalty"}
 
 
+DIFFERS = "differs from the IRS test return, reason documented"
+
+
 def try_irs(scenario="12", out_dir=None):
     """An IRS ATS scenario, line by line against the IRS test return, with the documented differences."""
     _, snapshot = _harness()
@@ -143,21 +147,28 @@ def try_irs(scenario="12", out_dir=None):
         ours = (disputed.get(ln) or {}).get("ours", irs)
         same = lambda x, y: x is not None and y is not None and abs(float(x) - float(y)) < 0.01
         blank = str(fx.get("answer_key") or "").startswith("None")   # scenario 8: the IRS left every line blank
-        status = ("matches the hand-worked value (the IRS left this line blank)" if blank else "matches the IRS test return") if same(got, irs) else ("documented IRS draft error" if same(got, ours) else "UNEXPLAINED")
+        status = ("matches the hand-worked value (the IRS left this line blank)" if blank else "matches the IRS test return") if same(got, irs) else (DIFFERS if same(got, ours) else "UNEXPLAINED")
         rows.append({"line": ln, "name": LINE_NAMES.get(ln, ""), "taxman": got, "irs_test_return": irs, "status": status})
         if status == "UNEXPLAINED":
             unexplained.append(ln)
     t = {"scenario": fx["id"], "source": fx["source"].get("url"), "answer_key": fx.get("answer_key") or "the IRS test return",
          "lines": rows, "matching": sum(1 for x in rows if x["status"].startswith("matches")),
-         "documented_differences": sum(1 for x in rows if x["status"].startswith("documented")),
+         "documented_differences": sum(1 for x in rows if x["status"] == DIFFERS),
          "why_they_differ": disputed.get("_why"), "unexplained": unexplained,
          # Taxman's own bottom line, shown whether or not the IRS answer key prints these lines
          "taxman_totals": {"adjusted_gross_income": res["lines"].get("11a"), "taxable_income": res["lines"].get("15"),
                            "total_tax": res["lines"].get("24"), "total_payments": res["lines"].get("33"),
                            "refund": res["lines"].get("35a") or 0, "amount_owed": res["lines"].get("37") or 0}}
+    # Other software that was given the same inputs (for example TurboTax), with what it printed and why it differs
+    t["other_software"] = {k: v for k, v in (fx.get("commercial_software") or {}).items() if isinstance(v, dict)}
     if out_dir:
         o = fill(r, fx["facts"], out_dir)
         t["packet"] = o["packet"]
+        # The facts, marked as a test return, so `taxman review` runs on them directly
+        facts = dict(fx["facts"], _test_scenario=int(scenario))
+        t["facts"] = os.path.join(out_dir, "facts.json")
+        with open(t["facts"], "w") as f:
+            json.dump(facts, f, indent=1)
     return t
 
 

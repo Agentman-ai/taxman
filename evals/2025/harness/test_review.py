@@ -171,7 +171,7 @@ class TryIrsTests(unittest.TestCase):
         self.assertEqual([(got[n]["matching"], got[n]["documented_differences"]) for n in ("8", "12", "13")], [(18, 0), (12, 8), (8, 6)])
         self.assertTrue(all("hand-worked" in r["status"] for r in got["8"]["lines"]))
         line37 = next(r for r in got["12"]["lines"] if r["line"] == "37")
-        self.assertEqual((line37["taxman"], line37["irs_test_return"], line37["status"]), (6430, 6310, "documented IRS draft error"))
+        self.assertEqual((line37["taxman"], line37["irs_test_return"], line37["status"]), (6430, 6310, "differs from the IRS test return, reason documented"))
 
     def test_every_line_is_named_and_totals_are_shown(self):
         t = cli.try_irs("13")
@@ -179,6 +179,23 @@ class TryIrsTests(unittest.TestCase):
         self.assertEqual((t["taxman_totals"]["refund"], t["taxman_totals"]["total_tax"]), (609, 0))
         for n in ("8", "12"):
             self.assertTrue(all(r["name"] for r in cli.try_irs(n)["lines"]))
+
+    def test_other_software_is_listed(self):
+        tt = cli.try_irs("12")["other_software"]["turbotax_2025_desktop"]
+        self.assertEqual((tt["13a"], tt["37"]), (4666, 6354))
+        self.assertIn("QBI", tt["_why"])
+
+    def test_review_runs_on_the_written_facts_as_a_test_return(self):
+        out = tempfile.mkdtemp()
+        t = cli.try_irs("12", out)
+        self.assertFalse([w for w in cli.check(json.load(open(t["facts"]))) if w.startswith("'")])
+        rv = cli.review_return(t["facts"], out, today=datetime.date(2026, 12, 8))
+        self.assertEqual(rv["counts"]["fix"], 0)
+        self.assertEqual(rv["summary"]["amount_owed"], 6430)
+        self.assertFalse([i for i in rv["items"] if i["area"] == "deadline"])
+        self.assertTrue(any("do not file" in i["message"] for i in rv["items"] if i["area"] == "test return"))
+        self.assertEqual(len(rv["checklist"]), 1)
+        self.assertNotIn("irs.gov/payments", json.dumps(rv))
 
     def test_unknown_scenario_is_refused(self):
         with self.assertRaises(SystemExit):

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Taxman by Agentman: free, open-source 2025 U.S. federal tax return preparation in Claude.",
-    "version": "2025.1.7"
+    "version": "2025.1.8"
   },
   "plugins": [
     {
       "name": "taxman",
       "source": "./plugin",
       "description": "Do your 2025 federal Form 1040 in Claude: slash commands plus the Taxman connector, which serves the current instructions and engine. Benchmarked against IRS test returns, PolicyEngine and TurboTax.",
-      "version": "2025.1.7",
+      "version": "2025.1.8",
       "author": {
         "name": "Agentman",
         "url": "https://agentman.ai"

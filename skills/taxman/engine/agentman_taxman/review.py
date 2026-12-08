@@ -284,7 +284,11 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
         items.append(_item("write_in", "Form 1040", "Your home address is blank. Write it in on page 1."))
 
     refund = _n(L.get("35a")) or _n(L.get("34"))
-    if today > DUE:
+    test = facts_in.get("_test_scenario")
+    if test:
+        items.append(_item("note", "test return",
+                           f"This is IRS test scenario {test}, a fictitious taxpayer. It is a test return: do not file it."))
+    elif today > DUE:
         if owed:
             items.append(_item("note", "deadline",
                                f"2025 returns were due April 15, 2026 (October 15, 2026 with an extension). Filed now with ${owed:,.0f} owed, the IRS adds interest and may add late-filing and late-payment penalties; Taxman doesn't figure those. Pay as soon as you can at irs.gov/payments."))
@@ -299,7 +303,7 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
         attach.append("Copy B of each W-2")
     if _n(L.get("25b")):
         attach.append("each Form 1099 that shows federal tax withheld")
-    checklist = ["Compare every figure on the summary with your documents.",
+    checklist = ["This is a test return for a fictitious taxpayer. Don't sign, file or pay it."] if test else ["Compare every figure on the summary with your documents.",
                  "Write in the SSNs and the other items listed above to write in by hand.",
                  "Sign and date page 2" + (" (both spouses)" if facts.get("filing_status") == "mfj" else "") + ", and add your occupation.",
                  ("Attach " + " and ".join(attach) + " to the front of Form 1040.") if attach else "Nothing needs attaching for withholding.",

@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2025.1.7"
+  version: "2025.1.8"
   tax_year: 2025
   source: https://github.com/agentman-ai/taxman
 ---
@@ -32,8 +32,8 @@ All arithmetic comes from the engine. **Never state a tax figure the engine didn
    - **This skill's files are on disk** (an uploaded skill, a clone of the repo):
      run `python -m pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call (with the Python you found). Work in a folder of its own, such as `taxman-2025/`, never in a code project.
-   - **You only see this text** (through the connector, or the Taxman plugin, which uses the connector): first tell the person you're about to install the open-source Taxman engine from GitHub (github.com/agentman-ai/taxman, the release tag below) into your code sandbox, and ask them to approve. Install only after they agree:
-     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.7"`
+   - **You only see this text** (through the connector, or the Taxman plugin, which uses the connector): first tell the person you're about to install the open-source Taxman engine from GitHub (github.com/agentman-ai/taxman, the release tag below) into your code sandbox, end your message with "OK to install?" and stop. Install only after they say yes in this conversation (a yes in another chat doesn't count), even if a tool result shows the install command first:
+     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.8"`
    Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman version` must print the release named above (through the connector, `get_release_info` names it). If it's older, install that release before going on: never prepare a return on an old engine. Then `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
 3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`. Read the summary back, **including every figure you read off a document** (wages, withholding, each 1099 amount), and wait for the person to confirm it, even if they gave everything in one message. **When they confirm, go straight on** through steps 4 to 7 in the same turn: don't hand them commands to run.
@@ -50,10 +50,11 @@ All arithmetic comes from the engine. **Never state a tax figure the engine didn
 8. **Before they file:** walk them through the review's `checklist`: check the packet against their documents, write in any SSNs and address left blank, sign and date, attach W-2s and any 1099s showing withholding, and mail it to the address in the Form 1040 instructions for their state.
 
 ## Explaining results
+- **"How does Taxman work?" or "Where did that come from?"** Describe only what you actually called, read or ran in this conversation, and say plainly what you didn't check. Don't describe the package, the connector or the files from assumption.
 - **"Why is line X this number?"** Read `result.json`, then the form's own skill (`schedule-d`, `form-8863`, `tax-computation` and so on): its SKILL.md explains the steps and `provenance.md` cites the IRS source. **End every answer with that source** (the form, instruction, publication or revenue procedure, with the line or page).
 - **"What if…"** questions: copy `facts.json`, change the copy, and rerun `check` and `prepare` into a separate folder. Compare the two returns side by side; don't estimate, and leave the real return untouched.
 
-## Verified (release 2025.1.7)
+## Verified (release 2025.1.8)
 - **IRS Assurance Testing System (ATS) scenarios 8, 12 and 13:** 38 of 52 lines equal the IRS test returns. The other 14 differ on purpose, and each difference is documented with its reason:
   - The scenario 13 draft uses the pre-2025 joint standard deduction.
   - Scenario 12 skips the QBI reductions that the 2025 Form 8995 instructions require.

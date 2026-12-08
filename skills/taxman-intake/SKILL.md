@@ -11,7 +11,7 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
 
 ## How to interview
 - **Documents first, questions second.** Ask for their documents (photos, PDFs or typed values) and read the figures off them. Ask only what the documents can't show.
-- **One topic at a time, in plain words.** Don't ask about forms they plainly don't need. If they have no business, skip business questions.
+- **Plain words, one short batch.** After reading their documents, ask everything still missing in one short numbered list, grouped by topic. Don't ask about forms they plainly don't need. If they have no business, skip business questions.
 - **Never guess a figure.** If something is missing, ask. If they don't know, mark it in your notes and tell them it affects the result.
 - **Only this conversation.** Use only what the person tells you here and what their documents show. Never fill in a fact (a spouse, state, employer or dependent) from memory or earlier chats; ask instead.
 - **SSNs are optional for the computation.** Without them the engine leaves those boxes blank for the person to write in. Store SSNs only in `facts.json`, never in file names.
