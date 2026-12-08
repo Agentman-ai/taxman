@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2025.1.2"
+  version: "2025.1.4"
   tax_year: 2025
   source: https://github.com/agentman-ai/taxman
 ---
@@ -28,7 +28,7 @@ All arithmetic comes from the engine. **Never compute tax figures yourself**, no
      run `pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call.
    - **You only see this text** (through a connector):
-     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.2"`
+     `pip install "git+https://github.com/agentman-ai/taxman@2025.1.4"`
    Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
 3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`.
@@ -37,17 +37,18 @@ All arithmetic comes from the engine. **Never compute tax figures yourself**, no
    - `taxman-out/result.json`: every line of every form.
    - `taxman-out/return-packet.pdf`: the forms in IRS attachment order.
    - Separate PDFs for each form.
-6. **Report to the person:**
+6. **Review before handing over:** `taxman review facts.json --out taxman-out`. Follow `taxman-review` (or `review.md` next to this file): fix every `fix`, ask every `ask` in one batch, rerun `prepare` and `review` until none are left. Never hand over a packet with a `fix` open.
+7. **Report to the person:**
    - AGI, taxable income, total tax, payments, and the refund or amount owed.
-   - The `out_of_scope`, `skipped` and `facts_warnings` lists, in plain words.
-   - Give them the packet PDF.
-7. **Before they file:** they check the packet against their documents, write in any SSNs left blank, sign and date, attach W-2s and any 1099s showing withholding, and mail it to the address in the Form 1040 instructions for their state.
+   - The `traced` totals from `review.json`, so they can check them against their documents, plus the `write_in` and `note` items.
+   - Show `DISCLAIMER.md` again, word for word, then give them the packet PDF.
+8. **Before they file:** walk them through the review's `checklist`: check the packet against their documents, write in any SSNs and address left blank, sign and date, attach W-2s and any 1099s showing withholding, and mail it to the address in the Form 1040 instructions for their state.
 
 ## Explaining results
 - **"Why is line X this number?"** Read `result.json`, then the form's own skill (`schedule-d`, `form-8863` and so on): its SKILL.md explains the steps and `provenance.md` cites the IRS source.
 - **"What if…"** questions: change `facts.json` and rerun `prepare`. Compare the results; don't estimate.
 
-## Verified (release 2025.1.2)
+## Verified (release 2025.1.4)
 - **IRS Assurance Testing System (ATS) scenarios 8, 12 and 13:** 38 of 52 lines equal the IRS test returns. The other 14 differ on purpose, and each difference is documented with its reason:
   - The scenario 13 draft uses the pre-2025 joint standard deduction.
   - Scenario 12 skips the QBI reductions that the 2025 Form 8995 instructions require.

@@ -2,12 +2,12 @@
 
 **Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return.** Taxman interviews you, computes Form 1040 with its schedules and about 45 supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
 
-- **Tax year:** 2025 (this release: `2025.1.2`)
+- **Tax year:** 2025 (this release: `2025.1.4`)
 - **Benchmarked:** against IRS test returns, PolicyEngine-US and TurboTax 2025 ([results](evals/2025/results/scorecard-2025.md))
 - **Private:** runs entirely inside your agent session; nothing you enter is sent to Agentman
 - **Status:** beta, and not tax advice ([DISCLAIMER](DISCLAIMER.md), [SCOPE](SCOPE.md))
 
-<p align="center"><img src="docs/images/benchmark-2025.png" alt="Taxman benchmark, tax year 2025: 133 of 133 sample returns reproduce; 38 of 52 IRS e-file test lines match, the other 14 are documented IRS draft errors; AGI matches PolicyEngine-US within $1 on 126 of 127; 2 of 4 TurboTax returns match every line, the other 2 differ only on QBI; 6 of 6 Pub. 970 examples; 725 of 725 unit tests pass" width="900"></p>
+<p align="center"><img src="docs/images/benchmark-2025.png" alt="Taxman benchmark, tax year 2025: 133 of 133 sample returns reproduce; 38 of 52 IRS e-file test lines match, the other 14 are documented IRS draft errors; AGI matches PolicyEngine-US within $1 on 126 of 127; 2 of 4 TurboTax returns match every line, the other 2 differ only on QBI; 6 of 6 Pub. 970 examples; 737 of 737 unit tests pass" width="900"></p>
 
 ## Install
 
@@ -31,7 +31,7 @@ The connector always serves the current release, so you get fixes without reinst
 | **Claude, without the connector** | Download `taxman.zip` from [Releases](https://github.com/agentman-ai/taxman/releases) and upload it under Customize → Skills |
 | **Agentman** | [agentman.ai/agentskills/plugin/agentman-taxman](https://agentman.ai/agentskills/plugin/agentman-taxman): attach to an agent, or use it through the Agentman skills connector |
 | **Any agent that reads skills** | `npx skills add agentman-ai/taxman`, or clone this repo and copy `skills/*` into your agent's skills folder |
-| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2025.1.2"` |
+| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2025.1.4"` |
 
 Taxman runs Python, so the agent must be able to run code: Claude with code execution on, Claude Code, or any agent with a code sandbox. A chat with no code execution can read the skills but can't prepare a return.
 
@@ -42,11 +42,13 @@ Ask your agent: *"Help me do my 2025 taxes."* The `taxman` skill takes it from t
 1. **Install and check the engine:** `taxman verify` reruns all 133 benchmark returns and must report `0 differ`.
 2. **Interview:** you share W-2s, 1099s and other documents; it asks only what they don't show.
 3. **Compute:** every figure comes from the engine. The agent never does the tax math itself.
-4. **Deliver:** you get a summary (AGI, tax, refund or amount owed), anything out of scope, and `return-packet.pdf`: the official IRS forms, filled, in attachment order.
+4. **Review:** before you get the packet, it checks the return: form boxes still unanswered, each total traced back to your documents, every Form 1040 line read back from the filled PDF, the estimated-tax penalty question and the filing deadline. It asks what's missing in one batch.
+5. **Deliver:** you get a summary (AGI, tax, refund or amount owed), anything out of scope, and `return-packet.pdf`: the official IRS forms, filled, in attachment order.
 
 ```
 taxman check facts.json               # flags fact keys the engine would ignore
 taxman prepare facts.json --out out   # out/result.json and out/return-packet.pdf
+taxman review facts.json --out out    # out/review.json: what to fix, ask and write in before filing
 taxman questions                      # every intake question, by form
 taxman examples dividends             # how a fact is filled in
 ```
@@ -55,7 +57,7 @@ taxman examples dividends             # how a fact is filled in
 
 | Area | Skills |
 |---|---|
-| Start here | `taxman`, `taxman-intake` |
+| Start here | `taxman`, `taxman-intake`, `taxman-review` |
 | Main return | `form-1040`, `filing-status-dependents`, `dependents`, `tax-computation`, `schedule-1`, `schedule-1a`, `schedule-2`, `schedule-3` |
 | Wages and investments | `schedule-b`, `schedule-d` (with Form 8949), `form-6781`, `form-6252`, `form-4952`, `form-8814`, `form-8615` |
 | Retirement and benefits | `retirement-distributions`, `ira-deduction`, `form-8606`, `form-5329`, `form-8915-f`, `social-security-benefits`, `form-8889` |
@@ -78,14 +80,14 @@ Each form skill says what it does, cites its IRS sources in `provenance.md`, hol
 | Benchmark returns | 133 made-up households, frozen by hash; `taxman verify` reruns them |
 | PolicyEngine-US | Compared on 130 of the 133 benchmark returns; differences and their reasons are in the scorecard |
 | TurboTax 2025 Desktop | Four households compared line by line |
-| Unit tests | 725, every one hand-worked from the rule it tests |
+| Unit tests | 737, every one hand-worked from the rule it tests |
 
 Everything is in [`evals/2025`](evals/2025): fixtures, expected results, the harness and the scorecard.
 
 ## Repository
 
 ```
-skills/            71 skills: taxman (self-contained, with the engine), taxman-intake, 67 form skills, irs-forms, irs-pdf-output
+skills/            72 skills: taxman (self-contained, with the engine), taxman-intake, taxman-review, 67 form skills, irs-forms, irs-pdf-output
 evals/2025/        benchmark: fixtures, frozen results and hashes, harness, scorecard
 scripts/           build_engine.py (copies the form skills into the taxman engine), validate-skills.sh
 docs/              install and contributor guides

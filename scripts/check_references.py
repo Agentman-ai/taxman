@@ -7,7 +7,7 @@ os.chdir(REPO)
 SKILLS = {d for d in os.listdir("skills") if os.path.isfile(f"skills/{d}/SKILL.md")}
 NAME = r"(?<![\w/.-])((?:form|schedule)-[0-9a-z]+(?:-[a-z0-9]+)?)(?![\w.-])"
 FUTURE = re.compile(r"/2026/")   # instructions for adding next year's forms may name folders that don't exist yet
-OK_FILES = {"facts.json", "result.json", "SKILL.md", "DISCLAIMER.md", "intake.md", "maps.json"}
+OK_FILES = {"facts.json", "result.json", "review.json", "SKILL.md", "DISCLAIMER.md", "intake.md", "review.md", "maps.json"}
 bad = []
 for d in sorted(SKILLS):
     s = open(f"skills/{d}/SKILL.md").read()

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks every skill before a release: SKILL.md present, frontmatter name equals the folder name, a description,
-# no dangling references, the taxman intake copy in sync, and the engine copy current.
+# no dangling references, the taxman intake and review copies in sync, and the engine copy current.
 set -u; fail=0; cd "$(dirname "$0")/.."
 for d in skills/*/; do
   n=$(basename "$d"); f="$d/SKILL.md"
@@ -12,6 +12,8 @@ done
 grep -rl "tax-knowledge-standards\|tax-contracts" skills/*/SKILL.md && { echo "dangling skill reference"; fail=1; }
 diff <(sed -n '/^---$/,/^---$/!p' skills/taxman-intake/SKILL.md | sed '/^$/d') <(tail -n +2 skills/taxman/intake.md | sed '/^$/d') >/dev/null \
   || { echo "skills/taxman/intake.md differs from skills/taxman-intake/SKILL.md"; fail=1; }
+diff <(sed -n '/^---$/,/^---$/!p' skills/taxman-review/SKILL.md | sed '/^$/d') <(tail -n +2 skills/taxman/review.md | sed '/^$/d') >/dev/null \
+  || { echo "skills/taxman/review.md differs from skills/taxman-review/SKILL.md"; fail=1; }
 cmp -s DISCLAIMER.md skills/taxman/DISCLAIMER.md \
   || { echo "skills/taxman/DISCLAIMER.md differs from DISCLAIMER.md (copy the root file into the skill)"; fail=1; }
 python3 scripts/check_references.py || fail=1

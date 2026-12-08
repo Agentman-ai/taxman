@@ -1,6 +1,6 @@
 {
   "name": "taxman",
-  "version": "2025.1.2",
+  "version": "2025.1.4",
   "description": "Taxman by Agentman: prepares a 2025 U.S. federal Form 1040 with its schedules and supporting forms, and fills the official IRS PDFs.",
   "author": {"name": "Agentman", "url": "https://agentman.ai"},
   "homepage": "https://agentman.ai/agentskills/plugin/agentman-taxman",

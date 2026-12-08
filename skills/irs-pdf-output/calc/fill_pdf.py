@@ -157,6 +157,8 @@ def form_1040(result, facts, Y):
                    ("street", ad.get("street")), ("apt", ad.get("apt")), ("city", ad.get("city")), ("state", ad.get("state")), ("zip", ad.get("zip"))):
         f.put(h[k], src)
     f.check("filing_status." + facts["filing_status"])
+    if facts.get("main_home_in_us"):
+        f.check("main_home_in_us")
     f.lines(result["lines"])
     dmap = f.map["dependents"]
     flags = result.get("dependents") or []
@@ -323,18 +325,20 @@ def schedule_c(result, facts, Y):
         f.put(H["B_code"], b.get("business_code"))
         f.put(H["C_business_name"], c.get("name"))
         f.put(H["D_ein"], b.get("ein"))
-        f.check("F." + (b.get("accounting_method") or "cash"))
+        if b.get("accounting_method"):   # never assumed: an unanswered line F is listed by `taxman review`
+            f.check("F." + b["accounting_method"])
         if b.get("materially_participates") is not None:
             f.check("G.yes" if b["materially_participates"] else "G.no")
+        if b.get("made_1099_payments") is not None:
+            f.check("I.yes" if b["made_1099_payments"] else "I.no")
+            if b["made_1099_payments"] and b.get("filed_required_1099s") is not None:
+                f.check("J.yes" if b["filed_required_1099s"] else "J.no")
         L = dict(c["lines"])
         other = b.get("other_expenses_detail") or []
         for (df, af), row in zip(f.map["part_v_rows"], other):
             f.put(df, row.get("description")); f.put(af, money(row.get("amount")))
         if L.get("27b"):
-            L["48"] = L["27b"]
-            if not other:
-                f.put(f.map["part_v_rows"][0][0], "Other expenses (itemized list not provided)")
-                f.put(f.map["part_v_rows"][0][1], money(L["27b"]))
+            L["48"] = L["27b"]   # rows stay blank without a breakdown; `taxman review` asks for it
         if L.get("31", 0) < 0:
             f.check("32b" if b.get("all_investment_at_risk") is False else "32a")
         f.lines(L)

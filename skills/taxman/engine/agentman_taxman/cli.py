@@ -1,4 +1,4 @@
-"""taxman prepare | check | questions | examples | verify | version
+"""taxman prepare | review | check | questions | examples | verify | version
 
   taxman questions             every question the skills ask, by skill (the intake checklist)
   taxman examples [KEY]        fact keys in use; with KEY, how benchmarked returns fill it in
@@ -7,6 +7,10 @@
   taxman prepare facts.json [--out DIR] [--no-pdf]
       Computes the return from a facts file and writes DIR/result.json and, unless --no-pdf,
       DIR/return-packet.pdf (official IRS PDFs, filled and flattened) plus one PDF per form.
+  taxman review facts.json [--out DIR]
+      After prepare: checks the return before it's filed (form boxes still unanswered, figures that don't
+      trace back to the documents, what the PDFs print) and writes DIR/review.json. Exit code 0 means
+      nothing is left to fix or ask; 1 means read the items.
   taxman verify
       Reruns the 133 benchmark returns (IRS ATS scenarios and test households) and checks each
       result against the hashes frozen with this release. Exit code 0 means this install
@@ -29,7 +33,11 @@ def _harness():
 
 IDENTITY_PATHS = {"names", "names.taxpayer_first", "names.taxpayer_last", "names.spouse_first", "names.spouse_last",
                   "ssns", "ssns.taxpayer", "ssns.spouse", "address", "address.street", "address.apt", "address.city",
-                  "address.state", "address.zip", "dependents[].ssn", "dependents[].first_name", "dependents[].last_name", "digital_assets"}
+                  "address.state", "address.zip", "dependents[].ssn", "dependents[].first_name", "dependents[].last_name", "digital_assets",
+                  "main_home_in_us", "businesses[].principal_business", "businesses[].accounting_method", "businesses[].ein",
+                  "businesses[].made_1099_payments", "businesses[].filed_required_1099s", "businesses[].other_expenses_detail",
+                  "businesses[].other_expenses_detail[]", "businesses[].other_expenses_detail[].description",
+                  "businesses[].other_expenses_detail[].amount"}
 W2_PATHS = {"w2s", "w2s[]", "w2s[].person", "w2s[].employer", "w2s[].box1", "w2s[].box2", "w2s[].box3", "w2s[].box4",
             "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount"}
 
@@ -88,10 +96,30 @@ def prepare(path, out_dir="taxman-out", pdf=True):
                "form_1040": {name: res["lines"].get(k) for k, name in (("11a", "adjusted_gross_income"), ("15", "taxable_income"), ("24", "total_tax"), ("33", "total_payments"), ("35a", "refund"), ("37", "amount_owed")) if k in res["lines"]},
                "out_of_scope": res.get("refer") or res.get("out_of_scope") or [],
                "facts_warnings": warnings}
+    from .review import form_gaps
+    summary["form_gaps"] = form_gaps(fx["facts"], res)
     if pdf:
         o = fill(r, fx["facts"], out_dir)
         summary.update(packet=o["packet"], skipped=o["skipped"])
+        with open(os.path.join(out_dir, "skipped.json"), "w") as f:
+            json.dump(o["skipped"], f, indent=1)
+    summary["next"] = "Run `taxman review` on the same facts file and output folder before giving the packet to the person."
     return summary
+
+
+def review_return(path, out_dir="taxman-out", today=None):
+    """Recompute from the facts (so the review never reads a stale result) and check the packet in out_dir."""
+    from .review import review
+    facts = json.load(open(path))
+    fx, r, norm = compute(facts)
+    res = norm(r)
+    sk = os.path.join(out_dir, "skipped.json")
+    skipped = json.load(open(sk)) if os.path.exists(sk) else []
+    rv = review(facts, res, out_dir if os.path.isdir(out_dir) else None, today=today, skipped=skipped)
+    if os.path.isdir(out_dir):
+        with open(os.path.join(out_dir, "review.json"), "w") as f:
+            json.dump(rv, f, indent=1)
+    return rv
 
 
 def verify(quiet=False):
@@ -115,6 +143,9 @@ def main(argv=None):
         print(__doc__); return 0
     if a[0] == "version":
         from . import __version__; print(__version__); return 0
+    if a[0] == "review":
+        out = a[a.index("--out") + 1] if "--out" in a else "taxman-out"
+        rv = review_return(a[1], out); print(json.dumps(rv, indent=1)); return 0 if rv["ready_to_file"] else 1
     if a[0] == "verify":
         return 0 if verify() else 1
     if a[0] == "check":

@@ -16,7 +16,7 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
 - **SSNs are optional for the computation.** Without them the engine leaves those boxes blank for the person to write in. Store SSNs only in `facts.json`, never in file names.
 
 ## Checklist, in this order
-1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, and the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false).
+1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false), and whether their main home was in the U.S. for more than half of 2025 (`main_home_in_us`).
 2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student.
 3. **Wages:** every W-2, entered box by box (see below).
 4. **Investments:**
@@ -24,7 +24,7 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
    - 1099-B and other sales, one row per sale, or summary rows when the broker reported basis.
    - Any foreign accounts.
 5. **Retirement and benefits:** 1099-R, SSA-1099, IRA contributions and IRA basis.
-6. **Self-employment, rentals, farms, K-1s:** only if they have them. Use `taxman examples businesses` (and `properties`, `farms`, `partnerships`) to see the shape.
+6. **Self-employment, rentals, farms, K-1s:** only if they have them. Use `taxman examples businesses` (and `properties`, `farms`, `partnerships`) to see the shape. For each business, Schedule C also needs: what it does (`principal_business`), the accounting method (`accounting_method`: `cash` or `accrual`), whether they worked in it regularly (`materially_participates`), whether it paid anyone $600 or more that needs a Form 1099 (`made_1099_payments`, then `filed_required_1099s`), and a list of any other expenses by type (`other_expenses_detail`: `[{"description", "amount"}]`).
 7. **Deductions and credits:**
    - Mortgage interest (1098), property and state taxes, gifts to charity, medical costs.
    - Student loan interest, education costs (1098-T), child or dependent care, HSA.
@@ -42,7 +42,7 @@ For anything beyond this list:
  "names": {"taxpayer_first": "Alex", "taxpayer_last": "Doe", "spouse_first": "Sam"},
  "ssns": {"taxpayer": "", "spouse": ""},
  "address": {"street": "1 Main St", "city": "Oakland", "state": "CA", "zip": "94601"},
- "digital_assets": false,
+ "digital_assets": false, "main_home_in_us": true,
  "taxpayer_date_of_birth": "1985-04-02", "taxpayer_blind": false,
  "spouse_date_of_birth": "1987-09-10", "spouse_blind": false,
  "w2s": [{"person": "taxpayer", "employer": "Acme", "box1": 98000, "box2": 9100, "box3": 105000,
@@ -62,4 +62,4 @@ For anything beyond this list:
 - **Keys:** use only the keys `taxman examples` lists.
 
 ## Before handing off
-Run `taxman check facts.json`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments) and fix anything they correct before running `taxman prepare`.
+Run `taxman check facts.json`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments) and fix anything they correct before running `taxman prepare`. After `prepare`, run the review (`taxman-review`) before handing over the packet.

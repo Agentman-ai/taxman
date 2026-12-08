@@ -185,3 +185,47 @@ class DependentBoxTests(unittest.TestCase):
               if a.get_object().get("/T") and str(a.get_object().get("/AS", "/Off")) != "/Off"}   # widgets shown as checked
         self.assertTrue({"c1_12[0]", "c1_13[0]", "c1_28[0]", "c1_31[1]", "c1_10[1]"} <= on)   # A lived with them, in the U.S., CTC; teen ODC; digital assets No
         self.assertNotIn("c1_31[0]", on)
+
+
+@unittest.skipIf(fp.check_forms(2025), "IRS PDFs not present")
+class FormGapBoxTests(unittest.TestCase):
+    """Boxes that don't change the tax: filled only from the person's answers, never assumed or padded with placeholder text."""
+
+    def fill(self, **extra):
+        import pipeline
+        fx = json.load(open(os.path.join(FIX, "ats-2025/scenario-12.json")))
+        facts = json.loads(json.dumps(fx["facts"]))
+        b = facts["businesses"][0]
+        b.update(extra.pop("business", {}))
+        facts.update(extra)
+        o = fp.fill_return(pipeline.run(dict(fx, facts=facts)), facts, 2025, tempfile.mkdtemp(), "t")
+        return {os.path.basename(p): p for p in o["files"]}
+
+    @staticmethod
+    def on(path):
+        return {str(a.get_object().get("/T") or a.get_object()["/Parent"].get_object()["/T"]) + str(a.get_object().get("/AS"))
+                for a in PdfReader(path).pages[0]["/Annots"] if str(a.get_object().get("/AS", "/Off")) != "/Off"}
+
+    def test_unanswered_boxes_stay_blank(self):
+        f = self.fill()
+        sc = f["t-schedule_c_1.pdf"]
+        v = fields(sc)
+        mp = fp.load_map("schedule_c", 2025)
+        self.assertIn(v.get(mp["part_v_rows"][0][0]), (None, ""))    # no placeholder text in Part V
+        self.assertEqual(v.get(mp["lines"]["48"]), "10,232")          # the total still prints on line 48
+        self.assertFalse({x for x in self.on(sc) if x.startswith(("c1_1", "c1_4", "c1_5"))})   # F, I, J unanswered
+        self.assertFalse({x for x in self.on(f["t-form_1040.pdf"]) if x.startswith("c1_5")})
+
+    def test_answers_fill_the_boxes(self):
+        f = self.fill(main_home_in_us=True, business={
+            "principal_business": "Architectural services", "accounting_method": "cash", "made_1099_payments": True,
+            "filed_required_1099s": True,
+            "other_expenses_detail": [{"description": "Software", "amount": 6232}, {"description": "Continuing education", "amount": 4000}]})
+        sc = f["t-schedule_c_1.pdf"]
+        v = fields(sc)
+        mp = fp.load_map("schedule_c", 2025)
+        self.assertEqual(v.get(mp["header_c"]["A_principal_business"]), "Architectural services")
+        self.assertEqual((v.get(mp["part_v_rows"][0][0]), v.get(mp["part_v_rows"][1][1])), ("Software", "4,000"))
+        on = self.on(sc)
+        self.assertTrue({"c1_1[0]/1", "c1_4[0]/Yes", "c1_5[0]/Yes"} <= on, on)   # cash, I yes, J yes
+        self.assertIn("c1_5[0]/1", self.on(f["t-form_1040.pdf"]))              # main home in the U.S.
