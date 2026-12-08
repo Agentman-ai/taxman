@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "taxman": {
+      "type": "http",
+      "url": "https://taxman.agentman.ai/mcp"
+    }
+  }
+}

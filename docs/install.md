@@ -7,7 +7,7 @@ The agent must be able to run Python 3.10+ (Claude, Claude Code, or any agent wi
 /plugin marketplace add agentman-ai/taxman
 /plugin install taxman
 ```
-The plugin adds slash commands:
+The plugin adds the Taxman connector and these slash commands. It holds nothing else: the connector serves the current instructions and names the engine release to install, so the plugin never goes out of date.
 
 | Command | What it does |
 |---|---|
@@ -19,7 +19,7 @@ The plugin adds slash commands:
 Then ask: "Help me do my 2025 taxes."
 
 ## Claude (web or desktop)
-- **Plugin (recommended):** open **Customize** in the left sidebar (or claude.ai/customize) → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → `Agentman-ai/taxman`. Then on **Discover**, select **Taxman** and click **Add**. Type `/` in a chat to start. The engine comes with the plugin, so nothing is installed from GitHub during your return.
+- **Plugin:** open **Customize** in the left sidebar (or claude.ai/customize) → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → `Agentman-ai/taxman`. Then on **Discover**, select **Taxman** and click **Add**. Type `/` in a chat to start. The plugin brings the connector with it; Claude asks you before installing the engine.
 - **Connector:** Settings → Connectors → Add custom connector → `https://taxman.agentman.ai/mcp`.
 - **Or upload:** download `taxman.zip` from the latest release and upload it under Customize → Skills. `taxman.zip` is self-contained; the other zips are the individual form skills, useful for reading and explaining.
 
@@ -31,7 +31,7 @@ Open [the Taxman plugin](https://agentman.ai/agentskills/plugin/agentman-taxman)
 
 ## Engine only
 ```
-pip install "git+https://github.com/agentman-ai/taxman@2025.1.6"
+pip install "git+https://github.com/agentman-ai/taxman@2025.1.7"
 taxman verify
 taxman prepare facts.json --out out
 taxman review facts.json --out out

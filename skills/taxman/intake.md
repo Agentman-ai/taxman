@@ -57,4 +57,4 @@ For anything beyond this list:
 - **Keys:** use only the keys `taxman examples` lists.
 
 ## Before handing off
-Run `taxman check facts.json`, and again before every rerun of `prepare`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments) and fix anything they correct before running `taxman prepare`. When they confirm, carry straight on: `check`, `prepare` and the review (`taxman-review`), in the same turn. Don't ask the person to run commands.
+Run `taxman check facts.json`, and again before every rerun of `prepare`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments), **with every figure you read off their documents**, and wait for them to confirm it, even if they gave everything in one message: a misread photo is caught here or not at all. Fix anything they correct before running `taxman prepare`. When they confirm, carry straight on: `check`, `prepare` and the review (`taxman-review`), in the same turn. Don't ask the person to run commands.

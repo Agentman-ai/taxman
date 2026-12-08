@@ -2,7 +2,7 @@
 
 **Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return.** Taxman interviews you, computes Form 1040 with its schedules and about 45 supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
 
-- **Tax year:** 2025 (this release: `2025.1.6`)
+- **Tax year:** 2025 (this release: `2025.1.7`)
 - **Benchmarked:** against IRS test returns, PolicyEngine-US and TurboTax 2025 ([results](evals/2025/results/scorecard-2025.md))
 - **Private:** runs entirely inside your agent session; nothing you enter is sent to Agentman
 - **Status:** beta, and not tax advice ([DISCLAIMER](DISCLAIMER.md), [SCOPE](SCOPE.md))
@@ -27,12 +27,11 @@ The connector always serves the current release, so you get fixes without reinst
 
 | Where | How |
 |---|---|
-| **Plugin in Claude (web, desktop)** | Customize → Plugins → Add marketplace → `Agentman-ai/taxman`, then add **Taxman**. The engine comes with it; type `/` in a chat to start |
-| **Claude Code plugin** | `/plugin marketplace add agentman-ai/taxman` then `/plugin install taxman`. Adds `/taxman:start`, `check`, `prepare`, `review` and `try-irs` |
+| **Plugin** (Claude web, desktop, Claude Code) | Adds the connector plus `/taxman:start`, `check`, `prepare`, `review` and `try-irs`. In Claude: Customize → Plugins → Add marketplace → `Agentman-ai/taxman`, then add **Taxman**. In Claude Code: `/plugin marketplace add agentman-ai/taxman`, then `/plugin install taxman`. The plugin holds only the commands; the connector serves the current instructions, so it never goes out of date |
 | **Claude, without the connector** | Download `taxman.zip` from [Releases](https://github.com/agentman-ai/taxman/releases) and upload it under Customize → Skills |
 | **Agentman** | [agentman.ai/agentskills/plugin/agentman-taxman](https://agentman.ai/agentskills/plugin/agentman-taxman): attach to an agent, or use it through the Agentman skills connector |
 | **Any agent that reads skills** | `npx skills add agentman-ai/taxman`, or clone this repo and copy `skills/*` into your agent's skills folder |
-| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2025.1.6"` |
+| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2025.1.7"` |
 
 Taxman runs Python, so the agent must be able to run code: Claude with code execution on, Claude Code, or any agent with a code sandbox. A chat with no code execution (including incognito chats) can read the skills but can't prepare a return; turn on code execution, with network access to github.com, in a regular chat.
 
