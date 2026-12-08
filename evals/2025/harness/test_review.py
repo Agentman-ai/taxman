@@ -50,6 +50,15 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(kinds(rv, "write_in"))            # SSNs and address are still the person's to write in
         self.assertTrue(all(t["ok"] for t in rv["traced"]))
 
+    def test_penalty_is_explained_when_it_applies(self):
+        rv, res = run(s12(main_home_in_us=True, prior_year={"tax": 21000, "agi": 120000}, business=ANSWERED))
+        self.assertEqual(res["lines"]["38"], 410)
+        note = " ".join(i["message"] for i in kinds(rv, "note") if i["area"] == "Form 2210")
+        self.assertIn("$410 estimated-tax penalty", note)
+        self.assertIn("$18,787 required", note)
+        self.assertIn("prior-year exception doesn't apply", note)
+        self.assertFalse(any(i["area"] == "Form 2210" for i in kinds(rv, "ask")))
+
     def test_other_expense_rows_must_add_up(self):
         bad = dict(ANSWERED, other_expenses_detail=[{"description": "Software", "amount": 6000}])
         rv, _ = run(s12(main_home_in_us=True, business=bad))
@@ -108,3 +117,17 @@ class ReviewTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TryIrsTests(unittest.TestCase):
+    def test_scenarios_match_or_are_documented(self):
+        got = {n: cli.try_irs(n) for n in ("8", "12", "13")}
+        self.assertEqual([got[n]["unexplained"] for n in got], [[], [], []])
+        self.assertEqual([(got[n]["matching"], got[n]["documented_differences"]) for n in ("8", "12", "13")], [(18, 0), (12, 8), (8, 6)])
+        self.assertTrue(all("hand-worked" in r["status"] for r in got["8"]["lines"]))
+        line37 = next(r for r in got["12"]["lines"] if r["line"] == "37")
+        self.assertEqual((line37["taxman"], line37["irs_test_return"], line37["status"]), (6430, 6310, "documented IRS draft error"))
+
+    def test_unknown_scenario_is_refused(self):
+        with self.assertRaises(SystemExit):
+            cli.try_irs("5")

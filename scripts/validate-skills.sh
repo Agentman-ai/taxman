@@ -16,6 +16,10 @@ diff <(sed -n '/^---$/,/^---$/!p' skills/taxman-review/SKILL.md | sed '/^$/d') <
   || { echo "skills/taxman/review.md differs from skills/taxman-review/SKILL.md"; fail=1; }
 cmp -s DISCLAIMER.md skills/taxman/DISCLAIMER.md \
   || { echo "skills/taxman/DISCLAIMER.md differs from DISCLAIMER.md (copy the root file into the skill)"; fail=1; }
+for c in commands/*.md; do
+  awk '/^---/{c++; next} c==1 && /^description:/{f=1} END{exit !f}' "$c" || { echo "no description: $c"; fail=1; }
+  grep -o 'skills/[a-z0-9-]*' "$c" | sort -u | while read -r d; do [ -d "$d" ] || echo "$c points to missing $d"; done | grep . && fail=1
+done
 python3 scripts/check_references.py || fail=1
 python3 scripts/build_engine.py --check || fail=1
 [ $fail = 0 ] && echo "all skills valid"; exit $fail

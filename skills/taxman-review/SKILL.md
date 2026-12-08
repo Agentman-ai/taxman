@@ -17,7 +17,7 @@ Checks a prepared return before the person signs it. Beta. Not tax advice; the p
 | `fix` | Something is wrong or missing that changes the return: an ignored fact, a figure that doesn't trace to the documents, a form left out of the packet, a part Taxman doesn't handle, a printed line that differs from the computed one | Resolve it before going on. Never hand over a packet with a `fix` open |
 | `ask` | A question for the person. Most fill a box that doesn't change the tax (Schedule C lines A, F, G, I, J and Part V; the Form 1040 "main home in the U.S." box). The Form 2210 question can change the amount owed | Ask the `question` in plain words, in one batch, and write the answer into `facts.json` at `fact` |
 | `write_in` | Left blank on purpose: SSNs, address | Tell the person to write it on the printed form. Don't ask for SSNs |
-| `note` | Read it, nothing to answer: the filing deadline and what a late return costs | Say it once, plainly |
+| `note` | Read it, nothing to answer: the filing deadline and what a late return costs, and why an estimated-tax penalty is in the amount owed when one applies | Say it once, plainly, in the review's own words |
 
 Also in `review.json`:
 - `traced`: each Form 1040 figure that should equal a total from the documents (W-2 boxes 1 and 2, 1099-INT, 1099-DIV, 1099-R, SSA-1099, estimated payments, Schedule C receipts), side by side.

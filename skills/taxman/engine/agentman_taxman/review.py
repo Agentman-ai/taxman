@@ -193,7 +193,17 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
     items += form_gaps(facts, result)
 
     owed = _n(L.get("37"))
-    if owed >= 1000 and not (result.get("form_2210") or {}).get("penalty") and "prior_year" not in facts:
+    penalty = _n(L.get("38"))
+    f2210 = result.get("form_2210") or {}
+    if penalty:
+        req = _n((f2210.get("lines") or {}).get("9"))
+        paid = _n(L.get("33"))
+        items.append(_item("note", "Form 2210",
+                           f"The ${penalty:,.0f} estimated-tax penalty (line 38) is already in the amount owed. Payments during 2025 (${paid:,.0f}) were less than "
+                           + (f"the ${req:,.0f} required: " if req else "the required amount: ")
+                           + "the smaller of 90% of your 2025 tax or your 2024 tax (110% of it if 2024 AGI was over $150,000), so the prior-year exception doesn't apply."
+                           + ("" if f2210.get("file_form_2210") else " Form 2210 isn't attached: the IRS doesn't need it for this return.")))
+    if owed >= 1000 and not penalty and "prior_year" not in facts:
         items.append(_item("ask", "Form 2210", f"You owe ${owed:,.0f}. When $1,000 or more is owed after withholding, an underpayment penalty can apply unless an exception does (for example, paying at least your 2024 tax through withholding and estimated payments).",
                            "What was your total tax on your 2024 return (Form 1040, line 24) and your 2024 AGI (line 11)? Taxman uses them to check whether the penalty applies.",
                            "prior_year.tax, prior_year.agi"))

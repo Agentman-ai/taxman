@@ -7,6 +7,15 @@ The agent must be able to run Python 3.10+ (Claude, Claude Code, or any agent wi
 /plugin marketplace add agentman-ai/taxman
 /plugin install taxman
 ```
+The plugin adds slash commands:
+
+| Command | What it does |
+|---|---|
+| `/taxman:start` | Disclaimer, engine check, then the interview that writes `facts.json` |
+| `/taxman:check` | Flags fact keys the engine would ignore and answers it still needs |
+| `/taxman:prepare` | Computes the return and fills the IRS PDFs |
+| `/taxman:review` | Checks the prepared return before filing: what to fix, ask and write in |
+| `/taxman:try-irs` | Runs IRS e-file test scenario 8, 12 or 13 and compares every Form 1040 line |
 Then ask: "Help me do my 2025 taxes."
 
 ## Claude (web or desktop)
@@ -21,7 +30,7 @@ Open [the Taxman plugin](https://agentman.ai/agentskills/plugin/agentman-taxman)
 
 ## Engine only
 ```
-pip install "git+https://github.com/agentman-ai/taxman@2025.1.4"
+pip install "git+https://github.com/agentman-ai/taxman@2025.1.5"
 taxman verify
 taxman prepare facts.json --out out
 taxman review facts.json --out out

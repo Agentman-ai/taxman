@@ -7,6 +7,7 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
 - **Documents first, questions second.** Ask for their documents (photos, PDFs or typed values) and read the figures off them. Ask only what the documents can't show.
 - **One topic at a time, in plain words.** Don't ask about forms they plainly don't need. If they have no business, skip business questions.
 - **Never guess a figure.** If something is missing, ask. If they don't know, mark it in your notes and tell them it affects the result.
+- **Only this conversation.** Use only what the person tells you here and what their documents show. Never fill in a fact (a spouse, state, employer or dependent) from memory or earlier chats; ask instead.
 - **SSNs are optional for the computation.** Without them the engine leaves those boxes blank for the person to write in. Store SSNs only in `facts.json`, never in file names.
 
 ## Checklist, in this order
@@ -56,4 +57,4 @@ For anything beyond this list:
 - **Keys:** use only the keys `taxman examples` lists.
 
 ## Before handing off
-Run `taxman check facts.json`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments) and fix anything they correct before running `taxman prepare`. After `prepare`, run the review (`taxman-review`) before handing over the packet.
+Run `taxman check facts.json`, and again before every rerun of `prepare`. Every warning is a key the engine would ignore; fix it or ask about it. Then read back a short summary to the person (who, income sources, deductions, payments) and fix anything they correct before running `taxman prepare`. After `prepare`, run the review (`taxman-review`) before handing over the packet.

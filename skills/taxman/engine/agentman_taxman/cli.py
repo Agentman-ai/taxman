@@ -1,4 +1,4 @@
-"""taxman prepare | review | check | questions | examples | verify | version
+"""taxman prepare | review | check | try-irs | questions | examples | verify | version
 
   taxman questions             every question the skills ask, by skill (the intake checklist)
   taxman examples [KEY]        fact keys in use; with KEY, how benchmarked returns fill it in
@@ -11,6 +11,10 @@
       After prepare: checks the return before it's filed (form boxes still unanswered, figures that don't
       trace back to the documents, what the PDFs print) and writes DIR/review.json. Exit code 0 means
       nothing is left to fix or ask; 1 means read the items.
+  taxman try-irs [8|12|13] [--out DIR]
+      Runs one of the IRS's own e-file test returns (fictitious taxpayers; default 12) and compares each
+      Form 1040 line with the IRS test return, explaining every documented difference. With --out, also
+      writes the filled packet.
   taxman verify
       Reruns the 133 benchmark returns (IRS ATS scenarios and test households) and checks each
       result against the hashes frozen with this release. Exit code 0 means this install
@@ -107,6 +111,36 @@ def prepare(path, out_dir="taxman-out", pdf=True):
     return summary
 
 
+def try_irs(scenario="12", out_dir=None):
+    """An IRS ATS scenario, line by line against the IRS test return, with the documented differences."""
+    _, snapshot = _harness()
+    path = os.path.join(snapshot.FIX, "ats-2025", f"scenario-{int(scenario):02d}.json")
+    if not os.path.exists(path):
+        raise SystemExit(f"no IRS test scenario {scenario}: choose 8, 12 or 13")
+    fx = json.load(open(path))
+    _, r, norm = compute(fx)
+    res = norm(r)
+    disputed = fx.get("disputed") or {}
+    rows, unexplained = [], []
+    for ln, irs in (fx.get("expected_form_1040") or {}).items():
+        got = res["lines"].get(ln)
+        ours = (disputed.get(ln) or {}).get("ours", irs)
+        same = lambda x, y: x is not None and y is not None and abs(float(x) - float(y)) < 0.01
+        blank = str(fx.get("answer_key") or "").startswith("None")   # scenario 8: the IRS left every line blank
+        status = ("matches the hand-worked value (the IRS left this line blank)" if blank else "matches the IRS test return") if same(got, irs) else ("documented IRS draft error" if same(got, ours) else "UNEXPLAINED")
+        rows.append({"line": ln, "taxman": got, "irs_test_return": irs, "status": status})
+        if status == "UNEXPLAINED":
+            unexplained.append(ln)
+    t = {"scenario": fx["id"], "source": fx["source"].get("url"), "answer_key": fx.get("answer_key") or "the IRS test return",
+         "lines": rows, "matching": sum(1 for x in rows if x["status"].startswith("matches")),
+         "documented_differences": sum(1 for x in rows if x["status"].startswith("documented")),
+         "why_they_differ": disputed.get("_why"), "unexplained": unexplained}
+    if out_dir:
+        o = fill(r, fx["facts"], out_dir)
+        t["packet"] = o["packet"]
+    return t
+
+
 def review_return(path, out_dir="taxman-out", today=None):
     """Recompute from the facts (so the review never reads a stale result) and check the packet in out_dir."""
     from .review import review
@@ -148,6 +182,10 @@ def main(argv=None):
         rv = review_return(a[1], out); print(json.dumps(rv, indent=1)); return 0 if rv["ready_to_file"] else 1
     if a[0] == "verify":
         return 0 if verify() else 1
+    if a[0] == "try-irs":
+        n = next((x for x in a[1:] if x.isdigit()), "12")
+        out = a[a.index("--out") + 1] if "--out" in a else None
+        t = try_irs(n, out); print(json.dumps(t, indent=1)); return 0 if not t["unexplained"] else 1
     if a[0] == "check":
         w = check(json.load(open(a[1]))); print(json.dumps(w, indent=1)); return 1 if w else 0
     if a[0] == "questions":
