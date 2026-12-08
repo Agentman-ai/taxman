@@ -41,7 +41,7 @@
 <text x="650" y="580" font-size="15" fill="#1f2328">match every figure the publication prints</text>
 <text x="48" y="644" font-size="20" font-weight="600" fill="#1f2328">Unit tests</text>
 <text x="48" y="672" font-size="15" fill="#59636e">Hand-worked from the rule each one tests</text>
-<text x="500" y="650" font-size="30" font-weight="700" fill="#1a7f37">740/740</text>
+<text x="500" y="650" font-size="30" font-weight="700" fill="#1a7f37">746/746</text>
 <rect x="650" y="632" width="500" height="12" rx="6" fill="#d8dee4"/>
 <rect x="650" y="632" width="500.0" height="12" rx="6" fill="#2da44e"/>
 <text x="650" y="672" font-size="15" fill="#1f2328">pass</text>

@@ -8,8 +8,10 @@ Two parts, both read-only:
                             and the filing checklist.
 
 Every item has a kind:
-  fix      something is wrong or missing that changes the return; don't file until it's resolved
-  ask      a question for the person; the answer fills a box (or, for the estimated-tax penalty, may change a figure)
+  fix      something is wrong: a key the engine ignores, a figure that doesn't trace to the documents, a printed line
+           that differs, a form left out, a part Taxman doesn't handle. Don't file until it's resolved
+  ask      a question for the person. `changes_tax` is true when the answer can change a figure; then `assumed`
+           says what the return assumes until it's answered. The others fill a box the form needs
   write_in left blank on purpose (SSNs, address): the person writes it on the printed form
   note     information the person should read; nothing to answer
 """
@@ -27,13 +29,54 @@ def _n(v):
         return 0.0
 
 
-def _item(kind, area, message, question=None, fact=None):
+def _item(kind, area, message, question=None, fact=None, changes_tax=None, assumed=None):
     d = {"kind": kind, "area": area, "message": message}
     if question:
         d["question"] = question
     if fact:
         d["fact"] = fact
+    if changes_tax is not None:
+        d["changes_tax"] = changes_tax
+    if assumed:
+        d["assumed"] = assumed
     return d
+
+
+# What the return assumes while an engine question is open, so the person sees which figure rests on it.
+ASSUMED = {
+    "employer_plan": lambda r: (f"The return deducts ${_n(((r.get('forms') or {}).get('schedule_1') or {}).get('17')):,.0f} of self-employed health insurance on Schedule 1 line 17"
+                                if _n(((r.get('forms') or {}).get('schedule_1') or {}).get('17')) else "The return deducts the self-employed health insurance premiums")
+                               + ", as if no employer plan was available in any month. Answering yes for any month lowers that deduction.",
+    "material_participation": lambda r: "The return treats the business as active: no passive-loss limit and no net investment income tax on its profit.",
+}
+
+
+def _canon(gap_id):
+    """8960_material_participation and material_participation ask the same thing."""
+    head, _, rest = (gap_id or "").partition("_")
+    return rest if head.isdigit() and rest else (gap_id or "")
+
+
+def engine_questions(result):
+    """Open questions the form skills raised, merged when several forms ask the same thing, plus real out-of-scope items."""
+    asks, scope, seen = [], [], {}
+    for r in result.get("out_of_scope") or result.get("refer_out") or []:
+        if isinstance(r, dict) and r.get("question"):
+            c = _canon(r.get("gap_id"))
+            names = [b.get("name") for b in (result.get("forms") or {}).get("schedule_c") or [] if b.get("name")]
+            key = (c, next((n for n in names if n in r["question"]), ""))   # same question about the same business
+            why = r.get("why") or r["question"].split("?", 1)[1].strip()   # some skills put the reason after the question
+            if key in seen:
+                if why and why not in seen[key]["message"]:
+                    seen[key]["message"] += " " + why
+                continue
+            it = _item("ask", "return", why or "Taxman needs this answer to finish the return.", r["question"] if r.get("why") else r["question"].split("?")[0] + "?", c or None,
+                       changes_tax=True, assumed=ASSUMED[c](result) if c in ASSUMED else None)
+            seen[key] = it
+            asks.append(it)
+        else:
+            scope.append(r)
+    return asks, scope
 
 
 def form_gaps(facts, result):
@@ -176,9 +219,23 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
 
     from .cli import check
     for w in check(facts_in):
-        items.append(_item("fix", "facts", w))
-    for r in result.get("refer_out") or result.get("out_of_scope") or []:
-        items.append(_item("fix", "scope", "Taxman doesn't handle this part; a tax professional should: " + (r if isinstance(r, str) else json.dumps(r))))
+        if w.startswith("'"):   # a key no benchmarked return uses: probably misspelled
+            items.append(_item("fix", "facts", w))
+        elif w.startswith("digital_assets"):
+            items.append(_item("ask", "Form 1040", "The digital asset question on page 1 is unanswered; every Form 1040 must answer it.",
+                               "At any time in 2025, did you receive, sell, exchange or otherwise dispose of a digital asset, such as crypto?", "digital_assets"))
+        elif w.startswith("filing_status"):
+            items.append(_item("ask", "Form 1040", "The filing status is missing.", "What is your filing status: single, married filing jointly, married filing separately, head of household, or qualifying surviving spouse?",
+                               "filing_status", changes_tax=True))
+        elif w.startswith("dependents["):
+            items.append(_item("ask", "Form 1040", w.split(":")[0] + ".", "What is this dependent's first and last name?", w.split(" ")[0] + ".first_name"))
+        else:
+            items.append(_item("ask", "facts", w))
+    asks, scope = engine_questions(result)
+    for r in scope:
+        what = r if isinstance(r, str) else (r.get("item") or "") + (": " + r["why"] if r.get("why") else "")
+        items.append(_item("fix", "scope", "Taxman doesn't handle this part; a tax professional should: " + what))
+    items += asks
     for s in skipped or []:
         items.append(_item("fix", "forms", f"{s.get('form')}: {s.get('why')}. The figures are in result.json, but the form isn't in the packet."))
     t = trace(facts, result)
@@ -190,7 +247,12 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
     if rb and rb["mismatches"]:
         items.append(_item("fix", "packet", f"The printed Form 1040 differs from the computed return on {len(rb['mismatches'])} line(s): "
                            + ", ".join(m["line"] for m in rb["mismatches"]) + ". Don't file this packet; report it on GitHub."))
-    items += form_gaps(facts, result)
+    mp = any(i.get("fact") == "material_participation" for i in asks)
+    items += [g for g in form_gaps(facts, result) if not (mp and str(g.get("fact", "")).endswith(".materially_participates"))]
+    if mp:
+        for i in asks:
+            if i.get("fact") == "material_participation":
+                i["message"] += " It also answers Schedule C line G."
 
     owed = _n(L.get("37"))
     penalty = _n(L.get("38"))
@@ -202,11 +264,13 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
                            f"The ${penalty:,.0f} estimated-tax penalty (line 38) is already in the amount owed. Payments during 2025 (${paid:,.0f}) were less than "
                            + (f"the ${req:,.0f} required: " if req else "the required amount: ")
                            + "the smaller of 90% of your 2025 tax or your 2024 tax (110% of it if 2024 AGI was over $150,000), so the prior-year exception doesn't apply."
-                           + ("" if f2210.get("file_form_2210") else " Form 2210 isn't attached: the IRS doesn't need it for this return.")))
+                           + ("" if f2210.get("file_form_2210") else " Form 2210 isn't filed with this return (no Part II box applies), so it isn't in the packet"
+                              + ("; a filled copy is saved as return-form_2210-keep-with-records.pdf for your records." if out_dir and os.path.exists(os.path.join(out_dir, "return-form_2210-keep-with-records.pdf")) else "."))))
     if owed >= 1000 and not penalty and "prior_year" not in facts:
         items.append(_item("ask", "Form 2210", f"You owe ${owed:,.0f}. When $1,000 or more is owed after withholding, an underpayment penalty can apply unless an exception does (for example, paying at least your 2024 tax through withholding and estimated payments).",
                            "What was your total tax on your 2024 return (Form 1040, line 24) and your 2024 AGI (line 11)? Taxman uses them to check whether the penalty applies.",
-                           "prior_year.tax, prior_year.agi"))
+                           "prior_year.tax, prior_year.agi", changes_tax=True,
+                           assumed="No underpayment penalty is included until this is answered."))
     ss = facts.get("ssns") or {}
     if not ss.get("taxpayer") or (facts.get("filing_status") == "mfj" and not ss.get("spouse")):
         items.append(_item("write_in", "Form 1040", "Social Security numbers are blank by design. Write them in on page 1 (and on every schedule's header) before you mail the return."))
@@ -236,7 +300,7 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
     if _n(L.get("25b")):
         attach.append("each Form 1099 that shows federal tax withheld")
     checklist = ["Compare every figure on the summary with your documents.",
-                 "Write in the SSNs and anything else listed under write_in.",
+                 "Write in the SSNs and the other items listed above to write in by hand.",
                  "Sign and date page 2" + (" (both spouses)" if facts.get("filing_status") == "mfj" else "") + ", and add your occupation.",
                  ("Attach " + " and ".join(attach) + " to the front of Form 1040.") if attach else "Nothing needs attaching for withholding.",
                  "Mail to the address for your state in the Form 1040 instructions (\"Where do you file?\"); it differs when you include a payment."

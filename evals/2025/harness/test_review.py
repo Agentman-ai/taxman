@@ -57,6 +57,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("$410 estimated-tax penalty", note)
         self.assertIn("$18,787 required", note)
         self.assertIn("prior-year exception doesn't apply", note)
+        self.assertIn("isn't in the packet", note)
         self.assertFalse(any(i["area"] == "Form 2210" for i in kinds(rv, "ask")))
 
     def test_other_expense_rows_must_add_up(self):
@@ -96,10 +97,39 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse([i for i in rv["items"] if i["area"].startswith("Schedule C")])
         self.assertEqual(kinds(rv, "fix"), [])
 
-    def test_missing_digital_assets_is_a_fix(self):
+    def test_missing_digital_assets_is_a_question_not_a_fix(self):
         f = json.load(open(os.path.join(FIX, "households-2025", "hoh-wages.json")))["facts"]
         rv, _ = run(f)
-        self.assertTrue(any("digital_assets" in i["message"] for i in kinds(rv, "fix")))
+        self.assertEqual(kinds(rv, "fix"), [])
+        self.assertIn("digital_assets", {i.get("fact") for i in kinds(rv, "ask")})
+        self.assertFalse(rv["ready_to_file"])
+
+    def test_misspelled_key_is_a_fix(self):
+        rv, _ = run(s12(digtal_assets=False))
+        self.assertTrue(any("'digtal_assets'" in i["message"] for i in kinds(rv, "fix")))
+
+    def test_same_question_from_several_forms_is_asked_once(self):
+        f = s12()
+        f["businesses"][0].pop("materially_participates")
+        f["businesses"][0]["health_insurance"].pop("months_employer_plan_available")
+        rv, _ = run(f)
+        mp = [i for i in rv["items"] if "materially_participates" in str(i.get("fact")) or i.get("fact") == "material_participation"]
+        self.assertEqual(len(mp), 1, mp)
+        self.assertIn("net investment income", mp[0]["message"])
+        self.assertIn("Schedule C line G", mp[0]["message"])
+        self.assertEqual(kinds(rv, "fix"), [])
+
+    def test_open_question_names_the_figure_it_assumes(self):
+        f = s12()
+        f["businesses"][0]["health_insurance"].pop("months_employer_plan_available")
+        rv, _ = run(f)
+        q = next(i for i in kinds(rv, "ask") if i.get("fact") == "employer_plan")
+        self.assertTrue(q["changes_tax"])
+        self.assertIn("deducts $1,000 of self-employed health insurance on Schedule 1 line 17", q["assumed"])
+
+    def test_checklist_has_no_internal_labels(self):
+        rv, _ = run(s12())
+        self.assertNotIn("write_in", " ".join(rv["checklist"]))
 
     def test_every_benchmark_return_traces_to_its_documents(self):
         _, snapshot = cli._harness()
@@ -119,6 +149,21 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class Form2210PacketTests(unittest.TestCase):
+    def test_2210_kept_out_of_the_packet_when_not_filed(self):
+        f = s12(main_home_in_us=True, prior_year={"tax": 21000, "agi": 120000}, business=ANSWERED)
+        _, r, norm = cli.compute(f)
+        self.assertFalse(norm(r)["form_2210"]["file_form_2210"])
+        out = tempfile.mkdtemp()
+        o = cli.fill(r, cli.from_w2s(f), out)
+        self.assertFalse(any("form_2210" in p for p in o["files"]))
+        self.assertEqual([os.path.basename(p) for p in o["records"]], ["return-form_2210-keep-with-records.pdf"])
+        rv = R.review(f, norm(r), out, today=datetime.date(2026, 12, 7))
+        note = " ".join(i["message"] for i in kinds(rv, "note") if i["area"] == "Form 2210")
+        self.assertIn("keep-with-records.pdf", note)
+        self.assertEqual(rv["packet_readback"]["mismatches"], [])
+
+
 class TryIrsTests(unittest.TestCase):
     def test_scenarios_match_or_are_documented(self):
         got = {n: cli.try_irs(n) for n in ("8", "12", "13")}
@@ -127,6 +172,13 @@ class TryIrsTests(unittest.TestCase):
         self.assertTrue(all("hand-worked" in r["status"] for r in got["8"]["lines"]))
         line37 = next(r for r in got["12"]["lines"] if r["line"] == "37")
         self.assertEqual((line37["taxman"], line37["irs_test_return"], line37["status"]), (6430, 6310, "documented IRS draft error"))
+
+    def test_every_line_is_named_and_totals_are_shown(self):
+        t = cli.try_irs("13")
+        self.assertTrue(all(r["name"] for r in t["lines"]), [r["line"] for r in t["lines"] if not r["name"]])
+        self.assertEqual((t["taxman_totals"]["refund"], t["taxman_totals"]["total_tax"]), (609, 0))
+        for n in ("8", "12"):
+            self.assertTrue(all(r["name"] for r in cli.try_irs(n)["lines"]))
 
     def test_unknown_scenario_is_refused(self):
         with self.assertRaises(SystemExit):

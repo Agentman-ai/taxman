@@ -14,8 +14,8 @@ Checks a prepared return before the person signs it. Beta. Not tax advice; the p
 
 | Kind | Meaning | What you do |
 |---|---|---|
-| `fix` | Something is wrong or missing that changes the return: an ignored fact, a figure that doesn't trace to the documents, a form left out of the packet, a part Taxman doesn't handle, a printed line that differs from the computed one | Resolve it before going on. Never hand over a packet with a `fix` open |
-| `ask` | A question for the person. Most fill a box that doesn't change the tax (Schedule C lines A, F, G, I, J and Part V; the Form 1040 "main home in the U.S." box). The Form 2210 question can change the amount owed | Ask the `question` in plain words, in one batch, and write the answer into `facts.json` at `fact` |
+| `fix` | Something is wrong: a key the engine ignores (usually misspelled), a figure that doesn't trace to the documents, a printed line that differs from the computed one, a form left out of the packet, a part Taxman doesn't handle | Resolve it before going on. Never hand over a packet with a `fix` open |
+| `ask` | A question for the person. When `changes_tax` is true the answer can change a figure, and `assumed` says what the return assumes until then (for example, that no employer health plan was available): say that plainly. The others fill a box the form needs (Schedule C lines A, F, I, J and Part V; the Form 1040 "main home in the U.S." box) | Ask the `question` in plain words, in one batch, and write the answer into `facts.json` at `fact` |
 | `write_in` | Left blank on purpose: SSNs, address | Tell the person to write it on the printed form. Don't ask for SSNs |
 | `note` | Read it, nothing to answer: the filing deadline and what a late return costs, and why an estimated-tax penalty is in the amount owed when one applies | Say it once, plainly, in the review's own words |
 
@@ -30,14 +30,15 @@ Exit code 0 means nothing is left to fix or ask.
 1. Run `taxman review`. Don't summarize the return as final before this step.
 2. **Fix first.** For each `fix`, find the cause in `facts.json` (a misspelled key, a document entered in the wrong place, a missing document) and correct it. If the item is out of scope, say so plainly and suggest a tax professional for that part.
 3. **Ask once, together.** Put every `ask` question in one short message, in plain words: "A few details the forms need before you file." Don't explain tax law unless they ask.
-4. Write the answers into `facts.json`, then rerun `taxman prepare` and `taxman review`. Repeat until there's no `fix` or `ask`. If the person can't answer something, leave it, and tell them which box is blank and that the IRS may ask about it.
-5. **Show the result:**
+4. **Check the answers against each other** before rerunning: expense names against the 1099 answer and the right Schedule C line (contract labor is line 11, not other expenses), dependents against filing status, and so on. Ask about anything that doesn't fit.
+5. Write the answers into `facts.json`, then rerun `taxman check`, `taxman prepare` and `taxman review` yourself. Repeat until there's no `fix` or `ask`. If the person can't answer something, leave it, and tell them which box is blank and that the IRS may ask about it.
+6. **Show the result:**
    - AGI, taxable income, total tax, payments, and the refund or amount owed.
    - The `traced` table, so they can check each total against their own documents.
    - The `write_in` items and the `note` items.
-6. Show `DISCLAIMER.md` again, word for word, then give them the packet and walk them through `checklist`.
+7. Show `DISCLAIMER.md` again, word for word, then give them the packet and walk them through `checklist`.
 
 ## Rules
 - Never change a figure to make a `traced` row match. A difference means a document is missing or entered wrongly: find which.
-- Never fill a box the person didn't answer. A blank box is better than a guessed one.
+- Never fill a box the person didn't answer, and that includes placeholder text such as "Family trust" or "(not provided)". A blank box and a question are better than a guess.
 - Never compute tax figures yourself. Every number comes from the engine.

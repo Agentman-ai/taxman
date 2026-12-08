@@ -8,7 +8,7 @@ rows=[
  ("PolicyEngine-US","Independent open-source engine, 130 households","126/127",126/127,"AGI within $1; tax within $6 on 120/122 (IRS tax-table bands)"),
  ("TurboTax 2025 Desktop","4 returns entered line by line","2/4",0.5,"match every line; 2 differ only on QBI (TurboTax skips a 2025 step)"),
  ("IRS worked examples","Pub. 970 Bill and Jane, as full returns","6/6",1.0,"match every figure the publication prints"),
- ("Unit tests","Hand-worked from the rule each one tests","740/740",1.0,"pass"),
+ ("Unit tests","Hand-worked from the rule each one tests","746/746",1.0,"pass"),
 ]
 W=1200; top=150; rh=92; H=top+rh*len(rows)+70
 o=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">',

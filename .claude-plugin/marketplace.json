@@ -1,13 +1,13 @@
 {
   "name": "taxman",
   "owner": {"name": "Agentman", "url": "https://agentman.ai"},
-  "metadata": {"description": "Taxman by Agentman: free, open-source 2025 U.S. federal tax return preparation as Agent Skills.", "version": "2025.1.5"},
+  "metadata": {"description": "Taxman by Agentman: free, open-source 2025 U.S. federal tax return preparation as Agent Skills.", "version": "2025.1.6"},
   "plugins": [
     {
       "name": "taxman",
       "source": "./",
       "description": "Prepares a 2025 federal Form 1040 with its schedules and about 45 supporting forms, and fills the official IRS PDFs. Benchmarked against IRS ATS scenarios, PolicyEngine and TurboTax.",
-      "version": "2025.1.5",
+      "version": "2025.1.6",
       "author": {"name": "Agentman", "url": "https://agentman.ai"},
       "homepage": "https://agentman.ai/agentskills/plugin/agentman-taxman",
       "repository": "https://github.com/agentman-ai/taxman",

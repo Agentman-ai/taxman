@@ -702,11 +702,16 @@ def fill_return(result, facts, tax_year, out_dir, stem="return"):
     if problems:
         raise FileNotFoundError("IRS forms not ready: " + "; ".join(problems))
     os.makedirs(out_dir, exist_ok=True)
-    files, skipped = [], []
+    files, skipped, records = [], [], []
     for build in ORDER:
         for key, form in build(result, facts, tax_year):
             if form is None:
                 skipped.append({"form": key, "why": "more rows than the form holds; attach a continuation statement"})
+                continue
+            if key == "form_2210" and not (result.get("form_2210") or {}).get("file_form_2210"):
+                # No Part II box applies: the penalty goes on line 38 and Form 2210 isn't filed (Form 2210 instructions).
+                # The filled copy is kept with the person's records, outside the packet.
+                records.append(form.write(os.path.join(out_dir, f"{stem}-{key}-keep-with-records.pdf")))
                 continue
             files.append((form.write(os.path.join(out_dir, f"{stem}-{key}.pdf")), form.pages))
     other = sorted(set(s.replace("-", "_") for s in result.get("skills_run", []))
@@ -732,7 +737,7 @@ def fill_return(result, facts, tax_year, out_dir, stem="return"):
                 src.flatten_annotations("all")
                 out.pages.extend([src.pages[i] for i in pages] if pages else src.pages)
             out.save(packet)
-        return {"packet": packet, "files": [p for p, _ in files], "skipped": skipped}
+        return {"packet": packet, "files": [p for p, _ in files], "skipped": skipped, "records": records}
     flats = []
     sel = []
     for p, pages in files:
@@ -746,4 +751,4 @@ def fill_return(result, facts, tax_year, out_dir, stem="return"):
         subprocess.run(["qpdf", "--empty", "--pages", *sel, "--", packet], check=True)
     for t in flats:
         os.remove(t)
-    return {"packet": packet, "files": [p for p, _ in files], "skipped": skipped}
+    return {"packet": packet, "files": [p for p, _ in files], "skipped": skipped, "records": records}

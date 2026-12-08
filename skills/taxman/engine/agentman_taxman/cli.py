@@ -105,10 +105,26 @@ def prepare(path, out_dir="taxman-out", pdf=True):
     if pdf:
         o = fill(r, fx["facts"], out_dir)
         summary.update(packet=o["packet"], skipped=o["skipped"])
+        if o.get("records"):
+            summary["keep_with_records"] = o["records"]   # filled, but not filed: kept outside the packet
         with open(os.path.join(out_dir, "skipped.json"), "w") as f:
             json.dump(o["skipped"], f, indent=1)
     summary["next"] = "Run `taxman review` on the same facts file and output folder before giving the packet to the person."
     return summary
+
+
+LINE_NAMES = {"1a": "W-2 wages", "1z": "Total wages", "2b": "Taxable interest", "3b": "Ordinary dividends",
+              "4a": "IRA distributions", "4b": "IRA distributions, taxable", "5a": "Pensions and annuities", "5b": "Pensions, taxable",
+              "6a": "Social Security benefits", "6b": "Social Security, taxable", "7": "Capital gain or loss", "7a": "Capital gain or loss",
+              "8": "Other income (Schedule 1)", "9": "Total income", "10": "Adjustments to income (Schedule 1)",
+              "11a": "Adjusted gross income", "11b": "Adjusted gross income (page 2)", "12e": "Standard or itemized deduction",
+              "13a": "Qualified business income deduction", "13b": "Schedule 1-A deductions", "14": "Total deductions",
+              "15": "Taxable income", "16": "Tax", "17": "Schedule 2, line 3", "18": "Tax plus Schedule 2 line 3",
+              "19": "Child tax credit / credit for other dependents", "20": "Other credits (Schedule 3)", "21": "Total credits",
+              "22": "Tax after credits", "23": "Other taxes (Schedule 2)", "24": "Total tax", "25a": "Withholding from W-2s",
+              "25b": "Withholding from 1099s", "25d": "Total withholding", "26": "Estimated tax payments", "27a": "Earned income credit",
+              "28": "Additional child tax credit", "33": "Total payments", "34": "Overpaid", "35a": "Refund",
+              "37": "Amount you owe", "38": "Estimated tax penalty"}
 
 
 def try_irs(scenario="12", out_dir=None):
@@ -128,13 +144,17 @@ def try_irs(scenario="12", out_dir=None):
         same = lambda x, y: x is not None and y is not None and abs(float(x) - float(y)) < 0.01
         blank = str(fx.get("answer_key") or "").startswith("None")   # scenario 8: the IRS left every line blank
         status = ("matches the hand-worked value (the IRS left this line blank)" if blank else "matches the IRS test return") if same(got, irs) else ("documented IRS draft error" if same(got, ours) else "UNEXPLAINED")
-        rows.append({"line": ln, "taxman": got, "irs_test_return": irs, "status": status})
+        rows.append({"line": ln, "name": LINE_NAMES.get(ln, ""), "taxman": got, "irs_test_return": irs, "status": status})
         if status == "UNEXPLAINED":
             unexplained.append(ln)
     t = {"scenario": fx["id"], "source": fx["source"].get("url"), "answer_key": fx.get("answer_key") or "the IRS test return",
          "lines": rows, "matching": sum(1 for x in rows if x["status"].startswith("matches")),
          "documented_differences": sum(1 for x in rows if x["status"].startswith("documented")),
-         "why_they_differ": disputed.get("_why"), "unexplained": unexplained}
+         "why_they_differ": disputed.get("_why"), "unexplained": unexplained,
+         # Taxman's own bottom line, shown whether or not the IRS answer key prints these lines
+         "taxman_totals": {"adjusted_gross_income": res["lines"].get("11a"), "taxable_income": res["lines"].get("15"),
+                           "total_tax": res["lines"].get("24"), "total_payments": res["lines"].get("33"),
+                           "refund": res["lines"].get("35a") or 0, "amount_owed": res["lines"].get("37") or 0}}
     if out_dir:
         o = fill(r, fx["facts"], out_dir)
         t["packet"] = o["packet"]
