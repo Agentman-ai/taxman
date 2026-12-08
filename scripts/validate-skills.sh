@@ -16,12 +16,11 @@ diff <(sed -n '/^---$/,/^---$/!p' skills/taxman-review/SKILL.md | sed '/^$/d') <
   || { echo "skills/taxman/review.md differs from skills/taxman-review/SKILL.md"; fail=1; }
 cmp -s DISCLAIMER.md skills/taxman/DISCLAIMER.md \
   || { echo "skills/taxman/DISCLAIMER.md differs from DISCLAIMER.md (copy the root file into the skill)"; fail=1; }
-for c in plugin/commands/*.md; do
-  awk '/^---/{c++; next} c==1 && /^description:/{f=1} END{exit !f}' "$c" || { echo "no description: $c"; fail=1; }
-done
-grep -l 'CLAUDE_PLUGIN_ROOT' plugin/commands/*.md && { echo "plugin commands must use the connector, not plugin files"; fail=1; }
-python3 -c "import json; m=json.load(open('plugin/.mcp.json'))['mcpServers']['taxman']; assert m['url']=='https://taxman.agentman.ai/mcp'" || { echo "plugin/.mcp.json must point at the Taxman connector"; fail=1; }
-[ -z "$(ls -A plugin | grep -v -e '^commands$' -e '^.claude-plugin$' -e '^.mcp.json$')" ] || { echo "the plugin holds only commands, its manifest and .mcp.json"; fail=1; }
+# The plugin lives in Agentman-ai/taxman-plugin. Nothing here may make this repo installable as a plugin,
+# or an installer would bundle a frozen copy of the skills instead of using the connector.
+{ [ -e .claude-plugin/plugin.json ] || [ -e plugin ] || [ -e commands ]; } && { echo "no plugin in this repo: it lives in Agentman-ai/taxman-plugin"; fail=1; }
+python3 -c "import json; [p]=json.load(open('.claude-plugin/marketplace.json'))['plugins']; assert p['source']=={'source':'github','repo':'Agentman-ai/taxman-plugin'}" \
+  || { echo ".claude-plugin/marketplace.json must point only at Agentman-ai/taxman-plugin"; fail=1; }
 python3 scripts/check_references.py || fail=1
 python3 scripts/build_engine.py --check || fail=1
 [ $fail = 0 ] && echo "all skills valid"; exit $fail
