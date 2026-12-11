@@ -7,6 +7,7 @@ metadata:
   version: "2026.0.1"
   tax_year: 2025
   draft_tax_year: 2026
+  tax_years: "2025,2026"
   source: https://github.com/agentman-ai/taxman
 ---
 # Taxman by Agentman
