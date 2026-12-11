@@ -1,0 +1,51 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "net_earnings_factor": {
+  "value": "0.9235",
+  "source": "2025 Schedule SE, lines 4a and 5b"
+ },
+ "minimum_net_earnings": {
+  "value": 400,
+  "source": "2025 Schedule SE, line 4c"
+ },
+ "church_employee_floor": {
+  "value": 100,
+  "source": "2025 Schedule SE, line 5b: if less than $100, enter -0-"
+ },
+ "social_security_wage_base": {
+  "value": 184500,
+  "source": "SSA 2026 contribution and benefit base (ssa.gov/oact/cola/cbb.html): $184,500"
+ },
+ "social_security_rate": {
+  "value": "0.124",
+  "source": "2025 Schedule SE, line 10"
+ },
+ "medicare_rate": {
+  "value": "0.029",
+  "source": "2025 Schedule SE, line 11"
+ },
+ "deductible_share": {
+  "value": "0.50",
+  "source": "2025 Schedule SE, line 13"
+ },
+ "additional_medicare_threshold": {
+  "by_filing_status": {
+   "single": 200000,
+   "hoh": 200000,
+   "qss": 200000,
+   "mfj": 250000,
+   "mfs": 125000
+  },
+  "source": "IRC 1401(b)(2), 3101(b)(2); Schedule SE instructions (Form 8959 thresholds)"
+ },
+ "optional_methods": {
+  "max_income": 7560,
+  "farm_gross_income_max": 11340,
+  "net_profit_under": 8186,
+  "nonfarm_profit_ratio": "0.72189",
+  "nonfarm_max_years": 5,
+  "share": "2/3",
+  "source": "2026 Schedule SE (2026 draft, irs.gov/pub/irs-dft), Part II, line 14 ($7,560) and the farm and nonfarm optional method tests ($11,340; $8,186; 72.189%)"
+ }
+}

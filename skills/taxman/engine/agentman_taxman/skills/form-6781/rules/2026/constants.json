@@ -1,0 +1,18 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "short_term_share": {
+  "value": "0.40",
+  "source": "Form 6781 (2025) line 8: multiply line 7 by 40% (0.40), to Schedule D line 4"
+ },
+ "long_term_share": {
+  "value": "0.60",
+  "source": "Form 6781 (2025) line 9: multiply line 7 by 60% (0.60), to Schedule D line 11"
+ },
+ "carryback_loss_cushion": {
+  "value": 3000,
+  "mfs": 1500,
+  "source": "2025 Instructions for Form 6781, box D: net section 1256 contracts loss is the smaller of losses over gains plus $3,000 ($1,500 if married filing separately), or the carryovers to 2026 if line 6 were zero"
+ },
+ "review_2026": "Statutory 60/40 and $3,000 loss"
+}

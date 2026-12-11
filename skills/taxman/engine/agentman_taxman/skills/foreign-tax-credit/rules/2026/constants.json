@@ -1,0 +1,18 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Instructions for Form 1116 (irs.gov/instructions/i1116): Election To Claim the Foreign Tax Credit Without Filing Form 1116; Line 20",
+ "election_limit": {
+  "mfj": 600,
+  "other": 300
+ },
+ "qualified_payee_statements": [
+  "1099-DIV",
+  "1099-INT"
+ ],
+ "holding_period_dividends": "at least 16 days within the 31-day period that begins 15 days before the ex-dividend date (longer for certain preferred stock)",
+ "regular_tax": "Form 1040 line 16 plus Schedule 2 line 1z, less tax on line 16 from Form 4972",
+ "consequence": "no carryover to or from any other year",
+ "to": "schedule_3.line_1",
+ "review_2026": "Statutory $300/$600"
+}

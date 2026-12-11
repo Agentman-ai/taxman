@@ -51,10 +51,13 @@ def choose_deduction(standard_deduction, itemized_total=None, must_itemize=False
     return std, "standard"
 
 
-def taxable_income(agi, deduction, business_income_deduction=0, additional_deductions_schedule_1a=0):
+def taxable_income(agi, deduction, business_income_deduction=0, additional_deductions_schedule_1a=0, charitable_nonitemizer=0):
+    """Line 14 = 12e + 12f (2026 on) + 13a + 13b; line 15 = 11b - 14."""
     v = {"deduction": dollars(deduction), "business_income_deduction": dollars(business_income_deduction),
          "additional_deductions_schedule_1a": dollars(additional_deductions_schedule_1a)}
-    v["deductions_total"] = v["deduction"] + v["business_income_deduction"] + v["additional_deductions_schedule_1a"]
+    if charitable_nonitemizer:
+        v["charitable_nonitemizer"] = dollars(charitable_nonitemizer)
+    v["deductions_total"] = v["deduction"] + v["business_income_deduction"] + v["additional_deductions_schedule_1a"] + v.get("charitable_nonitemizer", 0)
     v["taxable_income"] = max(0, dollars(agi) - v["deductions_total"])
     return v
 

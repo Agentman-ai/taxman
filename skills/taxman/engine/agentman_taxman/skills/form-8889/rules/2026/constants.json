@@ -1,0 +1,42 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 8889 and its instructions",
+ "limit": {
+  "value": {
+   "self": 4400,
+   "family": 8750
+  },
+  "source": "Rev. Proc. 2025-19; 2026 Instructions for Form 8889 (2026 draft, irs.gov/pub/irs-dft)"
+ },
+ "catch_up": {
+  "value": 1000,
+  "source": "Instructions for Form 8889 (2025), lines 3 and 7 (55 or older by the end of 2025)"
+ },
+ "age_55_born_on_or_before": {
+  "value": "1971-12-31",
+  "source": "55 or older at the end of 2026"
+ },
+ "additional_tax_rate": {
+  "value": "0.20",
+  "source": "2025 Form 8889 line 17b"
+ },
+ "testing_period_rate": {
+  "value": "0.10",
+  "source": "2025 Form 8889 line 21"
+ },
+ "to_lines": {
+  "value": {
+   "13": "Schedule 1 line 13",
+   "16": "Schedule 1 line 8f",
+   "17b": "Schedule 2 line 17c",
+   "20": "Schedule 1 line 8f",
+   "21": "Schedule 2 line 17d"
+  },
+  "source": "2025 Form 8889"
+ },
+ "age_65_all_year_born_on_or_before": {
+  "value": "1961-01-01",
+  "source": "65 on January 1, 2026 covers all of 2026"
+ }
+}

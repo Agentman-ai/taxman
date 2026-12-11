@@ -1,0 +1,22 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 8606 and its instructions",
+ "line_10_places": {
+  "value": 5,
+  "source": "Form 8606 line 10: decimal rounded to at least 3 places (if 1.000 or more, enter 1.000). 5 places used so rounding never treats more than the basis as nontaxable."
+ },
+ "first_home_lifetime_limit": {
+  "value": 10000,
+  "source": "Instructions for Form 8606 (2025), line 20"
+ },
+ "to_form_1040": {
+  "value": {
+   "15c": "4b",
+   "18": "4b",
+   "25c": "4b"
+  },
+  "source": "2025 Form 8606 lines 15c, 18 and 25c"
+ },
+ "review_2026": "Statutory"
+}

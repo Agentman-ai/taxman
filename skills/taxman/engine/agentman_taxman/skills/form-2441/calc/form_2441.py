@@ -13,11 +13,15 @@ def load_rules(tax_year):
 def dollars(x):
     return int(Decimal(str(x or 0)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
-def decimal_for(agi, c):
-    for limit, d in c["decimal_table"]["rows"]:
+def decimal_for(agi, c, filing_status=None):
+    """Line 8 decimal. 2026 has one table for joint returns and one for everyone else."""
+    t = c["decimal_table"]
+    if "by_filing_status" in t:
+        t = t["by_filing_status"]["mfj" if filing_status == "mfj" else "other"]
+    for limit, d in t["rows"]:
         if agi <= limit:
             return Decimal(d)
-    return Decimal(c["decimal_table"]["over_last"])
+    return Decimal(t["over_last"])
 
 def run(facts, tax_year):
     """facts: filing_status, qualifying_persons (from dependents), expenses_paid (for 2025 care, paid in 2025, including care paid with dependent care benefits, as on line 2),
@@ -31,7 +35,7 @@ def run(facts, tax_year):
     if st == "mfs" and not facts.get("mfs_lived_apart_last_6_months"):
         return _out(c, tax_year, {}, 0, 0, oos, gaps, "Married filing separately can claim the credit only if you lived apart from your spouse for the last 6 months of the year.")
     if g("prior_year_expenses_paid"):
-        oos.append({"item": "prior_year_care_expenses", "why": "2024 care expenses paid in 2025 (Worksheet A) are not built yet."})
+        oos.append({"item": "prior_year_care_expenses", "why": f"{tax_year - 1} care expenses paid in {tax_year} (Worksheet A) are not built yet."})
     for pv in facts.get("providers", []):
         if not pv.get("tin") and not pv.get("tax_exempt"):
             gaps.append({"gap_id": "provider_tin", "question": f"What is the taxpayer ID (SSN or EIN) of the care provider '{pv.get('name', '')}'? It's required for the credit."})
@@ -62,7 +66,7 @@ def run(facts, tax_year):
     L["4"], L["5"] = e_t, e_s
     L["6"] = max(0, min(L["3"], L["4"], L["5"]))
     L["7"] = g("agi")
-    L["8"] = str(decimal_for(L["7"], c))
+    L["8"] = str(decimal_for(L["7"], c, st))
     L["9a"] = dollars(Decimal(L["6"]) * Decimal(L["8"]))
     L["9c"] = L["9a"]
     L["10"] = max(0, g("tax_line_18") - g("schedule_3_line_1"))

@@ -1,0 +1,53 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 8839 and its instructions",
+ "max_per_child": {
+  "value": 17670,
+  "source": "Rev. Proc. 2025-32 sec. 4.04; 2026 Form 8839 (2026 draft, irs.gov/pub/irs-dft)"
+ },
+ "phaseout_start": {
+  "value": 265080,
+  "source": "Rev. Proc. 2025-32 sec. 4.04"
+ },
+ "phaseout_divisor": {
+  "value": 40000,
+  "source": "2025 Form 8839 lines 9 and 27 (rounded to at least three places, not more than 1.000)"
+ },
+ "ratio_places": {
+  "value": 3,
+  "source": "2025 Form 8839 lines 9 and 27"
+ },
+ "refundable_per_child": {
+  "value": 5120,
+  "source": "Rev. Proc. 2025-32 sec. 4.04(3)"
+ },
+ "carryforward_years": {
+  "value": 5,
+  "source": "Instructions for Form 8839 (2025): unused nonrefundable credit carries forward 5 years"
+ },
+ "credit_limit_subtract": {
+  "value": [
+   "1040 line 19",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5b",
+   "6d",
+   "6f",
+   "6g",
+   "6l",
+   "6m"
+  ],
+  "source": "Instructions for Form 8839 (2025), Credit Limit Worksheet line 3"
+ },
+ "to_lines": {
+  "value": {
+   "13": "Form 1040 line 30",
+   "18": "Schedule 3 line 6c",
+   "31": "Form 1040 line 1f"
+  },
+  "source": "2025 Form 8839"
+ }
+}

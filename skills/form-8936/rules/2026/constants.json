@@ -1,0 +1,77 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "acquired_before": {
+  "value": "2025-10-01",
+  "source": "2025 Instructions for Form 8936, What's New: no clean vehicle credit for a vehicle acquired after September 30, 2025; acquired = a written binding contract entered into and a payment made (a nominal down payment or a trade-in counts). Schedule A (Form 8936) lines 5-7: acquired before October 1, 2025"
+ },
+ "magi_limit_new": {
+  "by_filing_status": {
+   "single": 150000,
+   "mfs": 150000,
+   "hoh": 225000,
+   "mfj": 300000,
+   "qss": 300000
+  },
+  "source": "2025 Form 8936, chart below line 5: Part II/III limits"
+ },
+ "magi_limit_used": {
+  "by_filing_status": {
+   "single": 75000,
+   "mfs": 75000,
+   "hoh": 112500,
+   "mfj": 150000,
+   "qss": 150000
+  },
+  "source": "2025 Form 8936, chart below line 5: Part IV limits"
+ },
+ "used_rate": {
+  "value": "0.30",
+  "source": "Schedule A (Form 8936) line 15"
+ },
+ "used_max": {
+  "value": 4000,
+  "source": "Schedule A (Form 8936) line 16"
+ },
+ "used_max_price": {
+  "value": 25000,
+  "source": "Schedule A (Form 8936) line 13e; 2025 Instructions for Form 8936: sales price not more than $25,000"
+ },
+ "used_model_year_gap": {
+  "value": 2,
+  "source": "2025 Instructions for Form 8936: model year at least 2 years earlier than the calendar year the vehicle is acquired"
+ },
+ "new_msrp_cap": {
+  "value": {
+   "other": 55000,
+   "van_suv_pickup": 80000
+  },
+  "source": "2025 Instructions for Form 8936: manufacturer's suggested retail price not more than $55,000 ($80,000 for a van, SUV or pickup truck)"
+ },
+ "line_11_credits": {
+  "value": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5b",
+   "6d",
+   "6l",
+   "6m"
+  ],
+  "source": "2025 Instructions for Form 8936, line 11: Schedule 3 lines 1 through 4, 5b, 6d, 6l and 6m"
+ },
+ "line_16_credits": {
+  "value": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5b",
+   "6d",
+   "6l"
+  ],
+  "source": "2025 Instructions for Form 8936, line 16: Schedule 3 lines 1 through 4, 5b, 6d and 6l"
+ },
+ "review_2026": "Only a vehicle under a binding contract by September 30, 2025 and delivered after December 31, 2025 qualifies (2026 Instructions for Form 1040, What's New); the acquired_before date already enforces this"
+}

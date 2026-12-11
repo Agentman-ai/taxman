@@ -1,0 +1,47 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Schedule H (Form 1040), irs.gov/pub/irs-prior/f1040sh--2025.pdf; 2025 Instructions for Schedule H, irs.gov/pub/irs-prior/i1040sh--2025.pdf; Pub. 926",
+ "cash_wage_threshold": {
+  "value": 3000,
+  "source": "SSA 2026 determinations (Federal Register 2025-19763): coverage threshold for domestic workers $3,000"
+ },
+ "social_security_wage_base": {
+  "value": 184500,
+  "source": "SSA 2026 contribution and benefit base (ssa.gov/oact/cola/cbb.html): $184,500"
+ },
+ "rates": {
+  "social_security": "0.124",
+  "medicare": "0.029",
+  "additional_medicare": "0.009",
+  "futa_net": "0.006",
+  "futa_gross": "0.06",
+  "futa_max_credit": "0.054",
+  "late_credit_share": "0.90"
+ },
+ "additional_medicare_wage_threshold": {
+  "value": 200000,
+  "source": "Instructions, line 5 (per employee)"
+ },
+ "futa_quarter_threshold": {
+  "value": 1000,
+  "source": "Schedule H lines C and 9 (any calendar quarter of 2024 or 2025)"
+ },
+ "futa_wage_base": {
+  "value": 7000,
+  "source": "Instructions, Part II (first $7,000 per employee)"
+ },
+ "state_contribution_due": {
+  "value": "2027-04-15",
+  "source": "2026 Schedule H (2026 draft, irs.gov/pub/irs-dft), line 11"
+ },
+ "credit_reduction": {
+  "value": {
+   "CA": "0.015"
+  },
+  "source": "U.S. Department of Labor, Final 2026 FUTA credit reductions (rev. 11-10-26): California 1.5%; the Virgin Islands repaid its loans (0%)"
+ },
+ "to": {
+  "line_8_or_26": "schedule_2.line_9"
+ }
+}

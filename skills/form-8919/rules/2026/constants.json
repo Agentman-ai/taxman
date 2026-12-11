@@ -1,0 +1,25 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "social_security_wage_base": {
+  "value": 184500,
+  "source": "SSA 2026 contribution and benefit base (ssa.gov/oact/cola/cbb.html): $184,500"
+ },
+ "social_security_rate": {
+  "value": "0.062",
+  "source": "Form 8919 (2025) line 11: multiply line 10 by 0.062"
+ },
+ "medicare_rate": {
+  "value": "0.0145",
+  "source": "Form 8919 (2025) line 12: multiply line 6 by 0.0145"
+ },
+ "reason_codes": {
+  "value": {
+   "A": "filed Form SS-8 and received a determination that you are an employee",
+   "C": "received other correspondence from the IRS saying you are an employee",
+   "G": "filed Form SS-8 and haven't received a reply",
+   "H": "received a Form W-2 and a Form 1099-NEC from this firm for 2025, and the 1099-NEC amount is for work as an employee"
+  },
+  "source": "Form 8919 (2025) and its instructions, column (c) reason codes; without one of these codes you can't use Form 8919"
+ }
+}

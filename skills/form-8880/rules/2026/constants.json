@@ -1,0 +1,80 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 8880 and its instructions (irs.gov/pub/irs-prior/f8880--2025.pdf)",
+ "per_person_cap": 2000,
+ "rate_table": {
+  "columns": [
+   "mfj",
+   "hoh",
+   "other"
+  ],
+  "rows": [
+   [
+    24250,
+    "0.5",
+    "0.5",
+    "0.5"
+   ],
+   [
+    26250,
+    "0.5",
+    "0.5",
+    "0.2"
+   ],
+   [
+    36375,
+    "0.5",
+    "0.5",
+    "0.1"
+   ],
+   [
+    39375,
+    "0.5",
+    "0.2",
+    "0.1"
+   ],
+   [
+    40250,
+    "0.5",
+    "0.1",
+    "0.1"
+   ],
+   [
+    48500,
+    "0.5",
+    "0.1",
+    "0.0"
+   ],
+   [
+    52500,
+    "0.2",
+    "0.1",
+    "0.0"
+   ],
+   [
+    60375,
+    "0.1",
+    "0.1",
+    "0.0"
+   ],
+   [
+    80500,
+    "0.1",
+    "0.0",
+    "0.0"
+   ]
+  ],
+  "above_last": "0.0",
+  "note": "row = first upper bound that line 8 is not over",
+  "source": "Notice 2025-67 (IRC 25B(b)); 2026 Form 8880 (2026 draft, irs.gov/pub/irs-dft), line 10 table"
+ },
+ "born_after": "2008-01-01",
+ "student_months": 5,
+ "distribution_window": "after 2022 and before the due date (including extensions) of the 2025 return",
+ "credit_limit_worksheet": {
+  "line_1": "Form 1040 line 18",
+  "line_2": "Schedule 3 lines 1 through 3, 6d and 6l"
+ },
+ "to": "schedule_3.line_4"
+}

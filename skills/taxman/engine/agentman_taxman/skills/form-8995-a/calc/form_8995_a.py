@@ -50,7 +50,8 @@ def run(facts, tax_year):
     for i, b in enumerate(bs):
         se = D(b["deductible_se_tax"]) if "deductible_se_tax" in b else (cents(se_total * pos[i] / sum(pos)) if sum(pos) else Decimal(0))
         q = cents(D(b["net_profit"]) - se - D(b.get("self_employed_health_insurance")) - D(b.get("retirement_contributions")))
-        rows.append({"name": b.get("name", ""), "qbi": q, "w2": D(b.get("w2_wages")), "ubia": D(b.get("ubia")), "sstb": bool(b.get("specified_service"))})
+        rows.append({"name": b.get("name", ""), "qbi": q, "w2": D(b.get("w2_wages")), "ubia": D(b.get("ubia")), "sstb": bool(b.get("specified_service")),
+                     "materially_participates": b.get("materially_participates")})
     # Schedule A: applicable percentage for specified service businesses
     if ti <= thr:
         app = Decimal(1)
@@ -110,9 +111,18 @@ def run(facts, tax_year):
     T["37"] = min(T["32"], T["36"])
     T["38"] = Decimal(0)
     T["39"] = T["37"] + T["38"]
-    T["40"] = min(Decimal(0), T["28"] + T["29"])
+    md = c.get("minimum_deduction")
+    if md:   # 2026 layout: line 40 minimum deduction, 41 the greater, 42 REIT/PTP carryforward (2026 Form 8995-A)
+        active = sum((r["qbi"] for r in rows if r.get("materially_participates") is True), Decimal(0))
+        T["40"] = Decimal(md["amount"]) if active >= Decimal(md["active_qbi_at_least"]) else Decimal(0)
+        T["41"] = max(T["39"], T["40"])
+        T["42"] = min(Decimal(0), T["28"] + T["29"])
+        ded, rcf = T["41"], T["42"]
+    else:
+        T["40"] = min(Decimal(0), T["28"] + T["29"])
+        ded, rcf = T["39"], T["40"]
     return {"skill": "form-8995-a", "tax_year": tax_year, "rules_status": c["status"],
             "businesses": cols, "lines": {k: str(v) for k, v in T.items()}, "applicable_percentage": str(app),
-            "gives_lines": {"form_1040.business_income_deduction": str(T["39"]), "carryforward.qbi_loss": str(carry),
-                            "carryforward.reit_ptp_loss": str(-T["40"])},
+            "gives_lines": {"form_1040.business_income_deduction": str(ded), "carryforward.qbi_loss": str(carry),
+                            "carryforward.reit_ptp_loss": str(-rcf)},
             "out_of_scope": oos, "open_items": gaps, "ready": not oos and not gaps}

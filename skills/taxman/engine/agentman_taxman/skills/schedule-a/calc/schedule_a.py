@@ -304,6 +304,9 @@ def run(facts, tax_year):
         gaps.append({"gap_id": "investment_interest", "question": "Investment interest usually needs its own limit calculation (Form 4952).", "requires": "form-4952"})
 
     med_miles = dollars(D(g("medical_miles")) * D(_c(c, "medical_mileage_rate"))) if _c(c, "medical_mileage_rate") else 0
+    later = c["medical_mileage_rate"].get("after_2026_06_30")   # 2026: the rate changed on July 1 (Announcement 2026-11)
+    if later and g("medical_miles_after_june_30"):
+        med_miles += dollars(D(g("medical_miles_after_june_30")) * D(later))
     v = {}
     v.update(medical(dollars(g("medical_expense")) + med_miles, agi, c))
     v.update(salt(g("state_income_or_sales_tax"), g("real_estate_tax"), g("personal_property_tax"), agi, status, c, g("excluded_foreign_income")))
@@ -340,11 +343,24 @@ def run(facts, tax_year):
         gaps.append({"gap_id": "investment_interest", "question": "Investment interest usually needs its own limit calculation (Form 4952).", "requires": "form-4952"})
     v["interest_total"] = v["mortgage_total"] + v["investment_interest"]
     ch = charity_limits(facts, agi, tax_year) if ws2 else charity_simple(g("charitable_cash"), g("charitable_noncash"), agi, c)
+    if ws2 and feat.get("charity_floor"):
+        # 2026 on: Charitable Contribution Limitation Worksheet. Lines 11, 12 and 14 after the percentage limits (Pub. 526),
+        # less 0.5% of AGI, go on line 15.
+        ch["_floor"] = dollars(D(dollars(agi)) * D(_c(c, "charity_floor_rate")))
+        ch["gifts_allowed"] = max(0, ch["gifts_total"] - ch["_floor"])
+        ch["gifts_total"] = ch["gifts_allowed"]
+        if ch.get("_carryover_out"):
+            gaps.append({"gap_id": "charity_floor_carryover", "note": "The carryover to next year is figured before the 0.5% floor. Pub. 526 says which part of the floor comes out of this year's gifts; check it before relying on the carryover."})
     floor = ch.pop("_floor")
     ws2_lines, carry_out, expired = ch.pop("_worksheet_2", None), ch.pop("_carryover_out", []), ch.pop("_expired", 0)
     v.update(ch)
     v["casualty"] = dollars(g("casualty_loss_from_form_4684"))
-    v["other_total"] = min(dollars(g("gambling_losses")), dollars(g("gambling_winnings"))) if feat["gambling"] == "up_to_winnings" else 0
+    if feat["gambling"] == "up_to_winnings":
+        v["other_total"] = min(dollars(g("gambling_losses")), dollars(g("gambling_winnings")))
+    elif feat["gambling"] == "ninety_percent_up_to_winnings":   # 2026 line 17a: the lesser of 90% of losses or winnings
+        v["other_total"] = min(dollars(D(dollars(g("gambling_losses"))) * D(_c(c, "gambling_loss_share"))), dollars(g("gambling_winnings")))
+    else:
+        v["other_total"] = 0
     v["net_qualified_disaster_loss"] = dollars(g("net_qualified_disaster_loss"))   # line 16, from Form 4684 line 15
     v["other_total"] += v["net_qualified_disaster_loss"]
     before = v["medical_allowed"] + v["taxes_total"] + v["interest_total"] + v["gifts_total"] + v["casualty"] + v["other_total"]

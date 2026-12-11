@@ -1,0 +1,78 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Schedule R (Form 1040) and its instructions",
+ "age_65_born_before": {
+  "value": "1962-01-02",
+  "source": "Born before January 2, 1962: 65 at the end of 2026"
+ },
+ "line_10": {
+  "value": {
+   "1": 5000,
+   "2": 5000,
+   "4": 5000,
+   "7": 5000,
+   "3": 7500,
+   "5": 7500,
+   "6": 7500,
+   "8": 3750,
+   "9": 3750
+  },
+  "source": "2025 Schedule R line 10"
+ },
+ "line_15": {
+  "value": {
+   "1": 7500,
+   "2": 7500,
+   "3": 10000,
+   "4": 10000,
+   "5": 10000,
+   "6": 10000,
+   "7": 10000,
+   "8": 5000,
+   "9": 5000
+  },
+  "source": "2025 Schedule R line 15"
+ },
+ "box_6_line_11_add": {
+  "value": 5000,
+  "source": "2025 Schedule R line 11, box 6"
+ },
+ "rate": {
+  "value": "0.15",
+  "source": "2025 Schedule R line 20"
+ },
+ "table_1": {
+  "value": {
+   "one": {
+    "agi": 17500,
+    "nontaxable": 5000
+   },
+   "mfj_one": {
+    "agi": 20000,
+    "nontaxable": 5000
+   },
+   "mfj_both": {
+    "agi": 25000,
+    "nontaxable": 7500
+   },
+   "mfs": {
+    "agi": 12500,
+    "nontaxable": 3750
+   }
+  },
+  "source": "Instructions for Schedule R (2025), Table 1 (screen only; the form arithmetic gives the same answer)"
+ },
+ "credit_limit_subtract": {
+  "value": [
+   "1",
+   "2",
+   "6l"
+  ],
+  "source": "Instructions for Schedule R (2025), Credit Limit Worksheet line 2: Schedule 3 lines 1, 2 and 6l"
+ },
+ "to_schedule_3": {
+  "value": "6d",
+  "source": "2025 Schedule R line 22"
+ }
+}

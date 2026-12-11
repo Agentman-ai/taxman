@@ -1,0 +1,87 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 6251 and Instructions (irs.gov/pub/irs-prior/f6251--2025.pdf, i6251--2025.pdf)",
+ "exemption": {
+  "by_filing_status": {
+   "single": 90100,
+   "hoh": 90100,
+   "mfj": 140200,
+   "qss": 140200,
+   "mfs": 70100
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.10"
+ },
+ "phaseout_start": {
+  "by_filing_status": {
+   "single": 500000,
+   "hoh": 500000,
+   "mfj": 1000000,
+   "qss": 1000000,
+   "mfs": 500000
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.10; IRC 55(d)(4) as amended by OBBBA sec. 70107"
+ },
+ "phaseout_rate": {
+  "value": "0.50",
+  "source": "2026 Instructions for Form 6251 (2026 draft, irs.gov/pub/irs-dft), Exemption Worksheet (exemption gone at $680,200 single, $1,280,400 joint, $640,200 separate: 50%)"
+ },
+ "mfs_addback": {
+  "start": 640200,
+  "full_at": 780400,
+  "max": 70100,
+  "rate": "0.50",
+  "source": "2026 Instructions for Form 6251 (2026 draft, irs.gov/pub/irs-dft), line 4: married filing separately over $640,200 adds 50% of the excess, $70,100 at $780,400 or more"
+ },
+ "rate_breakpoint": {
+  "by_filing_status": {
+   "single": 244500,
+   "hoh": 244500,
+   "mfj": 244500,
+   "qss": 244500,
+   "mfs": 122250
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.10"
+ },
+ "rate_breakpoint_subtract": {
+  "by_filing_status": {
+   "single": 4890,
+   "hoh": 4890,
+   "mfj": 4890,
+   "qss": 4890,
+   "mfs": 2445
+  },
+  "source": "2% of the 28% breakpoint ($244,500; $122,250 separate)"
+ },
+ "rates": {
+  "low": "0.26",
+  "high": "0.28",
+  "cg15": "0.15",
+  "cg20": "0.20",
+  "unrecaptured_1250": "0.25"
+ },
+ "zero_rate_max": {
+  "by_filing_status": {
+   "single": 49450,
+   "mfs": 49450,
+   "mfj": 98900,
+   "qss": 98900,
+   "hoh": 66200
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.03"
+ },
+ "fifteen_rate_max": {
+  "by_filing_status": {
+   "single": 545500,
+   "mfs": 306850,
+   "mfj": 613700,
+   "qss": 613700,
+   "hoh": 579600
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.03"
+ },
+ "atnold_limit": {
+  "value": "0.90",
+  "source": "Instructions for Form 6251 (2025), line 2f: the ATNOLD can't be more than 90% of AMTI figured without it"
+ }
+}

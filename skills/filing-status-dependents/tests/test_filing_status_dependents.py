@@ -34,7 +34,7 @@ class T(unittest.TestCase):
         self.assertEqual(r["gives_lines"]["household.standard_deduction"], 23625)
     def test_unknown_year(self):
         with self.assertRaises(ValueError):
-            f.run({"filing_status": "single"}, 2026)
+            f.run({"filing_status": "single"}, 2024)
 
 if __name__ == "__main__":
     unittest.main()

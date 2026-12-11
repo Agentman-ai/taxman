@@ -1,0 +1,17 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Schedule 8812 and Instructions (irs.gov/pub/irs-prior/f1040s8--2025.pdf, i1040s8--2025.pdf)",
+ "per_child": 2200,
+ "per_other_dependent": 500,
+ "refundable_per_child": 1700,
+ "threshold": {
+  "mfj": 400000,
+  "other": 200000
+ },
+ "phaseout_per_1000": "0.05",
+ "earned_income_floor": 2500,
+ "refundable_rate": "0.15",
+ "three_child_test": 5100,
+ "review_2026": "Rev. Proc. 2025-32 sec. 4.05: $2,200 and $1,700 refundable, unchanged"
+}

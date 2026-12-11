@@ -1,0 +1,52 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "educator_limit_per_person": {
+  "value": 350,
+  "source": "Rev. Proc. 2025-32 sec. 4.12"
+ },
+ "student_loan_max": {
+  "value": 2500,
+  "source": "2025 Instructions for Form 1040, Student Loan Interest Deduction Worksheet line 1"
+ },
+ "student_loan_phaseout_start": {
+  "value": {
+   "single": 85000,
+   "hoh": 85000,
+   "qss": 85000,
+   "mfj": 175000
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.29: phase-out from $85,000 ($175,000 joint)"
+ },
+ "student_loan_divisor": {
+  "value": {
+   "single": 15000,
+   "hoh": 15000,
+   "qss": 15000,
+   "mfj": 30000
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.29: gone at $100,000 ($205,000 joint)"
+ },
+ "ratio_places": {
+  "value": 3,
+  "source": "2025 Student Loan Interest Deduction Worksheet line 7"
+ },
+ "magi_subtract_schedule_1_lines": {
+  "value": [
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19a",
+   "20",
+   "23",
+   "25"
+  ],
+  "source": "2025 Student Loan Interest Deduction Worksheet line 3 (Schedule 1 lines 11 through 20, 23 and 25)"
+ },
+ "review_2026": "2026 also allows educator expenses as an itemized deduction (Schedule A); that part is not built."
+}

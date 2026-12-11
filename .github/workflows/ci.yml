@@ -9,6 +9,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install pytest pypdf pikepdf pdfplumber
       - run: ./scripts/validate-skills.sh
-      - run: python -m pytest -q skills/*/tests evals/2025/harness evals/2025/integration
+      - run: python -m pytest -q skills/*/tests evals/2025/harness evals/2025/integration evals/2026
       - run: python evals/2025/harness/snapshot.py
       - run: pip install . && taxman verify

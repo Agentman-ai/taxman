@@ -1,0 +1,20 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "threshold": {
+  "value": 2700,
+  "source": "2025 Form 8615, line 2 and 2025 Instructions for Form 8615, Who Must File: unearned income more than $2,700"
+ },
+ "itemizer_base": {
+  "value": 1350,
+  "source": "2025 Instructions for Form 8615, line 2: if the child itemizes, the larger of $1,350 plus directly connected itemized deductions, or $2,700"
+ },
+ "age": {
+  "under": 18,
+  "eighteen": 18,
+  "student_from": 19,
+  "student_under": 24,
+  "source": "2025 Instructions for Form 8615, Who Must File, condition 3; January 1 birthdays count as a year older (January 1, 2008: 18; January 1, 2007: 19; January 1, 2002: 24, don't use Form 8615)"
+ },
+ "review_2026": "Rev. Proc. 2025-32 sec. 4.02 keeps $1,350 and $2,700"
+}

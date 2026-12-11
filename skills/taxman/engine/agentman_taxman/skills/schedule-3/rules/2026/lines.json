@@ -1,0 +1,47 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Schedule 3 (Form 1040)",
+ "built": {
+  "1": "Foreign tax credit (election without Form 1116, or Form 1116 from form-1116)",
+  "2": "Child and dependent care credit (Form 2441)",
+  "3": "Education credits (Form 8863)",
+  "4": "Retirement savings contributions credit (Form 8880)",
+  "8": "Total nonrefundable credits (lines 1 through 4, 5a, 5b and 7)",
+  "15": "Total other payments and refundable credits (lines 9 through 12 and 14)",
+  "5a": "Residential clean energy credit (Form 5695 line 15)",
+  "5b": "Energy efficient home improvement credit (Form 5695 line 32)",
+  "9": "Net premium tax credit (Form 8962 line 26)",
+  "10": "Amount paid with request for extension to file (Form 4868 or 2350 payment, not the card fee)",
+  "11": "Excess social security and tier 1 RRTA tax withheld",
+  "6c": "Adoption credit (form-8839 line 18)",
+  "6d": "Credit for the elderly or disabled (schedule-r line 22)",
+  "7": "Total other nonrefundable credits (lines 6a-6z; 6a, 6c, 6d, 6f, 6j and 6m built)",
+  "6j": "Alternative fuel vehicle refueling property credit, personal use (form-8911 line 10)",
+  "6f": "Clean vehicle credit, personal use (form-8936 line 13)",
+  "6m": "Credit for previously owned clean vehicles (form-8936 line 18)",
+  "6a": "General business credit (form-3800 line 38; only Form 8936 Part II and Form 8911 Part I credits)"
+ },
+ "not_built": {
+  "6b": "Prior year minimum tax credit",
+  "6z": "Other nonrefundable credits",
+  "12": "Fuel tax credit",
+  "13z": "Other payments or refundable credits"
+ },
+ "to_form_1040": {
+  "8": "20",
+  "15": "31"
+ },
+ "excess_social_security": {
+  "wage_base": 184500,
+  "max_withholding": "11439.00",
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), Schedule 3 line 11; 2026 wage base $184,500 (SSA 2026 contribution and benefit base (ssa.gov/oact/cola/cbb.html): $184,500)",
+  "rules": [
+   "more than one employer",
+   "figure separately for each spouse",
+   "an employer that withheld more than the maximum: that excess isn't claimable here (employer adjusts or Form 843)",
+   "tier 2 RRTA: Form 843, not here"
+  ]
+ },
+ "review_2026": "Line numbers to Form 1040 (8 -> 20, 15 -> 31) are unchanged on the 2026 draft Form 1040."
+}

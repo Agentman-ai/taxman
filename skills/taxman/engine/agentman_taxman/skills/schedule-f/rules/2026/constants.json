@@ -1,0 +1,75 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "gross_income_lines_cash": {
+  "value": [
+   "1c",
+   "2",
+   "3b",
+   "4b",
+   "5a",
+   "5c",
+   "6b",
+   "6d",
+   "7",
+   "8"
+  ],
+  "source": "2025 Schedule F line 9: add lines 1c, 2, 3b, 4b, 5a, 5c, 6b, 6d, 7 and 8"
+ },
+ "gross_income_lines_accrual": {
+  "value": [
+   "37",
+   "38b",
+   "39b",
+   "40a",
+   "40c",
+   "41",
+   "42",
+   "43"
+  ],
+  "source": "2025 Schedule F line 44: add lines 37, 38b, 39b, 40a, 40c, 41, 42 and 43"
+ },
+ "expense_lines": {
+  "value": [
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21a",
+   "21b",
+   "22",
+   "23",
+   "24a",
+   "24b",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32a",
+   "32b",
+   "32c",
+   "32d",
+   "32e",
+   "32f"
+  ],
+  "source": "2025 Schedule F line 33: add lines 10 through 32f"
+ },
+ "where_net_goes": {
+  "value": [
+   "schedule_1.line_6",
+   "schedule_se.line_1a"
+  ],
+  "source": "2025 Instructions for Schedule F, line 34: individuals enter the net profit or loss on Schedule 1 line 6 and Schedule SE line 1a"
+ },
+ "review_2026": "Form layout"
+}

@@ -54,7 +54,8 @@ def run(facts, tax_year):
     if facts.get("business_miles"):
         if ex.get("9"):
             raise ValueError("Give either business_miles or a line 9 amount, not both")
-        ex["9"] = dollars(Decimal(str(facts["business_miles"])) * Decimal(c["business_mileage_rate"]["value"]))
+        ex["9"] = dollars(Decimal(str(facts["business_miles"])) * Decimal(c["business_mileage_rate"]["value"])
+                          + Decimal(str(facts.get("business_miles_after_june_30") or 0)) * Decimal(c["business_mileage_rate"].get("after_2026_06_30") or 0))
         if not facts.get("vehicle_records_written"):
             gaps.append({"gap_id": "vehicle_records", "question": "Do you have a written log of business miles? Schedule C asks, and the deduction needs it."})
     if facts.get("meals_full_cost"):

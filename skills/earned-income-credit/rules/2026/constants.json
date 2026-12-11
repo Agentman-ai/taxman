@@ -1,0 +1,82 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "table": {
+  "rows": [
+   [
+    0,
+    8680,
+    664,
+    10860,
+    19540,
+    18140,
+    26820
+   ],
+   [
+    1,
+    13020,
+    4427,
+    23890,
+    51593,
+    31160,
+    58863
+   ],
+   [
+    2,
+    18290,
+    7316,
+    23890,
+    58629,
+    31160,
+    65899
+   ],
+   [
+    3,
+    18290,
+    8231,
+    23890,
+    62974,
+    31160,
+    70244
+   ]
+  ],
+  "row_format": [
+   "children",
+   "earned_income_amount",
+   "max_credit",
+   "phaseout_start",
+   "phaseout_end",
+   "phaseout_start_mfj",
+   "phaseout_end_mfj"
+  ],
+  "source": "Rev. Proc. 2025-32 sec. 4.06(1)"
+ },
+ "rates": {
+  "phase_in": [
+   "0.0765",
+   "0.34",
+   "0.40",
+   "0.45"
+  ],
+  "phase_out": [
+   "0.0765",
+   "0.1598",
+   "0.2106",
+   "0.2106"
+  ],
+  "source": "IRC 32(b)(1)"
+ },
+ "investment_income_limit": {
+  "value": 12200,
+  "source": "Rev. Proc. 2025-32 sec. 4.06(2)"
+ },
+ "childless_age": {
+  "min": 25,
+  "max": 64,
+  "source": "IRC 32(c)(1)(A)(ii)(II); Pub. 596"
+ },
+ "table_band": {
+  "value": 50,
+  "source": "2025 Form 1040 instructions EIC Table: amounts figured on the midpoint of each $50 range"
+ }
+}

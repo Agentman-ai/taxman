@@ -1,0 +1,37 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "long_term_care_limit_by_age": {
+  "rows": [
+   [
+    40,
+    500
+   ],
+   [
+    50,
+    930
+   ],
+   [
+    60,
+    1860
+   ],
+   [
+    70,
+    4960
+   ],
+   [
+    999,
+    6200
+   ]
+  ],
+  "row_format": [
+   "max_age",
+   "limit"
+  ],
+  "source": "Rev. Proc. 2025-32 sec. 4.27; 2026 Form 7206 (2026 draft, irs.gov/pub/irs-dft), line 2"
+ },
+ "ratio_places": {
+  "value": 5,
+  "source": "2025 Form 7206, line 6 (shown to 5 decimals, e.g. 1.00000)"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 8959 (irs.gov/pub/irs-pdf/f8959.pdf, created 4/30/25) and 2025 Instructions for Form 8959",
+ "threshold": {
+  "mfj": 250000,
+  "mfs": 125000,
+  "single": 200000,
+  "hoh": 200000,
+  "qss": 200000
+ },
+ "rate": "0.009",
+ "regular_medicare_rate": "0.0145",
+ "box5_screen_deferral_allowance": 35750,
+ "box5_screen_note": "If W-2 box 5 isn't given, the skill asks for it when wages + self-employment income + $35,750 per W-2 earner (2026 maximum 401(k) elective deferral with the age 60-63 catch-up) could exceed the threshold, since box 5 includes elective deferrals that box 1 excludes.",
+ "to": {
+  "line_18": "schedule_2.line_11",
+  "line_24": "form_1040.line_25c"
+ }
+}

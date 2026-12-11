@@ -1,0 +1,61 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "income_lines": {
+  "value": [
+   "1",
+   "2b",
+   "3b",
+   "4a",
+   "4c",
+   "5b",
+   "5d",
+   "6"
+  ],
+  "source": "Form 4835 (2025) line 7: add amounts in the right column for lines 1 through 6"
+ },
+ "expense_lines": {
+  "value": [
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19a",
+   "19b",
+   "20",
+   "21",
+   "22a",
+   "22b",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30a",
+   "30b",
+   "30c",
+   "30d",
+   "30e",
+   "30f"
+  ],
+  "source": "Form 4835 (2025) line 31: add lines 8 through 30g; line 30g (amounts capitalized under section 263A) is entered in parentheses and reduces the total"
+ },
+ "conservation_limit": {
+  "value": "0.25",
+  "source": "Form 4835 (2025) instructions, line 10: the deduction can't exceed 25% of your gross income from farming"
+ },
+ "active_participation_min_interest": {
+  "value": "0.10",
+  "source": "Form 4835 (2025) instructions, line A: you don't actively participate if your interest (with your spouse's) was less than 10% by value at any time during the year"
+ },
+ "review_2026": "Statutory and form layout"
+}

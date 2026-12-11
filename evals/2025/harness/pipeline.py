@@ -94,6 +94,7 @@ def _se_optional(f, person, biz, farms):
 
 def run(fx):
     Y, f, h = fx["tax_year"], fx["facts"], fx.get("handed_over", {})
+    early_notes = []
     status = f["filing_status"]
     trace, refer, forms = [], [], {}
     inv = {}
@@ -626,17 +627,34 @@ def run(fx):
                     "business_income_deduction": h.get("business_income_deduction", 0), **f["itemized_facts"]}, Y)
         refer += a["out_of_scope"]; item = a["gives_lines"]["schedule_a.total_itemized_deductions"]; sa_taxes = a["lines"].get("7", 0); sa_lines = a["values"]
         trace.append("schedule-a")
-    ded, which = main.choose_deduction(std, item, must, f.get("elect_to_itemize", False))
+    ni_rule, nonitem, from_itemized = fsd.load_rules(Y).get("charitable_nonitemizer"), 0, False
+    if ni_rule:   # 2026 on: Form 1040 line 12f, cash gifts to public charities for people who don't itemize
+        cash = f.get("nonitemizer_charitable_cash")
+        from_itemized = cash is None and (f.get("itemized_facts") or {}).get("charitable_cash") is not None
+        if from_itemized:
+            cash = f["itemized_facts"]["charitable_cash"]
+        nonitem = min(main.dollars(cash), ni_rule["cap"]["mfj" if status == "mfj" else "other"])
+    if ni_rule and item is not None and not must and not f.get("elect_to_itemize", False) and item <= std + nonitem:
+        ded, which = std, "standard"   # itemizing would lose line 12f, so compare against both together
+    else:
+        ded, which = main.choose_deduction(std, item, must, f.get("elect_to_itemize", False))
+    if which != "standard":
+        nonitem = 0
+    elif nonitem and from_itemized:
+        early_notes.append("Line 12f uses your cash gifts to charity. Gifts to donor-advised funds or supporting organizations (509(a)(3)) don't count; give nonitemizer_charitable_cash if part of the total doesn't qualify.")
+    ded_for_qbi = (a["worksheets"]["total_before_overall_limit"] if which == "itemized" and a["worksheets"].get("overall_limit_reduction") else ded)
     qbi_e = sche["gives_lines"]["form_8995.qbi_items"] if sche else []
     if (biz or qbi_e or farms) and "business_income_deduction" not in fx.get("handed_over", {}):
         half_by = {r["person"]: r["gives_lines"]["schedule_1.deductible_se_tax"] for r in se_runs}
-        rows = [{"name": x["facts"].get("name", ""), "net_profit": x["net"], "self_employed_health_insurance": sehi_by_biz.get(i, 0), "retirement_contributions": sep_by_biz.get(i, 0)} for i, x in enumerate(biz)]
+        rows = [{"name": x["facts"].get("name", ""), "net_profit": x["net"], "self_employed_health_insurance": sehi_by_biz.get(i, 0), "retirement_contributions": sep_by_biz.get(i, 0),
+                 "materially_participates": x["facts"].get("materially_participates")} for i, x in enumerate(biz)]
         if farms:   # each farm is a QBI row, carrying its share of the owner's deductible SE tax (by profit)
             from decimal import Decimal as _Df
             base_f = lambda o: sum(max(0, y["net"]) for y in biz + farms if y["owner"] == o)
             for x in farms:
                 b_ = base_f(x["owner"])
                 rows.append({"name": x["facts"].get("name", "farm"), "net_profit": x["net"], "self_employed_health_insurance": 0, "retirement_contributions": sep_by_biz.get(len(biz) + farms.index(x), 0),
+                             "materially_participates": x["facts"].get("materially_participates"),
                              "deductible_se_tax": main.dollars(_Df(half_by.get(x["owner"], 0)) * max(0, x["net"]) / b_) if b_ else 0})
             for x, r in zip(biz, rows):
                 b_ = base_f(x["owner"])
@@ -650,9 +668,9 @@ def run(fx):
                 r["deductible_se_tax"] = share(x["owner"], max(0, x["net"]))
             for q_ in qbi_e:
                 e = owner.get(q_["name"], {})
-                rows.append({"name": q_["name"], "net_profit": q_["net_profit"], "self_employed_health_insurance": 0,
+                rows.append({"name": q_["name"], "net_profit": q_["net_profit"], "self_employed_health_insurance": 0, "materially_participates": e.get("materially_participates"),
                              "deductible_se_tax": share(e.get("owner", "taxpayer"), main.dollars(e.get("se_earnings"))) if e else 0})
-        qf = {"filing_status": status, "taxable_income_before_qbi": inc["agi"] - ded - main.dollars(h.get("additional_deductions_schedule_1a", 0)),
+        qf = {"filing_status": status, "taxable_income_before_qbi": inc["agi"] - ded_for_qbi - nonitem - main.dollars(h.get("additional_deductions_schedule_1a", 0)),
               "net_capital_gain_plus_qualified_dividends": inc["qualified_dividends"] + h.get("net_capital_gain", 0),
               "businesses": rows, "deductible_se_tax": sum(half_by.values()), "reit_dividends": f.get("reit_dividends", 0)}
         if qf["taxable_income_before_qbi"] > f8995.load_rules(Y)["threshold"]["by_filing_status"][status]:   # above the threshold: Form 8995-A
@@ -666,7 +684,12 @@ def run(fx):
             refer += q["out_of_scope"]
             forms["form_8995"] = {"lines": q["lines"], "line_1": q["line_1"]}
         h = {**h, "business_income_deduction": q["gives_lines"]["form_1040.business_income_deduction"]}
-    ti = main.taxable_income(inc["agi"], ded, h.get("business_income_deduction", 0), h.get("additional_deductions_schedule_1a", 0))
+        if ded_for_qbi != ded:   # 2026 itemized deduction limit (Schedule A line 18) uses the QBI deduction: run Schedule A again with it
+            a = sa.run({"filing_status": status, "adjusted_gross_income": inc["agi"],
+                        "additional_deductions_schedule_1a": h.get("additional_deductions_schedule_1a", 0),
+                        "business_income_deduction": h["business_income_deduction"], **f["itemized_facts"]}, Y)
+            item = ded = a["gives_lines"]["schedule_a.total_itemized_deductions"]; sa_taxes = a["lines"].get("7", 0); sa_lines = a["values"]
+    ti = main.taxable_income(inc["agi"], ded, h.get("business_income_deduction", 0), h.get("additional_deductions_schedule_1a", 0), nonitem)
     sdl = ({"15": d["gives_lines"]["schedule_d.line_15"], "16": d["gives_lines"]["schedule_d.line_16"], "18": d["gives_lines"]["schedule_d.line_18"],
             "19": d["gives_lines"]["schedule_d.line_19"]} if d and d["required"] else None)
     t = tc.run({"filing_status": status, "taxable_income": ti["taxable_income"], "schedule_d": sdl,
@@ -1032,7 +1055,7 @@ def run(fx):
                        "estimated_payments": est_total + (sche["gives_lines"]["form_1040.estimated_tax_from_trust"] if sche else 0), "tax": t["gives_lines"]["form_1040.tax"],
                        "withholding_other": main.dollars(f.get("withholding_other", 0)) + admt["gives_lines"]["form_1040.additional_medicare_withholding"]})
     trace += ["filing-status-dependents", "tax-computation", "form-1040.totals"]
-    r2210, notes = None, []
+    r2210, notes = None, list(early_notes)
     py = f.get("prior_year") or {}
     pay_facts = {**f, **h, "withholding_1099": inv.get("withholding_1099", 0), "tax": t["gives_lines"]["form_1040.tax"],
                  "estimated_payments": est_total + (sche["gives_lines"]["form_1040.estimated_tax_from_trust"] if sche else 0),
@@ -1095,7 +1118,7 @@ def run(fx):
     if "business_income_deduction" in h:
         from decimal import Decimal
         values["business_income_deduction"] = str(Decimal(str(h["business_income_deduction"])).normalize())
-        values["deductions_total"] = str((Decimal(ded) + Decimal(str(h["business_income_deduction"])) + Decimal(main.dollars(h.get("additional_deductions_schedule_1a", 0)))).normalize())
+        values["deductions_total"] = str((Decimal(ded) + Decimal(nonitem) + Decimal(str(h["business_income_deduction"])) + Decimal(main.dollars(h.get("additional_deductions_schedule_1a", 0)))).normalize())
     if d and d["required"]:
         g = d["gives_lines"]
         values["carryover_to_next_year"] = sdm.carryover_out(inc["agi"] - ti["deductions_total"],

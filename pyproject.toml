@@ -1,5 +1,5 @@
 # Lets an agent without the skill files install the engine straight from a release tag:
-#   pip install "git+https://github.com/agentman-ai/taxman@2025.1.9"
+#   pip install "git+https://github.com/agentman-ai/taxman@2026.0.1"
 # The code installed is skills/taxman/engine, built from the form skills by scripts/build_engine.py.
 [build-system]
 requires = ["setuptools>=68"]
@@ -7,8 +7,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentman-taxman"
-version = "2025.1.9"
-description = "Taxman by Agentman: open-source engine for the 2025 U.S. federal Form 1040, with official IRS PDF output."
+version = "2026.0.1"
+description = "Taxman by Agentman: open-source engine for the U.S. federal Form 1040: tax year 2025 with official IRS PDF output, tax year 2026 as a draft estimate."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

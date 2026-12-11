@@ -1,0 +1,3 @@
+{"tax_year":2026,"filing_status":"single","taxpayer_date_of_birth":"1975-01-01","digital_assets":false,
+ "w2s":[{"person":"taxpayer","employer":"BigCo","box1":1000000,"box2":250000,"box3":184500,"box4":11439,"box5":1000000,"box6":21700}],
+ "itemized_facts":{"state_income_or_sales_tax":60000,"real_estate_tax":20000,"mortgage_interest_1098":30000,"charitable_cash":60000}}

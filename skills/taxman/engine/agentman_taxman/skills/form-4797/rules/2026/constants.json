@@ -1,0 +1,17 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "holding_period": {
+  "value": "more than 1 year",
+  "source": "2025 Instructions for Form 4797, Part I and Part III (property held more than 1 year); Part II for property held 1 year or less"
+ },
+ "section_1250_straight_line": {
+  "value": 0,
+  "source": "2025 Form 4797 line 26: if straight line depreciation was used, enter -0- on line 26g (except corporations subject to section 291)"
+ },
+ "lookback_years": {
+  "value": 5,
+  "source": "2025 Instructions for Form 4797, line 8: nonrecaptured net section 1231 losses from the 5 preceding tax years"
+ },
+ "review_2026": "Statutory"
+}

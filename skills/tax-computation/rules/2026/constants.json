@@ -1,0 +1,231 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "rate_schedule": {
+  "source": "Rev. Proc. 2025-32 sec. 4.01, Tables 1 to 4. Each row: income over, base tax, rate on the excess",
+  "by_filing_status": {
+   "mfj": [
+    [
+     0,
+     "0",
+     "0.10"
+    ],
+    [
+     24800,
+     "2480",
+     "0.12"
+    ],
+    [
+     100800,
+     "11600",
+     "0.22"
+    ],
+    [
+     211400,
+     "35932",
+     "0.24"
+    ],
+    [
+     403550,
+     "82048",
+     "0.32"
+    ],
+    [
+     512450,
+     "116896",
+     "0.35"
+    ],
+    [
+     768700,
+     "206583.50",
+     "0.37"
+    ]
+   ],
+   "hoh": [
+    [
+     0,
+     "0",
+     "0.10"
+    ],
+    [
+     17700,
+     "1770",
+     "0.12"
+    ],
+    [
+     67450,
+     "7740",
+     "0.22"
+    ],
+    [
+     105700,
+     "16155",
+     "0.24"
+    ],
+    [
+     201750,
+     "39207",
+     "0.32"
+    ],
+    [
+     256200,
+     "56631",
+     "0.35"
+    ],
+    [
+     640600,
+     "191171",
+     "0.37"
+    ]
+   ],
+   "single": [
+    [
+     0,
+     "0",
+     "0.10"
+    ],
+    [
+     12400,
+     "1240",
+     "0.12"
+    ],
+    [
+     50400,
+     "5800",
+     "0.22"
+    ],
+    [
+     105700,
+     "17966",
+     "0.24"
+    ],
+    [
+     201775,
+     "41024",
+     "0.32"
+    ],
+    [
+     256225,
+     "58448",
+     "0.35"
+    ],
+    [
+     640600,
+     "192979.25",
+     "0.37"
+    ]
+   ],
+   "mfs": [
+    [
+     0,
+     "0",
+     "0.10"
+    ],
+    [
+     12400,
+     "1240",
+     "0.12"
+    ],
+    [
+     50400,
+     "5800",
+     "0.22"
+    ],
+    [
+     105700,
+     "17966",
+     "0.24"
+    ],
+    [
+     201775,
+     "41024",
+     "0.32"
+    ],
+    [
+     256225,
+     "58448",
+     "0.35"
+    ],
+    [
+     384350,
+     "103291.75",
+     "0.37"
+    ]
+   ]
+  }
+ },
+ "table_limit": {
+  "value": 100000,
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), line 16: Tax Table under $100,000"
+ },
+ "table_bands": {
+  "value": [
+   [
+    0,
+    5,
+    5
+   ],
+   [
+    5,
+    25,
+    10
+   ],
+   [
+    25,
+    3000,
+    25
+   ],
+   [
+    3000,
+    100000,
+    50
+   ]
+  ],
+  "source": "2026 Tax Table (2026 draft, irs.gov/pub/irs-dft): same bands as 2025 (checked row by row against the draft table)"
+ },
+ "zero_rate_max": {
+  "by_filing_status": {
+   "single": 49450,
+   "mfs": 49450,
+   "mfj": 98900,
+   "qss": 98900,
+   "hoh": 66200
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.03"
+ },
+ "fifteen_rate_max": {
+  "by_filing_status": {
+   "single": 545500,
+   "mfs": 306850,
+   "mfj": 613700,
+   "qss": 613700,
+   "hoh": 579600
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.03"
+ },
+ "gain_rates": {
+  "value": [
+   "0.15",
+   "0.20"
+  ],
+  "source": "same worksheet, lines 18 and 21"
+ },
+ "sdtw_line_19": {
+  "by_filing_status": {
+   "single": 201775,
+   "mfs": 201775,
+   "mfj": 403550,
+   "qss": 403550,
+   "hoh": 201750
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.01: top of the 24% bracket (Schedule D Tax Worksheet line 19)"
+ },
+ "unrecaptured_1250_rate": {
+  "value": "0.25",
+  "source": "Schedule D Tax Worksheet line 40"
+ },
+ "collectibles_rate": {
+  "value": "0.28",
+  "source": "Schedule D Tax Worksheet line 43"
+ }
+}

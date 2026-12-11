@@ -1,4 +1,9 @@
-"""taxman prepare | review | check | try-irs | questions | examples | verify | version
+"""taxman prepare | estimate | review | check | try-irs | questions | examples | verify | version
+
+  taxman estimate facts.json [--out DIR]
+      Tax year 2026 DRAFT: an estimate for planning, not a return. Uses the 2026 tax rules (Rev. Proc. 2025-32,
+      the One Big Beautiful Bill Act changes) checked against the IRS 2026 draft forms. No PDFs. Writes DIR/estimate.json
+      with the Form 1040 lines (2026 draft numbering), what's left to pay by January 15, 2027, and anything not covered.
 
   taxman questions             every question the skills ask, by skill (the intake checklist)
   taxman examples [KEY]        fact keys in use; with KEY, how benchmarked returns fill it in
@@ -20,7 +25,8 @@
       result against the hashes frozen with this release. Exit code 0 means this install
       computes exactly what was benchmarked.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
+from . import TAX_YEARS, DRAFT_YEARS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.join(HERE, "skills")
@@ -76,8 +82,8 @@ def compute(facts, tax_year=2025):
     """facts: the facts dict (see the taxman-intake skill), or a full fixture {tax_year, facts}."""
     fx = dict(facts) if "facts" in facts else {"tax_year": tax_year, "facts": facts}
     fx["facts"] = from_w2s(fx["facts"])
-    if fx["tax_year"] != 2025:
-        raise ValueError(f"tax year {fx['tax_year']} is not supported by this release (2025 only)")
+    if fx["tax_year"] not in TAX_YEARS:
+        raise ValueError(f"tax year {fx['tax_year']} is not supported by this release ({', '.join(map(str, TAX_YEARS))} only)")
     pipeline, snapshot = _harness()
     return fx, pipeline.run(fx), snapshot.norm
 
@@ -91,6 +97,8 @@ def fill(result, facts, out_dir, stem="return"):
 
 def prepare(path, out_dir="taxman-out", pdf=True):
     facts = json.load(open(path))
+    if facts.get("tax_year") in DRAFT_YEARS:
+        raise SystemExit(f"Tax year {facts['tax_year']} is a draft: use `taxman estimate`. There are no final {facts['tax_year']} forms to file yet.")
     warnings = check(facts)
     fx, r, norm = compute(facts)
     os.makedirs(out_dir, exist_ok=True)
@@ -112,6 +120,107 @@ def prepare(path, out_dir="taxman-out", pdf=True):
             json.dump(o["skipped"], f, indent=1)
     summary["next"] = "Run `taxman review` on the same facts file and output folder before giving the packet to the person."
     return summary
+
+
+DRAFT_LABEL = "2026 DRAFT, ESTIMATE ONLY. Not a tax return and not tax advice. Built on the 2026 tax rules and the IRS 2026 draft forms as of December 2026; final forms may change."
+# Facts that need a form not in the 2026 draft (evals/2026/RULES-2026.md): the estimate leaves them out and says so.
+NOT_IN_2026 = {"casualties": "Casualty and disaster losses (Form 4684): the 2026 rules changed and aren't built yet.",
+               "clean_energy": "Residential clean energy credit (Form 5695): ended after 2025; only a carryforward remains, not built.",
+               "home_improvements": "Energy efficient home improvement credit (Form 5695): ended after 2025.",
+               "renewable_facilities": "Renewable electricity production credit (Form 8835): not built for 2026.",
+               "k1_renewable_credit": "Renewable electricity production credit (Form 8835): not built for 2026.",
+               "schedule_j": "Farm income averaging (Schedule J): not built for 2026."}
+# 2026 rules the estimate can't check from the facts: said whenever the fact is present (2026 draft forms and instructions).
+NOTES_2026 = {"students": "2026: an education credit needs a valid social security number (valid for work and issued by the return's due date, extensions included) for you, and for the student when you claim the credit for them (2026 Form 8863). Taxman doesn't check this.",
+              "businesses": "2026: qualified production property (OBBBA's 100% allowance for new nonresidential production buildings, Form 4562 line 14) isn't in this estimate."}
+SUMMARY_2026 = (("11a", "adjusted_gross_income"), ("12e", "standard_or_itemized_deduction"), ("12f", "charitable_deduction_non_itemizers"),
+                ("13a", "schedule_1a_deductions"), ("13b", "qualified_business_income_deduction"), ("15", "taxable_income"),
+                ("16", "tax"), ("19", "child_tax_credit"), ("24a", "total_tax"), ("25d", "withholding"), ("26", "estimated_payments"),
+                ("33", "total_payments"), ("34", "overpaid"), ("37", "amount_owed"))
+
+
+def _shift_years(v, by=1):
+    """Question and note text in the skills names the 2025 filing year; for a 2026 estimate move those years on by one.
+    Form and guidance numbers (Rev. Proc. 2025-32, Notice 2026-10, Form 1040 (2025)) are left alone."""
+    if isinstance(v, str):
+        def f(m):
+            pre = v[max(0, m.start() - 12):m.start()]
+            if re.search(r"(Proc\.|Notice|Rul\.|Announcement|P\.L\.|No\.)\s*$", pre) or v[m.end():m.end() + 1] == "-":
+                return m.group(0)
+            return str(int(m.group(0)) + by)
+        return re.sub(r"(?<![\w.$])(2024|2025|2026)(?![\w])", f, v)
+    if isinstance(v, list):
+        return [_shift_years(x, by) for x in v]
+    if isinstance(v, dict):
+        return {k: _shift_years(x, by) for k, x in v.items()}
+    return v
+
+
+def estimate(path, out_dir="taxman-out"):
+    """Tax year 2026 draft estimate: the full engine on the 2026 rules, no PDFs."""
+    facts = json.load(open(path))
+    year = facts.get("tax_year", 2026)
+    if year not in DRAFT_YEARS:
+        raise SystemExit(f"`taxman estimate` is for {', '.join(map(str, DRAFT_YEARS))}; for {year} use `taxman prepare`.")
+    facts = {k: v for k, v in facts.items() if k != "tax_year"}
+    left_out = [{"item": k, "why": why} for k, why in NOT_IN_2026.items() if facts.get(k)]
+    run_facts = {k: v for k, v in facts.items() if k not in NOT_IN_2026}
+    warnings = check(run_facts)
+    fx, r, norm = compute(run_facts, year)
+    res = norm(r)
+    L, V = res["lines"], res.get("values") or {}
+    out = {"label": DRAFT_LABEL, "tax_year": year,
+           "form_1040_2026_draft": {name: _num(L[k]) for k, name in SUMMARY_2026 if k in L},
+           "deduction_used": res.get("deduction_used"),
+           "not_in_estimate": left_out + _shift_years(res.get("refer_out") or []),
+           "notes": _shift_years(res.get("notes") or []),
+           "facts_warnings": warnings}
+    out[f"pay_by_january_15_{year + 1}"] = _q4(facts, L, year)
+    for k, note in NOTES_2026.items():
+        if facts.get(k):
+            out["notes"].append(note)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "estimate.json"), "w") as f:
+        json.dump({**out, "result": _shift_years(res)}, f, indent=1, sort_keys=True)
+    out["result"] = os.path.join(out_dir, "estimate.json")
+    return out
+
+
+def _num(v):
+    """Engine values can be Decimal strings such as "4E+2"; show plain numbers."""
+    try:
+        f = float(v)
+        return int(f) if f == int(f) else round(f, 2)
+    except (TypeError, ValueError):
+        return v
+
+
+def _q4(facts, L, year=2026):
+    """What still has to be paid by January 15 of the next year to reach the required annual payment (IRC 6654(d)): the
+    smaller of the current-year share of this year's tax or the prior-year share of last year's tax, with the amounts
+    and AGI thresholds from the form-2210 rules for the year. This year's tax is line 24a less refundable credits
+    (lines 27a-31). Payments made late in the year can still leave a penalty for earlier quarters; the annualized
+    method (Form 2210 Schedule AI) isn't built."""
+    import json as _j
+    c = _j.load(open(os.path.join(SKILLS, "form-2210", "rules", str(year), "constants.json")))
+    n = lambda k: float(L.get(k) or 0)
+    tax = n("24a") - sum(n(k) for k in ("27a", "28", "29", "30", "31"))
+    paid = n("25d") + n("26")
+    py = facts.get("prior_year") or {}
+    cur = float(c["current_year_share"]["value"])
+    options = {f"{round(cur * 100)}_percent_of_{year}_tax": round(cur * max(0, tax))}
+    if py.get("tax") is not None:
+        pys = c["prior_year_share"]
+        hi = (py.get("agi") or 0) > pys["high_income_agi"]["by_filing_status"][facts.get("filing_status", "single")]
+        share = float(pys["high_income_value"] if hi else pys["value"])
+        options[f"{round(share * 100)}_percent_of_{year - 1}_tax"] = round(share * py["tax"])
+    need = min(options.values())
+    left = max(0, round(need - paid))
+    return {"required_annual_payment": need, "ways_to_figure_it": options, "paid_or_withheld_so_far": round(paid),
+            "still_to_pay": left, "no_penalty_if_total_tax_after_withholding_under": c["minimum_owed"]["value"],
+            "note": (f"Without your {year - 1} tax (prior_year.tax) only the current-year test is used; the {year - 1} test is often lower."
+                     if py.get("tax") is None else "Uses the smaller of the two tests.")
+                    + " Raising withholding in December also counts, and it is treated as paid evenly through the year."}
 
 
 LINE_NAMES = {"1a": "W-2 wages", "1z": "Total wages", "2b": "Taxable interest", "3b": "Ordinary dividends",
@@ -176,6 +285,8 @@ def review_return(path, out_dir="taxman-out", today=None):
     """Recompute from the facts (so the review never reads a stale result) and check the packet in out_dir."""
     from .review import review
     facts = json.load(open(path))
+    if facts.get("tax_year") in DRAFT_YEARS:
+        raise SystemExit(f"Tax year {facts['tax_year']} is a draft estimate; there is no return to review yet.")
     fx, r, norm = compute(facts)
     res = norm(r)
     sk = os.path.join(out_dir, "skipped.json")
@@ -225,6 +336,9 @@ def main(argv=None):
         if len(a) == 1:
             print(json.dumps(sorted(k for k in known_paths() if "." not in k and "[" not in k), indent=1)); return 0
         print(json.dumps(examples(a[1]), indent=1)); return 0
+    if a[0] == "estimate":
+        out = a[a.index("--out") + 1] if "--out" in a else "taxman-out"
+        print(json.dumps(estimate(a[1], out), indent=1)); return 0
     if a[0] == "prepare":
         out = a[a.index("--out") + 1] if "--out" in a else "taxman-out"
         print(json.dumps(prepare(a[1], out, "--no-pdf" not in a), indent=1)); return 0
@@ -256,8 +370,14 @@ def _fixture_facts():
         yield os.path.basename(p)[:-5], json.load(open(p))["facts"]
 
 
+# Facts only the 2026 rules read (no 2025 benchmark return uses them).
+FACTS_2026 = {"nonitemizer_charitable_cash", "itemized_facts.medical_miles_after_june_30", "businesses[].business_miles_after_june_30",
+              "businesses[].business_miles", "prior_year", "prior_year.tax", "prior_year.agi", "itemized_facts.gambling_losses",
+              "itemized_facts.gambling_winnings", "itemized_facts.mortgage_insurance_premiums", "itemized_facts.medical_miles"}
+
+
 def known_paths():
-    s = set()
+    s = set(FACTS_2026)
     for _, f in _fixture_facts():
         s |= _paths(f)
     return s

@@ -59,18 +59,28 @@ class Y2026(unittest.TestCase):
     def test_overall_limit(self):
         r = s.run({"filing_status": "single", "adjusted_gross_income": 1000000, "state_income_or_sales_tax": 80000,
                    "mortgage_interest_1098": 30000, "charitable_cash": 60000}, 2026)
-        self.assertEqual((r["worksheets"]["total_before_overall_limit"], r["worksheets"]["overall_limit_reduction"], r["lines"]["18"]), (95000, 5135, 89865))
+        # 2026 Itemized Deduction Worksheet line 8: 5.4% of the smaller of 95,000 or 359,400 = 5,130 (the statute's 2/37 would give 5,135)
+        self.assertEqual((r["worksheets"]["total_before_overall_limit"], r["worksheets"]["overall_limit_reduction"], r["lines"]["18"]), (95000, 5130, 89870))
         r = s.run({"filing_status": "mfj", "adjusted_gross_income": 800000, "state_income_or_sales_tax": 30000,
                    "mortgage_interest_1098": 40000, "charitable_cash": 54000}, 2026)
-        self.assertEqual((r["worksheets"]["overall_limit_reduction"], r["lines"]["18"]), (1692, 98308))
+        self.assertEqual((r["worksheets"]["overall_limit_reduction"], r["lines"]["18"]), (1690, 98310))   # 5.4% of 31,300
         r = s.run({"filing_status": "mfj", "adjusted_gross_income": 500000, "mortgage_interest_1098": 40000}, 2026)
         self.assertEqual(r["worksheets"]["overall_limit_reduction"], 0)
     def test_refers_out(self):
         r = s.run({"filing_status": "single", "adjusted_gross_income": 150000, "charitable_cash": 2000, "charity_carryover": 4000}, 2026)
         self.assertFalse(r["ready"])
-        self.assertEqual(r["out_of_scope"][0]["item"], "charity_carryover")
+        # 2026 uses the full Pub. 526 limits, then the 0.5% floor: a carryover is handled, but its year and kind are asked for
+        self.assertIn("charity_carryover_detail", [x.get("gap_id") for x in r["open_items"]])
+    def test_gambling_2026(self):
+        # 2026 Schedule A line 17a: the lesser of 90% of losses or winnings
         r = s.run({"filing_status": "single", "adjusted_gross_income": 90000, "gambling_losses": 5000, "gambling_winnings": 9000}, 2026)
-        self.assertEqual(r["out_of_scope"][0]["item"], "gambling_losses")
+        self.assertEqual(r["values"]["other_total"], 4500)
+        r = s.run({"filing_status": "single", "adjusted_gross_income": 90000, "gambling_losses": 12000, "gambling_winnings": 9000}, 2026)
+        self.assertEqual(r["values"]["other_total"], 9000)
+    def test_medical_mileage_2026(self):
+        # Notice 2026-10: 20.5 cents through June 30; Announcement 2026-11: 23.5 cents from July 1
+        r = s.run({"filing_status": "single", "adjusted_gross_income": 10000, "medical_expense": 1000, "medical_miles": 1000, "medical_miles_after_june_30": 1000}, 2026)
+        self.assertEqual(r["values"]["medical_expenses"], 1000 + 205 + 235)
 
 class Years(unittest.TestCase):
     def test_unknown_year(self):

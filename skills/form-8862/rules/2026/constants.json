@@ -1,0 +1,24 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "Form 8862 (Rev. December 2025) and its instructions (Revised 12/2025), irs.gov/pub/irs-pdf/f8862.pdf, irs.gov/instructions/i8862",
+ "credits": [
+  "eic",
+  "ctc",
+  "aotc"
+ ],
+ "ban_years": {
+  "reckless": 2,
+  "fraud": 10
+ },
+ "days_required": {
+  "normal": 183,
+  "leap": 184
+ },
+ "eic_childless_age": {
+  "min": 25,
+  "under": 65
+ },
+ "ban_return_must_be_mailed": true,
+ "review_2026": "Statutory"
+}

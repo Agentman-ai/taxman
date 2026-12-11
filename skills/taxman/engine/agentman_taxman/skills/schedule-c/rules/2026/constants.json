@@ -1,0 +1,50 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "expense_lines": {
+  "value": [
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16a",
+   "16b",
+   "17",
+   "18",
+   "19",
+   "20a",
+   "20b",
+   "21",
+   "22",
+   "23",
+   "24a",
+   "24b",
+   "25",
+   "26",
+   "27a",
+   "27b"
+  ],
+  "source": "2025 Schedule C, Part II"
+ },
+ "not_built_lines": {
+  "value": {
+   "12": "Depletion",
+   "13": "Depreciation and section 179 (Form 4562)",
+   "27a": "Energy efficient commercial buildings deduction (Form 7205)"
+  },
+  "source": "2025 Schedule C"
+ },
+ "business_mileage_rate": {
+  "value": "0.725",
+  "after_2026_06_30": "0.76",
+  "source": "Notice 2026-10 (72.5 cents through June 30, 2026) and Announcement 2026-11 (76 cents from July 1, 2026)"
+ },
+ "meals_deductible_share": {
+  "value": "0.50",
+  "source": "IRC 274(n)(1); 2025 Instructions for Schedule C, line 24b"
+ }
+}

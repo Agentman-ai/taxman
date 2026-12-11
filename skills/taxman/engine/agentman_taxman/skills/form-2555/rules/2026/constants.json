@@ -1,0 +1,30 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "max_exclusion": {
+  "value": 132900,
+  "source": "Rev. Proc. 2025-32 sec. 4.39; 2026 Form 2555 (2026 draft, irs.gov/pub/irs-dft)"
+ },
+ "days_in_year": {
+  "value": 365,
+  "source": "2025 calendar year; Form 2555 (2025) line 39 and Limit on Housing Expenses Worksheet line 2"
+ },
+ "housing_base": {
+  "full_year": 21264,
+  "per_day": "58.26",
+  "source": "2026 Form 2555 (2026 draft, irs.gov/pub/irs-dft), line 32: $58.26 per day ($21,264 for 365 days), 16% of $132,900"
+ },
+ "housing_limit": {
+  "full_year": 39870,
+  "per_day": "109.23",
+  "source": "2026 Instructions for Form 2555 (2026 draft, irs.gov/pub/irs-dft), line 29b: $39,870 (30% of $132,900), $109.23 per day"
+ },
+ "physical_presence_days": {
+  "value": 330,
+  "source": "2025 Instructions for Form 2555, Part III: at least 330 full days during any period of 12 months in a row"
+ },
+ "capital_business_share": {
+  "value": "0.30",
+  "source": "2025 Instructions for Form 2555, line 20: no more than 30% of your share of net profits after the deduction for the employer-equivalent portion of self-employment tax, when both services and capital are material income-producing factors"
+ }
+}

@@ -1,0 +1,5 @@
+{"tax_year":2026,"filing_status":"mfj","taxpayer_date_of_birth":"1985-01-01","spouse_date_of_birth":"1986-01-01","digital_assets":false,
+ "wages_taxpayer":90000,"wages_spouse":50000,"wages_w2":140000,"withholding_w2":10000,
+ "dependents":[{"name":"A","relationship":"son","date_of_birth":"2021-02-01","months_lived_with_you":12},{"name":"B","relationship":"daughter","date_of_birth":"2018-02-01","months_lived_with_you":12}],
+ "child_care":{"expenses_paid":9000,"providers":[{"name":"Daycare","tin":"00-0000000"}]},
+ "nonitemizer_charitable_cash":1500}

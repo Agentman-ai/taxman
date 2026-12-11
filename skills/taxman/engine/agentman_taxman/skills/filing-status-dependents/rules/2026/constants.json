@@ -1,0 +1,74 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "basic_standard_deduction": {
+  "by_filing_status": {
+   "single": 16100,
+   "mfs": 16100,
+   "mfj": 32200,
+   "qss": 32200,
+   "hoh": 24150
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.14(1)"
+ },
+ "additional_amount": {
+  "by_filing_status": {
+   "single": 2050,
+   "hoh": 2050,
+   "mfj": 1650,
+   "mfs": 1650,
+   "qss": 1650
+  },
+  "source": "Rev. Proc. 2025-32 sec. 4.14(3)"
+ },
+ "dependent_minimum": {
+  "value": 1350,
+  "source": "Rev. Proc. 2025-32 sec. 4.14(2)"
+ },
+ "dependent_earned_income_add_on": {
+  "value": 450,
+  "source": "Rev. Proc. 2025-32 sec. 4.14(2)"
+ },
+ "dependent_earned_income_test": {
+  "value": 900,
+  "source": "Rev. Proc. 2025-32 sec. 4.14(2): $1,350 minus $450"
+ },
+ "age_65_born_before": {
+  "value": "1962-01-02",
+  "source": "2026 Form 1040 (2026 draft, irs.gov/pub/irs-dft), line 12d"
+ },
+ "chart_check": {
+  "single": [
+   18150,
+   20200
+  ],
+  "mfj": [
+   33850,
+   35500,
+   37150,
+   38800
+  ],
+  "qss": [
+   33850,
+   35500
+  ],
+  "mfs": [
+   17750,
+   19400,
+   21050,
+   22700
+  ],
+  "hoh": [
+   26200,
+   28250
+  ],
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), Standard Deduction Chart for People Who Were Born Before January 2, 1962, or Were Blind"
+ },
+ "charitable_nonitemizer": {
+  "cap": {
+   "mfj": 2000,
+   "other": 1000
+  },
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), line 12f: cash gifts to qualifying organizations, up to $1,000 ($2,000 married filing jointly); not to 509(a)(3) organizations or donor-advised funds; IRC 170(p) (OBBBA sec. 70424)"
+ }
+}

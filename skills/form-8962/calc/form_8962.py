@@ -1,4 +1,4 @@
-"""Form 8962 (2025): premium tax credit. Reconciles advance payments (APTC) from Form 1095-A.
+"""Form 8962: premium tax credit (rules per year in rules/{year}/; 2026: no credit above 400% of the poverty line, no repayment limit). Reconciles advance payments (APTC) from Form 1095-A.
 Net credit (line 26) goes to Schedule 3 line 9; excess APTC repayment (line 29) to Schedule 2 line 1a."""
 from decimal import Decimal, ROUND_HALF_UP
 import json, os
@@ -17,7 +17,9 @@ def dollars(x):
 def applicable_figure(line5, c):
     """Table 2: whole-percent line 5 -> applicable figure (4 decimals)."""
     a = c["applicable_figure"]
-    if line5 >= 400:
+    if line5 > 400 and a.get("above_400") == "no_credit":
+        return Decimal(0)
+    if line5 >= 400 and a.get("top") is not None:
         return Decimal(a["top"])
     for lo, hi, start, end in a["bands"]:
         if lo <= line5 <= hi:
@@ -26,7 +28,7 @@ def applicable_figure(line5, c):
     return Decimal(0)
 
 def poverty_line(size, state, c):
-    t = c["poverty_line_2024"]["alaska" if state == "AK" else "hawaii" if state == "HI" else "48_states_dc"]
+    t = (c.get("poverty_line") or c["poverty_line_2024"])["alaska" if state == "AK" else "hawaii" if state == "HI" else "48_states_dc"]
     return t["first"] + t["each_additional"] * (size - 1)
 
 def line_5(line3, line4, c):
@@ -36,7 +38,7 @@ def line_5(line3, line4, c):
     return min(pct, c["line_5_cap"])
 
 def repayment_limit(line5, single, c):
-    if line5 >= 400:
+    if c.get("repayment_limit") is None or line5 >= 400:
         return None
     for lo, hi, amt in c["repayment_limit"]["single" if single else "other"]:
         if lo <= line5 < hi:
@@ -85,6 +87,8 @@ def run(facts, tax_year):
             gaps.append({"gap_id": "8962_below_100", "question": "Your household income is under 100% of the poverty line. When you enrolled, did the Marketplace estimate your income would be at least 100% of it, and were advance payments made for at least one month?"})
         elif not facts["marketplace_estimated_at_least_100"]:
             applicable, why = False, "Household income under 100% of the poverty line, and the Marketplace exception doesn't apply."
+    if applicable and L["5"] > 400 and c["applicable_figure"].get("above_400") == "no_credit":
+        applicable, why = False, "Household income is above 400% of the federal poverty line, so there is no premium tax credit for this year."
     L["6"] = applicable
     L["7"] = str(applicable_figure(L["5"], c))
     L["8a"] = dollars(Decimal(L["3"]) * Decimal(L["7"]))
@@ -130,7 +134,7 @@ def run(facts, tax_year):
     L["28"] = lim
     L["29"] = L["27"] if lim is None else min(L["27"], lim)
     if why:
-        notes.append(f"Not an applicable taxpayer: {why} No premium tax credit; advance payments are repaid subject to line 28.")
+        notes.append(f"Not an applicable taxpayer: {why} No premium tax credit; advance payments are repaid" + (" in full (no repayment limit this year)." if c.get("repayment_limit") is None else " subject to line 28."))
     if st == "mfs" and not facts.get("mfs_exception") and any(p.get("covers_spouse_tax_family") for p in pols):
         oos.append({"item": "form_8962_mfs_half", "why": "MFS with a policy that also covered the spouse's tax family: the half-APTC rule isn't built."})
     ok = not oos and not gaps

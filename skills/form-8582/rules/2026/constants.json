@@ -1,0 +1,36 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "max_special_allowance": {
+  "value": {
+   "other": 25000,
+   "mfs": 12500
+  },
+  "source": "2025 Form 8582 line 8 and instructions (married filing separately, lived apart all year: $12,500)"
+ },
+ "phaseout_end": {
+  "value": {
+   "other": 150000,
+   "mfs": 75000
+  },
+  "source": "2025 Form 8582 line 5 and instructions (married filing separately, lived apart all year: $75,000)"
+ },
+ "special_allowance_rate": {
+  "value": "0.50",
+  "source": "2025 Form 8582 line 8"
+ },
+ "exception": {
+  "value": {
+   "other": {
+    "loss": 25000,
+    "magi": 100000
+   },
+   "mfs": {
+    "loss": 12500,
+    "magi": 50000
+   }
+  },
+  "source": "2025 Instructions for Form 8582, Who Must File, Exception"
+ },
+ "review_2026": "Statutory $25,000 / $100,000-$150,000 (IRC 469(i)), not indexed"
+}

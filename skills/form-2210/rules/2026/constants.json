@@ -1,0 +1,127 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "minimum_owed": {
+  "value": 1000,
+  "source": "2026 Form 2210 (2026 draft, irs.gov/pub/irs-dft), lines 4 and 7: less than $1,000, no penalty; statutory (IRC 6654(d), (e)), not indexed"
+ },
+ "current_year_share": {
+  "value": "0.90",
+  "source": "2026 Form 2210 (2026 draft, irs.gov/pub/irs-dft), line 5; statutory (IRC 6654(d), (e)), not indexed"
+ },
+ "prior_year_share": {
+  "value": "1.00",
+  "high_income_value": "1.10",
+  "high_income_agi": {
+   "by_filing_status": {
+    "single": 150000,
+    "mfj": 150000,
+    "qss": 150000,
+    "hoh": 150000,
+    "mfs": 75000
+   }
+  },
+  "source": "2026 Form 2210 (2026 draft, irs.gov/pub/irs-dft), line 8: 110% of the 2025 tax if 2025 AGI was more than $150,000 ($75,000 married filing separately); statutory (IRC 6654(d), (e)), not indexed"
+ },
+ "due_dates": {
+  "value": [
+   "2026-04-15",
+   "2026-06-15",
+   "2026-09-15",
+   "2027-01-15"
+  ],
+  "source": "2026 Form 2210 (2026 draft, irs.gov/pub/irs-dft), Part III columns (a)-(d)"
+ },
+ "column_windows": {
+  "value": [
+   [
+    "0001-01-01",
+    "2026-04-15"
+   ],
+   [
+    "2026-04-16",
+    "2026-06-15"
+   ],
+   [
+    "2026-06-16",
+    "2026-09-15"
+   ],
+   [
+    "2026-09-16",
+    "2027-01-15"
+   ]
+  ],
+  "source": "2026 Instructions for Form 2210 (2026 draft, irs.gov/pub/irs-dft), line 11"
+ },
+ "rate_periods": {
+  "value": [
+   {
+    "start": "2026-04-15",
+    "end": "2026-06-30",
+    "rate": "0.06"
+   },
+   {
+    "start": "2026-06-30",
+    "end": "2026-09-30",
+    "rate": "0.07"
+   },
+   {
+    "start": "2026-09-30",
+    "end": "2026-12-31",
+    "rate": "0.07"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2027-04-15",
+    "rate": "0.08"
+   }
+  ],
+  "days_in_year": 365,
+  "source": "IRS underpayment rates for individuals: 6% April-June 2026 (Rev. Rul. 2026-5), 7% July-September 2026 (IRB 2026-22), 7% October-December 2026 (Rev. Rul. 2026-15), 8% January-March 2027 (Rev. Rul. 2026-25, IR-2026-144)"
+ },
+ "return_payment_by_january_31": {
+  "value": "2027-01-31",
+  "source": "2026 Instructions for Form 2210 (2026 draft, irs.gov/pub/irs-dft), line 11"
+ },
+ "schedule_ai": {
+  "annualization": [
+   "4",
+   "2.4",
+   "1.5",
+   "1"
+  ],
+  "applicable_percentage": [
+   "0.225",
+   "0.45",
+   "0.675",
+   "0.90"
+  ],
+  "ss_limit": [
+   46125,
+   76875,
+   123000,
+   184500
+  ],
+  "se_ss_factor": [
+   "0.496",
+   "0.2976",
+   "0.186",
+   "0.124"
+  ],
+  "se_medicare_factor": [
+   "0.116",
+   "0.0696",
+   "0.0435",
+   "0.029"
+  ],
+  "net_earnings_factor": "0.9235",
+  "se_minimum": 400,
+  "se_deduction_divisor": [
+   "8",
+   "4.8",
+   "3",
+   "2"
+  ],
+  "source": "2026 Form 2210 (2026 draft, irs.gov/pub/irs-dft) Schedule AI lines 2, 5, 20, 24-27, 28-36 (irs.gov/pub/irs-pdf/f2210.pdf); 2025 Instructions for Form 2210 (line 28 x 0.9235, under $400 enter 0; box C for all due dates); deductible part of SE tax for line 1: Pub. 505 (2025) Worksheet 2-7 lines 42-43 (annualized SE tax divided by 8, 4.8, 3, 2); line 29 prorated social security tax limit $46,125 / $76,875 / $123,000 / $184,500 (2026 wage base $184,500)"
+ }
+}

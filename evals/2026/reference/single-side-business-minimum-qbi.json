@@ -1,0 +1,3 @@
+{"tax_year":2026,"filing_status":"single","taxpayer_date_of_birth":"1990-01-01","digital_assets":false,"wages_w2":40000,"withholding_w2":3000,
+ "businesses":[{"name":"Side gig","business_code":"541310","owner":"taxpayer","materially_participates":true,"gross_receipts":3000,"expenses":{"27b":1000},
+   "principal_business":"consulting","accounting_method":"cash","made_1099_payments":false}]}

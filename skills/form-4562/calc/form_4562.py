@@ -129,6 +129,8 @@ def run(facts, tax_year=2025):
             rate = 0.0
         elif a.get("acquired_after_2025_01_19") is None:
             gaps.append({"item": f"{a.get('description')}.acquired_after_2025_01_19", "question": f"Did you acquire {a.get('description')} (sign the binding contract) after January 19, 2025?"}); rate = 0.0
+        elif a["acquired_after_2025_01_19"] and facts.get("elect_40_percent") and c["special_allowance"]["elect_40_percent_rate"] is None:
+            gaps.append({"item": "elect_40_percent", "question": "The 40% special allowance election applied only to the first tax year ending after January 19, 2025. It isn't available this year; remove it to use 100%."}); rate = 0.0
         elif a["acquired_after_2025_01_19"] and not facts.get("elect_40_percent"):
             rate = c["special_allowance"]["acquired_after_2025_01_19"]
         else:

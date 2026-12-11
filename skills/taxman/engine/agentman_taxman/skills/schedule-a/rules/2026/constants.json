@@ -1,23 +1,131 @@
 {
-  "tax_year": 2026,
-  "status": "draft_rules",
-  "features": {"mortgage_insurance": true, "charity_floor": true, "overall_limit": true, "gambling": "not_supported"},
-  "medical_floor_rate": {"value": "0.075", "source": "2026 draft Schedule A, line 3 (created 5/12/26)"},
-  "medical_mileage_rate": {"value": null, "source": "2026 rate not yet confirmed from an official source; ask for actual cost"},
-  "salt_cap": {"value": 40400, "source": "2026 draft Schedule A, line 5e"},
-  "salt_magi_threshold": {"by_filing_status": {"single": 505000, "mfj": 505000, "qss": 505000, "hoh": 505000, "mfs": 252500}, "source": "2026 draft Schedule A, line 5e"},
-  "salt_phase_down_rate": {"value": "0.30", "source": "2025 worksheet, step 7; 2026 worksheet not yet published"},
-  "salt_floor": {"value": 10000, "source": "2025 worksheet, step 9; 2026 worksheet not yet published"},
-  "salt_small_amount": {"by_filing_status": {"single": 10000, "mfj": 10000, "qss": 10000, "hoh": 10000, "mfs": 5000}, "source": "2025 worksheet, step 1; 2026 worksheet not yet published"},
-  "mortgage_debt_limit_before_2017_12_16": {"by_filing_status": {"single": 1000000, "mfj": 1000000, "qss": 1000000, "hoh": 1000000, "mfs": 500000}, "source": "Pub. 936 (2025), Table 1 line 3: $1,000,000 ($500,000 if married filing separately) for grandfathered debt and home acquisition debt incurred before December 16, 2017"},
-  "mortgage_debt_limit_after_2017": {"by_filing_status": {"single": 750000, "mfj": 750000, "qss": 750000, "hoh": 750000, "mfs": 375000}, "source": "2025 Instructions for Schedule A, line 8"},
-  "mip_agi_threshold": {"by_filing_status": {"single": 100000, "mfj": 100000, "qss": 100000, "hoh": 100000, "mfs": 50000}, "source": "IRC 163(h)(3)(E)(ii) as restored by P.L. 119-21 sec. 70108", "confidence": "statute_via_secondary"},
-  "mip_step": {"by_filing_status": {"single": 1000, "mfj": 1000, "qss": 1000, "hoh": 1000, "mfs": 500}, "source": "same", "confidence": "statute_via_secondary"},
-  "mip_step_rate": {"value": "0.10", "source": "same", "confidence": "statute_via_secondary"},
-  "charity_floor_rate": {"value": "0.005", "source": "IRC 170(b)(1)(I), added by P.L. 119-21 sec. 70425; IRS worksheet for 2026 not yet published"},
-  "charity_simple_case_max_share_of_agi": {"value": "0.20", "source": "Library guard, not a tax rule"},
-  "charity_mileage_rate": {"value": "0.14", "source": "2025 Instructions for Schedule A"},
-  "overall_limit_screen": {"value": 384350, "source": "2026 draft Schedule A, line 18"},
-  "overall_limit_fraction": {"value": "2/37", "source": "IRC 68(a) as amended by P.L. 119-21 sec. 70111"},
-  "top_bracket_start": {"by_filing_status": {"single": 640600, "hoh": 640600, "mfj": 768700, "qss": 768700, "mfs": 384350}, "source": "Rev. Proc. 2025-32, read through summaries; re-check against the text", "confidence": "confirm"}
+ "tax_year": 2026,
+ "status": "draft",
+ "features": {
+  "mortgage_insurance": true,
+  "charity_floor": true,
+  "overall_limit": true,
+  "gambling": "ninety_percent_up_to_winnings",
+  "charity_worksheet_2": true,
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft): mortgage insurance premiums restored (line 8d), 0.5% charity floor (line 15), itemized deduction limit (line 18), gambling losses 90% (line 17a). Charitable Contribution Limitation Worksheet (line 15): Pub. 526 percentage limits first, then the 0.5% floor"
+ },
+ "medical_floor_rate": {
+  "value": "0.075",
+  "source": "2025 Schedule A, line 3 (created 11/20/25)"
+ },
+ "medical_mileage_rate": {
+  "value": "0.205",
+  "source": "Notice 2026-10 (20.5 cents through June 30, 2026) and Announcement 2026-11 (23.5 cents from July 1, 2026)",
+  "after_2026_06_30": "0.235"
+ },
+ "salt_cap": {
+  "value": 40400,
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), What's New: $40,400 ($20,200 married filing separately)"
+ },
+ "salt_magi_threshold": {
+  "by_filing_status": {
+   "single": 505000,
+   "mfj": 505000,
+   "qss": 505000,
+   "hoh": 505000,
+   "mfs": 252500
+  },
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), What's New"
+ },
+ "salt_phase_down_rate": {
+  "value": "0.30",
+  "source": "State and Local Tax Deduction Worksheet, 2025 Instructions for Schedule A, step 7"
+ },
+ "salt_floor": {
+  "value": 10000,
+  "source": "same worksheet, step 9"
+ },
+ "salt_small_amount": {
+  "by_filing_status": {
+   "single": 10000,
+   "mfj": 10000,
+   "qss": 10000,
+   "hoh": 10000,
+   "mfs": 5000
+  },
+  "source": "same worksheet, step 1"
+ },
+ "mortgage_debt_limit_before_2017_12_16": {
+  "by_filing_status": {
+   "single": 1000000,
+   "mfj": 1000000,
+   "qss": 1000000,
+   "hoh": 1000000,
+   "mfs": 500000
+  },
+  "source": "Pub. 936 (2025), Table 1 line 3: $1,000,000 ($500,000 if married filing separately) for grandfathered debt and home acquisition debt incurred before December 16, 2017"
+ },
+ "mortgage_debt_limit_after_2017": {
+  "by_filing_status": {
+   "single": 750000,
+   "mfj": 750000,
+   "qss": 750000,
+   "hoh": 750000,
+   "mfs": 375000
+  },
+  "source": "2025 Instructions for Schedule A, line 8"
+ },
+ "charity_simple_case_max_share_of_agi": {
+  "value": "0.20",
+  "source": "Library guard, not a tax rule; unused for 2025, where Pub. 526 Worksheet 2 applies the limits (60% cash, 50% noncash, 30% and 20%, 5-year carryovers)"
+ },
+ "charity_mileage_rate": {
+  "value": "0.14",
+  "source": "2025 Instructions for Schedule A, gifts to charity"
+ },
+ "mip_agi_threshold": {
+  "by_filing_status": {
+   "single": 100000,
+   "mfj": 100000,
+   "qss": 100000,
+   "hoh": 100000,
+   "mfs": 50000
+  },
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft), Mortgage Insurance Premiums Deduction Worksheet line 3"
+ },
+ "mip_step": {
+  "by_filing_status": {
+   "single": 1000,
+   "mfj": 1000,
+   "qss": 1000,
+   "hoh": 1000,
+   "mfs": 500
+  },
+  "source": "same worksheet, line 4"
+ },
+ "mip_step_rate": {
+  "value": "0.10",
+  "source": "same worksheet, line 5: each $1,000 ($500) step is $1,000/$10,000 ($500/$5,000) = 10%"
+ },
+ "charity_floor_rate": {
+  "value": "0.005",
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft), Charitable Contribution Limitation Worksheet line 6"
+ },
+ "overall_limit_fraction": {
+  "value": "54/1000",
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft), Itemized Deduction Worksheet line 8: 5.4% (0.054). The statute says 2/37; the worksheet rounds it, and the estimate follows the worksheet"
+ },
+ "overall_limit_screen": {
+  "value": 384350,
+  "source": "2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), What's New: itemized deductions may be limited if line 11b minus lines 13a and 13b is more than $384,350"
+ },
+ "top_bracket_start": {
+  "by_filing_status": {
+   "single": 640600,
+   "hoh": 640600,
+   "mfj": 768700,
+   "qss": 768700,
+   "mfs": 384350
+  },
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft), Itemized Deduction Worksheet line 5"
+ },
+ "gambling_loss_share": {
+  "value": "0.90",
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft), line 17a: the lesser of 90% of losses or winnings"
+ }
 }

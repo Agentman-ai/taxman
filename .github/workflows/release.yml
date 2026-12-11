@@ -1,7 +1,7 @@
 name: release
 on:
   push:
-    tags: ["2025.*"]
+    tags: ["2025.*", "2026.*"]
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -21,4 +21,6 @@ jobs:
           for d in skills/*/; do n=$(basename "$d"); (cd "$d" && zip -qr "../../dist/$n.zip" . -x '*__pycache__*'); done
           (cd dist && sha256sum *.zip > SHA256SUMS)
       - uses: softprops/action-gh-release@v2
-        with: {files: "dist/*"}
+        with:
+          files: "dist/*"
+          prerelease: ${{ startsWith(github.ref_name, '2026.0.') }}

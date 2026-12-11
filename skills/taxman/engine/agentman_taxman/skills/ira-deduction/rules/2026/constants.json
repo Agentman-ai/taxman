@@ -1,0 +1,85 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "contribution_limit": {
+  "value": 7500,
+  "source": "Notice 2025-67: IRC 219(b)(5)(A) $7,500"
+ },
+ "contribution_limit_50_plus": {
+  "value": 8600,
+  "source": "Notice 2025-67: $7,500 plus the $1,100 catch-up"
+ },
+ "age_50_born_on_or_before": {
+  "value": "1976-12-31",
+  "source": "Age 50 by December 31, 2026"
+ },
+ "phaseout_covered": {
+  "value": {
+   "single": [
+    81000,
+    91000
+   ],
+   "hoh": [
+    81000,
+    91000
+   ],
+   "mfj": [
+    129000,
+    149000
+   ],
+   "qss": [
+    129000,
+    149000
+   ],
+   "mfs": [
+    0,
+    10000
+   ]
+  },
+  "source": "Notice 2025-67"
+ },
+ "phaseout_spouse_covered": {
+  "value": {
+   "mfj": [
+    242000,
+    252000
+   ],
+   "mfs": [
+    0,
+    10000
+   ]
+  },
+  "source": "Notice 2025-67"
+ },
+ "worksheet_1_2_rate": {
+  "value": {
+   "joint_covered": "0.375",
+   "joint_covered_50": "0.43",
+   "other": "0.75",
+   "other_50": "0.86"
+  },
+  "source": "Pub. 590-A Worksheet 1-2 line 4 rate = contribution limit / phase-out range: $7,500 or $8,600 over $20,000 (joint, covered) or $10,000 (other). DERIVED: the 2026 Pub. 590-A is not out yet"
+ },
+ "rounding": {
+  "value": {
+   "up_to": 10,
+   "minimum": 200
+  },
+  "source": "Pub 590-A (2025), Worksheet 1-2 line 4"
+ },
+ "magi_addbacks": {
+  "value": [
+   "student_loan_interest_deduction",
+   "foreign_earned_income_exclusion",
+   "foreign_housing_exclusion",
+   "foreign_housing_deduction",
+   "excludable_savings_bond_interest",
+   "excluded_adoption_benefits"
+  ],
+  "source": "Pub 590-A (2025), Worksheet 1-1"
+ },
+ "worksheet_1_1_places": {
+  "value": 5,
+  "source": "Pub 590-B (2025), Worksheet 1-1 line 7: a decimal rounded to at least three places, not more than 1.000"
+ }
+}

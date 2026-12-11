@@ -1,0 +1,370 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source_of_line_numbers": "2026 Form 1040 (2026 draft, irs.gov/pub/irs-dft). Draft.",
+ "year_notes": [
+  "2026 draft: 12f charitable deduction for non-itemizers; 13a is Schedule 1-A and 13b the business income deduction; 24a total tax (24b-24c section 1062); 32a-32c with new Schedule 3-A."
+ ],
+ "row_format": [
+  "line",
+  "key",
+  "name",
+  "basis"
+ ],
+ "lines": [
+  [
+   "1a",
+   "wages_w2",
+   "Wages from wage statements",
+   "sum"
+  ],
+  [
+   "1b",
+   "household_wages",
+   "Household employee wages not on a wage statement",
+   "sum"
+  ],
+  [
+   "1c",
+   "unreported_tips",
+   "Tip income not included above",
+   "sum"
+  ],
+  [
+   "1d",
+   "medicaid_waiver",
+   "Medicaid waiver payments not on a wage statement",
+   "sum"
+  ],
+  [
+   "1e",
+   "dependent_care_benefits",
+   "Taxable dependent care benefits",
+   "carried"
+  ],
+  [
+   "1f",
+   "adoption_benefits",
+   "Employer adoption benefits",
+   "carried"
+  ],
+  [
+   "1g",
+   "wages_8919",
+   "Wages from the uncollected payroll tax form",
+   "carried"
+  ],
+  [
+   "1h",
+   "other_earned_income",
+   "Other earned income",
+   "sum"
+  ],
+  [
+   "1z",
+   "wages_total",
+   "Total wages",
+   "computed"
+  ],
+  [
+   "2a",
+   "tax_exempt_interest",
+   "Tax-exempt interest",
+   "sum"
+  ],
+  [
+   "2b",
+   "taxable_interest",
+   "Taxable interest",
+   "sum"
+  ],
+  [
+   "3a",
+   "qualified_dividends",
+   "Qualified dividends",
+   "sum"
+  ],
+  [
+   "3b",
+   "ordinary_dividends",
+   "Ordinary dividends",
+   "sum"
+  ],
+  [
+   "4a",
+   "ira_distributions",
+   "IRA distributions",
+   "sum"
+  ],
+  [
+   "4b",
+   "ira_taxable",
+   "IRA distributions, taxable amount",
+   "carried"
+  ],
+  [
+   "5a",
+   "pensions",
+   "Pensions and annuities",
+   "sum"
+  ],
+  [
+   "5b",
+   "pensions_taxable",
+   "Pensions and annuities, taxable amount",
+   "carried"
+  ],
+  [
+   "6a",
+   "social_security",
+   "Social Security benefits",
+   "sum"
+  ],
+  [
+   "6b",
+   "social_security_taxable",
+   "Social Security benefits, taxable amount",
+   "carried"
+  ],
+  [
+   "7a",
+   "capital_gain",
+   "Capital gain or loss",
+   "carried"
+  ],
+  [
+   "8",
+   "schedule_1_additional_income",
+   "Additional income from Schedule 1",
+   "carried"
+  ],
+  [
+   "9",
+   "total_income",
+   "Total income",
+   "computed"
+  ],
+  [
+   "10",
+   "schedule_1_adjustments",
+   "Adjustments to income from Schedule 1",
+   "carried"
+  ],
+  [
+   "11a",
+   "agi",
+   "Adjusted gross income",
+   "computed"
+  ],
+  [
+   "11b",
+   "agi",
+   "Adjusted gross income (carried to page 2)",
+   "computed"
+  ],
+  [
+   "12e",
+   "deduction",
+   "Standard deduction or itemized deductions",
+   "computed"
+  ],
+  [
+   "12f",
+   "charitable_nonitemizer",
+   "Charitable contribution deduction for non-itemizers",
+   "carried"
+  ],
+  [
+   "13a",
+   "additional_deductions_schedule_1a",
+   "Additional deductions from Schedule 1-A",
+   "carried"
+  ],
+  [
+   "13b",
+   "business_income_deduction",
+   "Qualified business income deduction",
+   "carried"
+  ],
+  [
+   "14",
+   "deductions_total",
+   "Total deductions",
+   "computed"
+  ],
+  [
+   "15",
+   "taxable_income",
+   "Taxable income",
+   "computed"
+  ],
+  [
+   "16",
+   "tax",
+   "Tax",
+   "carried"
+  ],
+  [
+   "17",
+   "schedule_2_additional_tax",
+   "Amount from Schedule 2, line 3",
+   "carried"
+  ],
+  [
+   "18",
+   "tax_plus_additional",
+   "Tax plus additional tax",
+   "computed"
+  ],
+  [
+   "19",
+   "child_credits",
+   "Child tax credit or credit for other dependents",
+   "carried"
+  ],
+  [
+   "20",
+   "schedule_3_credits",
+   "Amount from Schedule 3, line 8",
+   "carried"
+  ],
+  [
+   "21",
+   "credits_total",
+   "Total credits",
+   "computed"
+  ],
+  [
+   "22",
+   "tax_after_credits",
+   "Tax after credits",
+   "computed"
+  ],
+  [
+   "23",
+   "other_taxes",
+   "Other taxes from Schedule 2, line 21",
+   "carried"
+  ],
+  [
+   "24a",
+   "total_tax",
+   "Total tax",
+   "computed"
+  ],
+  [
+   "24c",
+   "total_tax",
+   "Total tax (with section 1062 installment, not built)",
+   "computed"
+  ],
+  [
+   "25a",
+   "withholding_w2",
+   "Federal tax withheld on wage statements",
+   "sum"
+  ],
+  [
+   "25b",
+   "withholding_1099",
+   "Federal tax withheld on 1099 forms",
+   "sum"
+  ],
+  [
+   "25c",
+   "withholding_other",
+   "Federal tax withheld on other forms",
+   "sum"
+  ],
+  [
+   "25d",
+   "withholding_total",
+   "Total federal tax withheld",
+   "computed"
+  ],
+  [
+   "26",
+   "estimated_payments",
+   "Estimated tax payments and amount applied from last year",
+   "sum"
+  ],
+  [
+   "27a",
+   "earned_income_credit",
+   "Earned income credit",
+   "carried"
+  ],
+  [
+   "28",
+   "additional_child_credit",
+   "Additional child tax credit",
+   "carried"
+  ],
+  [
+   "29",
+   "american_opportunity_credit",
+   "American opportunity credit",
+   "carried"
+  ],
+  [
+   "30",
+   "refundable_adoption_credit",
+   "Refundable adoption credit",
+   "carried"
+  ],
+  [
+   "31",
+   "schedule_3_payments",
+   "Amount from Schedule 3, line 15",
+   "carried"
+  ],
+  [
+   "32a",
+   "other_payments_total",
+   "Total other payments and refundable credits",
+   "computed"
+  ],
+  [
+   "32c",
+   "other_payments_total",
+   "Refundable credits after Schedule 3-A (not built: taken as line 32a)",
+   "computed"
+  ],
+  [
+   "33",
+   "payments_total",
+   "Total payments",
+   "computed"
+  ],
+  [
+   "34",
+   "overpaid",
+   "Amount overpaid",
+   "computed"
+  ],
+  [
+   "35a",
+   "refund",
+   "Refund",
+   "computed"
+  ],
+  [
+   "36",
+   "applied_to_next_year",
+   "Amount applied to next year's estimated tax",
+   "user_choice"
+  ],
+  [
+   "37",
+   "amount_owed",
+   "Amount you owe",
+   "computed"
+  ],
+  [
+   "38",
+   "estimated_tax_penalty",
+   "Estimated tax penalty",
+   "carried"
+  ]
+ ]
+}

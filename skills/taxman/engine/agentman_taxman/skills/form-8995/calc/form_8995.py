@@ -67,10 +67,26 @@ def run(facts, tax_year):
     L["13"] = max(Decimal(0), L["11"] - L["12"])
     L["14"] = cents(L["13"] * D(c["rate"]["value"]))
     L["15"] = min(L["10"], L["14"])
-    L["16"] = min(Decimal(0), L["2"] + L["3"])
-    L["17"] = min(Decimal(0), L["6"] + L["7"])
+    md = c.get("minimum_deduction")
+    if md:   # 2026 layout: line 16 minimum deduction, 17 the greater, 18-19 carryforwards (2026 Instructions for Form 8995)
+        L["16"] = minimum_deduction(bs, rows, md)
+        L["17"] = max(L["15"], L["16"])
+        L["18"] = min(Decimal(0), L["2"] + L["3"])
+        L["19"] = min(Decimal(0), L["6"] + L["7"])
+        ded, qcf, rcf = L["17"], L["18"], L["19"]
+    else:
+        L["16"] = min(Decimal(0), L["2"] + L["3"])
+        L["17"] = min(Decimal(0), L["6"] + L["7"])
+        ded, qcf, rcf = L["15"], L["16"], L["17"]
     lines = {k: str(v) for k, v in L.items()}
     return {"skill": "form-8995", "tax_year": tax_year, "rules_status": c["status"], "line_1": rows, "lines": lines,
-            "gives_lines": {"form_1040.business_income_deduction": str(L["15"]),
-                            "carryforward.qbi_loss": str(-L["16"]), "carryforward.reit_ptp_loss": str(-L["17"])},
+            "gives_lines": {"form_1040.business_income_deduction": str(ded),
+                            "carryforward.qbi_loss": str(-qcf), "carryforward.reit_ptp_loss": str(-rcf)},
             "out_of_scope": oos, "open_items": [], "ready": not oos}
+
+
+def minimum_deduction(businesses, rows, md):
+    """Minimum deduction (2026 on): the amount when aggregate QBI from active businesses (material participation,
+    IRC 469(h)) is at least the floor. A business counts as active only when materially_participates is true."""
+    active = sum((D(r["qbi"]) for b, r in zip(businesses, rows) if b.get("materially_participates") is True), Decimal(0))
+    return Decimal(md["amount"]) if active >= Decimal(md["active_qbi_at_least"]) else Decimal(0)

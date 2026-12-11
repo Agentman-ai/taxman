@@ -1,0 +1,84 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "personal_use_days_min": {
+  "value": 14,
+  "source": "2025 Instructions for Schedule E, line 2: used as a home if personal use is more than the greater of 14 days or 10% of fair rental days"
+ },
+ "personal_use_pct": {
+  "value": "0.10",
+  "source": "2025 Instructions for Schedule E, line 2"
+ },
+ "home_rented_under_days": {
+  "value": 15,
+  "source": "2025 Instructions for Schedule E, line 2: used as a home and rented fewer than 15 days, don't report the rental income or deduct rental expenses"
+ },
+ "standard_mileage_rate": {
+  "value": "0.725",
+  "after_2026_06_30": "0.76",
+  "source": "Notice 2026-10 and Announcement 2026-11"
+ },
+ "property_types": {
+  "value": {
+   "1": "Single Family Residence",
+   "2": "Multi-Family Residence",
+   "3": "Vacation/Short-Term Rental",
+   "4": "Commercial",
+   "5": "Land",
+   "6": "Royalties",
+   "7": "Self-Rental",
+   "8": "Other"
+  },
+  "source": "2025 Schedule E line 1b, Type of Property"
+ },
+ "recovery_period_years": {
+  "value": {
+   "residential": "27.5",
+   "nonresidential": "39"
+  },
+  "source": "Pub. 946 (2025), Recovery Periods Under GDS; GDS straight line, mid-month convention (Table 4-1, Which Convention Applies)"
+ },
+ "active_participation_min_ownership": {
+  "value": "0.10",
+  "source": "2025 Instructions for Form 8582, Special Allowance for Rental Real Estate Activities: not active participation if your (and your spouse's) interest was less than 10% by value at any time"
+ },
+ "expense_lines": {
+  "value": {
+   "5": "Advertising",
+   "6": "Auto and travel",
+   "7": "Cleaning and maintenance",
+   "8": "Commissions",
+   "9": "Insurance",
+   "10": "Legal and other professional fees",
+   "11": "Management fees",
+   "12": "Mortgage interest paid to banks, etc.",
+   "13": "Other interest",
+   "14": "Repairs",
+   "15": "Supplies",
+   "16": "Taxes",
+   "17": "Utilities",
+   "18": "Depreciation expense or depletion",
+   "19": "Other"
+  },
+  "source": "2025 Schedule E lines 5-19"
+ },
+ "worksheet_5_1_salt": {
+  "by_filing_status": {
+   "single": 40400,
+   "mfj": 40400,
+   "qss": 40400,
+   "hoh": 40400,
+   "mfs": 20200
+  },
+  "source": "2026 SALT limit, 2026 Instructions for Form 1040 (2026 draft, irs.gov/pub/irs-dft), What's New"
+ },
+ "worksheet_5_1_direct_lines": {
+  "value": [
+   "5",
+   "8",
+   "11",
+   "13"
+  ],
+  "source": "Pub. 527 (2025), Worksheet 5-1 line 2d: expenses directly related to the rental activity, such as advertising, rental agency fees (commissions, management fees) and interest on loans used for rental activities other than to buy, build or improve the unit (Schedule E lines 5, 8, 11, 13). Override per property with direct_expense_lines."
+ }
+}

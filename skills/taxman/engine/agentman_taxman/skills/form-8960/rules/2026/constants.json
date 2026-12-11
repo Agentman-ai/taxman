@@ -1,0 +1,18 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "2025 Form 8960 (irs.gov/pub/irs-pdf/f8960.pdf) and 2025 Instructions for Form 8960 (irs.gov/instructions/i8960)",
+ "threshold": {
+  "mfj": 250000,
+  "qss": 250000,
+  "mfs": 125000,
+  "single": 200000,
+  "hoh": 200000
+ },
+ "rate": "0.038",
+ "line_9b_method": "Reasonable method (instructions): state and local income tax actually deducted on Schedule A (its share of the capped SALT deduction) x (line 8 / AGI). 0 with the standard deduction or the sales tax election.",
+ "to": {
+  "line_17": "schedule_2.line_12"
+ },
+ "review_2026": "Statutory thresholds (IRC 1411), not indexed"
+}
