@@ -23,4 +23,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: "dist/*"
+          # 2026.0.x is the draft line: a pre-release, never "Latest", so anyone
+          # downloading "the latest release" still gets the newest 2025 release.
           prerelease: ${{ startsWith(github.ref_name, '2026.0.') }}
+          make_latest: ${{ startsWith(github.ref_name, '2026.0.') && 'false' || 'true' }}
