@@ -1,6 +1,6 @@
 # Taxman by Agentman
 
-**Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return.** Taxman interviews you, computes Form 1040 with its schedules and about 45 supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
+**Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return.** Taxman interviews you, computes Form 1040 with its schedules and about 46 supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
 
 - **Tax years:** 2025, to file (unchanged since `2025.1.9`), and 2026 as a **draft estimate** for planning (this release: `2026.0.5`, pre-release; see [evals/2026](evals/2026/README.md))
 - **Benchmarked:** against IRS test returns, PolicyEngine-US and TurboTax 2025 ([results](evals/2025/results/scorecard-2025.md))
@@ -67,7 +67,7 @@ taxman examples dividends             # how a fact is filled in
 | Deductions | `schedule-a`, `form-8283`, `form-4684`, `education-adjustments` |
 | Credits | `schedule-8812`, `earned-income-credit`, `form-8862`, `form-2441`, `form-8863`, `form-8880`, `form-5695`, `form-8936`, `form-8911`, `form-8835`, `form-3800`, `form-8839`, `schedule-r`, `foreign-tax-credit`, `form-1116`, `form-8962` |
 | Other taxes | `form-6251` (AMT), `form-8959`, `form-8960`, `schedule-h`, `form-2210`, `form-2555` |
-| Output | `irs-forms` (59 official IRS PDFs and field maps), `irs-pdf-output` |
+| Output | `irs-forms` (60 official IRS PDFs and field maps), `irs-pdf-output` |
 
 Each form skill says what it does, cites its IRS sources in `provenance.md`, holds its 2025 amounts in `rules/2025/`, and ships hand-worked tests.
 
@@ -88,7 +88,7 @@ Everything is in [`evals/2025`](evals/2025): fixtures, expected results, the har
 ## Repository
 
 ```
-skills/            72 skills: taxman (self-contained, with the engine), taxman-intake, taxman-review, 67 form skills, irs-forms, irs-pdf-output
+skills/            74 skills: taxman (self-contained, with the engine), taxman-intake, taxman-review, 69 form skills, irs-forms, irs-pdf-output
 evals/2025/        benchmark: fixtures, frozen results and hashes, harness, scorecard
 scripts/           build_engine.py (copies the form skills into the taxman engine), validate-skills.sh
 docs/              install and contributor guides

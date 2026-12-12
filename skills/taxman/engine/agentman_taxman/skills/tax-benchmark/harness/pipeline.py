@@ -58,6 +58,8 @@ f8911 = _load("form-8911", "form_8911")
 f8829 = _load("form-8829", "form_8829")
 f8283 = _load("form-8283", "form_8283")
 f4952 = _load("form-4952", "form_4952")
+f8938 = _load("form-8938", "form_8938")
+f114 = _load("fincen-114", "fincen_114")
 f4562 = _load("form-4562", "form_4562")
 f4684 = _load("form-4684", "form_4684")
 f7203 = _load("form-7203", "form_7203")
@@ -98,7 +100,10 @@ def run(fx):
     status = f["filing_status"]
     trace, refer, forms = [], [], {}
     inv = {}
-    if "interest" in f or "dividends" in f:
+    fa = f.get("foreign_accounts") or []
+    if any(not a.get("in_us") and (a.get("kind", "deposit") in ("deposit", "custodial") or a.get("financial_account")) for a in fa):
+        f = {**f, "foreign_account": True}   # Schedule B line 7a
+    if "interest" in f or "dividends" in f or f.get("foreign_account"):
         b = sb.run(f, Y); refer += b["out_of_scope"]; g = b["gives_lines"]; forms["schedule_b"] = b["lines"]
         inv.update({"taxable_interest": g["form_1040.taxable_interest"], "tax_exempt_interest": g["form_1040.tax_exempt_interest"],
                     "ordinary_dividends": g["form_1040.ordinary_dividends"], "qualified_dividends": g["form_1040.qualified_dividends"]})
@@ -1106,6 +1111,25 @@ def run(fx):
             tot = main.totals({**pay_facts, "estimated_tax_penalty": r2210["penalty"]})
     elif tot["total_tax"] - tot["withholding_total"] >= 1000 and tot["amount_owed"] >= 1000:
         notes.append("You may owe an estimated tax penalty (Form 1040 line 38). Without your 2024 tax and AGI it isn't figured; you can leave line 38 blank and the IRS will figure it and bill you.")
+    r8938 = rfbar = None
+    if fa:   # Form 8938 (attached to the return) and the FBAR (filed separately with FinCEN)
+        r8938 = f8938.run({"filing_status": status, **{k: f[k] for k in ("lives_abroad", "spouse_specified_individual", "highest_total_on_any_day",
+                                                                            "dual_status", "nonresident") if k in f}, "foreign_accounts": fa}, Y)
+        refer += r8938["out_of_scope"] + [x for x in r8938["open_items"] if "question" in x]
+        notes += [x["note"] for x in r8938["open_items"] if "note" in x] + r8938["notes"]
+        trace.append("form-8938")
+        rfbar = f114.run({"filing_status": status, "foreign_accounts": fa}, Y)
+        refer += [x for x in rfbar["open_items"] if "question" in x]
+        notes += rfbar["notes"]
+        trace.append("fincen-114")
+        refer = [x for x in refer if x.get("gap_id") != "fbar"]   # Schedule B's FBAR question is answered here
+        who = [p for p, v in rfbar["by_person"].items() if v["required"]]
+        if who:
+            notes.append(f"FBAR (FinCEN Form 114) required for {' and '.join({'taxpayer': 'you', 'spouse': 'your spouse'}[p] for p in who)}: file it online through FinCEN's BSA E-Filing System, not with this return, "
+                         f"by {rfbar['due']} (automatic extension to {rfbar['automatic_extension']}). The accounts are listed under fbar in the results.")
+        p3 = sum(v["amount"] for k, v in (r8938.get("part_iii") or {}).items() if k.endswith("a"))
+        if p3 > inv.get("taxable_interest", 0):
+            refer.append({"gap_id": "foreign_interest_not_reported", "question": f"Your foreign accounts paid ${p3:,} of interest, more than the ${inv.get('taxable_interest', 0):,} of interest on this return. Add the foreign interest to the interest list (Schedule B), converted to dollars."})
     values = {**inc, **ti, **tot, "form_6251": amt["lines"]}
     if "schedule-1" in trace: forms["schedule_1"] = s1["lines"]
     if s2["required"]: forms["schedule_2"] = s2["lines"]
@@ -1152,4 +1176,5 @@ def run(fx):
             "form_8835": r8835["facilities"] if r8835 else None, "form_4835": [r["lines"] for r in r4835], "schedule_j": rj["lines"] if rj else None,
             "schedule_j_used": bool(rj and rj.get("use_schedule_j")),
             "form_8582_cr": {"lines": r8582cr["lines"], "allocation": r8582cr["allocation"], "unallowed_to_2026": r8582cr["unallowed_to_2026"]} if r8582cr else None,
-            "foreign_earned_income_tax_worksheet": (t.get("worksheets") or {}).get("foreign_earned_income_tax_worksheet"), "notes": notes, "forms": forms}
+            "foreign_earned_income_tax_worksheet": (t.get("worksheets") or {}).get("foreign_earned_income_tax_worksheet"), "notes": notes, "forms": forms,
+            **({"form_8938": r8938 if r8938["required"] else None, "form_8938_test": r8938["threshold"], "fbar": rfbar} if r8938 else {})}

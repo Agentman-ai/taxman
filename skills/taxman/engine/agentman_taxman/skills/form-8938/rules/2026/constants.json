@@ -1,0 +1,107 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "source": "Instructions for Form 8938 (Rev. November 2021) and Form 8938 (Rev. December 2026); the thresholds are set by Treas. Reg. 1.6038D-2(a) and aren't indexed",
+ "thresholds": {
+  "value": {
+   "in_us": {
+    "single": [
+     50000,
+     75000
+    ],
+    "mfs": [
+     50000,
+     75000
+    ],
+    "mfj": [
+     100000,
+     150000
+    ]
+   },
+   "abroad": {
+    "single": [
+     200000,
+     300000
+    ],
+    "mfs": [
+     200000,
+     300000
+    ],
+    "mfj": [
+     400000,
+     600000
+    ]
+   }
+  },
+  "note": "[last day of the tax year, any time during the tax year]; the test is 'more than'",
+  "source": "Instructions for Form 8938, Reporting Thresholds Applying to Specified Individuals"
+ },
+ "presence_abroad_days": {
+  "value": 330,
+  "source": "Instructions for Form 8938, presence abroad test (330 full days in 12 consecutive months ending in the tax year, or bona fide residence for an entire tax year)"
+ },
+ "line_32_bands": {
+  "value": [
+   [
+    50000,
+    "32a"
+   ],
+   [
+    100000,
+    "32b"
+   ],
+   [
+    150000,
+    "32c"
+   ],
+   [
+    200000,
+    "32d"
+   ]
+  ],
+  "source": "Form 8938 (Rev. December 2026), line 32"
+ },
+ "part_iii_where_reported": {
+  "value": {
+   "interest": [
+    "Form 1040, line 2b",
+    "Schedule B, line 1"
+   ],
+   "dividends": [
+    "Form 1040, line 3b",
+    "Schedule B, line 5"
+   ],
+   "royalties": [
+    "Schedule 1, line 5",
+    "Schedule E, line 4"
+   ],
+   "other_income": [
+    "Schedule 1, line 8z",
+    ""
+   ],
+   "gains": [
+    "Form 1040, line 7",
+    "Schedule D"
+   ],
+   "deductions": [
+    "",
+    ""
+   ],
+   "credits": [
+    "Schedule 3, line 1",
+    "Form 1116"
+   ]
+  },
+  "source": "2026 Form 1040 and schedules (draft line numbers for 2026)"
+ },
+ "excepted_forms": {
+  "value": {
+   "3520": "15",
+   "3520-A": "16",
+   "5471": "17",
+   "8621": "18",
+   "8865": "19"
+  },
+  "source": "Form 8938, Part IV lines 15-19"
+ }
+}

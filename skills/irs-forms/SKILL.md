@@ -1,6 +1,6 @@
 ---
 name: irs-forms
-description: Library of the official blank IRS 2025 fillable PDFs (Form 1040, its schedules and 40 supporting forms, 59 files) with a field map for each, locked to the exact IRS revision by sha256, plus the tools to download and map the next year's forms. Use when filling or reading an IRS form; irs-pdf-output fills from here. Holds no tax logic.
+description: Library of the official blank IRS 2025 fillable PDFs (Form 1040, its schedules and 41 supporting forms, 60 files) with a field map for each, locked to the exact IRS revision by sha256, plus the tools to download and map the next year's forms. Use when filling or reading an IRS form; irs-pdf-output fills from here. Holds no tax logic.
 license: Apache-2.0
 metadata:
   display_name: "IRS Forms"
@@ -16,7 +16,7 @@ The blank IRS PDFs and, for each, the map from line number to PDF field name. Ke
 - `tools/` - `download.py` (fetch a year's PDFs and record their hashes), `map_form.py` (draft a map from field geometry), `overlay.py` (render a blank form with each field labeled by its mapped line), `geo.py` (field positions and labels), `lineorder.py`.
 - `provenance.md` - how the maps were made and checked.
 
-## Forms, tax year 2025 (59)
+## Forms, tax year 2025 (60)
 | Form | Map key | File | sha256 (first 16) |
 |---|---|---|---|
 | Form 1040 | `form_1040` | `forms/2025/f1040--2025.pdf` | `3d31c226df0d189c` |
@@ -72,6 +72,7 @@ The blank IRS PDFs and, for each, the map from line number to PDF field name. Ke
 | Form 8915-F | `form_8915_f` | `forms/2025/f8915f--2025.pdf` | `8923937e0ad78ad9` |
 | Form 8919 | `form_8919` | `forms/2025/f8919--2025.pdf` | `84102b1217260252` |
 | Form 8936 | `form_8936` | `forms/2025/f8936--2025.pdf` | `de9c6988fbe34811` |
+| Form 8938 (Rev. 12-2026) | `form_8938` | `forms/2025/f8938--2025.pdf` | `dbc61d2a5b9828fe` |
 | Form 8949 | `form_8949` | `forms/2025/f8949--2025.pdf` | `274513891e4e281d` |
 | Form 8959 | `form_8959` | `forms/2025/f8959--2025.pdf` | `13e64004948331d2` |
 | Form 8960 | `form_8960` | `forms/2025/f8960--2025.pdf` | `9b323b7166b5845a` |

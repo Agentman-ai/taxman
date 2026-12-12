@@ -1,0 +1,7 @@
+{"questions":[
+ {"id":"abroad","ask":"Did you live outside the U.S. all year, or spend at least 330 full days abroad in any 12 months in a row ending this year?","fact":"lives_abroad","why":"Living abroad raises the Form 8938 thresholds fourfold."},
+ {"id":"accounts","ask":"List every account or asset you hold outside the U.S.: bank accounts, brokerage or ISA accounts, pensions, insurance with a cash value, and shares held directly. For each: institution and country, account number, who owns it, currency, highest balance during the year, balance on December 31, and whether it was opened or closed during the year.","fact":"foreign_accounts","why":"Form 8938 and the FBAR are figured from these."},
+ {"id":"income","ask":"For each, how much interest, dividends, gains or other income did it pay in the year (in dollars, as reported on your return)?","fact":"foreign_accounts[].income","why":"Form 8938 Part III."},
+ {"id":"other_forms","ask":"Is any of these already reported on Form 3520, 3520-A, 5471, 8621 or 8865?","fact":"foreign_accounts[].excepted_on","why":"Those assets count toward the threshold but aren't listed on Form 8938 (Part IV)."},
+ {"id":"us_branch","ask":"Is any of these located in the U.S. (including a U.S. branch of a foreign bank), or at a foreign branch of a U.S. bank or broker?","fact":"foreign_accounts[].in_us, foreign_accounts[].us_payer","why":"Accounts a U.S. financial institution maintains, including its foreign branches, aren't reported on Form 8938; accounts located in the U.S. aren't on the FBAR either."}
+]}

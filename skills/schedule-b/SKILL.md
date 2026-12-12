@@ -21,7 +21,7 @@ All arithmetic is in `calc/schedule_b.py`, `run(facts, tax_year)`. Never compute
 Nominee, accrued interest, original issue discount and bond premium adjustments; the savings bond education exclusion; seller-financed mortgage interest; foreign trust reporting.
 
 ## Asks the person
-If a foreign account exists: whether the foreign bank account report (FinCEN 114) is required and which countries. Taxman doesn't prepare the FBAR or Form 8938: tell the person they may need one or both and should check with a tax professional.
+If a foreign account exists: whether the foreign bank account report (FinCEN 114) is required and which countries. With `foreign_accounts` listed, `fincen-114` answers both (lines 7a and 7b) and `form-8938` decides whether Form 8938 is required.
 
 ## Files
 - `rules/2025/constants.json`: the $1,500 threshold (final).

@@ -283,6 +283,23 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
     if not (ad.get("street") and ad.get("city")):
         items.append(_item("write_in", "Form 1040", "Your home address is blank. Write it in on page 1."))
 
+    fbar = result.get("fbar") or {}
+    fbar_for = [p for p in ("taxpayer", "spouse") if ((fbar.get("by_person") or {}).get(p) or {}).get("required")]
+    fbar_late = bool(fbar_for and fbar.get("automatic_extension") and today > datetime.date.fromisoformat(fbar["automatic_extension"]))
+    if fbar_for:
+        who = " and ".join({"taxpayer": "you", "spouse": "your spouse"}[p] for p in fbar_for)
+        when = (f"It was due by {fbar['automatic_extension']} (with the automatic extension): file it now, and give the reason it's late when the "
+                "BSA E-Filing System asks (irs.gov/fbar explains how)." if fbar_late else
+                f"File it by {fbar.get('due')} (automatic extension to {fbar.get('automatic_extension')}).")
+        items.append(_item("note", "FBAR (FinCEN 114)",
+                           f"An FBAR is required for {who}: foreign accounts over $10,000 in total. It isn't part of this return and isn't in the packet: "
+                           f"it's filed online through FinCEN's BSA E-Filing System. {when} result.json lists each account under fbar."))
+    if result.get("form_8938"):
+        items.append(_item("note", "Form 8938", "Form 8938 is in the packet: your foreign financial assets are over its threshold. Check each account's details on page 2 (and any extra copies of page 2)."))
+    for n in result.get("notes") or []:
+        if "highest_total_on_any_day" in n:
+            items.append(_item("note", "Form 8938", n))
+
     refund = _n(L.get("35a")) or _n(L.get("34"))
     test = facts_in.get("_test_scenario")
     if test:
@@ -310,6 +327,8 @@ def review(facts, result, out_dir=None, today=None, skipped=None):
                  "Mail to the address for your state in the Form 1040 instructions (\"Where do you file?\"); it differs when you include a payment."
                  + (f" Pay the ${owed:,.0f} at irs.gov/payments or with a check to \"United States Treasury\"." if owed else ""),
                  "Keep a copy of the return and your documents."]
+    if fbar_for and not test:
+        checklist.insert(-1, "File the FBAR separately, online at bsaefiling.fincen.treas.gov, " + ("now (it's late)." if fbar_late else f"by {fbar.get('due')}."))
     blocking = [i for i in items if i["kind"] in ("fix", "ask")]
     return {"ready_to_file": not blocking,
             "summary": {"adjusted_gross_income": L.get("11a"), "taxable_income": L.get("15"), "total_tax": L.get("24"),

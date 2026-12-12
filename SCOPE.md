@@ -8,6 +8,7 @@
   - installment sales, section 1256 contracts, sales of business property
 - **Credits:** child tax and other dependents, earned income, child care, education, saver's, energy, clean vehicle, refueling property, adoption, elderly or disabled, foreign tax, premium tax, renewable electricity, general business.
 - **Other taxes:** self-employment, AMT, Additional Medicare, net investment income, household employment, IRA and HSA additional taxes, kiddie tax, estimated-tax penalty.
+- **Foreign assets:** Form 8938 (specified foreign financial assets), and the FBAR (FinCEN 114) requirement test with each account's maximum value.
 - **Output:** the official IRS 2025 PDFs, filled and flattened, in attachment order, for print-and-mail filing.
 
 ## Not supported
@@ -15,7 +16,7 @@
 - E-file. Returns are printed, signed and mailed.
 - Amended returns (1040-X), other tax years, nonresident returns (1040-NR).
 - Business entity returns (1065, 1120, 1120-S, 1041).
-- Foreign account reports: FBAR (FinCEN 114) and Form 8938. Treaty positions (Form 8833).
+- Filing the FBAR (FinCEN 114): Taxman decides whether it's required and lists the accounts, but it's filed online with FinCEN. Treaty positions (Form 8833). Interests in foreign trusts or estates on Form 8938.
 - Foreign tax credit (Form 1116) beyond passive and general income: carryovers (Schedule B), other categories, use with Form 2555 or itemized deductions, the AMT foreign tax credit.
 - Parts of supported forms that print blank (their totals are filled): Form 2441 provider and person rows, Form 8863 Part III, Form 4562 lines 19-20 and Part V, Form 3800 Part III, Form 2210 Schedule AI, Form 8839 per-child columns, Form 8582 worksheets, Form 8283 Section B, Form 8862.
 

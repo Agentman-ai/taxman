@@ -1,0 +1,1 @@
+{"run_when_any":[{"fact":"foreign_accounts"},{"document":["Foreign bank or brokerage statement","Foreign pension statement"]}]}

@@ -85,7 +85,8 @@ class Form:
             self.text[field] = value
 
     def check(self, key):
-        cb = self.map.get("checkboxes", {}).get(key)
+        cb = self.map.get("checkboxes", {}).get(key) or next(
+            (part["checkboxes"][key] for part in (self.map.get("part_v"), self.map.get("part_vi")) if isinstance(part, dict) and key in part.get("checkboxes", {})), None)
         if cb:
             self.checks.append(tuple(cb))
 
@@ -122,7 +123,9 @@ class Form:
                 a[NameObject("/AS")] = NameObject(state if on else "/Off")
                 if on:
                     a[NameObject("/V")] = NameObject(state)
-                    if parent is not None:
+                    # The value belongs to the field: the parent only when the widget is an unnamed kid of it. A widget with
+                    # its own name is the field, and its parent is a container (Page1[0]) whose /V every empty field inherits.
+                    if parent is not None and a.get("/T") is None:
                         parent[NameObject("/V")] = NameObject(state)
         w.set_need_appearances_writer(True)
         if flatten:
@@ -239,7 +242,16 @@ def schedule_b(result, facts, Y):
     for (pf, af), (p, a) in zip(f.map["dividend_rows"], rows_d):
         f.put(pf, p); f.put(af, money(a))
     f.lines(v)
-    f.check("7a.yes" if facts.get("foreign_account") else "7a.no")
+    fbar = result.get("fbar")
+    foreign = facts.get("foreign_account") or bool(fbar and fbar["by_person"] and any(v["accounts"] for v in fbar["by_person"].values()))
+    f.check("7a.yes" if foreign else "7a.no")
+    if fbar and foreign:   # line 7a second question and 7b: from the FBAR test (fincen-114)
+        f.check("7b_fincen.yes" if fbar["schedule_b"]["7a_required"] else "7b_fincen.no")
+        countries = ", ".join(fbar["schedule_b"]["7b_countries"])
+        if fbar["schedule_b"]["7a_required"] and countries:
+            f1, f2 = f.map.get("line_7b", [None, None])
+            first, _, rest = countries.partition(", ") if len(countries) > 60 else (countries, "", "")
+            f.put(f1, first); f.put(f2, rest or None)
     f.check("8.yes" if facts.get("foreign_trust") else "8.no")
     out = [("schedule_b", f)]
     if len(rows_i) > len(f.map["interest_rows"]) or len(rows_d) > len(f.map["dividend_rows"]):
@@ -678,12 +690,82 @@ def line_form(key):
     return build
 
 
+def _giin(f, fields, giin):
+    """A GIIN (XXXXXX.XXXXX.XX.XXX) goes in four boxes."""
+    parts = str(giin or "").split(".")
+    if len(parts) == len(fields):
+        for fld, part in zip(fields, parts):
+            f.put(fld, part)
+
+
+def form_8938(result, facts, Y):
+    """Form 8938: page 1 once; one Part V account and one Part VI asset per copy of page 2, extra copies counted on page 1."""
+    r = result.get("form_8938")
+    if not r:
+        return []
+    mp = load_map("form_8938", Y)
+    tp = "taxpayer"
+    pv, pvi = r["part_v"], r["part_vi"]
+    n = max(1, len(pv), len(pvi))
+    out = []
+    for i in range(n):
+        f = Form(mp, Y)
+        _header(f, facts, tp)
+        if i == 0:
+            f.put(mp["calendar_year"], str(Y)[2:])
+            f.check("3a")
+            if r["additional_statements"]:
+                f.check("additional"); f.put(mp["additional_count"], str(r["additional_statements"]))
+            L = r["lines"]
+            for ln, fld in mp["lines"].items():
+                if ln in L and not isinstance(L[ln], bool):
+                    f.put(fld, str(L[ln]) if ln in mp["count_lines"] else money(L[ln]))
+            if L.get("5") or L.get("7"):
+                f.check("9.yes" if L.get("9") else "9.no")
+            if L.get("10"):
+                f.check("12.yes" if L.get("12") else "12.no")
+            for row, cells in mp["part_iii"].items():
+                v = (r.get("part_iii") or {}).get(row)
+                if v:
+                    f.put(cells["amount"], money(v["amount"])); f.put(cells["form_line"], v["form_line"]); f.put(cells["schedule_line"], v["schedule_line"] or None)
+        else:
+            f.pages = [1]
+        if i < len(pv):
+            a, m5 = pv[i], mp["part_v"]
+            f.check("20." + ("custodial" if a["20"] == "custodial" else "deposit"))
+            for k in ("22a", "22b", "22c", "22d"):
+                if a[k]: f.check(k)
+            f.check("24.yes" if a["24"] else "24.no")
+            for k in ("21", "25a", "25b", "25c", "26a", "27", "28"):
+                f.put(m5["text"][k], a.get(k))
+            f.put(m5["text"]["23"], money(a["23"]))
+            _giin(f, m5["text"]["26b"], a.get("26b"))
+        if i < len(pvi):
+            a, m6 = pvi[i], mp["part_vi"]
+            for k in ("31c", "31d"):
+                if a[k]: f.check(k)
+            if a["32"] != "32e": f.check(a["32"])
+            else: f.put(m6["text"]["32e"], money(a["32e"]))
+            f.check("33.yes" if a["33"] else "33.no")
+            for k in ("29", "30", "34a", "34b", "34c", "35a", "35d", "35e", "36a", "36d", "36e"):
+                f.put(m6["text"][k], a.get(k))
+            for k in ("31a", "31b"):
+                f.put(m6["text"][k], mmddyyyy(a[k]) if a.get(k) else None)
+            _giin(f, m6["text"]["35b"], a.get("35b"))
+            if a.get("35c"): f.check("35c." + str(a["35c"]).lower())
+            if a.get("36a") and a.get("36a_role"): f.check("36a." + a["36a_role"])
+            if a.get("36b"): f.check("36b." + str(a["36b"]).lower())
+            if a.get("36c") is not None: f.check("36c." + ("us" if a["36c"] else "foreign"))
+        out.append(("form_8938" + (f"_page2_copy{i}" if i else ""), f))
+    return out
+
+
 # attachment sequence order (each form's "Attachment Sequence No."): 1040, Schedules 1, 1-A, 2, 3, then 2210 (06), A (07),
 # B (08), C (09), D (12), 8949 (12A), E (13), F (14), R (16), SE (17), 1116 (19), J (20), 2441 (21), 3800 (22), 4137 (24),
 # 4684 (26), 4797 (27), 5329 (29), 6198 (31), 6251 (32), 8615 (33), 2555 (34), 8283 (36), 4835 (37), 8839 (38), 8814 (40), EIC (43), H (44),
 # 8812 (47), 8606 (48), 8863 (50), 4952 (51), 8889 (52), 8880 (54), 8995 (55), 8995-A (55A), 8919 (61), 6252 (67),
 # 8936 (69), 8959 (71), 8960 (72), 8962 (73), 5695 (75), 6781 (82), 8582-CR (89), 8911 (151), 8829 (176), 4562 (179),
-# 7203 (203), 7206 (206), 8835 (835), 8582 (858), 8915-F (915)
+# 7203 (203), 7206 (206), 8835 (835), 8582 (858), 8915-F (915), 8938 (938)
 L_ = line_form
 ORDER = [form_1040, simple("schedule_1"), simple("schedule_1a"), simple("schedule_2"), simple("schedule_3"), L_("form_2210"),
          simple("schedule_a"), schedule_b, schedule_c, schedule_d, form_8949, schedule_e, L_("schedule_f"), L_("schedule_r"),
@@ -692,9 +774,9 @@ ORDER = [form_1040, simple("schedule_1"), simple("schedule_1a"), simple("schedul
          L_("form_8839"), L_("form_8814"), schedule_eic, L_("schedule_h"), schedule_8812, form_8606, L_("form_8863"), L_("form_4952"),
          L_("form_8889"), L_("form_8880"), form_8995, L_("form_8995_a"), L_("form_8919"), L_("form_6252"), L_("form_8936"),
          L_("form_8959"), form_8960, L_("form_8962"), L_("form_5695"), L_("form_6781"), L_("form_8582_cr"), L_("form_8911"),
-         L_("form_8829"), L_("form_4562"), L_("form_7203"), form_7206, L_("form_8835"), form_8582, L_("form_8915_f")]
+         L_("form_8829"), L_("form_4562"), L_("form_7203"), form_7206, L_("form_8835"), form_8582, L_("form_8915_f"), form_8938]
 BUILT = {"schedule_1", "schedule_1a", "schedule_2", "schedule_3", "schedule_a", "schedule_b", "schedule_c", "schedule_d",
-         "schedule_e", "schedule_se", "schedule_8812", "form_4797", "form_8606", "form_8995", "form_8960", "form_7206", "form_8582", "schedule_eic", "form_8283"} | set(LINE_SOURCES)
+         "schedule_e", "schedule_se", "schedule_8812", "form_4797", "form_8606", "form_8995", "form_8960", "form_7206", "form_8582", "schedule_eic", "form_8283", "form_8938"} | set(LINE_SOURCES)
 
 
 def fill_return(result, facts, tax_year, out_dir, stem="return"):
@@ -717,7 +799,7 @@ def fill_return(result, facts, tax_year, out_dir, stem="return"):
     other = sorted(set(s.replace("-", "_") for s in result.get("skills_run", []))
                    - {"form_1040.income", "form_1040.totals", "tax_computation", "filing_status_dependents", "dependents", "form_6251",
                       "earned_income_credit", "retirement_distributions", "social_security_benefits", "foreign_tax_credit",
-                      "ira_deduction", "education_adjustments",
+                      "ira_deduction", "education_adjustments", "fincen_114",   # the FBAR is filed online with FinCEN, not in the packet
                       "self_employed_retirement"} - BUILT)   # the Pub. 560 worksheet is kept with your records, not filed
     if ((result.get("form_6251") or {}).get("11") or (result["values"].get("form_6251") or {}).get("11")) and not result["forms"].get("form_6251"):
         other.append("form_6251")

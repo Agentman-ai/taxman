@@ -15,7 +15,7 @@ Ask these five questions in one short list before asking for documents. For each
 1. **Did you live or work outside the U.S. in 2025?** Taxman handles the foreign earned income exclusion (Form 2555), or the foreign tax credit (Form 1116) for passive and general income, but not both on the same return.
 2. **Did you pay foreign income tax, or do you have unused foreign tax from earlier years?** Foreign tax credit carryovers, categories other than passive and general (such as foreign branch or treaty re-sourced income), and the foreign tax credit with itemized deductions aren't covered.
 3. **Are you taking a position under a tax treaty** (for example, how a foreign pension is treated)? Treaty positions and Form 8833 aren't covered.
-4. **Do you have bank, brokerage or pension accounts outside the U.S.?** Taxman answers the foreign account questions on Schedule B but doesn't prepare the FBAR (FinCEN 114, filed separately with FinCEN) or Form 8938. Tell the person they may need one or both, and to check the thresholds with a tax professional.
+4. **Do you have bank, brokerage or pension accounts outside the U.S., or hold foreign shares directly?** Taxman works out whether Form 8938 and the FBAR are required, puts Form 8938 in the packet, and lists the accounts for the FBAR. The FBAR itself is filed online with FinCEN, not with the return. Interests in foreign trusts or estates aren't covered.
 5. **Was either of you a nonresident or dual-status alien for 2025?** Form 1040-NR and dual-status returns aren't covered.
 
 If the return needs something Taxman doesn't cover, say so now and suggest a tax professional for that part. Go on only if the person still wants Taxman for the parts it covers, and remind them that Taxman stops when it reaches a case it refers out.
@@ -27,7 +27,7 @@ If the return needs something Taxman doesn't cover, say so now and suggest a tax
 4. **Investments:**
    - 1099-INT and 1099-DIV.
    - 1099-B and other sales, one row per sale, or summary rows when the broker reported basis.
-   - Any foreign accounts.
+   - Foreign accounts and assets (`foreign_accounts`, one row each; see `form-8938`): kind (`deposit`, `custodial` or `other`), owner (`taxpayer`, `spouse`, `joint` with spouse, `joint_other`), institution, country, account number, currency, highest and year-end values in that currency, opened or closed in the year, and any income. Mark accounts located in the U.S. (`in_us`), accounts at a foreign branch of a U.S. bank or broker (`us_payer`), and signature-only accounts (`signature_only`, with `signer`). For a pension, insurance policy or other foreign asset, whether it's an account at a foreign institution (`financial_account`). Also whether they lived abroad (`lives_abroad`).
 5. **Retirement and benefits:** 1099-R, SSA-1099, IRA contributions and IRA basis.
 6. **Self-employment, rentals, farms, K-1s:** only if they have them. Use `taxman examples businesses` (and `properties`, `farms`, `partnerships`) to see the shape. For each business, Schedule C also needs: what it does (`principal_business`), the accounting method (`accounting_method`: `cash` or `accrual`), whether they worked in it regularly (`materially_participates`), whether it paid anyone $600 or more that needs a Form 1099 (`made_1099_payments`, then `filed_required_1099s`), and a list of any other expenses by type (`other_expenses_detail`: `[{"description", "amount"}]`).
 7. **Deductions and credits:**

@@ -176,6 +176,11 @@ def estimate(path, out_dir="taxman-out"):
            "notes": _shift_years(res.get("notes") or []),
            "facts_warnings": warnings}
     out[f"pay_by_january_15_{year + 1}"] = _q4(facts, L, year)
+    if res.get("fbar") or res.get("form_8938_test"):
+        fb = res.get("fbar") or {}
+        out["foreign_accounts"] = {"form_8938_required": bool(res.get("form_8938")), "form_8938_test": res.get("form_8938_test"),
+                                   "fbar_required_for": [p for p in ("taxpayer", "spouse") if ((fb.get("by_person") or {}).get(p) or {}).get("required")],
+                                   "fbar_due": fb.get("due"), "fbar_automatic_extension": fb.get("automatic_extension")}
     for k, note in NOTES_2026.items():
         if facts.get(k):
             out["notes"].append(note)
@@ -376,8 +381,19 @@ FACTS_2026 = {"nonitemizer_charitable_cash", "itemized_facts.medical_miles_after
               "itemized_facts.gambling_winnings", "itemized_facts.mortgage_insurance_premiums", "itemized_facts.medical_miles"}
 
 
+# Facts for Form 8938 and the FBAR (no benchmark return has foreign accounts yet).
+_ACCT = ("kind", "owner", "institution", "account_number", "country", "address", "city", "giin", "description", "currency",
+         "max_value", "year_end_value", "exchange_rate", "exchange_rate_source", "opened", "closed", "date_acquired", "date_disposed",
+         "us_payer", "in_us", "signature_only", "signer", "financial_account", "pension", "excepted_on", "interest_in_trust_or_estate",
+         "foreign_entity", "foreign_entity.name", "foreign_entity.giin", "foreign_entity.type", "foreign_entity.address", "foreign_entity.city",
+         "issuer", "issuer.name", "issuer.role", "issuer.type", "issuer.us_person", "issuer.address", "issuer.city",
+         "income", *(f"income.{k}" for k in ("interest", "dividends", "royalties", "other_income", "gains", "deductions", "credits")))
+FACTS_FOREIGN = {"foreign_accounts", "foreign_account", "foreign_trust", "lives_abroad", "spouse_specified_individual", "highest_total_on_any_day",
+                 *(f"foreign_accounts[].{k}" for k in _ACCT)}
+
+
 def known_paths():
-    s = set(FACTS_2026) | {"tax_year"}  # read by compute(); the benchmark files carry it outside "facts"
+    s = set(FACTS_2026) | FACTS_FOREIGN | {"tax_year"}  # read by compute(); the benchmark files carry it outside "facts"
     for _, f in _fixture_facts():
         s |= _paths(f)
     return s
