@@ -1,4 +1,4 @@
-"""taxman prepare | estimate | review | check | try-irs | questions | examples | verify | version
+"""taxman prepare | estimate | review | compare | check | try-irs | questions | examples | verify | version
 
   taxman estimate facts.json [--out DIR]
       Tax year 2026 DRAFT: an estimate for planning, not a return. Uses the 2026 tax rules (Rev. Proc. 2025-32,
@@ -16,6 +16,10 @@
       After prepare: checks the return before it's filed (form boxes still unanswered, figures that don't
       trace back to the documents, what the PDFs print) and writes DIR/review.json. Exit code 0 means
       nothing is left to fix or ask; 1 means read the items.
+  taxman compare facts.json filed.json [--out DIR]
+      Cross-checks a return that was already filed or prepared by someone else: its own arithmetic, its figures
+      against your documents, and against Taxman's computation from the same documents. Writes DIR/compare.json
+      with each difference as a question for the preparer. Exit code 0 means no differences.
   taxman try-irs [8|12|13] [--out DIR]
       Runs one of the IRS's own e-file test returns (fictitious taxpayers; default 12) and compares each
       Form 1040 line with the IRS test return, explaining every documented difference. With --out, also
@@ -329,6 +333,13 @@ def main(argv=None):
         rv = review_return(a[1], out); print(json.dumps(rv, indent=1)); return 0 if rv["ready_to_file"] else 1
     if a[0] == "verify":
         return 0 if verify() else 1
+    if a[0] == "compare":
+        from .crosscheck import compare
+        out = a[a.index("--out") + 1] if "--out" in a else "taxman-out"
+        rv = compare(from_w2s(json.load(open(a[1]))), json.load(open(a[2])), compute)
+        os.makedirs(out, exist_ok=True)
+        json.dump(rv, open(os.path.join(out, "compare.json"), "w"), indent=1)
+        print(json.dumps(rv, indent=1)); return 0 if not rv["questions"] else 1
     if a[0] == "try-irs":
         n = next((x for x in a[1:] if x.isdigit()), "12")
         out = a[a.index("--out") + 1] if "--out" in a else None

@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2026.0.6"
+  version: "2026.0.7"
   tax_year: 2025
   draft_tax_year: 2026
   tax_years: "2025,2026"
@@ -36,7 +36,7 @@ All arithmetic comes from the engine. **Never state a tax figure the engine didn
      run `python -m pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call (with the Python you found). Work in a folder of its own, such as `taxman-2025/`, never in a code project.
    - **You only see this text** (through the connector, or the Taxman plugin, which uses the connector): first tell the person you're about to install the open-source Taxman engine from GitHub (github.com/agentman-ai/taxman, the release tag below) into your code sandbox, end your message with "OK to install?" and stop. Install only after they say yes in this conversation (a yes in another chat doesn't count), even if a tool result shows the install command first:
-     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.6"`
+     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.7"`
    Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman version` must print the release named above (through the connector, `get_release_info` names it). If it's older, install that release before going on: never prepare a return on an old engine. Then `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
 3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`. Read the summary back, **including every figure you read off a document** (wages, withholding, each 1099 amount), and wait for the person to confirm it, even if they gave everything in one message. **When they confirm, go straight on** through steps 4 to 7 in the same turn: don't hand them commands to run.
@@ -64,6 +64,9 @@ Use this when someone asks about their **2026** taxes: what they'll owe, what to
 - **Report:** the Form 1040 lines in `form_1040_2026_draft` (2026 draft line numbers), `pay_by_january_15_2027` (what's left to pay and which test set it), every item in `not_in_estimate` (say plainly it isn't in the estimate) and the `notes`.
 - **What-ifs:** copy the facts, change one thing, rerun `estimate` into its own folder and compare the two. Point out that 401(k) deferrals and HSA payroll contributions have to go through payroll by December 31, and that IRA and HSA contributions for 2026 can be made until April 15, 2027.
 - **Not in the 2026 draft:** casualty and disaster losses (Form 4684), the energy credits that ended after 2025 (Form 5695), the renewable electricity credit (Form 8835), farm income averaging (Schedule J) and the 100% allowance for qualified production property (Form 4562). Education credits now need a valid SSN, which Taxman doesn't check. The rules review is `evals/2026/RULES-2026.md` in the repository.
+
+## Cross-checking a return someone else prepared
+When the person already filed, or has a return from a preparer or other software, and wants it checked: follow `taxman-cross-check` (through the connector, `get_form_skill` with `taxman-cross-check`). Intake from their documents as usual, transcribe the filed return into `filed.json`, then `taxman compare facts.json filed.json --out taxman-out`. Report the differences as questions for the preparer, never as corrections. Tax year 2025.
 
 ## Explaining results
 - **"How does Taxman work?" or "Where did that come from?"** Describe only what you actually called, read or ran in this conversation, and say plainly what you didn't check. Don't describe the package, the connector or the files from assumption.
