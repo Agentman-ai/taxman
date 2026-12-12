@@ -1,0 +1,6 @@
+# Provenance: foreign-currency, tax years 2025 (final) and 2026 (draft)
+- Amounts in U.S. dollars; dollar functional currency; the rate prevailing when an item is received, paid or accrued; no official IRS rate and any posted rate used consistently is generally accepted: IRS, Foreign currency and currency exchange rates (irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates).
+- Yearly average rates (2025 column) and "divide the foreign currency amount by the rate": IRS, Yearly average currency exchange rates (irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates), page reviewed September 17, 2026. 2026 averages aren't published yet.
+- Foreign tax converts at the rate on the day paid or withheld; the yearly average only on the accrual basis (with its exceptions): 2025 Instructions for Form 1116, Foreign Currency Conversion (irs.gov/pub/irs-prior/i1116--2025.pdf).
+- Calendar-year pay from a non-calendar tax year: arithmetic on the person's own year-end statement and payslip year-to-date figures; no rule beyond reporting calendar-year income.
+- Checked: 7 unit tests worked by hand (U.K. tax year to calendar 2025, a job started during the year, a bad year-to-date, accrual versus cash basis for foreign tax, a given rate, an unknown currency, share lots at two rates, 2026 without averages).

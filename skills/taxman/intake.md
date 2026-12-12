@@ -23,7 +23,7 @@ If the return needs something Taxman doesn't cover, say so now and suggest a tax
 ## Checklist, in this order
 1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false), and whether their main home was in the U.S. for more than half of 2025 (`main_home_in_us`).
 2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student.
-3. **Wages:** every W-2, entered box by box (see below).
+3. **Wages:** every W-2, entered box by box (see below). Pay from a foreign employer, or on a foreign tax year (the U.K.'s April to April), or anything in a foreign currency: put it together with `foreign-currency` (`taxman convert`) first, then enter the dollar amounts.
 4. **Investments:**
    - 1099-INT and 1099-DIV.
    - 1099-B and other sales, one row per sale, or summary rows when the broker reported basis.

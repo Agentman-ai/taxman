@@ -1,0 +1,5 @@
+{"questions":[
+ {"id":"fiscal","ask":"Is your pay on a tax year that isn't January to December (for example the U.K.'s, April to April)? If so: the year-end statement (P60) for the year that ended this spring, and the last payslip of last December and of this December.","fact":"fiscal_pay","why":"The U.S. return needs calendar-year pay and tax."},
+ {"id":"tax_basis","ask":"Do you account for foreign taxes on the accrual basis (a box checked on an earlier Form 1116)?","fact":"fiscal_pay.foreign_tax_basis","why":"On the cash basis, foreign tax converts at each payment date's rate; on the accrual basis, at the yearly average."},
+ {"id":"lots","ask":"For shares or funds sold in a foreign currency: for each lot, the purchase date and cost, the sale date and proceeds, in that currency.","fact":"lots","why":"Each side converts at the rate on its own date."}
+]}

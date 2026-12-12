@@ -1,4 +1,4 @@
-"""taxman prepare | estimate | review | compare | check | try-irs | questions | examples | verify | version
+"""taxman prepare | estimate | review | compare | convert | check | try-irs | questions | examples | verify | version
 
   taxman estimate facts.json [--out DIR]
       Tax year 2026 DRAFT: an estimate for planning, not a return. Uses the 2026 tax rules (Rev. Proc. 2025-32,
@@ -20,6 +20,9 @@
       Cross-checks a return that was already filed or prepared by someone else: its own arithmetic, its figures
       against your documents, and against Taxman's computation from the same documents. Writes DIR/compare.json
       with each difference as a question for the preparer. Exit code 0 means no differences.
+  taxman convert worksheet.json [--year 2025]
+      Expat helpers: calendar-year pay from a foreign tax year (payslip year-to-date figures), foreign-currency
+      amounts and foreign tax in dollars, and foreign-currency share lots as Schedule D sales. Prints the results.
   taxman try-irs [8|12|13] [--out DIR]
       Runs one of the IRS's own e-file test returns (fictitious taxpayers; default 12) and compares each
       Form 1040 line with the IRS test return, explaining every documented difference. With --out, also
@@ -333,6 +336,12 @@ def main(argv=None):
         rv = review_return(a[1], out); print(json.dumps(rv, indent=1)); return 0 if rv["ready_to_file"] else 1
     if a[0] == "verify":
         return 0 if verify() else 1
+    if a[0] == "convert":
+        sys.path.insert(0, os.path.join(SKILLS, "foreign-currency", "calc"))
+        import foreign_currency
+        year = int(a[a.index("--year") + 1]) if "--year" in a else 2025
+        rv = foreign_currency.run(json.load(open(a[1])), year)
+        print(json.dumps(rv, indent=1)); return 0 if not rv["open_items"] else 1
     if a[0] == "compare":
         from .crosscheck import compare
         out = a[a.index("--out") + 1] if "--out" in a else "taxman-out"

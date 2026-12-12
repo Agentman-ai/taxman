@@ -1,0 +1,1 @@
+{"run_when_any":[{"fact":"income, tax or investments in a foreign currency"},{"document":["U.K. P60","foreign payslip","foreign brokerage statement"]}]}
