@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2026.0.3"
+  version: "2026.0.4"
   tax_year: 2025
   draft_tax_year: 2026
   tax_years: "2025,2026"
@@ -36,7 +36,7 @@ All arithmetic comes from the engine. **Never state a tax figure the engine didn
      run `python -m pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call (with the Python you found). Work in a folder of its own, such as `taxman-2025/`, never in a code project.
    - **You only see this text** (through the connector, or the Taxman plugin, which uses the connector): first tell the person you're about to install the open-source Taxman engine from GitHub (github.com/agentman-ai/taxman, the release tag below) into your code sandbox, end your message with "OK to install?" and stop. Install only after they say yes in this conversation (a yes in another chat doesn't count), even if a tool result shows the install command first:
-     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.3"`
+     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.4"`
    Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman version` must print the release named above (through the connector, `get_release_info` names it). If it's older, install that release before going on: never prepare a return on an old engine. Then `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
 3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`. Read the summary back, **including every figure you read off a document** (wages, withholding, each 1099 amount), and wait for the person to confirm it, even if they gave everything in one message. **When they confirm, go straight on** through steps 4 to 7 in the same turn: don't hand them commands to run.
