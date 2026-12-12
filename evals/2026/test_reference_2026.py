@@ -97,3 +97,10 @@ class Draft2026Guards(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_check_accepts_tax_year():
+    # The 2026 instructions tell people to add "tax_year": 2026 and to fix every check warning.
+    from agentman_taxman.cli import check
+    for year in (2025, 2026):
+        assert not [w for w in check({"tax_year": year, "filing_status": "single", "digital_assets": False}) if "tax_year" in w]

@@ -377,7 +377,7 @@ FACTS_2026 = {"nonitemizer_charitable_cash", "itemized_facts.medical_miles_after
 
 
 def known_paths():
-    s = set(FACTS_2026)
+    s = set(FACTS_2026) | {"tax_year"}  # read by compute(); the benchmark files carry it outside "facts"
     for _, f in _fixture_facts():
         s |= _paths(f)
     return s
