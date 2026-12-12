@@ -1,4 +1,4 @@
-# Scope: release 2026.0.4 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
+# Scope: release 2026.0.5 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.
@@ -15,6 +15,8 @@
 - E-file. Returns are printed, signed and mailed.
 - Amended returns (1040-X), other tax years, nonresident returns (1040-NR).
 - Business entity returns (1065, 1120, 1120-S, 1041).
+- Foreign account reports: FBAR (FinCEN 114) and Form 8938. Treaty positions (Form 8833).
+- Foreign tax credit (Form 1116) beyond passive and general income: carryovers (Schedule B), other categories, use with Form 2555 or itemized deductions, the AMT foreign tax credit.
 - Parts of supported forms that print blank (their totals are filled): Form 2441 provider and person rows, Form 8863 Part III, Form 4562 lines 19-20 and Part V, Form 3800 Part III, Form 2210 Schedule AI, Form 8839 per-child columns, Form 8582 worksheets, Form 8283 Section B, Form 8862.
 
 ## When Taxman stops

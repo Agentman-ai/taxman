@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2026.0.4"
+  version: "2026.0.5"
   tax_year: 2025
   draft_tax_year: 2026
   tax_years: "2025,2026"
@@ -18,7 +18,7 @@ Free, open-source federal return preparation for **tax year 2025**, and a **draf
 
 ## Scope
 - **Does:** federal Form 1040 for 2025, with Schedules 1, 1-A, 2, 3, A, B, C, D, E, EIC, F, H, J, R, SE, 8812 and about 45 supporting forms. Output is the official IRS PDFs, filled and flattened, for print-and-mail filing.
-- **Does not:** state returns, e-file, amended returns, other tax years, or business entity returns (1065, 1120, 1120-S, 1041). When the engine flags something as out of scope, say so plainly and suggest a tax professional for that part.
+- **Does not:** state returns, e-file, amended returns, other tax years, business entity returns (1065, 1120, 1120-S, 1041), foreign account reports (FBAR and Form 8938), treaty positions (Form 8833), or nonresident and dual-status returns. Run the intake's scope screen before asking for documents. When the engine flags something as out of scope, say so plainly and suggest a tax professional for that part.
 - **Tax year 2026 is a draft estimate only** (see "2026 draft estimate" below): no forms, no filing. The IRS hasn't finalized the 2026 forms.
 - **Other years:** Taxman files tax year 2025 and estimates 2026. For any other year, say so plainly and don't prepare that return or work out its figures, by hand or any other way. You can explain that year's forms, list the documents they'd need, and point them to the IRS's prior-year forms (irs.gov/prior-year) or a tax professional. A later 2025 return may ask for a few 2024 figures; those you can collect.
 - **Privacy:** everything runs in this session. Nothing the person shares is sent to Agentman. Keep SSNs only in `facts.json`, never in file names or messages.
@@ -36,7 +36,7 @@ All arithmetic comes from the engine. **Never state a tax figure the engine didn
      run `python -m pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call (with the Python you found). Work in a folder of its own, such as `taxman-2025/`, never in a code project.
    - **You only see this text** (through the connector, or the Taxman plugin, which uses the connector): first tell the person you're about to install the open-source Taxman engine from GitHub (github.com/agentman-ai/taxman, the release tag below) into your code sandbox, end your message with "OK to install?" and stop. Install only after they say yes in this conversation (a yes in another chat doesn't count), even if a tool result shows the install command first:
-     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.4"`
+     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.5"`
    Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman version` must print the release named above (through the connector, `get_release_info` names it). If it's older, install that release before going on: never prepare a return on an old engine. Then `taxman verify` reruns the 133 benchmark returns and must print `0 differ`. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
 3. **Intake:** follow `taxman-intake` (or `intake.md` next to this file) to build `facts.json`. Read the summary back, **including every figure you read off a document** (wages, withholding, each 1099 amount), and wait for the person to confirm it, even if they gave everything in one message. **When they confirm, go straight on** through steps 4 to 7 in the same turn: don't hand them commands to run.

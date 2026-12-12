@@ -16,6 +16,16 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
 - **Only this conversation.** Use only what the person tells you here and what their documents show. Never fill in a fact (a spouse, state, employer or dependent) from memory or earlier chats; ask instead.
 - **SSNs are optional for the computation.** Without them the engine leaves those boxes blank for the person to write in. Store SSNs only in `facts.json`, never in file names.
 
+## First: scope screen (before any documents)
+Ask these five questions in one short list before asking for documents. For each yes, say plainly what Taxman doesn't cover, so the person can decide whether to go on before they gather anything.
+1. **Did you live or work outside the U.S. in 2025?** Taxman handles the foreign earned income exclusion (Form 2555), or the foreign tax credit (Form 1116) for passive and general income, but not both on the same return.
+2. **Did you pay foreign income tax, or do you have unused foreign tax from earlier years?** Foreign tax credit carryovers, categories other than passive and general (such as foreign branch or treaty re-sourced income), and the foreign tax credit with itemized deductions aren't covered.
+3. **Are you taking a position under a tax treaty** (for example, how a foreign pension is treated)? Treaty positions and Form 8833 aren't covered.
+4. **Do you have bank, brokerage or pension accounts outside the U.S.?** Taxman answers the foreign account questions on Schedule B but doesn't prepare the FBAR (FinCEN 114, filed separately with FinCEN) or Form 8938. Tell the person they may need one or both, and to check the thresholds with a tax professional.
+5. **Was either of you a nonresident or dual-status alien for 2025?** Form 1040-NR and dual-status returns aren't covered.
+
+If the return needs something Taxman doesn't cover, say so now and suggest a tax professional for that part. Go on only if the person still wants Taxman for the parts it covers, and remind them that Taxman stops when it reaches a case it refers out.
+
 ## Checklist, in this order
 1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false), and whether their main home was in the U.S. for more than half of 2025 (`main_home_in_us`).
 2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student.
