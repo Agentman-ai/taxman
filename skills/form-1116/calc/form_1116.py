@@ -1,5 +1,8 @@
-"""Form 1116 (2025): foreign tax credit for individuals, passive and general categories.
-One Form 1116 per category; Part IV sums them; line 35 goes to Schedule 3 line 1."""
+"""Form 1116 (2025, 2026 draft): foreign tax credit for individuals.
+Categories built: passive, general, foreign branch, and income re-sourced by treaty (one form per treaty country).
+One Form 1116 per category; Part IV sums them; line 35 goes to Schedule 3 line 1.
+Also built: Schedule B (Form 1116) carryover reconciliation per category, and the line 12 reduction for
+foreign tax on income excluded on Form 2555 (with the excluded income added to line 3d)."""
 from decimal import Decimal, ROUND_HALF_UP
 import json, os
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,17 +28,22 @@ def adjustment_exception(facts, c):
     ok = dollars(ws.get("5")) <= lim and fqd < c["adjustment_exception"]["foreign_qd_plus_cgd_under"]
     return ok, needed
 
-def category_form(cat, data, common, c):
-    """One Form 1116, Parts I-III, for one category."""
+def category_form(cat, data, common, c, extra=None):
+    """One Form 1116, Parts I-III, for one category. extra: {excluded_income (Form 2555 income in this
+    category, added to 3d and taken out of 1a), line_12 (reduction, positive), line_10 (carryover in)}."""
+    extra = extra or {}
     items = data.get("items") or []
     L = {"category": cat, "countries": sorted({i.get("country", "RIC") for i in items})}
-    L["1a"] = sum(dollars(i.get("gross_income")) for i in items)
+    if data.get("treaty_country"):
+        L["treaty_country"] = data["treaty_country"]
+    excluded = dollars(extra.get("excluded_income"))
+    L["1a"] = max(0, sum(dollars(i.get("gross_income")) for i in items) - excluded)
     L["1b"] = bool(data.get("employee_compensation"))
     L["2"] = dollars(data.get("definitely_related_expenses"))
     L["3a"] = common["line_3a"]
     L["3b"] = 0
     L["3c"] = L["3a"] + L["3b"]
-    L["3d"] = L["1a"]
+    L["3d"] = L["1a"] + excluded      # instructions: line 3d includes foreign earned income excluded on Form 2555
     L["3e"] = common["gross_income_all_sources"]
     f = (Decimal(L["3d"]) / Decimal(L["3e"])).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP) if L["3e"] else Decimal(0)
     f = min(f, Decimal(1))
@@ -46,8 +54,10 @@ def category_form(cat, data, common, c):
     L["6"] = L["2"] + L["3g"] + L["4a"] + L["4b"] + L["5"]
     L["7"] = L["1a"] - L["6"]
     L["8"] = sum(dollars(i.get("foreign_tax")) for i in items)
-    L["9"] = L["8"]; L["10"] = 0; L["11"] = L["9"] + L["10"]; L["12"] = 0; L["13"] = 0
-    L["14"] = L["11"] + L["12"] + L["13"]
+    L["9"] = L["8"]; L["10"] = dollars(extra.get("line_10")); L["11"] = L["9"] + L["10"]
+    L["12"] = min(L["9"], dollars(extra.get("line_12")))   # a reduction: shown in parentheses on the form
+    L["13"] = 0
+    L["14"] = L["11"] - L["12"] + L["13"]
     L["15"] = L["7"]; L["16"] = 0
     L["17"] = L["15"] + L["16"]
     L["18"] = common["line_18"]
@@ -62,33 +72,130 @@ def category_form(cat, data, common, c):
     L["22"] = 0
     L["23"] = L["21"] + L["22"]
     L["24"] = min(L["14"], L["23"])
-    L["excess_foreign_tax"] = max(0, L["14"] - L["23"])
+    L["excess_foreign_tax"] = max(0, current_taxes(L) - L["23"])
     return L
 
+def current_taxes(L):
+    """Schedule B definitions: this year's foreign taxes available for credit, the sum of lines 9, 12 and 13."""
+    return L["9"] - L["12"] + L["13"]
+
+def schedule_b(L, carry, tax_year, c):
+    """Schedule B (Form 1116), one per category. carry: {by_year: {year: prior Schedule B line 8 amount},
+    adjustments: {year: amount} (line 2), carryback: amount of this year's excess carried back (line 7)}.
+    Line 4 uses carryover oldest year first, up to the excess limitation; the 10th preceding year's unused
+    carryover expires (line 5); this year's excess foreign tax is generated on line 6."""
+    n = c["carryover"]["carryforward_years"]
+    years = [tax_year - k for k in range(n, 0, -1)]          # columns (i)-(xii): 10th .. 1st preceding
+    by = {int(k): dollars(v) for k, v in ((carry or {}).get("by_year") or {}).items()}
+    adj = {int(k): dollars(v) for k, v in ((carry or {}).get("adjustments") or {}).items()}
+    old = sorted(y for y in set(by) | set(adj) if y < years[0] and (by.get(y) or adj.get(y)))
+    rows = {y: {"1": by.get(y, 0), "2": adj.get(y, 0)} for y in years}
+    for y in years:
+        rows[y]["3"] = rows[y]["1"] + rows[y]["2"]
+    excess_limitation = max(0, L["23"] - current_taxes(L))
+    left = excess_limitation
+    for y in years:
+        use = min(max(0, rows[y]["3"]), left); left -= use
+        rows[y]["4"] = -use
+    first = years[0]
+    rows[first]["5"] = -(rows[first]["3"] + rows[first]["4"])
+    for y in years[1:]:
+        rows[y]["5"] = 0
+    gen = L["excess_foreign_tax"]
+    back = min(gen, dollars((carry or {}).get("carryback")))
+    cur = {"6": gen, "7": -back, "8": gen - back}
+    for y in years:
+        rows[y]["8"] = rows[y]["3"] + rows[y]["4"] + rows[y]["5"]
+    tot = {ln: sum(rows[y][ln] for y in years) for ln in ("1", "2", "3", "4", "5")}
+    tot.update({"6": gen, "7": -back, "8": sum(rows[y]["8"] for y in years) + cur["8"]})
+    out = {str(y): rows[y]["8"] for y in years if rows[y]["8"]}
+    if cur["8"]:
+        out[str(tax_year)] = cur["8"]
+    return {"category": L["category"], "treaty_country": L.get("treaty_country"), "columns": {str(y): rows[y] for y in years if any(rows[y].values())},
+            "current_year": cur, "totals": tot, "excess_limitation": excess_limitation, "carryover_out": out,
+            "too_old": [str(y) for y in old]}
+
+def excluded_income_and_reduction(items, people):
+    """Form 2555 with Form 1116 (instructions, lines 1a, 3d and 12). items: general category items, each with
+    person (default taxpayer). people: {person: Form 2555 lines plus optional deductions_allocable_to_foreign_earned_income
+    and foreign_tax_base_if_not_segregable}. Returns (excluded income in these items, line 12 reduction, gaps, refer)."""
+    excluded, reduction, gaps, refer = Decimal(0), Decimal(0), [], []
+    for person, P in sorted((people or {}).items()):
+        mine = [i for i in items if i.get("person", "taxpayer") == person]
+        G = sum(dollars(i.get("gross_income")) for i in mine)
+        T = sum(dollars(i.get("foreign_tax")) for i in mine)
+        L27, L43, L44, L45, L50 = (dollars(P.get(k)) for k in ("27", "43", "44", "45", "50"))
+        if not mine or not L43:
+            continue
+        if L50:
+            refer.append({"item": f"form_1116_housing_deduction_{person}", "why": "A foreign housing deduction (Form 2555 line 50) with Form 1116: its allocation is not built."})
+            continue
+        # share of the excluded amount that is in these items (all of it when the items are all the foreign earned income)
+        excluded += min(Decimal(G), Decimal(L43) * Decimal(G) / Decimal(L27)) if L27 else Decimal(0)
+        num = Decimal(L45)                                   # excluded amounts minus deductions allocable to them
+        if P.get("foreign_tax_base_if_not_segregable") is not None:
+            den = Decimal(dollars(P["foreign_tax_base_if_not_segregable"]))
+        elif L44 and P.get("deductions_allocable_to_foreign_earned_income") is None:
+            gaps.append({"gap_id": f"form_1116_2555_deductions_{person}", "question": f"Form 2555 ({person}) has deductions allocable to excluded income. "
+                         "What are the total deductions allocable to all of the foreign earned income (needed for the Form 1116 line 12 fraction)?"})
+            continue
+        else:
+            den = Decimal(L27 - dollars(P.get("deductions_allocable_to_foreign_earned_income", L44)) - L50)
+        if den > 0:
+            reduction += Decimal(T) * min(Decimal(1), num / den)
+    return dollars(excluded), dollars(reduction), gaps, refer
+
 def run(facts, tax_year):
-    """facts: filing_status, categories {passive|general: {items: [{country ('RIC' for funds), gross_income,
-    qualified_dividends_and_cgd (foreign source part), foreign_tax}], definitely_related_expenses, employee_compensation}},
-    itemized (bool), standard_deduction, gross_income_all_sources (IRC 61 gross income from all sources),
-    form_1040_line_11b, form_1040_line_14, schedule_1a_line_37, schedule_1a_other_deductions, qbi_deduction,
-    form_1040_line_16, schedule_2_line_1z, form_4972_tax, qdcg_worksheet {5, 23, 24}, interest_expense,
-    prior_carryover, foreign_losses, form_2555, international_boycott, other_categories."""
+    """facts: filing_status; categories {passive|general|foreign_branch: {items: [{country ('RIC' for funds), gross_income,
+    qualified_dividends_and_cgd (foreign source part), foreign_tax, person (general category with Form 2555)}],
+    definitely_related_expenses, employee_compensation}}; treaty_resourced [{country, items, definitely_related_expenses,
+    citizen_resident_relief}]; carryovers {category (or treaty_resourced_<country>): {by_year {year: prior Schedule B
+    line 8}, adjustments {year: amount}, carryback}}; form_2555 {person: Form 2555 lines} (or True when not built);
+    itemized (bool), standard_deduction, gross_income_all_sources (IRC 61 gross income from all sources, including
+    income excluded on Form 2555), form_1040_line_11b, form_1040_line_14, schedule_1a_line_37,
+    schedule_1a_other_deductions, qbi_deduction, form_1040_line_16, schedule_2_line_1z, form_4972_tax,
+    qdcg_worksheet {5, 23, 24}, interest_expense, prior_carryover (a total without the year detail),
+    foreign_losses, international_boycott, other_categories."""
     c = load_rules(tax_year)
-    oos, gaps = [], []
+    oos, gaps, notes = [], [], []
     cats = {k: v for k, v in (facts.get("categories") or {}).items() if (v.get("items"))}
     def refer(item, why):
         oos.append({"item": item, "why": why})
+    for k in list(cats):
+        if k not in c["categories_built"]:
+            refer(f"form_1116_{k}", f"{k} category income is not built."); cats.pop(k)
+    for t in facts.get("treaty_resourced") or []:
+        cc = t.get("country")
+        if t.get("citizen_resident_relief"):
+            refer("form_1116_citizen_resident_treaty_credit", "U.S. income re-sourced only under a treaty's relief rule for U.S. citizens living in that country "
+                  "(the additional credit worksheet in Pub. 514) is not built.")
+        elif not cc:
+            gaps.append({"gap_id": "form_1116_treaty_country", "question": "Which treaty country re-sources this income?"})
+        elif t.get("items"):
+            cats[f"treaty_resourced_{cc}"] = {**t, "treaty_country": cc}
+    if any(k.startswith("treaty_resourced_") for k in cats):
+        notes.append("Income re-sourced by treaty: a treaty-based return position is usually disclosed on Form 8833 (not built); see Form 1116 instructions, category f.")
     for k in (facts.get("other_categories") or []):
-        refer(f"form_1116_{k}", f"{k} category income is not built (section 951A, foreign branch, 901(j), treaty re-sourced and lump-sum are referred out).")
+        refer(f"form_1116_{k}", f"{k} category income is not built (section 951A, section 901(j) and lump-sum distributions are referred out).")
     if facts.get("itemized"):
         refer("form_1116_itemized_apportionment", "Apportioning itemized deductions (lines 3a-4b) is not built; only the standard deduction is.")
     if dollars(facts.get("schedule_1a_other_deductions")) or dollars(facts.get("qbi_deduction")):
         refer("form_1116_line_3b", "Schedule 1-A tips/overtime/car-loan deductions or a QBI deduction: their line 3b treatment is not built.")
-    if dollars(facts.get("prior_carryover")):
-        refer("form_1116_schedule_b", "Foreign tax carryover from earlier years (line 10, Schedule B) is not built.")
+    carry = {k: v for k, v in (facts.get("carryovers") or {}).items() if v}
+    if dollars(facts.get("prior_carryover")) and not carry:
+        gaps.append({"gap_id": "form_1116_carryover_by_year", "question": "For the foreign tax carried over from earlier years: from last year's Schedule B (Form 1116) "
+                     "line 8, what amount is left for each year and each category (passive, general, ...)?"})
+    for k in carry:
+        if k not in cats:
+            cats[k] = {"items": [], **({"treaty_country": k[len("treaty_resourced_"):]} if k.startswith("treaty_resourced_") else {})}
+            if k.split("_resourced_")[0] not in c["categories_built"] and not k.startswith("treaty_resourced_"):
+                refer(f"form_1116_{k}", f"Carryover in the {k} category, which is not built."); cats.pop(k)
     if facts.get("foreign_losses"):
         refer("form_1116_line_5_16", "Foreign or U.S. source losses (lines 5 and 16 allocations and recapture) are not built.")
-    if facts.get("form_2555"):
-        refer("form_1116_2555", "Foreign earned income exclusion (line 12 reduction; excluded income in 3d/3e) is not built.")
+    people = facts.get("form_2555")
+    if people and not isinstance(people, dict):
+        refer("form_1116_2555", "Foreign earned income exclusion with Form 1116: the Form 2555 lines are needed (line 12 reduction; excluded income in 3d).")
+        people = None
     if facts.get("international_boycott"):
         refer("form_1116_boycott", "International boycott reduction (line 34) is not built.")
     gross_foreign = sum(dollars(i.get("gross_income")) for v in cats.values() for i in v["items"])
@@ -108,21 +215,41 @@ def run(facts, tax_year):
     line_20 = max(0, dollars(facts.get("form_1040_line_16")) + dollars(facts.get("schedule_2_line_1z")) - dollars(facts.get("form_4972_tax")))
     common = {"line_3a": 0 if facts.get("itemized") else dollars(facts.get("standard_deduction")),
               "gross_income_all_sources": dollars(facts.get("gross_income_all_sources")), "line_18": line_18, "line_20": line_20}
-    forms = {k: category_form(k, v, common, c) for k, v in cats.items()}
+    extra = {k: {} for k in cats}
+    if people and "general" in cats:
+        exc, red, g2, r2 = excluded_income_and_reduction(cats["general"]["items"], people)
+        gaps += g2; oos += r2
+        extra["general"] = {"excluded_income": exc, "line_12": red}
+    sched_b_in = {}
+    for k, v in carry.items():
+        if k in cats:
+            by = {int(y): dollars(a) for y, a in (v.get("by_year") or {}).items()}
+            adj = {int(y): dollars(a) for y, a in (v.get("adjustments") or {}).items()}
+            first = tax_year - c["carryover"]["carryforward_years"]
+            extra[k]["line_10"] = sum(by.get(y, 0) + adj.get(y, 0) for y in set(by) | set(adj) if first <= y < tax_year)
+            sched_b_in[k] = v
+            old = sorted(y for y in by if y < first and by[y])
+            if old:
+                notes.append(f"Foreign tax carryover from {', '.join(map(str, old))} ({k}) is more than {c['carryover']['carryforward_years']} years old and has expired.")
+    forms = {k: category_form(k, v, common, c, extra[k]) for k, v in cats.items()}
     P4 = {ln: 0 for ln in ("25", "26", "27", "28", "29", "30", "31")}
     for k, L in forms.items():
-        P4[c["part_iv_line"][k]] = L["24"]
+        ln = c["part_iv_line"]["treaty_resourced" if k.startswith("treaty_resourced_") else k]
+        P4[ln] += L["24"]
     P4["32"] = sum(P4[ln] for ln in ("25", "26", "27", "28", "29", "30", "31"))
     P4["33"] = min(line_20, P4["32"])
     P4["34"] = 0
     P4["35"] = P4["33"] - P4["34"]
+    sched_b = {k: schedule_b(L, sched_b_in.get(k), tax_year, c) for k, L in forms.items() if k in sched_b_in or L["excess_foreign_tax"]}
     excess = {k: L["excess_foreign_tax"] for k, L in forms.items() if L["excess_foreign_tax"]}
-    notes = []
+    carry_out = {k: b["carryover_out"] for k, b in sched_b.items() if b["carryover_out"]}
     if excess:
-        notes.append(f"Unused foreign tax {excess} can be carried back 1 year and forward 10 years; track it with Schedule B (Form 1116), not built.")
+        notes.append(f"Unused foreign tax {excess} carries forward 10 years (or back 1 year, to an excess limitation year); see schedule_b. "
+                     "Keep each year's Schedule B (Form 1116); next year's line 1 comes from this year's line 8.")
     credit = 0 if oos else P4["35"]
     return {"skill": "form-1116", "tax_year": tax_year, "rules_status": c["status"], "required": bool(forms),
-            "forms": forms, "part_iv": P4, "adjustment_exception": {"qualifies": ok, "worksheet_needed": needed},
+            "forms": forms, "part_iv": P4, **({"schedule_b": sched_b} if sched_b else {}), **({"carryover_out": carry_out} if carry_out else {}),
+            "adjustment_exception": {"qualifies": ok, "worksheet_needed": needed},
             "excess_foreign_tax": excess, "notes": notes,
             "gives_lines": {"schedule_3.foreign_tax_credit": credit},
             "out_of_scope": oos, "open_items": gaps, "ready": not oos and not gaps}

@@ -16,7 +16,7 @@ def dollars(x):
 
 def run(facts, tax_year):
     """Decides between the election (no Form 1116) and Form 1116; form-1116 computes the credit in the second case.
-    facts: filing_status, use_form_1116 (bool), items: [{source: 1099-DIV|1099-INT|K-1|other, payer, foreign_tax, passive (default True for 1099s)}],
+    facts: filing_status, use_form_1116 (bool), carryover_in (bool: unused foreign tax from earlier years), items: [{source: 1099-DIV|1099-INT|K-1|other, payer, foreign_tax, passive (default True for 1099s)}],
     all_foreign_income_passive (bool, default True), holding_period_met (bool), deduct_on_schedule_a (bool),
     form_1040_line_16, schedule_2_line_1z, form_4972_tax."""
     c = load_rules(tax_year)
@@ -24,7 +24,7 @@ def run(facts, tax_year):
     items = [i for i in (facts.get("items") or []) if dollars(i.get("foreign_tax"))]
     total = sum(dollars(i.get("foreign_tax")) for i in items)
     base = {"skill": "foreign-tax-credit", "tax_year": tax_year, "rules_status": c["status"]}
-    if not total:
+    if not total and not facts.get("carryover_in"):
         return {**base, "required": False, "lines": {"total_foreign_tax": 0, "1": 0}, "method": None,
                 "gives_lines": {"schedule_3.foreign_tax_credit": 0}, "out_of_scope": [], "open_items": [], "ready": True}
     if facts.get("deduct_on_schedule_a"):
@@ -41,6 +41,8 @@ def run(facts, tax_year):
         why_1116.append("Not all foreign income is passive category income.")
     if facts.get("use_form_1116"):
         why_1116.append("Filer chose Form 1116 (for example, to carry unused foreign tax to other years).")
+    if facts.get("carryover_in"):
+        why_1116.append("Foreign tax carried over from earlier years can only be used on Form 1116.")
     if why_1116:
         return {**base, "required": True, "lines": {"total_foreign_tax": total}, "method": "form_1116", "form_1116_because": why_1116,
                 "note": "Run form-1116 for the credit. (Alternative: deduct the tax on Schedule A.)",

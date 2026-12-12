@@ -18,9 +18,9 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
 
 ## First: scope screen (before any documents)
 Ask these five questions in one short list before asking for documents. For each yes, say plainly what Taxman doesn't cover, so the person can decide whether to go on before they gather anything.
-1. **Did you live or work outside the U.S. in 2025?** Taxman handles the foreign earned income exclusion (Form 2555), or the foreign tax credit (Form 1116) for passive and general income, but not both on the same return.
-2. **Did you pay foreign income tax, or do you have unused foreign tax from earlier years?** Foreign tax credit carryovers, categories other than passive and general (such as foreign branch or treaty re-sourced income), and the foreign tax credit with itemized deductions aren't covered.
-3. **Are you taking a position under a tax treaty** (for example, how a foreign pension is treated)? Treaty positions and Form 8833 aren't covered.
+1. **Did you live or work outside the U.S. in 2025?** Taxman handles the foreign earned income exclusion (Form 2555) and the foreign tax credit (Form 1116), including both on the same return (the credit is reduced for tax on the excluded income).
+2. **Did you pay foreign income tax, or do you have unused foreign tax from earlier years?** Carryovers (from last year's Schedule B (Form 1116) line 8, by year and category), passive, general, foreign branch and treaty re-sourced income are covered. Section 951A, section 901(j) and lump-sum categories, the extra credit for U.S. citizens resident in a treaty country (Pub. 514 worksheet), and the foreign tax credit with itemized deductions aren't.
+3. **Are you taking a position under a tax treaty** (for example, how a foreign pension is treated)? Treaty positions and Form 8833 aren't covered, except income re-sourced by a treaty on Form 1116 (Taxman notes that Form 8833 is usually needed for it).
 4. **Do you have bank, brokerage or pension accounts outside the U.S., or hold foreign shares directly?** Taxman works out whether Form 8938 and the FBAR are required, puts Form 8938 in the packet, and lists the accounts for the FBAR. The FBAR itself is filed online with FinCEN, not with the return. Interests in foreign trusts or estates aren't covered.
 5. **Was either of you a nonresident or dual-status alien for 2025?** Form 1040-NR and dual-status returns aren't covered.
 
@@ -29,7 +29,7 @@ If the return needs something Taxman doesn't cover, say so now and suggest a tax
 ## Checklist, in this order
 1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false), and whether their main home was in the U.S. for more than half of 2025 (`main_home_in_us`).
 2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student.
-3. **Wages:** every W-2, entered box by box (see below). Pay from a foreign employer, or on a foreign tax year (the U.K.'s April to April), or anything in a foreign currency: put it together with `foreign-currency` (`taxman convert`) first, then enter the dollar amounts.
+3. **Wages:** every W-2, entered box by box (see below). Pay from a foreign employer, or on a foreign tax year (the U.K.'s April to April), or anything in a foreign currency: put it together with `foreign-currency` (`taxman convert`) first, then enter the dollar amounts. Foreign wages and the foreign tax on them go in `foreign_wages` (country, `person`, gross_income, foreign_tax); unused foreign tax from earlier years in `foreign_tax_carryovers` (from last year's Schedule B (Form 1116) line 8, by category and year; see `form-1116`).
 4. **Investments:**
    - 1099-INT and 1099-DIV.
    - 1099-B and other sales, one row per sale, or summary rows when the broker reported basis.

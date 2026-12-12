@@ -1,4 +1,4 @@
-# Scope: release 2026.0.8 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
+# Scope: release 2026.0.9 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.
@@ -17,7 +17,7 @@
 - Amended returns (1040-X), other tax years, nonresident returns (1040-NR).
 - Business entity returns (1065, 1120, 1120-S, 1041).
 - Filing the FBAR (FinCEN 114): Taxman decides whether it's required and lists the accounts, but it's filed online with FinCEN. Treaty positions (Form 8833). Interests in foreign trusts or estates on Form 8938.
-- Foreign tax credit (Form 1116) beyond passive and general income: carryovers (Schedule B), other categories, use with Form 2555 or itemized deductions, the AMT foreign tax credit.
+- Foreign tax credit (Form 1116): section 951A, section 901(j) and lump-sum categories; the additional credit for U.S. citizens resident in a treaty country (Pub. 514 worksheet); foreign or U.S. source losses; itemized deductions; a foreign housing deduction with Form 2555; the AMT foreign tax credit. (Passive, general, foreign branch and treaty re-sourced income, Schedule B carryovers and Form 2555 on the same return are built.)
 - Parts of supported forms that print blank (their totals are filled): Form 2441 provider and person rows, Form 8863 Part III, Form 4562 lines 19-20 and Part V, Form 3800 Part III, Form 2210 Schedule AI, Form 8839 per-child columns, Form 8582 worksheets, Form 8283 Section B, Form 8862.
 
 ## When Taxman stops

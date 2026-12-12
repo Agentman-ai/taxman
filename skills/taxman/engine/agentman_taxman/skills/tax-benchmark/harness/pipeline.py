@@ -151,8 +151,6 @@ def run(fx):
         trace.append("form-2555")
         if any(ira.get(k) for ira in (f.get("ira") or {}).values() if ira for k in ("traditional_contributions", "roth_contributions")):
             refer.append({"item": "ira_with_form_2555", "why": "IRA contribution limits and MAGI with excluded foreign income (Pub. 590-A) aren't built."})
-        if f.get("foreign_wages") or f.get("other_foreign_taxes"):
-            refer.append({"item": "ftc_with_form_2555", "why": "Foreign taxes on excluded income can't be credited; the allocation (Pub. 514) isn't built."})
         f = {**f, "foreign_exclusions": {**(f.get("foreign_exclusions") or {}), **{f"form_2555_{o}": r["lines"]["45"] for o, r in r2555.items()}}}
     feitw = {"2a": sum(r["gives_lines"]["feitw.line_2a"] for r in r2555.values()), "2b": sum(r["gives_lines"]["feitw.line_2b"] for r in r2555.values())} if r2555 else None
     r6781 = None
@@ -595,7 +593,9 @@ def run(fx):
     ftc_items = [{"source": "1099-INT", "payer": i.get("payer"), "foreign_tax": i.get("box6_foreign_tax")} for i in f.get("interest", []) if i.get("box6_foreign_tax")] + \
                 [{"source": "1099-DIV", "payer": x.get("payer"), "foreign_tax": x.get("box7_foreign_tax")} for x in f.get("dividends", []) if x.get("box7_foreign_tax")] + \
                 list(f.get("other_foreign_taxes", [])) + \
-                [{"source": "foreign wages", "country": x.get("country"), "foreign_tax": x.get("foreign_tax"), "passive": False} for x in f.get("foreign_wages", [])]
+                [{"source": "foreign wages", "country": x.get("country"), "foreign_tax": x.get("foreign_tax"), "passive": False} for x in f.get("foreign_wages", [])] + \
+                [{"source": "treaty re-sourced", "country": t.get("country"), "foreign_tax": x.get("foreign_tax"), "passive": False}
+                 for t in f.get("treaty_resourced_income", []) for x in t.get("items", [])]
     if f.get("deduct_foreign_tax_on_schedule_a") and f.get("itemized_facts"):
         it = dict(f["itemized_facts"]); it["other_taxes"] = main.dollars(it.get("other_taxes", 0)) + sum(main.dollars(i["foreign_tax"]) for i in ftc_items)
         f = {**f, "itemized_facts": it}
@@ -864,7 +864,8 @@ def run(fx):
     line18 = t["gives_lines"]["form_1040.tax"] + h["schedule_2_additional_tax"]
     ftc = ftcm.run({"filing_status": status, "items": ftc_items, "all_foreign_income_passive": f.get("all_foreign_income_passive"),
                     "holding_period_met": f.get("foreign_tax_holding_period_met"), "deduct_on_schedule_a": f.get("deduct_foreign_tax_on_schedule_a"),
-                    "form_1040_line_16": t["gives_lines"]["form_1040.tax"], "schedule_2_line_1z": 0}, Y)
+                    "form_1040_line_16": t["gives_lines"]["form_1040.tax"], "schedule_2_line_1z": 0,
+                    "use_form_1116": f.get("use_form_1116"), "carryover_in": bool(f.get("foreign_tax_carryovers"))}, Y)
     refer += ftc["out_of_scope"] + [x for x in ftc["open_items"] if "question" in x]
     if ftc["required"]: trace.append("foreign-tax-credit")
     ftc_credit = ftc["gives_lines"]["schedule_3.foreign_tax_credit"]
@@ -886,7 +887,9 @@ def run(fx):
                          "schedule_1a_line_37": senior, "schedule_1a_other_deductions": main.dollars(h.get("additional_deductions_schedule_1a", 0)) - senior,
                          "qbi_deduction": h.get("business_income_deduction", 0), "form_1040_line_16": t["gives_lines"]["form_1040.tax"],
                          "schedule_2_line_1z": 0, "qdcg_worksheet": (t.get("worksheets") or {}).get("gains_worksheet"),
-                         "interest_expense": f.get("interest_expense", 0), "prior_carryover": f.get("foreign_tax_carryover", 0)}, Y)
+                         "interest_expense": f.get("interest_expense", 0), "prior_carryover": f.get("foreign_tax_carryover", 0),
+                         "carryovers": f.get("foreign_tax_carryovers"), "treaty_resourced": f.get("treaty_resourced_income"),
+                         "form_2555": {o: r["lines"] | (f.get("form_2555_ftc") or {}).get(o, {}) for o, r in r2555.items()} or None}, Y)
         refer += r16["out_of_scope"] + [x for x in r16["open_items"] if "question" in x]
         trace.append("form-1116")
         ftc_credit = r16["gives_lines"]["schedule_3.foreign_tax_credit"]
