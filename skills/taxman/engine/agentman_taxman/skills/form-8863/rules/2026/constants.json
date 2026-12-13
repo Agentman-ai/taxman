@@ -48,5 +48,9 @@
   "line_4": "Form 1040 line 18",
   "line_5": "Schedule 3 lines 1, 2, 6d and 6l"
  },
- "review_2026": "Statutory phase-outs $80,000-$90,000 ($160,000-$180,000 joint), not indexed. New for 2026: a valid SSN issued by the return due date is required (not checked by the estimate)"
+ "review_2026": "Statutory phase-outs $80,000-$90,000 ($160,000-$180,000 joint), not indexed. New for 2026: the valid-SSN requirement (valid_ssn_required) is checked from taxpayer_has_valid_ssn / spouse_has_valid_ssn and each dependent student's has_valid_ssn.",
+ "valid_ssn_required": {
+  "value": true,
+  "source": "2026 Instructions for Form 8863 (draft, irs.gov/pub/irs-dft), Future Developments and Identification requirement: from 2026 you need a valid SSN (valid for work, issued by the return's due date with extensions) to claim either credit; on a joint return one spouse is enough; a dependent student must also have one."
+ }
 }

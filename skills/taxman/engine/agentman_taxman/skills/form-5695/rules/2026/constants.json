@@ -1,0 +1,7 @@
+{
+  "tax_year": 2026,
+  "status": "draft",
+  "carryforward_only": true,
+  "terminated": "You can't claim residential clean energy credits for expenditures made after December 31, 2025, or energy efficient home improvement credits for expenditures or property placed in service after December 31, 2025.",
+  "source": "Form 5695 (2026 draft, irs.gov/pub/irs-dft, created 4/1/26): lines 1-4 only (carryforward from 2025 line 16, limit, credit to Schedule 3 line 5a, carryforward to 2027). Instructions for Form 5695 (2026 draft): What's New, Termination of credits; Residential Clean Energy Credit Limit Worksheet (line 2: Form 1040 line 18 less Schedule 3 lines 1, 2, 3, 4, 6c, 6d, 6f, 6g, 6h, 6l, 6m and Form 1040 line 19)."
+}

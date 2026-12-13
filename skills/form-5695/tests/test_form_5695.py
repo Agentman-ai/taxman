@@ -59,4 +59,13 @@ class T(unittest.TestCase):
         self.assertEqual((r["ready"], r["gives_lines"]["schedule_3.energy_efficient_home_improvement_credit"]), (False, 0))
     def test_none(self):
         self.assertFalse(f.run({"tax_line_18": 9000}, 2025)["required"])
+class Y2026(unittest.TestCase):
+    def test_carryforward_only(self):
+        # 2026 lines 1-4: carryforward 3,000; limit = tax 2,000 - credits 500 = 1,500; credit 1,500; 1,500 carries to 2027
+        r = f.run({"tax_line_18": 2000, "schedule_3_lines_1_4_6d_6l": 500, "carryforward_from_prior_year": 3000}, 2026)
+        self.assertEqual((r["lines"]["1"], r["lines"]["2"], r["lines"]["3"], r["lines"]["4"]), (3000, 1500, 1500, 1500))
+        self.assertEqual((r["gives_lines"]["schedule_3.residential_clean_energy_credit"], r["carryforward_to_next_year"], r["ready"]), (1500, 1500, True))
+        r = f.run({"tax_line_18": 20000, "clean_energy": {"solar_electric": 25000}}, 2026)   # new 2026 expenditures: the credit ended
+        self.assertEqual((r["out_of_scope"][0]["item"], r["gives_lines"]["schedule_3.residential_clean_energy_credit"]), ("form_5695_new_expenditures", 0))
+
 if __name__ == "__main__": unittest.main()

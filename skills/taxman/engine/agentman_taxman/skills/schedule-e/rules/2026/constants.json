@@ -52,7 +52,7 @@
    "10": "Legal and other professional fees",
    "11": "Management fees",
    "12": "Mortgage interest paid to banks, etc.",
-   "13": "Other interest",
+   "13": "Interest (13a vehicle loan, 13b other)",
    "14": "Repairs",
    "15": "Supplies",
    "16": "Taxes",
@@ -60,7 +60,11 @@
    "18": "Depreciation expense or depletion",
    "19": "Other"
   },
-  "source": "2025 Schedule E lines 5-19"
+  "source": "Schedule E (2026 draft) lines 5-19, with line 13 split into 13a vehicle loan and 13b other; Instructions for Schedule E (2026 draft), What's New, line 13a. The total is unchanged.",
+  "value_2026_sublines": {
+   "13a": "Vehicle loan (business-use portion)",
+   "13b": "Other"
+  }
  },
  "worksheet_5_1_salt": {
   "by_filing_status": {

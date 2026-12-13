@@ -1,0 +1,41 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "pilot_birth_years": {
+  "value": [
+   2025,
+   2026,
+   2027,
+   2028
+  ],
+  "source": "Form 4547 (Rev. 12-2025, draft) Part III: the child must have been born in 2025-2028, be a qualifying child of the individual opening the account, be a U.S. citizen and have a valid social security number"
+ },
+ "pilot_contribution": {
+  "value": 1000,
+  "source": "Form 4547 (Rev. 12-2025, draft) Part III, $1,000 Pilot Program Contribution; Instructions for Form 4547 (draft)"
+ },
+ "account_age_limit": {
+  "value": 18,
+  "source": "Instructions for Form 4547 (draft): an initial Trump account can be opened for a child who has not reached age 18 by the end of the year the election is made; growth period ends December 31 of the year before the child turns 18"
+ },
+ "children_per_form": {
+  "value": 2,
+  "source": "Form 4547 Part II: columns for two children; more than two, see instructions"
+ },
+ "account_activation": {
+  "value": "Treasury or its agent sends activation information starting in May 2026",
+  "source": "Instructions for Form 4547 (draft), Purpose of Form"
+ },
+ "tax_effect": {
+  "value": "none",
+  "source": "Form 4547 is an election to open a Trump account and request the pilot contribution; it changes no line of Form 1040"
+ },
+ "employer_contributions": {
+  "value": 2500,
+  "source": "Instructions for Forms W-2 and W-3 (2026 draft), What's New and box 12 code TA: from July 4, 2026 an employer may contribute up to $2,500 a year to a Trump account of an employee or an employee's dependent, excluded from the employee's income under section 128; annual contribution limit $5,000 including employer contributions"
+ },
+ "annual_limit": {
+  "value": 5000,
+  "source": "Instructions for Forms W-2 and W-3 (2026 draft), What's New: annual contribution limit $5,000 (indexed after 2027)"
+ }
+}

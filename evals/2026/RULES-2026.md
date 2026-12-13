@@ -3,14 +3,14 @@
 Every 2026 rules file is marked `"status": "draft"`. Changed values cite their 2026 source; unchanged values say why they don't change.
 Sources are the IRS 2026 drafts at irs.gov/pub/irs-dft as of December 11, 2026, Rev. Proc. 2025-32, Rev. Proc. 2025-25, Rev. Proc. 2025-19, Notice 2025-67, Notice 2026-10, Announcement 2026-11, Rev. Proc. 2026-15 and the SSA 2026 determinations.
 
-## Not in the 2026 draft
+## Added after the first 2026 draft (2026.0.11)
 
-| Skill | Why |
-|---|---|
-| form-4684 | 2026 changes the casualty rules (state-declared disasters qualify; a net qualified disaster loss becomes a deduction beside the standard deduction, Form 1040 line 12e). Not built for 2026. |
-| form-5695 | The residential clean energy and energy efficient home improvement credits ended after 2025 (2026 Instructions for Form 1040, What's New, Schedule 3 lines 5a and 5b). Only a carryforward of the clean energy credit remains, which is not built for 2026. |
-| form-8835 | Renewable electricity production credit: OBBBA changes for 2026 not reviewed. Not built for 2026. |
-| schedule-j | Farm income averaging needs 2023-2025 base-year tax rules. Not built for 2026. |
+| Skill | 2026 rule | Source |
+|---|---|---|
+| form-4684 | A state-declared disaster qualifies like a federally declared one (`kind: "state_disaster"`); $100 / $500, 10% of AGI unchanged; the net qualified disaster loss is a deduction beside the standard deduction (same total on line 12e). The qualified disaster window is still the 2025 one. | Form 4684 (2026 draft) Section A heading, lines 11, 15, 17, 18; 2026 Instructions for Form 1040 (draft), What's New and line 12e; 2025 Instructions for Form 4684 for the window (2026 not posted) |
+| form-5695 | Both credits ended after 2025. Only lines 1-4: the 2025 carryforward (2025 Form 5695 line 16, fact `residential_clean_energy_carryforward_2025`), limited by the same credits as 2025 less line 5b; the rest carries to 2027. New 2026 expenditures are referred out. | Form 5695 (2026 draft); Instructions for Form 5695 (2026 draft), Termination of credits, Limit Worksheet |
+| form-8835 | Pre-2022 wind, closed-loop biomass and geothermal: 3.1 cents per kWh (was 3.0); other rates, the 5x multiplier, bonuses, bond reduction and construction-before-2025 rule unchanged. | Instructions for Form 8835 (2026 draft), What's New, Credit rates; Form 8835 (2026 draft) |
+| schedule-j | Base years 2023, 2024 and 2025, each at its own Tax Rate Schedules, Qualified Dividends and Capital Gain limits and Schedule D Tax Worksheet line 19; divisor 3.0. | Schedule J (2026 draft) lines 5-16; 2026 Instructions for Schedule J (draft); Rev. Proc. 2024-40 for 2025 |
 
 ## Values
 

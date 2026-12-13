@@ -1,5 +1,6 @@
 """Form 5695 (2025): residential clean energy credit (Part I, Schedule 3 line 5a) and
-energy efficient home improvement credit (Part II, Schedule 3 line 5b)."""
+energy efficient home improvement credit (Part II, Schedule 3 line 5b).
+2026 (draft): both credits ended after 2025; the form keeps only lines 1-4, the 2025 carryforward."""
 from decimal import Decimal, ROUND_HALF_UP, ROUND_FLOOR
 import json, os
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -124,6 +125,24 @@ def part_i(facts, c, line_32, gaps, oos):
     L["16"] = L["13"] - L["15"]
     return L
 
+def carryforward_only(facts, c, tax_year):
+    """Form 5695 (2026 draft) lines 1-4: last year's unused residential clean energy credit (2025 Form 5695 line 16),
+    limited by the Residential Clean Energy Credit Limit Worksheet; the rest carries to the next year."""
+    oos = []
+    if facts.get("clean_energy") or facts.get("home_improvements"):
+        oos.append({"item": "form_5695_new_expenditures", "why": c["terminated"] + " Only a carryforward from 2025 can be used."})
+    L = {"1": dollars(facts.get("carryforward_from_prior_year", facts.get("carryforward_from_2024")))}
+    subtract = dollars(facts.get("schedule_3_lines_1_4_6d_6l")) + dollars(facts.get("form_1040_line_19")) + dollars(facts.get("schedule_3_lines_6c_6f_6g_6h_6m"))
+    L["2"] = max(0, dollars(facts.get("tax_line_18")) - subtract)
+    L["3"] = min(L["1"], L["2"])
+    L["4"] = L["1"] - L["3"]
+    L["13"] = L["1"]   # the total available, under its 2025 line number for callers
+    notes = [f"Unused residential clean energy credit {L['4']:,} (line 4) carries to {tax_year + 1}."] if L["4"] else []
+    return {"skill": "form-5695", "tax_year": tax_year, "rules_status": c["status"], "required": bool(L["1"]),
+            "lines": L, "carryforward_to_2026": L["4"], "carryforward_to_next_year": L["4"], "notes": notes,
+            "gives_lines": {"schedule_3.residential_clean_energy_credit": L["3"], "schedule_3.energy_efficient_home_improvement_credit": 0},
+            "out_of_scope": oos, "open_items": [], "ready": not oos}
+
 def run(facts, tax_year):
     """facts: tax_line_18 (Form 1040 line 18), schedule_3_lines_1_4_6d_6l, form_1040_line_19 (child tax credit; 0 on the first pass),
     schedule_3_lines_6c_6f_6g_6h_6m, carryforward_from_2024,
@@ -135,6 +154,8 @@ def run(facts, tax_year):
     Costs are after utility subsidies not included in income."""
     c = load_rules(tax_year)
     gaps, oos = [], []
+    if c.get("carryforward_only"):
+        return carryforward_only(facts, c, tax_year)
     L2, b5 = part_ii(facts, c, gaps, oos)
     L1 = part_i(facts, c, b5, gaps, oos)
     required = bool(L1["13"] or L2.get("30"))

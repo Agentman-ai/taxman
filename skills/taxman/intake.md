@@ -22,22 +22,23 @@ If the return needs something Taxman doesn't cover, say so now and suggest a tax
 
 ## Checklist, in this order
 1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false), and whether their main home was in the U.S. for more than half of 2025 (`main_home_in_us`).
-2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student.
-3. **Wages:** every W-2, entered box by box (see below). Pay from a foreign employer, or on a foreign tax year (the U.K.'s April to April), or anything in a foreign currency: put it together with `foreign-currency` (`taxman convert`) first, then enter the dollar amounts. Foreign wages and the foreign tax on them go in `foreign_wages` (country, `person`, gross_income, foreign_tax); unused foreign tax from earlier years in `foreign_tax_carryovers` (from last year's Schedule B (Form 1116) line 8, by category and year; see `form-1116`).
+2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student. For a child born in 2025-2028, also whether a U.S. citizen (`us_citizen`) with a valid SSN (`has_valid_ssn`): the child can get the $1,000 Trump account deposit (Form 4547, `form-4547`; no tax effect).
+3. **Wages:** every W-2, entered box by box (see below). Pay from a foreign employer, or on a foreign tax year (the U.K.'s April to April), or anything in a foreign currency: put it together with `foreign-currency` (`taxman convert`) first, then enter the dollar amounts. From 2026 W-2s, keep box 12 codes TP (cash tips), TT (qualified overtime) and TA (employer Trump account contributions) and box 14b (tipped occupation code): TP and TT become the Schedule 1-A tips and overtime facts. Foreign wages and the foreign tax on them go in `foreign_wages` (country, `person`, gross_income, foreign_tax); unused foreign tax from earlier years in `foreign_tax_carryovers` (from last year's Schedule B (Form 1116) line 8, by category and year; see `form-1116`).
 4. **Investments:**
    - 1099-INT and 1099-DIV.
    - 1099-B and other sales, one row per sale, or summary rows when the broker reported basis.
+   - 1099-DA (digital assets), one sales row each with `reported_on: "1099-DA"` and `digital_asset: true`: box 1b name, 1d date acquired, 1e date sold, 1f proceeds, 1g basis, 1i wash sale; box 2 checked means `basis_reported: true`; box 9 (noncovered) without a box 1g basis needs the person's own basis records.
    - Foreign accounts and assets (`foreign_accounts`, one row each; see `form-8938`): kind (`deposit`, `custodial` or `other`), owner (`taxpayer`, `spouse`, `joint` with spouse, `joint_other`), institution, country, account number, currency, highest and year-end values in that currency, opened or closed in the year, and any income. Mark accounts located in the U.S. (`in_us`), accounts at a foreign branch of a U.S. bank or broker (`us_payer`), and signature-only accounts (`signature_only`, with `signer`). For a pension, insurance policy or other foreign asset, whether it's an account at a foreign institution (`financial_account`). Also whether they lived abroad (`lives_abroad`).
 5. **Retirement and benefits:** 1099-R, SSA-1099, IRA contributions and IRA basis.
 6. **Self-employment, rentals, farms, K-1s:** only if they have them. Use `taxman examples businesses` (and `properties`, `farms`, `partnerships`) to see the shape. For each business, Schedule C also needs: what it does (`principal_business`), the accounting method (`accounting_method`: `cash` or `accrual`), whether they worked in it regularly (`materially_participates`), whether it paid anyone $600 or more that needs a Form 1099 (`made_1099_payments`, then `filed_required_1099s`), and a list of any other expenses by type (`other_expenses_detail`: `[{"description", "amount"}]`).
 7. **Deductions and credits:**
    - Mortgage interest (1098), property and state taxes, gifts to charity, medical costs.
-   - Student loan interest, education costs (1098-T), child or dependent care, HSA.
+   - Student loan interest, education costs (1098-T), child or dependent care, HSA. For 2026: whether you (or, filing jointly, your spouse) and each dependent student have a valid SSN (`taxpayer_has_valid_ssn`, `students[].has_valid_ssn`), and educator expenses that only qualify as an itemized deduction (`educators.<person>.itemized_only_expenses`).
    - Marketplace health coverage (1095-A), energy improvements, clean vehicles.
 8. **Payments:** estimated payments made for 2025 (date and amount), any extension payment, and last year's refund applied to 2025.
 
 For anything beyond this list:
-- `taxman questions` prints every question the form skills ask (234 questions across 52 skills), grouped by skill.
+- `taxman questions` prints every question the form skills ask (259 questions across 57 skills), grouped by skill.
 - `taxman examples KEY` shows exactly how benchmarked returns fill in a fact.
 
 ## facts.json essentials

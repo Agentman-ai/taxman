@@ -1,5 +1,5 @@
 """Schedule J (Form 1040) 2025: income averaging for farmers and fishermen. Spreads elected farm income (line 2a) over the
-2022-2024 base years, taxing a third in each at that year's rates, and gives Form 1040 line 16 when that is lower than the regular
+2022-2024 base years (2023-2025 for 2026), taxing a third in each at that year's rates, and gives Form 1040 line 16 when that is lower than the regular
 tax. Base-year tax uses that year's Tax Rate Schedules (not the Tax Table) or, when the base year had qualified dividends or net
 capital gain, that year's Qualified Dividends and Capital Gain Tax Worksheet. When elected farm income includes net capital gain
 (lines 2b/2c), each base year uses its Schedule D Tax Worksheet with a third of 2b (and 2c) allocated to it, and line 4 is the 2025 tax
@@ -158,16 +158,17 @@ def run(facts, tax_year, taxfn):
     if gaps or oos:
         return {"skill": "schedule-j", "tax_year": tax_year, "rules_status": c["status"], "lines": L, "use_schedule_j": False,
                 "out_of_scope": oos, "open_items": gaps, "notes": notes, "ready": False}
-    b22, b23, b24 = ((by.get(y) or by.get(str(y))) for y in c["base_years"]["value"])
+    y1, y2, y3 = c["base_years"]["value"]
+    b22, b23, b24 = ((by.get(y) or by.get(str(y))) for y in (y1, y2, y3))
     L["5"] = dollars(b22["taxable_income"])
     L["6"] = dollars(Decimal(L["2a"]) / Decimal(c["divisor"]["value"]))
     g3 = dollars(Decimal(b2) / Decimal(c["divisor"]["value"])); u3 = dollars(Decimal(c2) / Decimal(c["divisor"]["value"]))
     L["7"] = max(0, L["5"] + L["6"])
-    L["8"], W8 = _base_tax(L["7"], 2022, b22, c, g3, u3)
+    L["8"], W8 = _base_tax(L["7"], y1, b22, c, g3, u3)
     L["9"] = dollars(b23["taxable_income"]); L["10"] = L["6"]; L["11"] = L["9"] + L["10"]
-    L["12"], W12 = _base_tax(L["11"], 2023, b23, c, g3, u3)
+    L["12"], W12 = _base_tax(L["11"], y2, b23, c, g3, u3)
     L["13"] = dollars(b24["taxable_income"]); L["14"] = L["6"]; L["15"] = L["13"] + L["14"]
-    L["16"], W16 = _base_tax(L["15"], 2024, b24, c, g3, u3)
+    L["16"], W16 = _base_tax(L["15"], y3, b24, c, g3, u3)
     L["17"] = L["4"] + L["8"] + L["12"] + L["16"]
     L["18"] = L["17"]
     L["19"] = dollars(b22["tax"]); L["20"] = dollars(b23["tax"]); L["21"] = dollars(b24["tax"])
@@ -182,7 +183,7 @@ def run(facts, tax_year, taxfn):
     for_2026 = {"line_5_from_line_11": L["11"], "line_9_from_line_15": L["15"], "line_13_from_line_3": L["3"],
                 "line_19_from_line_12": L["12"], "line_20_from_line_16": L["16"], "line_21_from_line_4": L["4"]}
     return {"skill": "schedule-j", "tax_year": tax_year, "rules_status": c["status"], "lines": L,
-            "worksheets": {"2022": W8, "2023": W12, "2024": W16}, "regular_tax": regular, "use_schedule_j": use,
+            "worksheets": {str(y1): W8, str(y2): W12, str(y3): W16}, "regular_tax": regular, "use_schedule_j": use,
             "for_2026_schedule_j": for_2026 if use else None,
             "gives_lines": {"form_1040.tax": L["23"] if use else regular, "form_6251.line_10_tax": regular},
             "out_of_scope": oos, "open_items": gaps, "notes": notes, "ready": True}

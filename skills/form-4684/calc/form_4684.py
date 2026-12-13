@@ -1,7 +1,7 @@
-"""Form 4684 (2025) Section A: casualties and thefts of personal-use property.
+"""Form 4684 (2025; 2026 draft) Section A: casualties and thefts of personal-use property.
 
 Facts:
-  casualties: [{description, kind: "federal_disaster" | "qualified_disaster" | "other",
+  casualties: [{description, kind: "federal_disaster" | "state_disaster" (2026 on) | "qualified_disaster" | "other",
                 properties: [{description, basis (line 2), reimbursement (line 3),
                               fmv_before (line 5), fmv_after (line 6), theft (bool)}]}]
   agi (Form 1040 line 11b)
@@ -22,15 +22,17 @@ def dollars(x):
 def required(facts):
     return bool(facts.get("casualties"))
 
-KINDS = ("federal_disaster", "qualified_disaster", "other")
+KINDS = ("federal_disaster", "state_disaster", "qualified_disaster", "other")
 
 def run(facts, tax_year=2025):
     c = rules(tax_year)
     oos, gaps, forms = [], [], []
     for ev in facts.get("casualties") or []:
         kind = ev.get("kind")
+        if kind == "state_disaster" and not c.get("state_declared_disasters"):
+            kind = "other"   # before 2026 a state-declared disaster is not a federally declared disaster
         if kind not in KINDS:
-            gaps.append({"item": f"{ev.get('description')}.kind", "question": f"Was {ev.get('description')} in a federally declared disaster area, and was it a qualified disaster (declared by September 2, 2025)?"})
+            gaps.append({"item": f"{ev.get('description')}.kind", "question": f"Was {ev.get('description')} in a federally declared{' or state-declared' if c.get('state_declared_disasters') else ''} disaster area, and was it a qualified disaster (declared by September 2, 2025)?"})
             continue
         L = {"cols": []}
         for p in ev.get("properties") or []:
@@ -68,7 +70,7 @@ def run(facts, tax_year=2025):
             gaps.append({"item": "agi", "question": "Form 4684 line 17 needs your adjusted gross income (Form 1040 line 11b)."})
         S["17"] = dollars(float(facts.get("agi") or 0) * c["agi_share"])
         S["18"] = max(0, S["16"] - S["17"])
-    return {"skill": "form-4684", "tax_year": tax_year, "rules_status": "final",
+    return {"skill": "form-4684", "tax_year": tax_year, "rules_status": c.get("status", "final"),
             "required": required(facts), "forms": forms, "lines": S,
             "gives_lines": {"schedule_a.line_15": S["18"], "schedule_a.line_16_net_qualified_disaster_loss": qd,
                             "form_1040.standard_deduction_increase": qd},

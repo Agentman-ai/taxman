@@ -94,4 +94,16 @@ class TCapitalGain(unittest.TestCase):
         self.assertEqual(r["worksheets"]["2024"][47], r["lines"]["16"])
         self.assertIn(40, r["worksheets"]["2024"])
 
+class Y2026(unittest.TestCase):
+    def test_base_years_2023_2025(self):
+        C6 = j.load_rules(2026)
+        self.assertEqual(C6["base_years"]["value"], [2023, 2024, 2025])
+        self.assertEqual(j.schedule_tax(60000, 2025, "single", C6), 8114)   # 5,578.50 + 22% x 11,525 (Rev. Proc. 2024-40)
+        b = {2023: {"filing_status": "single", "taxable_income": 12000, "tax": 1220}, 2024: {"filing_status": "single", "taxable_income": 15000, "tax": 1568},
+             2025: {"filing_status": "single", "taxable_income": 40000, "tax": 4561}}
+        r = j.run({"taxable_income": 120000, "elected_farm_income": 60000, "base_years": b}, 2026, taxfn)
+        L = r["lines"]
+        self.assertEqual((L["8"], L["12"], L["15"], L["16"]), (3620, 3968, 60000, 8114))
+        self.assertEqual(sorted(r["worksheets"]), ["2023", "2024", "2025"])
+
 if __name__ == "__main__": unittest.main()

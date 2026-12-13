@@ -1,0 +1,133 @@
+{
+ "id": "ats-2026-04",
+ "tax_year": 2026,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2026, Form 1040 scenario 4 (Dani Lozano), draft dated 09/22/2026",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-4-09222026.pdf",
+  "read_via": "text extraction with the PDF's shifted font decoded (+29); Form 1040 page 1, Forms 2441, 8862, 8863 and Schedule 3-A read from the rendered pages"
+ },
+ "answer_key": "None: the IRS scenario leaves the computed lines blank. Expected values are worked by hand from the 2026 draft forms and Rev. Proc. 2025-32.",
+ "facts": {
+  "filing_status": "hoh",
+  "taxpayer_date_of_birth": "1997-02-05",
+  "taxpayer_blind": true,
+  "digital_assets": false,
+  "names": {
+   "taxpayer_first": "Dani",
+   "taxpayer_last": "Lozano"
+  },
+  "taxpayer_has_valid_ssn": true,
+  "taxpayer_full_time_student": true,
+  "w2s": [
+   {
+    "person": "taxpayer",
+    "employer": "Publix Super Market, Inc.",
+    "box1": 35545,
+    "box2": 3459,
+    "box3": 35545,
+    "box4": 2204,
+    "box5": 35545,
+    "box6": 515
+   }
+  ],
+  "dependents": [
+   {
+    "first_name": "Drina",
+    "last_name": "Lozano",
+    "date_of_birth": "2018-07-04",
+    "relationship": "daughter",
+    "months_lived_with_you": 12
+   },
+   {
+    "first_name": "Ezekiel",
+    "last_name": "Lozano",
+    "date_of_birth": "2020-01-23",
+    "relationship": "son",
+    "months_lived_with_you": 12
+   }
+  ],
+  "child_care": {
+   "expenses_paid": 2300,
+   "providers": [
+    {
+     "name": "Bloom Academy",
+     "tin": "00-0000041"
+    },
+    {
+     "name": "Wildflower Kids",
+     "tin": "00-0000042"
+    }
+   ]
+  },
+  "students": [
+   {
+    "name": "Dani Lozano",
+    "relationship": "self",
+    "tuition_and_fees_paid": 890,
+    "half_time_in_degree_program": true,
+    "aotc_claimed_prior_years": 0,
+    "completed_first_4_years": false,
+    "felony_drug_conviction": false,
+    "received_1098t": false,
+    "form_1098t_exception": true,
+    "institution": {
+     "name": "Florida Atlantic University",
+     "ein": "00-0000004"
+    }
+   }
+  ],
+  "prior_disallowance": [
+   {
+    "credit": "eic",
+    "year": 2024,
+    "reason": "other"
+   }
+  ],
+  "form_8862_answers": {
+   "eic_only_income_misreported": false,
+   "taxpayer_qualifying_child_of_another": false,
+   "eic_children": [
+    {
+     "name": "Drina Lozano",
+     "days_lived_in_us": 365
+    },
+    {
+     "name": "Ezekiel Lozano",
+     "days_lived_in_us": 365
+    }
+   ]
+  }
+ },
+ "facts_note": "Moving expenses ($1,325) aren't deductible (not Armed Forces or intelligence community, Schedule 1 line 14). No Form 1098-T from the school (Form 8863 lines 22a(2)-(3) No): entered as an exception. The prior EIC disallowance year isn't given; 2024 with reason other is assumed, which only requires Form 8862.",
+ "expected": {
+  "11a": 35545,
+  "12e": 26200,
+  "15": 9345,
+  "16": 933,
+  "19": 0,
+  "20": 933,
+  "22": 0,
+  "25d": 3459,
+  "27a": 4866,
+  "28": 3400,
+  "29": 356,
+  "33": 12081,
+  "34": 12081,
+  "form_2441_credit": 897,
+  "education_nonrefundable": 36
+ },
+ "hand_work": {
+  "12e": "HOH 24,150 + blind 2,050 (Rev. Proc. 2025-32 sec. 4.14)",
+  "16": "Tax Table row 9,300-9,350, midpoint 9,325 x 10% = 932.50 -> 933",
+  "form_2441_credit": "2026: 50% less 1 point per $2,000 of AGI over $15,000: 20,545 over -> 11 points -> 39%; 39% x 2,300 = 897, under the 933 limit",
+  "education_nonrefundable": "AOTC 890 (100% of the first $2,000); 40% refundable = 356 (line 29); 534 nonrefundable limited to 933 - 897 = 36",
+  "28": "2 x $1,700 (2026 refundable cap), under 15% x (35,545 - 2,500) = 4,957",
+  "27a": "2 children: 7,316 - 21.06% x (35,525 - 23,890) = 4,866 (EIC Table midpoint; Rev. Proc. 2025-32 sec. 4.06)"
+ },
+ "differences": [
+  {
+   "line": "32b (Schedule 3-A)",
+   "why": "New 2026 Schedule 3-A (federal public benefit) isn't built; for a U.S. citizen line 8 is Yes and line 32b is 0, so the totals are unaffected."
+  }
+ ]
+}

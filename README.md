@@ -2,7 +2,7 @@
 
 **Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return.** Taxman interviews you, computes Form 1040 with its schedules and about 46 supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
 
-- **Tax years:** 2025, to file (benchmark results unchanged since `2025.1.9`; expat forms added in `2026.0.6`-`2026.0.10`), and 2026 as a **draft estimate** for planning (this release: `2026.0.10`, pre-release; see [evals/2026](evals/2026/README.md))
+- **Tax years:** 2025, to file (benchmark results unchanged since `2025.1.9`; expat forms added in `2026.0.6`-`2026.0.11`), and 2026 as a **draft estimate** for planning (this release: `2026.0.11`, pre-release; see [evals/2026](evals/2026/README.md))
 - **Benchmarked:** against IRS test returns, PolicyEngine-US and TurboTax 2025 ([results](evals/2025/results/scorecard-2025.md))
 - **Private:** runs entirely inside your agent session; nothing you enter is sent to Agentman
 - **Status:** beta, and not tax advice ([DISCLAIMER](DISCLAIMER.md), [SCOPE](SCOPE.md))
@@ -31,7 +31,7 @@ The connector always serves the current release, so you get fixes without reinst
 | **Claude, without the connector** | Download `taxman.zip` from [Releases](https://github.com/agentman-ai/taxman/releases) and upload it under Customize → Skills |
 | **Agentman** | [agentman.ai/agentskills/plugin/agentman-taxman](https://agentman.ai/agentskills/plugin/agentman-taxman): attach to an agent, or use it through the Agentman skills connector |
 | **Any agent that reads skills** | `npx skills add agentman-ai/taxman`, or clone this repo and copy `skills/*` into your agent's skills folder |
-| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2026.0.10"` |
+| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2026.0.11"` |
 
 Taxman runs Python, so the agent must be able to run code: Claude with code execution on, Claude Code, or any agent with a code sandbox. A chat with no code execution (including incognito chats) can read the skills but can't prepare a return; turn on code execution, with network access to github.com, in a regular chat.
 
@@ -88,7 +88,7 @@ Everything is in [`evals/2025`](evals/2025): fixtures, expected results, the har
 ## Repository
 
 ```
-skills/            76 skills: taxman (self-contained, with the engine), taxman-intake, taxman-review, taxman-cross-check, 70 form and helper skills, irs-forms, irs-pdf-output
+skills/            77 skills: taxman (self-contained, with the engine; per-year pages in years/), taxman-intake, taxman-review, taxman-cross-check, 71 form and helper skills, irs-forms, irs-pdf-output
 evals/2025/        benchmark: fixtures, frozen results and hashes, harness, scorecard
 scripts/           build_engine.py (copies the form skills into the taxman engine), validate-skills.sh
 docs/              install and contributor guides

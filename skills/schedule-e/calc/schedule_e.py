@@ -142,6 +142,9 @@ def _property(p, i, facts, tax_year, c, oos, gaps):
     col["3"] = dollars(p.get("rents"))
     col["4"] = dollars(p.get("royalties"))
     ex = {str(k): dollars(v) for k, v in (p.get("expenses") or {}).items()}
+    sub13 = {k: ex.pop(k) for k in ("13a", "13b") if k in ex}   # 2026: line 13 split into 13a vehicle loan and 13b other interest
+    if sub13:
+        ex["13"] = ex.get("13", 0) + sum(sub13.values())
     bldg = p.get("building")
     if "18" not in ex and bldg:
         ex["18"], f4562 = depreciation(bldg, tax_year, c)

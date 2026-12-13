@@ -1,0 +1,5 @@
+{"tax_year": 2025, "questions": [
+ {"id": "child_born_2025_2028", "ask": "Was a child of yours born in 2025 (or 2026-2028)? A U.S.-citizen child with a social security number can get a $1,000 Treasury deposit into a new Trump account.", "fact": "trump_accounts[].date_of_birth"},
+ {"id": "us_citizen", "ask": "Is the child a U.S. citizen?", "fact": "trump_accounts[].us_citizen"},
+ {"id": "valid_ssn", "ask": "Does the child have a social security number valid for work?", "fact": "trump_accounts[].has_valid_ssn"},
+ {"id": "want_account", "ask": "Do you want to open a Trump account for any child under 18 (even without the $1,000)?", "fact": "trump_accounts[]"}]}

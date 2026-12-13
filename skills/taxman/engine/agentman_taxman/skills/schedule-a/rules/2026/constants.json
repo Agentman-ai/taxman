@@ -7,7 +7,8 @@
   "overall_limit": true,
   "gambling": "ninety_percent_up_to_winnings",
   "charity_worksheet_2": true,
-  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft): mortgage insurance premiums restored (line 8d), 0.5% charity floor (line 15), itemized deduction limit (line 18), gambling losses 90% (line 17a). Charitable Contribution Limitation Worksheet (line 15): Pub. 526 percentage limits first, then the 0.5% floor"
+  "source": "2026 Instructions for Schedule A (2026 draft, irs.gov/pub/irs-dft): mortgage insurance premiums restored (line 8d), 0.5% charity floor (line 15), itemized deduction limit (line 18), gambling losses 90% (line 17a). Charitable Contribution Limitation Worksheet (line 15): Pub. 526 percentage limits first, then the 0.5% floor. Line 17k (new for 2026): eligible educator expenses not taken on Schedule 1 line 11, with no dollar limit (Instructions for Schedule A (2026 draft), line 17k and its example)",
+  "educator_itemized": true
  },
  "medical_floor_rate": {
   "value": "0.075",

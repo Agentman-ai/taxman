@@ -48,4 +48,14 @@ class T(unittest.TestCase):
         r = m.run({"facilities": [{**WIND, "type": "landfill_gas", "kwh_sold": 2000000, "qualified_facility": "d"}]}, 2025)
         self.assertEqual((r["facilities"][0]["2"], r["facilities"][0]["9"]), (6000, 6000))
 
+class Y2026(unittest.TestCase):
+    def test_2026_pre_2022_rate(self):
+        # 2026: pre-2022 wind is 3.1 cents (Instructions for Form 8835, 2026 draft). Began 2019, in service 2020:
+        # 1,000,000 x $0.031 = 31,000, less 60% phasedown = 12,400
+        r = m.run({"facilities": [{**WIND, "construction_began": "2019-03-01", "placed_in_service": "2020-09-01", "kwh_sold": 1000000}]}, 2026)
+        F = r["facilities"][0]
+        self.assertEqual((r["rules_status"], F["2"], F["7g"]), ("draft", 31000, 18600))
+        r = m.run({"facilities": [WIND]}, 2026)   # after 2021: still 0.6 cents x 5
+        self.assertEqual(r["facilities"][0]["9"], 45000)
+
 if __name__ == "__main__": unittest.main()

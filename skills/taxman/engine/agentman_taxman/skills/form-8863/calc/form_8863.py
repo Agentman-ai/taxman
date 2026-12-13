@@ -93,7 +93,7 @@ def run(facts, tax_year):
     course_materials_paid, course_materials_paid_to_institution_required, tax_free_assistance,
     tax_free_assistance_received_2026_before_filing, refunds, aotc_claimed_prior_years, half_time_in_degree_program,
     completed_first_4_years, felony_drug_conviction, has_tin, received_1098t, form_1098t_exception, institution {name, ein}}],
-    tax_line_18, schedule_3_lines_1_2_6d_6l, taxpayer_claimed_as_dependent, nonresident_alien, foreign_income_exclusion,
+    tax_line_18, schedule_3_lines_1_2_6d_6l, taxpayer_has_valid_ssn, spouse_has_valid_ssn (2026 on; students[].has_valid_ssn), taxpayer_claimed_as_dependent, nonresident_alien, foreign_income_exclusion,
     taxpayer_date_of_birth, parent_alive_end_of_year, earned_income_less_than_half_of_support, taxpayer_full_time_student,
     aotc_prior_disallowance, form_8862_allowed, form_8862_blocked_students, education_savings_distributions."""
     c = load_rules(tax_year)
@@ -108,6 +108,17 @@ def run(facts, tax_year):
         oos.append({"item": "nonresident_alien", "why": "Nonresident alien for part of 2025 (no education credit unless treated as a resident): refer out."})
     if facts.get("foreign_income_exclusion"):
         oos.append({"item": "magi_with_exclusions", "why": "MAGI with Form 2555 / 4563 or Puerto Rico exclusions (Pub. 970 worksheet) is not built."})
+    if (c.get("valid_ssn_required") or {}).get("value"):
+        tp, sp = facts.get("taxpayer_has_valid_ssn"), facts.get("spouse_has_valid_ssn")
+        ok_filer = tp is not False or (st == "mfj" and sp is not False)
+        if not ok_filer and not why:
+            why = "From 2026 an education credit needs a valid social security number (valid for work, issued by the return's due date); on a joint return one spouse is enough."
+        if tp is None and (st != "mfj" or sp is None):
+            gaps.append({"gap_id": "education_valid_ssn", "note": "From 2026 the education credits need a valid SSN (valid for work, issued by the return's due date) for you or your spouse, and for each dependent student. Assumed yes."})
+        no_ssn = [s.get("name") for s in students if s.get("relationship") == "dependent" and s.get("has_valid_ssn") is False]
+        if no_ssn:
+            students = [s for s in students if s.get("name") not in no_ssn]
+            gaps.append({"gap_id": "education_student_ssn", "note": f"No education credit for {', '.join(map(str, no_ssn))}: from 2026 a dependent student needs a valid SSN."})
     blocked = set(facts.get("form_8862_blocked_students") or [])
     if facts.get("aotc_prior_disallowance"):
         ok = facts.get("form_8862_allowed")
@@ -168,4 +179,4 @@ def run(facts, tax_year):
     return {"skill": "form-8863", "tax_year": tax_year, "rules_status": c["status"], "required": bool(students) and not why,
             "lines": L, "not_eligible_because": why,
             "gives_lines": {"form_1040.american_opportunity_credit": refundable, "schedule_3.education_credits": nonref},
-            "out_of_scope": oos, "open_items": gaps, "ready": not oos and not gaps}
+            "out_of_scope": oos, "open_items": gaps, "ready": not oos and not [x for x in gaps if "question" in x]}

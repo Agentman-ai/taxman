@@ -78,6 +78,9 @@ def run(facts, tax_year=2025):
                 gaps.append({"item": f"{a.get('description')}.evidence", "question": f"Do you have written records (a mileage log) backing the business use of {a.get('description')}? Form 4562 line 24 asks."})
             if a.get("gvw_pounds") is None and not a.get("suv"):
                 gaps.append({"item": f"{a.get('description')}.gvw", "question": f"What is the gross vehicle weight rating of {a.get('description')}? Over 6,000 pounds isn't limited as a passenger automobile."})
+        if a.get("qualified_production_property"):
+            oos.append({"item": "qualified_production_property", "why": f"{a.get('description')}: qualified production property (section 168(n), 100% special depreciation allowance for a "
+                        "nonresidential building used in manufacturing, production or refining, Form 4562 line 14d with an attached statement) is not built."}); continue
         if a.get("real_property") or str(a.get("cls")) not in c["methods"]:
             oos.append({"item": "real_property", "why": f"{a.get('description')}: real property or a class other than 3-20 year is not built."}); continue
         bu = float(a.get("business_use", 1.0))

@@ -37,5 +37,14 @@ class T(unittest.TestCase):
         r = run({"agi": 0, "casualties": [{"description": "hail", "properties": [P()]}]})
         self.assertEqual(r["open_items"][0]["item"], "hail.kind")
 
+class Y2026(unittest.TestCase):
+    def test_state_declared_disaster(self):
+        # 2026: a state-declared disaster qualifies. Decrease 80,000 (< basis), insurance 20,000: 60,000 - 100 = 59,900; AGI 100,000: -10,000 = 49,900
+        ev = [{"description": "wildfire", "kind": "state_disaster", "properties": [P(fmv_before=500000, fmv_after=420000, reimbursement=20000)]}]
+        r = run({"agi": 100000, "casualties": ev}, 2026)
+        self.assertEqual((r["rules_status"], r["lines"]["14"], r["lines"]["18"]), ("draft", 59900, 49900))
+        r = run({"agi": 100000, "casualties": ev}, 2025)   # 2025: not a federally declared disaster, no gains to offset
+        self.assertEqual((r["forms"][0]["kind"], r["lines"]["18"]), ("other", 0))
+
 if __name__ == "__main__":
     unittest.main()

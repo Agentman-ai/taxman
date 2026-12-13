@@ -57,13 +57,14 @@ IDENTITY_PATHS = {"names", "names.taxpayer_first", "names.taxpayer_last", "names
                   "businesses[].other_expenses_detail[].amount",
                   "_test_scenario"}
 W2_PATHS = {"w2s", "w2s[]", "w2s[].person", "w2s[].employer", "w2s[].box1", "w2s[].box2", "w2s[].box3", "w2s[].box4",
-            "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount"}
+            "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount", "w2s[].box14b"}
 
 
 def from_w2s(facts):
     """Expand a list of W-2s, as printed, into the engine's wage facts. Keys the facts already set are kept.
     w2s: [{person: taxpayer|spouse, employer, box1 wages, box2 federal withholding, box3 social security wages,
-           box4 social security tax, box5 Medicare wages, box6 Medicare tax, box12: [{code, amount}]}]"""
+           box4 social security tax, box5 Medicare wages, box6 Medicare tax, box12: [{code, amount}], box14b (2026: tipped
+           occupation code)}]. Box 12 codes TP and TT give qualified_tips and qualified_overtime unless those facts are set."""
     rows = facts.get("w2s")
     if not rows:
         return facts
@@ -79,6 +80,16 @@ def from_w2s(facts):
                                                for i, r in enumerate(rows) if r.get("person", "taxpayer") == p] for p in ("taxpayer", "spouse")}}
     if f.get("filing_status") == "mfj":
         w = by("box1"); derived.update(wages_taxpayer=clean(w)["taxpayer"], wages_spouse=w["spouse"])
+    # 2026 Form W-2: box 12 code TP (cash tips reported to the employer) with the Treasury tipped occupation code in
+    # box 14b, and code TT (qualified overtime premium) feed Schedule 1-A (Instructions for Forms W-2 and W-3 (2026)).
+    code = lambda cd: sum(float(x.get("amount") or 0) for r in rows for x in (r.get("box12") or []) if str(x.get("code", "")).upper() == cd)
+    tp, tt = code("TP"), code("TT")
+    if tp:
+        derived["qualified_tips"] = int(tp) if tp == int(tp) else tp
+        derived["tips_occupation_listed"] = all(str(r.get("box14b") or "").strip() for r in rows
+                                                if any(str(x.get("code", "")).upper() == "TP" for x in (r.get("box12") or [])))
+    if tt:
+        derived["qualified_overtime"] = int(tt) if tt == int(tt) else tt
     derived["withholding_by_employer"] = {p: v for p, v in derived["withholding_by_employer"].items() if v}
     for k, v in derived.items():
         f.setdefault(k, v)
@@ -131,15 +142,9 @@ def prepare(path, out_dir="taxman-out", pdf=True):
 
 DRAFT_LABEL = "2026 DRAFT, ESTIMATE ONLY. Not a tax return and not tax advice. Built on the 2026 tax rules and the IRS 2026 draft forms as of December 2026; final forms may change."
 # Facts that need a form not in the 2026 draft (evals/2026/RULES-2026.md): the estimate leaves them out and says so.
-NOT_IN_2026 = {"casualties": "Casualty and disaster losses (Form 4684): the 2026 rules changed and aren't built yet.",
-               "clean_energy": "Residential clean energy credit (Form 5695): ended after 2025; only a carryforward remains, not built.",
-               "home_improvements": "Energy efficient home improvement credit (Form 5695): ended after 2025.",
-               "renewable_facilities": "Renewable electricity production credit (Form 8835): not built for 2026.",
-               "k1_renewable_credit": "Renewable electricity production credit (Form 8835): not built for 2026.",
-               "schedule_j": "Farm income averaging (Schedule J): not built for 2026."}
+NOT_IN_2026 = {}   # every form now has 2026 draft rules (4684, 5695, 8835 and Schedule J added in 2026.0.11)
 # 2026 rules the estimate can't check from the facts: said whenever the fact is present (2026 draft forms and instructions).
-NOTES_2026 = {"students": "2026: an education credit needs a valid social security number (valid for work and issued by the return's due date, extensions included) for you, and for the student when you claim the credit for them (2026 Form 8863). Taxman doesn't check this.",
-              "businesses": "2026: qualified production property (OBBBA's 100% allowance for new nonresidential production buildings, Form 4562 line 14) isn't in this estimate."}
+NOTES_2026 = {"businesses": "2026: qualified production property (OBBBA's 100% allowance for new nonresidential production buildings, Form 4562 line 14d) isn't built; a building marked qualified_production_property is listed as not covered."}
 SUMMARY_2026 = (("11a", "adjusted_gross_income"), ("12e", "standard_or_itemized_deduction"), ("12f", "charitable_deduction_non_itemizers"),
                 ("13a", "schedule_1a_deductions"), ("13b", "qualified_business_income_deduction"), ("15", "taxable_income"),
                 ("16", "tax"), ("19", "child_tax_credit"), ("24a", "total_tax"), ("25d", "withholding"), ("26", "estimated_payments"),
@@ -401,6 +406,23 @@ FACTS_2026 = {"nonitemizer_charitable_cash", "itemized_facts.medical_miles_after
               "itemized_facts.gambling_winnings", "itemized_facts.mortgage_insurance_premiums", "itemized_facts.medical_miles"}
 
 
+# Facts added after the benchmark (2026.0.9-2026.0.11): Form 1116 depth, the Pub. 514 treaty credit, Form 4547, 2026 law.
+_TRI = ("country", "definitely_related_expenses", "items", *(f"items[].{k}" for k in ("country", "gross_income", "foreign_tax", "qualified_dividends_and_cgd")))
+_CRC = ("country", "category", "residence_tax_on_us_income", "residence_credit_for_us_tax", "items",
+        *(f"items[].{k}" for k in ("kind", "gross", "net", "us_tax_at_source", "treaty_rate")))
+FACTS_NEW = {"foreign_wages[].person", "use_form_1116", "treaty_resourced_income", *(f"treaty_resourced_income[].{k}" for k in _TRI),
+             "citizen_resident_credit", *(f"citizen_resident_credit[].{k}" for k in _CRC),
+             "trump_accounts", *(f"trump_accounts[].{k}" for k in ("name", "date_of_birth", "us_citizen", "has_valid_ssn", "qualifying_child", "authorized")),
+             "dependents[].us_citizen", "dependents[].has_valid_ssn", "taxpayer_has_valid_ssn", "spouse_has_valid_ssn", "students[].has_valid_ssn",
+             "residential_clean_energy_carryforward_2025", "educators.taxpayer.itemized_only_expenses", "educators.spouse.itemized_only_expenses",
+             "casualties[].kind", "taxpayer_full_time_student", "students[].felony_drug_conviction", "students[].form_1098t_exception",
+             "prior_disallowance", *(f"prior_disallowance[].{k}" for k in ("credit", "year", "reason", "allowed_since_after_8862", "only_child_not_qualifying")),
+             "form_8862_answers", *(f"form_8862_answers.{k}" for k in ("eic_only_income_misreported", "taxpayer_qualifying_child_of_another",
+                                    "spouse_qualifying_child_of_another", "eic_children", "eic_children[].name", "eic_children[].days_lived_in_us",
+                                    "eic_children[].born_or_died", "days_main_home_in_us_taxpayer", "days_main_home_in_us_spouse"))}
+DYNAMIC_KEYS = ("foreign_tax_carryovers", "form_2555_ftc")   # keyed by category or person, then year
+
+
 # Facts for Form 8938 and the FBAR (no benchmark return has foreign accounts yet).
 _ACCT = ("kind", "owner", "institution", "account_number", "country", "address", "city", "giin", "description", "currency",
          "max_value", "year_end_value", "exchange_rate", "exchange_rate_source", "opened", "closed", "date_acquired", "date_disposed",
@@ -413,7 +435,7 @@ FACTS_FOREIGN = {"foreign_accounts", "foreign_account", "foreign_trust", "lives_
 
 
 def known_paths():
-    s = set(FACTS_2026) | FACTS_FOREIGN | {"tax_year"}  # read by compute(); the benchmark files carry it outside "facts"
+    s = set(FACTS_2026) | FACTS_FOREIGN | FACTS_NEW | {"tax_year"}  # read by compute(); the benchmark files carry it outside "facts"
     for _, f in _fixture_facts():
         s |= _paths(f)
     return s
@@ -423,7 +445,7 @@ def check(facts):
     """Warnings for keys no tested return uses (a typo or an unsupported fact is otherwise silently ignored)."""
     facts = facts.get("facts", facts)
     known = known_paths() | W2_PATHS | IDENTITY_PATHS
-    unknown = sorted(p for p in _paths(facts) if p not in known and not any(p.startswith(k + ".") for k in ("itemized_facts.custom",)))
+    unknown = sorted(p for p in _paths(facts) if p not in known and not any(p.startswith(k + ".") for k in ("itemized_facts.custom", *DYNAMIC_KEYS)) and p not in DYNAMIC_KEYS)
     warn = [f"'{p}' is not used by any benchmarked return; the engine may ignore it. Check the spelling against `taxman examples`." for p in unknown]
     if "filing_status" not in facts:
         warn.insert(0, "filing_status is missing (single, mfj, mfs, hoh or qss).")

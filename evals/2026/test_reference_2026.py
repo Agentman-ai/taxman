@@ -71,8 +71,28 @@ class Draft2026Guards(unittest.TestCase):
             facts["clean_energy"] = {"solar": 20000}
             json.dump(facts, open(p, "w"))
             e = cli.estimate(p, d)
-        self.assertEqual([x["item"] for x in e["not_in_estimate"]], ["clean_energy"])
+        # 2026: the residential energy credits ended after 2025, so new spending is named as not covered (Form 5695, 2026 draft)
+        self.assertEqual([x["item"] for x in e["not_in_estimate"]], ["form_5695_new_expenditures"])
         self.assertEqual(e["form_1040_2026_draft"]["total_tax"], 6310)
+
+    def test_2026_casualty_and_energy_carryforward(self):
+        # A state-declared disaster (deductible from 2026) and a 2025 clean energy carryforward now run in the estimate
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "f.json")
+            facts = json.load(open(os.path.join(HERE, "reference", "mfj-two-kids-child-care-12f.json")))
+            base = cli.estimate(p if json.dump(facts, open(p, "w")) else p, d)["form_1040_2026_draft"]
+            facts["casualties"] = [{"description": "wildfire", "kind": "state_disaster", "properties": [
+                {"description": "house", "basis": 300000, "fmv_before": 500000, "fmv_after": 420000, "reimbursement": 20000}]}]
+            json.dump(facts, open(p, "w"))
+            e = cli.estimate(p, d)
+            self.assertEqual(e["not_in_estimate"], [])
+            self.assertGreater(base["total_tax"], e["form_1040_2026_draft"]["total_tax"])
+            facts["residential_clean_energy_carryforward_2025"] = 500   # with children: Credit Limit Worksheet B, still referred out
+            json.dump(facts, open(p, "w"))
+            e = cli.estimate(p, d)
+            r = json.load(open(e["result"]))["result"]
+        self.assertEqual([x["item"] for x in e["not_in_estimate"]], ["credit_limit_worksheet_b"])
+        self.assertEqual(r["form_5695"]["1"], 500)
 
     def test_prepare_and_review_refuse_2026(self):
         p = os.path.join(HERE, "reference", "mfj-two-kids-child-care-12f.json")

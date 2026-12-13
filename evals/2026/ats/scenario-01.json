@@ -1,0 +1,79 @@
+{
+ "id": "ats-2026-01",
+ "tax_year": 2026,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2026, Form 1040 scenario 1 (Sadie Long), draft dated 09/22/2026",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-1-09222026.pdf",
+  "read_via": "text extraction with the PDF's shifted font decoded (+29), Schedule H checkboxes read from the rendered page"
+ },
+ "answer_key": "None: the IRS scenario leaves the computed lines blank. Expected values are worked by hand from the 2026 draft forms and Rev. Proc. 2025-32.",
+ "facts": {
+  "filing_status": "single",
+  "taxpayer_date_of_birth": "1980-01-01",
+  "digital_assets": false,
+  "names": {
+   "taxpayer_first": "Sadie",
+   "taxpayer_last": "Long"
+  },
+  "w2s": [
+   {
+    "person": "taxpayer",
+    "employer": "Garden Path",
+    "box1": 30000,
+    "box2": 1650,
+    "box3": 30000,
+    "box4": 1860,
+    "box5": 30000,
+    "box6": 435
+   },
+   {
+    "person": "taxpayer",
+    "employer": "Dobbin's Hardware",
+    "box1": 18100,
+    "box2": 2400,
+    "box3": 18100,
+    "box4": 1122,
+    "box5": 18100,
+    "box6": 262
+   }
+  ],
+  "household_employees": [
+   {
+    "name": "Household employee",
+    "relationship": "other",
+    "cash_wages": 4100,
+    "federal_income_tax_withheld": 0,
+    "state": "VT"
+   }
+  ],
+  "residential_clean_energy_carryforward_2025": 200
+ },
+ "facts_note": "Date of birth isn't given; under 65 is assumed. Form 1062 (line 24b, $200) is a new 2026 form the scenario says is attached; Taxman doesn't build it.",
+ "expected": {
+  "1a": 48100,
+  "11a": 48100,
+  "12e": 16100,
+  "15": 32000,
+  "16": 3595,
+  "20": 200,
+  "22": 3395,
+  "25d": 4050,
+  "schedule_h_8": 627,
+  "schedule_3_5a": 200
+ },
+ "hand_work": {
+  "16": "2026 Tax Table row 32,000-32,050 (midpoint 32,025): 1,240 + 12% x 19,625 = 3,595 (Rev. Proc. 2025-32 Table 1)",
+  "20": "Form 5695 (2026) lines 1-3: 2025 carryforward 200, limit 3,595 -> 200 to Schedule 3 line 5a",
+  "schedule_h_8": "12.4% x 4,100 = 508 and 2.9% x 4,100 = 119; line 8 = 627"
+ },
+ "differences": [
+  {
+   "line": "Schedule H line 9 / FUTA",
+   "why": "The scenario checks No (no quarter with $1,000 or more of cash wages), but $4,100 paid in one year puts at least one quarter at $1,025 or more. Taxman asks for the quarterly wages instead of assuming either answer, so line 23 and the totals after it are left out of the comparison."
+  },
+  {
+   "line": "24b, 24c",
+   "why": "Form 1062 (section 1062 net tax liability installment, $200) isn't built."
+  }
+ ]
+}

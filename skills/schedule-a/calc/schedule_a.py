@@ -361,6 +361,9 @@ def run(facts, tax_year):
         v["other_total"] = min(dollars(D(dollars(g("gambling_losses"))) * D(_c(c, "gambling_loss_share"))), dollars(g("gambling_winnings")))
     else:
         v["other_total"] = 0
+    if feat.get("educator_itemized"):   # 2026 line 17k: educator expenses not taken on Schedule 1, no dollar limit
+        v["educator_expenses"] = dollars(g("educator_expenses_itemized"))
+        v["other_total"] += v["educator_expenses"]
     v["net_qualified_disaster_loss"] = dollars(g("net_qualified_disaster_loss"))   # line 16, from Form 4684 line 15
     v["other_total"] += v["net_qualified_disaster_loss"]
     before = v["medical_allowed"] + v["taxes_total"] + v["interest_total"] + v["gifts_total"] + v["casualty"] + v["other_total"]

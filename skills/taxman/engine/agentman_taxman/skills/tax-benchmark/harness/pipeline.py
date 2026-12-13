@@ -40,6 +40,7 @@ ftcm = _load("foreign-tax-credit", "foreign_tax_credit")
 f8862 = _load("form-8862", "form_8862")
 f1116 = _load("form-1116", "form_1116")
 f5695 = _load("form-5695", "form_5695")
+f4547 = _load("form-4547", "form_4547")
 f8962 = _load("form-8962", "form_8962")
 f8959 = _load("form-8959", "form_8959")
 f8960 = _load("form-8960", "form_8960")
@@ -365,6 +366,11 @@ def run(fx):
     if f.get("educators"):
         edu_adj = edum.run({"filing_status": status, "educators": f["educators"]}, Y)
         if edu_adj["required"]: trace.append("education-adjustments")
+        if f.get("itemized_facts"):   # 2026 Schedule A line 17k: what Schedule 1 line 11 didn't take, plus itemized-only expenses
+            extra = sum(max(0, main.dollars(v.get("expenses")) - main.dollars((edu_adj.get("educators") or {}).get(o, 0))) + main.dollars(v.get("itemized_only_expenses"))
+                        for o, v in f["educators"].items() if v and v.get("eligible_educator"))
+            if extra:
+                f = {**f, "itemized_facts": {**f["itemized_facts"], "educator_expenses_itemized": extra}}
     if r8889 or (edu_adj and edu_adj["lines"]["11"]):
         s1_facts = {**s1_facts, "hsa_deduction": [r["lines"].get("13", 0) for r in r8889.values()],
                     "hsa_taxable": [r["lines"].get("16", 0) for r in r8889.values()],
@@ -922,7 +928,7 @@ def run(fx):
     if f.get("students"):
         edu = f8863.run({**{k: f[k] for k in ("students", "taxpayer_claimed_as_dependent", "nonresident_alien", "foreign_income_exclusion", "taxpayer_date_of_birth",
                                                "parent_alive_end_of_year", "earned_income_less_than_half_of_support", "taxpayer_full_time_student",
-                                               "aotc_prior_disallowance", "education_savings_distributions") if k in f},
+                                               "aotc_prior_disallowance", "education_savings_distributions", "taxpayer_has_valid_ssn", "spouse_has_valid_ssn") if k in f},
                          "filing_status": status, "magi": inc["agi"], "tax_line_18": line18, "schedule_3_lines_1_2_6d_6l": ftc_credit + care_credit + elderly,
                          **({"aotc_prior_disallowance": True, "form_8862_allowed": g8862["aotc"]["form_8862_allowed"],
                              "form_8862_blocked_students": g8862["_blocked_students"]} if "aotc" in g8862 else {})}, Y)
@@ -939,6 +945,9 @@ def run(fx):
     sch3_1_4 = ftc_credit + care_credit + edu_credit + saver_credit
     energy = None
     e_facts = {k: f[k] for k in ("clean_energy", "home_improvements") if f.get(k)}
+    cf_prior = f.get(f"residential_clean_energy_carryforward_{Y - 1}") or 0   # last year's Form 5695 line 16
+    if Y >= 2026 and cf_prior:
+        e_facts["carryforward_from_prior_year"] = cf_prior
     if e_facts:
         e_facts.update({"tax_line_18": line18, "schedule_3_lines_1_4_6d_6l": sch3_1_4 + elderly, "carryforward_from_2024": f.get("residential_clean_energy_carryforward_2024", 0)})
         energy = f5695.run({**e_facts, "form_1040_line_19": 0}, Y)   # first pass: Part II (line 5b) doesn't depend on the child tax credit
@@ -1117,6 +1126,17 @@ def run(fx):
     elif tot["total_tax"] - tot["withholding_total"] >= 1000 and tot["amount_owed"] >= 1000:
         notes.append("You may owe an estimated tax penalty (Form 1040 line 38). Without your 2024 tax and AGI it isn't figured; you can leave line 38 blank and the IRS will figure it and bill you.")
     r8938 = rfbar = None
+    if edu:
+        notes += [x["note"] for x in edu["open_items"] if "note" in x]
+    kids = f.get("trump_accounts") or [{"name": d.get("first_name") or d.get("name"), "date_of_birth": d.get("date_of_birth"),
+                                        **{k: d[k] for k in ("us_citizen", "has_valid_ssn") if k in d}, "qualifying_child": True}
+                                       for d in f.get("dependents") or [] if str(d.get("date_of_birth") or "")[:4] in ("2025", "2026", "2027", "2028")]
+    if kids:   # Form 4547: an election, no tax lines
+        r4547 = f4547.run({"children": kids}, Y)
+        notes += r4547["notes"]
+        unsure = [x["name"] for x in r4547["children"] if not x["pilot_contribution_eligible"] and not x["pilot_not_eligible_because"]]
+        if unsure:
+            notes.append(f"Trump account: {', '.join(map(str, unsure))} may get the $1,000 pilot contribution (Form 4547) if a U.S. citizen with a valid SSN.")
     if fa:   # Form 8938 (attached to the return) and the FBAR (filed separately with FinCEN)
         r8938 = f8938.run({"filing_status": status, **{k: f[k] for k in ("lives_abroad", "spouse_specified_individual", "highest_total_on_any_day",
                                                                             "dual_status", "nonresident") if k in f}, "foreign_accounts": fa}, Y)
