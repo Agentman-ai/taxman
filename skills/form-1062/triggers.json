@@ -1,0 +1,1 @@
+{"run_when_any":[{"fact":"farmland_sales"},{"document":["Form 1062","Schedule A (Form 1062)"]}]}

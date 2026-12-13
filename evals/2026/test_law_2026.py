@@ -42,6 +42,22 @@ class Law2026(unittest.TestCase):
         self.assertEqual((with_ssn["education_credits"], with_ssn["lines"]["29"]), (1500, 1000))
         self.assertEqual((no_ssn["education_credits"], no_ssn["lines"]["29"]), (0, 0))
 
+    def test_form_1062_installments(self):
+        # MFJ, wages 80,000, farmland gain 250,000 (sold to a qualified farmer under a section 1062 covenant).
+        # Tax with the gain 34,633 (line 5, no credits). Without it: taxable income 46,150 -> Tax Table midpoint 46,175:
+        # 2,480 + 12% x 21,375 = 5,045 (line 13). Line 14 = 29,588 -> Schedule 3 line 13e; line 15 = 25% = 7,397 -> line 24b.
+        # The 3.8% net investment income tax (3,040) is not deferred: line 24a 37,673; 24c 45,070; owed 45,070 - 38,588 = 6,482.
+        f = {**BASE, "filing_status": "mfj", "taxpayer_date_of_birth": "1960-05-01", "spouse_date_of_birth": "1962-03-01",
+             "wages_w2": 80000, "withholding_w2": 9000,
+             "sales": [{"description": "North 80 acres (farmland)", "date_acquired": "1995-03-01", "date_sold": "2026-06-15", "proceeds": 400000, "basis": 150000,
+                        "basis_reported": False, "reported_on": "none"}],
+             "farmland_sales": [{"description": "North 80 acres", "gross_proceeds": 400000, "net_sales_price": 400000, "unadjusted_basis": 150000,
+                                 "adjusted_basis": 150000, "farm_use_10_years": True, "covenant_10_years": True, "buyer_qualified_farmer": True}]}
+        self.assertEqual(cli.check(f), [])
+        r = run(f)
+        L = r["lines"]
+        self.assertEqual((L["16"], L["24a"], L["24b"], L["24c"], L["31"], L["37"]), (34633, 37673, 7397, 45070, 29588, 6482))
+
     def test_trump_account_note(self):
         f = {**BASE, "filing_status": "hoh", "wages_w2": 50000,
              "dependents": [{"first_name": "Ava", "last_name": "D", "date_of_birth": "2026-02-01", "relationship": "daughter",

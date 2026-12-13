@@ -21,7 +21,7 @@ def run(facts, tax_year):
     hsa_taxable [Form 8889 lines 16 and 20, to line 8f], schedule_e (Schedule E line 41, to line 5), form_4797 (Form 4797 line 18b, to line 4), scholarship_grants (line 8r: taxable scholarship and fellowship grants not reported on Form W-2;
     also accepted as other_lines["8r"]), form_8814 [line 12 of each Form 8814, to line 8z], farm_income [Schedule F line 34 per farm, to line 6],
     foreign_earned_income_exclusion [Form 2555 line 45 per person, to line 8d as a negative], housing_deduction [Form 2555 line 50
-    per person, to line 24j], taxable_state_refund (line 1, the worksheet result; also other_lines["1"]),
+    per person, to line 24j], taxable_state_refund (line 1, the worksheet result; also other_lines["1"]), gambling_winnings (line 8b; also other_lines["8b"]),
     other_lines {line: amount} for anything else (referred out)."""
     c = load_rules(tax_year)
     oos = []
@@ -30,6 +30,8 @@ def run(facts, tax_year):
     # Line 1: the taxable part of a state or local income tax refund, as the person worked it out with the State and Local
     # Income Tax Refund Worksheet (Instructions for Schedule 1, line 1); the worksheet itself isn't built.
     refund = dollars(facts.get("taxable_state_refund")) + dollars(other.pop("1", 0))
+    # Line 8b: gambling winnings (Form W-2G box 1 and winnings with no W-2G), for someone not in the business of gambling
+    gamb = dollars(facts.get("gambling_winnings")) + dollars(other.pop("8b", 0))
     for line, amt in other.items():
         if dollars(amt):
             oos.append({"item": f"schedule_1_line_{line}", "why": f"{c['not_built'].get(line, 'Line ' + line)} is not built yet."})
@@ -37,7 +39,9 @@ def run(facts, tax_year):
     L = {**({"1": refund} if refund else {}), "3": s("business_income"), "4": dollars(facts.get("form_4797")), "5": dollars(facts.get("schedule_e")), "7": dollars(facts.get("unemployment")),
          "15": s("deductible_se_tax"), "16": s("self_employed_retirement"), "17": s("self_employed_health_insurance"), "18": dollars(facts.get("early_withdrawal_penalty")), "20": dollars(facts.get("ira_deduction")),
          "8f": s("hsa_taxable"), "8r": scholarships, "8z": s("form_8814"), "6": s("farm_income"), "8d": s("foreign_earned_income_exclusion"), "24j": s("housing_deduction"), "11": dollars(facts.get("educator_expenses")), "13": s("hsa_deduction"), "21": dollars(facts.get("student_loan_interest"))}
-    L["9"] = L["8f"] + L["8r"] + L["8z"] - L["8d"]                               # 8d is entered in parentheses (Form 2555 line 45)
+    if gamb:
+        L["8b"] = gamb
+    L["9"] = gamb + L["8f"] + L["8r"] + L["8z"] - L["8d"]                               # 8d is entered in parentheses (Form 2555 line 45)
     L["10"] = refund + L["3"] + L["4"] + L["5"] + L["6"] + L["7"] + L["9"]
     L["25"] = L["24j"]
     L["26"] = L["11"] + L["13"] + L["15"] + L["16"] + L["17"] + L["18"] + L["20"] + L["21"] + L["25"]

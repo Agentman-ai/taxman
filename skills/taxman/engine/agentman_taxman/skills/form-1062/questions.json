@@ -1,0 +1,6 @@
+{"tax_year": 2026, "questions": [
+ {"id": "farmland_sale", "ask": "Did you sell farmland in 2026 to someone who farms it, with a covenant that it stays farmland for 10 years? You can pay the tax on that gain over four years.", "fact": "farmland_sales"},
+ {"id": "farm_use", "ask": "Was the land used as a farm, or leased to a farmer, for substantially all of the 10 years before the sale?", "fact": "farmland_sales[].farm_use_10_years"},
+ {"id": "buyer", "ask": "Is the buyer an individual actively engaged in farming?", "fact": "farmland_sales[].buyer_qualified_farmer"},
+ {"id": "covenant", "ask": "Is the land under a covenant limiting it to farming for the 10 years after the sale?", "fact": "farmland_sales[].covenant_10_years"},
+ {"id": "basis", "ask": "What were the net sales price (after selling costs) and your adjusted basis in the land?", "fact": "farmland_sales[].net_sales_price"}]}

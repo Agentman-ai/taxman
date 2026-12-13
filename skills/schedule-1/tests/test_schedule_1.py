@@ -25,7 +25,9 @@ class T(unittest.TestCase):
         # Pub. 970: the taxable part of a scholarship not on a W-2 goes on line 8r and into line 9
         r = s.run({"other_lines": {"8r": 4000}}, 2025)
         self.assertEqual((r["lines"]["8r"], r["lines"]["9"], r["lines"]["10"], r["ready"]), (4000, 4000, 4000, True))
-        self.assertFalse(s.run({"other_lines": {"8b": 500}}, 2025)["ready"])
+        self.assertFalse(s.run({"other_lines": {"8h": 500}}, 2025)["ready"])   # still not built
+        r = s.run({"other_lines": {"8b": 500}, "gambling_winnings": 1000}, 2025)   # line 8b gambling winnings
+        self.assertEqual((r["lines"]["8b"], r["lines"]["9"], r["lines"]["10"], r["ready"]), (1500, 1500, 1500, True))
 
     def test_farm_and_foreign_exclusion(self):
         # Form 2555 line 45 goes on line 8d in parentheses and reduces line 9; line 50 on line 24j, through line 25 to line 26

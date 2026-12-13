@@ -120,3 +120,24 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class QPP(unittest.TestCase):
+    PLANT = {"description": "Plant 2", "cost": 2000000, "cls": "39", "month_placed": 3, "qualified_production_property": True,
+             "construction_began_after_2025_01_19": True, "original_use": True, "used_by_taxpayer": True, "production_share": 1}
+
+    def test_full_production_building(self):
+        r = m.run({"assets_2025": [self.PLANT]}, 2026)
+        self.assertEqual((r["lines"]["14"], r["lines"]["22"], r["ready"]), (2000000, 2000000, True))
+        self.assertIn("QPP", r["notes"][0])
+
+    def test_office_part_refers_out(self):
+        r = m.run({"assets_2025": [{**self.PLANT, "production_share": 0.75}]}, 2026)
+        self.assertEqual(r["lines"]["14"], 1500000)
+        self.assertEqual(r["out_of_scope"][0]["item"], "real_property")
+
+    def test_questions_and_2025_date(self):
+        r = m.run({"assets_2025": [{k: v for k, v in self.PLANT.items() if k != "original_use"}]}, 2026)
+        self.assertEqual([g["item"] for g in r["open_items"]], ["Plant 2.original_use"])
+        r = m.run({"assets_2025": [{**self.PLANT, "placed_in_service_after_2025_07_04": False}]}, 2025)
+        self.assertEqual((r["lines"]["14"], r["out_of_scope"][0]["item"]), (0, "qualified_production_property"))

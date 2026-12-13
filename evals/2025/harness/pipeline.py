@@ -41,6 +41,7 @@ f8862 = _load("form-8862", "form_8862")
 f1116 = _load("form-1116", "form_1116")
 f5695 = _load("form-5695", "form_5695")
 f4547 = _load("form-4547", "form_4547")
+f1062 = _load("form-1062", "form_1062")
 f8962 = _load("form-8962", "form_8962")
 f8959 = _load("form-8959", "form_8959")
 f8960 = _load("form-8960", "form_8960")
@@ -240,7 +241,12 @@ def run(fx):
         h = {**h, "net_capital_gain": d["gives_lines"]["schedule_d.net_capital_gain_for_tax"]}
         trace.append("schedule-d")
     sep_by_biz, sep_covered = {}, set()
-    biz, se_runs, sehi_by_biz, s1_facts = [], [], {}, {"other_lines": f.get("schedule_1_other_lines"),
+    if f.get("w2gs"):   # Form W-2G: box 1 to Schedule 1 line 8b, box 4 to Form 1040 line 25c; the winnings also cap Schedule A gambling losses
+        wg = sum(main.dollars(x.get("box1")) for x in f["w2gs"]) + main.dollars(f.get("gambling_winnings"))
+        f = {**f, "gambling_winnings": wg, "withholding_other": main.dollars(f.get("withholding_other")) + sum(main.dollars(x.get("box4")) for x in f["w2gs"])}
+        if f.get("itemized_facts") and "gambling_winnings" not in f["itemized_facts"]:
+            f = {**f, "itemized_facts": {**f["itemized_facts"], "gambling_winnings": wg}}
+    biz, se_runs, sehi_by_biz, s1_facts = [], [], {}, {"other_lines": f.get("schedule_1_other_lines"), "gambling_winnings": f.get("gambling_winnings"),
                                                       "form_8814": [r["gives_lines"]["schedule_1.line_8z"] for r in r8814s],
                                                       "foreign_earned_income_exclusion": [r["lines"]["45"] for r in r2555.values()],
                                                       "housing_deduction": [r["lines"]["50"] for r in r2555.values()]}
@@ -260,7 +266,7 @@ def run(fx):
         s1 = s1m.run(s1_facts, Y); trace.append("schedule-1")
         h = {**h, "schedule_1_additional_income": s1["gives_lines"]["form_1040.schedule_1_additional_income"],
              "schedule_1_adjustments": s1["gives_lines"]["form_1040.schedule_1_adjustments"]}
-    if (f.get("schedule_1_other_lines") or any(s1_facts["form_8814"]) or r2555 or farms) and "schedule-1" not in trace:   # lines no other skill hands over (8r, 8z from Form 8814, or referred out)
+    if (f.get("schedule_1_other_lines") or f.get("gambling_winnings") or any(s1_facts["form_8814"]) or r2555 or farms) and "schedule-1" not in trace:   # lines no other skill hands over (8r, 8z from Form 8814, or referred out)
         s1 = s1m.run(s1_facts, Y); refer += s1["out_of_scope"]; trace.append("schedule-1")
         h = {**h, "schedule_1_additional_income": s1["gives_lines"]["form_1040.schedule_1_additional_income"],
              "schedule_1_adjustments": s1["gives_lines"]["form_1040.schedule_1_adjustments"]}
@@ -281,6 +287,7 @@ def run(fx):
                     refer += r62["out_of_scope"] + [x for x in r62["open_items"] if "question" in x]
                     if "form-4562" not in trace: trace.append("form-4562")
                     amt_2l += r62["gives_lines"]["form_6251.line_2l"]
+                    early_notes += r62.get("notes", [])
                     if r62["required"]: forms.setdefault("form_4562", []).append({"owner": b.get("owner", "taxpayer"), "name": b.get("name"), "lines": r62["lines"], "assets": r62["assets"]})
                     b = {**b, "expenses": {**(b.get("expenses") or {}), "13": r62["gives_lines"]["schedule_c.13"]}, "form_4562_completed": True}
                 nb.append(b)
@@ -588,7 +595,14 @@ def run(fx):
         h = {**h, "additional_deductions_schedule_1a": one_a["gives_lines"]["form_1040.additional_deductions_schedule_1a"]}
         senior = one_a["lines"]["37"]
         if one_a["required"]: trace.append("schedule-1a")
-    sd = fsd.run({**f, "filing_status": status}, Y)
+    dep_facts = {}
+    if f.get("claimed_as_dependent", f.get("taxpayer_claimed_as_dependent")):   # Standard Deduction Worksheet for Dependents, line 1: earned income
+        se_half = {r["person"]: r["gives_lines"]["schedule_1.deductible_se_tax"] for r in se_runs}
+        own = lambda x: x.get("owner", "taxpayer") == "taxpayer"
+        dep_facts = {"claimed_as_dependent": True, "earned_income": f["earned_income"] if "earned_income" in f else max(0,
+                     inc["wages_total"] + main.dollars(f.get("scholarship_grants")) + sum(x.get("se_net", x["net"]) for x in biz + farms if own(x))
+                     + k1_se.get("taxpayer", 0) - se_half.get("taxpayer", 0))}
+    sd = fsd.run({**f, "filing_status": status, **dep_facts}, Y)
     refer += sd["out_of_scope"]
     std, must = sd["gives_lines"]["household.standard_deduction"], sd["gives_lines"]["household.must_itemize"]
     if f.get("casualties"):   # Form 4684: line 18 to Schedule A line 15; a net qualified disaster loss to line 16 or onto the standard deduction
@@ -721,6 +735,21 @@ def run(fx):
     sdtw = (t.get("worksheets") or {}).get("schedule_d_tax_worksheet")
     refer += t["out_of_scope"]
     r8615 = None
+    if not f.get("kiddie_tax") and f.get("claimed_as_dependent", f.get("taxpayer_claimed_as_dependent")) and f.get("taxpayer_date_of_birth"):
+        # Form 8615 Who Must File: a dependent's unearned income over the threshold may be taxed at the parent's rate
+        c8615 = f8615.load_rules(Y)
+        unearned = inc["total_income"] - inc["wages_total"] - sum(max(0, x.get("se_net", x["net"])) for x in biz + farms if x.get("owner", "taxpayer") == "taxpayer")
+        if unearned > c8615["threshold"]["value"] and status != "mfj":
+            age8615 = f8615.age_at_end(f["taxpayer_date_of_birth"], Y)
+            screen = {"date_of_birth": f["taxpayer_date_of_birth"], **{k: f[k] for k in ("earned_income_over_half_support", "full_time_student", "no_parent_alive") if k in f}}
+            if age8615 >= c8615["age"]["under"] and age8615 < c8615["age"]["student_under"] and "earned_income_over_half_support" not in f:
+                refer.append({"gap_id": "8615_support", "question": f"Your unearned income ({unearned:,}) is over {c8615['threshold']['value']:,}. Was your earned income (pay for work) more than half "
+                              "of your own support this year? If not, part of it may be taxed at your parent's rate (Form 8615)."})
+            else:
+                applies, why = f8615.must_file(screen, Y, c8615)
+                if applies:
+                    refer.append({"gap_id": "8615_parent", "question": f"Form 8615 applies ({why}): unearned income of {unearned:,} is over {c8615['threshold']['value']:,}. "
+                                  "What are your parent's filing status and taxable income (Form 1040 line 15)? Taxman figures the tax at the parent's rate (kiddie_tax facts)."})
     if f.get("kiddie_tax"):   # the child's return: Form 8615 taxes net unearned income over $2,700 at the parent's rate
         kt = f["kiddie_tax"]
         tcr = tc.load_rules(Y)
@@ -1076,9 +1105,45 @@ def run(fx):
          "earned_income_credit": eic["gives_lines"]["form_1040.earned_income_credit"],
          "american_opportunity_credit": edu["gives_lines"]["form_1040.american_opportunity_credit"] if edu else 0,
          "refundable_adoption_credit": a8839["gives_lines"]["form_1040.refundable_adoption_credit"] if a8839 else 0}
+    r1062 = None
+    if f.get("farmland_sales") and Y >= 2026:   # Form 1062: section 1062 installments on the farmland gain (2026 on)
+        targs = {"filing_status": status, "schedule_d": sdl, "qualified_dividends": inc["qualified_dividends"], **f.get("tax_flags", {}),
+                 **({"form_4952": r4952["gives_lines"]["tax_computation.form_4952"]} if r4952 and which == "itemized" else {}),
+                 **({"foreign_earned_income_tax_worksheet": feitw} if feitw else {})}
+        def tax_without(ti_, removed):   # line 9: the gain comes out of taxable income and out of net capital gain
+            sd_ = {k: (v - removed if k in ("15", "16") else v) for k, v in (sdl or {}).items()} or None
+            return tc.run({**targs, "schedule_d": sd_, "taxable_income": ti_, "net_capital_gain": max(0, h.get("net_capital_gain", 0) - removed)}, Y)["gives_lines"]["form_1040.tax"]
+        l1 = s3["lines"]
+        r1062 = f1062.run({"farmland_sales": f["farmland_sales"], "taxable_income": ti["taxable_income"], "tax": t["gives_lines"]["form_1040.tax"],
+                           "additions": s2["lines"]["1z"],
+                           "credits": {"4a": l1.get("1", 0), "4b": max(0, l1.get("8", 0) - l1.get("1", 0) - l1.get("6a", 0) - l1.get("6b", 0)),
+                                       "4c": l1.get("6a", 0), "4d": h["child_credits"]}}, Y, tax_without)
+        refer += r1062["out_of_scope"] + [x for x in r1062["open_items"] if "question" in x]
+        if r1062["required"]:
+            trace.append("form-1062"); forms["form_1062"] = {"lines": r1062["lines"], "schedules_a": r1062["schedules_a"]}
+            h = {**h, "schedule_3_payments": h["schedule_3_payments"] + r1062["gives_lines"]["schedule_3.line_13e"],
+                 "form_1062_installment": r1062["gives_lines"]["form_1040.line_24b"]}
+            early_notes += r1062["notes"]
     # Form 1040 line 26: 2025 estimated payments, including a 2024 overpayment applied to 2025
     est_total = main.dollars(f.get("estimated_payments")) if f.get("estimated_payments") is not None else (
         sum(main.dollars(p["amount"]) for p in f.get("estimated_tax_payments") or []) + main.dollars(f.get("prior_year_overpayment_applied")))
+    if Y >= 2026:   # Schedule 3-A (2026): federal public benefit = refundable credits (lines 27a-30) over total tax less Schedule 2 line 20
+        refundables = h["earned_income_credit"] + h["additional_child_credit"] + h["american_opportunity_credit"] + h["refundable_adoption_credit"]
+        if refundables:
+            pre = main.totals({**f, **h, "tax": t["gives_lines"]["form_1040.tax"]})
+            s3a = {"2": refundables, "3": pre["total_tax"], "4": main.dollars(f.get("schedule_2_line_20"))}
+            s3a["5"] = s3a["3"] - s3a["4"]
+            s3a["6"] = max(0, s3a["2"] - s3a["5"])
+            if s3a["6"]:
+                want = f.get("want_federal_public_benefit", True)
+                elig = f.get("citizen_national_or_qualified_alien")
+                if elig is None and want:
+                    early_notes.append("Schedule 3-A: the refunded part of your refundable credits ({:,}) is a federal public benefit; it's allowed because you "
+                                       "(or your spouse) are taken to be a U.S. citizen, U.S. national or qualified alien (line 8). Say if that's not so.".format(s3a["6"]))
+                s3a["8"] = s3a["6"] if (not want or elig is False) else 0
+                forms["schedule_3a"] = s3a
+                if s3a["8"]:
+                    h = {**h, "schedule_3a_line_32b": s3a["8"]}
     tot = main.totals({**f, **h, "withholding_1099": inv.get("withholding_1099", 0),
                        "estimated_payments": est_total + (sche["gives_lines"]["form_1040.estimated_tax_from_trust"] if sche else 0), "tax": t["gives_lines"]["form_1040.tax"],
                        "withholding_other": main.dollars(f.get("withholding_other", 0)) + admt["gives_lines"]["form_1040.additional_medicare_withholding"]})

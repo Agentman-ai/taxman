@@ -419,7 +419,12 @@ FACTS_NEW = {"foreign_wages[].person", "use_form_1116", "treaty_resourced_income
              "residential_clean_energy_carryforward_2025", "educators.taxpayer.itemized_only_expenses", "educators.spouse.itemized_only_expenses",
              "casualties[].kind", "taxpayer_full_time_student", "w2s[].box13_statutory", "businesses[].statutory_employee", "businesses[].qbi_eligible",
              "businesses[].vehicle_records_written", "elect_to_itemize", "estimated_payments", "itemized_facts.charitable_noncash",
-             "itemized_facts.points_not_on_1098", "farms[].cooperative_patron", "businesses[].cooperative_patron", "schedule_1_other_lines.1", "taxable_state_refund", "students[].felony_drug_conviction", "students[].form_1098t_exception",
+             "itemized_facts.points_not_on_1098", *(f"businesses[].depreciation.assets_2025[].{k}" for k in ("qualified_production_property", "construction_began_after_2025_01_19", "original_use",
+             "used_by_taxpayer", "production_share", "placed_in_service_after_2025_07_04", "elect_qpp")),
+             "citizen_national_or_qualified_alien", "w2gs", "w2gs[].payer", "w2gs[].box1", "w2gs[].box4", "gambling_winnings",
+             "earned_income_over_half_support", "full_time_student", "no_parent_alive", "want_federal_public_benefit", "schedule_2_line_20",
+             "farmland_sales", *(f"farmland_sales[].{k}" for k in ("description", "date_sold", "gross_proceeds",
+             "net_sales_price", "unadjusted_basis", "adjusted_basis", "k1_share_gain", "farm_use_10_years", "covenant_10_years", "buyer_qualified_farmer", "elect")), "farms[].cooperative_patron", "businesses[].cooperative_patron", "schedule_1_other_lines.1", "taxable_state_refund", "students[].felony_drug_conviction", "students[].form_1098t_exception",
              "prior_disallowance", *(f"prior_disallowance[].{k}" for k in ("credit", "year", "reason", "allowed_since_after_8862", "only_child_not_qualifying")),
              "form_8862_answers", *(f"form_8862_answers.{k}" for k in ("eic_only_income_misreported", "taxpayer_qualifying_child_of_another",
                                     "spouse_qualifying_child_of_another", "eic_children", "eic_children[].name", "eic_children[].days_lived_in_us",
@@ -459,6 +464,12 @@ def check(facts):
     for i, d in enumerate(facts.get("dependents") or []):
         if not (d.get("first_name") or d.get("name")):
             warn.append(f"dependents[{i}] has no name: ask for it (don't use the relationship as a name). The person writes the SSN in by hand.")
+    for i, w in enumerate(facts.get("w2s") or []):   # a blank box 3 or 5 next to a box 4 or 6 amount is usually a misread W-2
+        for tax, base, name in (("box4", "box3", "social security"), ("box6", "box5", "Medicare")):
+            if float(w.get(tax) or 0) > 0 and not float(w.get(base) or 0):
+                warn.append(f"w2s[{i}] has {name} tax withheld ({tax}) but no {name} wages ({base}). Read {base} again (it usually equals box 1); "
+                            "left blank, the Medicare tax counts as Additional Medicare Tax withholding." if base == "box5" else
+                            f"w2s[{i}] has {name} tax withheld ({tax}) but no {name} wages ({base}). Read {base} again (it usually equals box 1).")
     return warn
 
 

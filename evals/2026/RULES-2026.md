@@ -12,6 +12,15 @@ Sources are the IRS 2026 drafts at irs.gov/pub/irs-dft as of December 11, 2026, 
 | form-8835 | Pre-2022 wind, closed-loop biomass and geothermal: 3.1 cents per kWh (was 3.0); other rates, the 5x multiplier, bonuses, bond reduction and construction-before-2025 rule unchanged. | Instructions for Form 8835 (2026 draft), What's New, Credit rates; Form 8835 (2026 draft) |
 | schedule-j | Base years 2023, 2024 and 2025, each at its own Tax Rate Schedules, Qualified Dividends and Capital Gain limits and Schedule D Tax Worksheet line 19; divisor 3.0. | Schedule J (2026 draft) lines 5-16; 2026 Instructions for Schedule J (draft); Rev. Proc. 2024-40 for 2025 |
 
+## Added in 2026.0.13
+
+| Skill | 2026 rule | Source |
+|---|---|---|
+| form-1062 | Section 1062 election: tax on qualified farmland gain paid in 4 equal installments; line 14 to Schedule 3 line 13e, 25% of it (line 15) to Form 1040 line 24b. Tax years beginning after July 4, 2025, so no 2025 rules. | Form 1062 (Rev. December 2026) and its instructions (drafts); Schedule 3 (2026 draft) line 13e; Form 1040 (2026 draft) lines 24b-24c |
+| form-1040 (Schedule 3-A) | Federal public benefit = Form 1040 lines 27a-30 less (line 24a less Schedule 2 line 20); allowed (line 32b = 0) for a U.S. citizen, U.S. national or qualified alien who wants it. | Schedule 3-A (Form 1040) 2026 draft, lines 1a-8 (instructions not yet posted) |
+| form-4562 | Qualified production property: elective 100% special allowance for the production part of a nonresidential building placed in service after July 4, 2025 and before 2031, construction begun after January 19, 2025. | Instructions for Form 4562 (draft), What's New and Qualified production property; IRC 168(n) |
+| schedule-1 | Line 8b gambling winnings (W-2G box 1); box 4 withholding to Form 1040 line 25c. | Schedule 1 (2026 draft) line 8b; Form 1040 (2026 draft) line 25c |
+
 ## Values
 
 | Skill | Key | Change | 2026 value | Source or reason |

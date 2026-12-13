@@ -1,0 +1,8 @@
+{
+ "tax_year": 2026,
+ "status": "draft",
+ "installments": {"value": 4, "first_share": "0.25", "source": "Form 1062 (Rev. December 2026, draft) line 15: first installment 25% (0.25) of line 14; Instructions for Form 1062 (draft): four equal annual installments beginning with the year of the qualified sale or exchange (IRC 1062, added by P.L. 119-21 for tax years beginning after July 4, 2025)"},
+ "farm_use_years": {"value": 10, "source": "Instructions for Form 1062 (draft), Definitions, Qualified farmland property: used as a farm, or leased to a qualified farmer, during substantially all of the 10-year period ending on the sale; subject to a section 1062 covenant (farming only for the 10 years after the sale)"},
+ "lines": {"14": "Schedule 3 (Form 1040) line 13e", "15": "Form 1040 line 24b", "source": "Schedule 3 (Form 1040) (2026 draft) line 13e; Form 1040 (2026 draft) lines 24b and 24c"},
+ "credits": {"source": "Instructions for Form 1062 (draft), lines 4a-4d: 4a foreign tax credit (Schedule 3 line 1), 4b Schedule 3 line 8 less lines 1, 6a and 6b, 4c general business credits (Form 3800), 4d other credits under subparts A, B and D (the child tax credit and credit for other dependents are entered here); line 12 refigures them against line 11"}
+}

@@ -494,5 +494,12 @@
   "auto_ads_recovery_years": 5,
   "source": "Pub. 946 (2025) Appendix A Tables A-8 (straight line, half-year) and A-9 to A-12 (straight line, mid-quarter), 5-year column; Table B-1 asset classes 00.22 (automobiles) and 00.241 (light general purpose trucks): ADS recovery period 5 years; chapter 5, What Is the Business-Use Requirement? (50% or less: no section 179 or special allowance; straight line over the ADS recovery period every year)"
  },
- "status": "draft"
+ "status": "draft",
+ "qualified_production_property": {
+  "rate": 1.0,
+  "placed_in_service_after": "2025-07-04",
+  "placed_in_service_before": "2031-01-01",
+  "construction_began_after": "2025-01-19",
+  "source": "Instructions for Form 4562 (draft), What's New and Qualified production property: IRC 168(n) (P.L. 119-21) allows an elective 100% special depreciation allowance for qualified production property (section 168(n)(2)) placed in service after July 4, 2025 and before January 1, 2031, whose construction began (or which was acquired) after January 19, 2025; recapture as ordinary income if it stops being qualified production property. Only the part of a nonresidential building used as an integral part of a qualified production activity (manufacturing, production or refining of tangible personal property) qualifies; offices, administration, parking, lodging, sales, research and engineering space do not (IRC 168(n)(2)). The IRS will issue guidance on making the election."
+ }
 }

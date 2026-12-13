@@ -74,17 +74,34 @@ def totals(facts):
     v["withholding_total"] = v["withholding_w2"] + v["withholding_1099"] + v["withholding_other"]
     v["other_payments_total"] = (v["earned_income_credit"] + v["additional_child_credit"] + v["american_opportunity_credit"]
                                  + v["refundable_adoption_credit"] + v["schedule_3_payments"])
-    v["payments_total"] = v["withholding_total"] + v["estimated_payments"] + v["other_payments_total"]
-    v["overpaid"] = max(0, v["payments_total"] - v["total_tax"])
+    # 2026 line 32b: Schedule 3-A federal public benefit not allowed (line 8); line 32c = 32a - 32b
+    fpb = dollars(facts.get("schedule_3a_line_32b"))
+    if fpb:
+        v["schedule_3a_line_32b"] = fpb
+        v["other_payments_after_3a"] = v["other_payments_total"] - fpb
+    v["payments_total"] = v["withholding_total"] + v["estimated_payments"] + v["other_payments_total"] - fpb
+    # 2026 Form 1040 line 24b: the first section 1062 installment (Form 1062 line 15); line 24c = 24a + 24b is what
+    # payments are measured against. The whole deferred liability (Form 1062 line 14) is a Schedule 3 line 13e payment.
+    owed_against = v["total_tax"]
+    inst = dollars(facts.get("form_1062_installment"))
+    if inst:
+        v["form_1062_installment"] = inst
+        v["total_tax_24c"] = owed_against = v["total_tax"] + inst
+    v["overpaid"] = max(0, v["payments_total"] - owed_against)
     # Line 38 (2025 Instructions for Form 1040): add the penalty to the amount owed; with an overpayment, take it out of
     # lines 35a and 36 (35a + 36 + 38 = line 34), and if it's more than the overpayment, line 37 = line 38 - line 34.
     left = max(0, v["overpaid"] - v["estimated_tax_penalty"])
     v["applied_to_next_year"] = min(v["applied_to_next_year"], left)
     v["refund"] = left - v["applied_to_next_year"]
-    v["amount_owed"] = max(0, v["total_tax"] - v["payments_total"]) + v["estimated_tax_penalty"] - (v["overpaid"] - left)
+    v["amount_owed"] = max(0, owed_against - v["payments_total"]) + v["estimated_tax_penalty"] - (v["overpaid"] - left)
     return v
 
 
 def to_lines(values, tax_year):
     """Map plain names to that year's official line numbers."""
-    return {d["line"]: values[d["key"]] for d in load_rules(tax_year)["lines"] if d["key"] in values}
+    out = {}
+    for d in load_rules(tax_year)["lines"]:
+        k = next((k for k in d["key"].split("|") if k in values), None)   # "a|b": the first key present
+        if k is not None:
+            out[d["line"]] = values[k]
+    return out

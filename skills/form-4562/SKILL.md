@@ -24,8 +24,11 @@ Business use under 100% scales the cost. A vehicle placed in service in 2025 and
 ## How it runs
 `run({assets_2025: [...], prior_assets: [...], business_income_limit, section_179_carryover_from_2024, elect_out_special_allowance_classes, elect_40_percent}, 2025)`; asset fields in the docstring. Gives `schedule_c.13` and `carryforward.section_179_to_2026`. In the pipeline, a business's `depreciation` facts run this skill and fill Schedule C line 13; line 11 defaults to all Schedule C profit (before line 13) plus wages.
 
+## Qualified production property (section 168(n))
+A nonresidential building used in manufacturing, production or refining, placed in service after July 4, 2025 and before 2031, whose construction began after January 19, 2025: the production share of its cost (offices, sales, parking, research and engineering space don't count) goes on line 14 as a 100% special allowance, with a "QPP" statement. Asks: construction start, original use, used by the owner (not leased out), production share, and for 2025 the July 4 date. Facts on the asset: `qualified_production_property`, `construction_began_after_2025_01_19`, `original_use`, `used_by_taxpayer`, `production_share`, `placed_in_service_after_2025_07_04`, `elect_qpp` (false = elected out). The IRS hasn't issued the election guidance yet; recapture applies if production use stops within 10 years.
+
 ## Refers out
-A vehicle from an earlier year whose business use fell to 50% or less (ADS recapture), listed property other than vehicles, AMT depreciation for property placed in service before 1999, depreciation of a vehicle's basis left after the recovery period, residential rental and nonresidential real property (mid-month), ADS, the 150% election, amortization (Part VI), qualified production property, section 179 for real property.
+A vehicle from an earlier year whose business use fell to 50% or less (ADS recapture), listed property other than vehicles, AMT depreciation for property placed in service before 1999, depreciation of a vehicle's basis left after the recovery period, residential rental and nonresidential real property (mid-month), ADS, the 150% election, amortization (Part VI), the non-production part of a qualified production building, section 179 for real property.
 
 ## Files
 `calc/form_4562.py`, `rules/2025/constants.json`, `tests/`, `questions.json`, `triggers.json`, `provenance.md`.

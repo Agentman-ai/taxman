@@ -7,20 +7,22 @@ Rev. Proc. 2025-32; each file shows the hand work and the lines left out of the 
 
 | Scenario | Return | Status |
 |---|---|---|
-| 1 | Single, two W-2s, household employee (Schedule H), 2025 clean energy carryforward | matches; FUTA question and Form 1062 left out |
+| 1 | Single, two W-2s, household employee (Schedule H), 2025 clean energy carryforward | matches; FUTA question and the stray Form 1062 line 24b left out |
 | 2 | MFJ, statutory employee (Schedule C), itemized by election (Schedule A, Form 8283), CTC/ACTC, EIC | matches |
 | 3 | Single, 1099-R, Schedules D, E, F, SE (farm optional method), Form 4835, cooperative patron | matches; Form 4835 income not treated as QBI |
-| 4 | HOH, blind, Forms 2441, 8862, 8863, EIC, Schedule 8812, Schedule 3-A | matches; Schedule 3-A not built ($0 for a citizen) |
+| 4 | HOH, blind, Forms 2441, 8862, 8863, EIC, Schedule 8812, Schedule 3-A | matches; Schedule 3-A $0 (citizen) |
 | 5 | Single, one W-2, Form 8888 | matches; refund split not modeled |
-| 6 | Dependent, W-2 with code TT, W-2G, gambling partnership (Schedule E) | not compared (below) |
+| 6 | Dependent, W-2 with code TT, W-2G, gambling partnership (Schedule E) | matches on the reading below; Schedule 1-A claimed |
 | 12-14 | | not posted under the same file names on Dec 12, 2026 |
 
-## Scenario 6: why it isn't compared
+## Scenario 6: the reading compared
 
-The scenario's own facts point two ways, and the expected lines depend on which:
-- The partnership is in the trade or business of gambling, with $2,200 of nonpassive income and a $1,000 nonpassive loss on
-  Schedule E. If that income is self-employment income, Schedule SE is needed (not in the scenario's form list); if it isn't,
-  the dependent's unearned income ($2,200 W-2G + $1,200) is over $2,700 and Form 8615 may apply (not listed either), depending on
-  whether earned income was more than half of support, which the scenario doesn't give.
-- The W-2 shows $200 of qualified overtime (box 12 code TT), but Schedule 1-A isn't in the form list.
-Taxman would ask about each of these rather than pick one. When the IRS posts answers or a corrected scenario, add it.
+The scenario's facts point more than one way, so the file compares the reading that fits its form list (Form 1040, W-2, W-2G,
+Schedules 1 and E), and Taxman asks rather than assumes each point:
+- W-2 boxes 3 and 5 are blank while boxes 4 and 6 are exactly 6.2% and 1.45% of box 1: read as 2,300 each. (Taxman's fact
+  check flags a blank box 3 or 5 next to a withheld amount.)
+- The gambling partnership's $1,200 isn't self-employment income (no Schedule SE listed).
+- Form 8615: Jeremy is 18 with $3,400 of unearned income; with no Form 8615 listed, his earned income is read as more than half
+  of his support. Taxman asks that question when it isn't given.
+- The $200 qualified overtime (box 12 code TT) is claimed on Schedule 1-A, which the form list leaves out; without it the tax
+  is 296 and the refund 689.

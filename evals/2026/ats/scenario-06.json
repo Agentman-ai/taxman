@@ -1,0 +1,54 @@
+{
+ "id": "ats-2026-06",
+ "tax_year": 2026,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2026, Form 1040 scenario 6 (Jeremy Davidson), draft dated 09/22/2026",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-6-09222026.pdf",
+  "read_via": "text extraction with the PDF's shifted font decoded (+29); the W-2, W-2G and Schedule E page 2 read from the rendered pages"
+ },
+ "answer_key": "None: the IRS scenario leaves the computed lines blank. Expected values are worked by hand from the 2026 draft forms and Rev. Proc. 2025-32, on the reading that fits the scenario's form list (Form 1040, W-2, W-2G, Schedules 1 and E).",
+ "reading": [
+  "W-2 boxes 3 and 5 are blank but box 4 (143) and box 6 (33) are exactly 6.2% and 1.45% of box 1 (2,300); boxes 3 and 5 are read as 2,300. Left blank, the 33 would be Additional Medicare Tax withholding on Form 8959, which isn't in the form list. Taxman's fact check flags the blank boxes.",
+  "The partnership share isn't self-employment income (no Schedule SE in the form list; no K-1 box 14 amount given).",
+  "Form 8615 doesn't apply: the scenario lists no Form 8615, so Jeremy (18 at the end of 2026, unearned income 3,400) is read as having earned income over half of his own support. Without that fact Taxman asks.",
+  "The $200 qualified overtime (W-2 box 12 code TT) is claimed on Schedule 1-A, which the form list leaves out; Taxman claims it because it is allowed. See differences."
+ ],
+ "facts": {
+  "filing_status": "single",
+  "taxpayer_date_of_birth": "2008-01-20",
+  "digital_assets": false,
+  "taxpayer_claimed_as_dependent": true,
+  "earned_income_over_half_support": true,
+  "names": {"taxpayer_first": "Jeremy", "taxpayer_last": "Davidson"},
+  "w2s": [
+   {"person": "taxpayer", "employer": "Nona's Italian Kitchen", "box1": 2300, "box2": 985, "box3": 2300, "box4": 143, "box5": 2300, "box6": 33,
+    "box12": [{"code": "TT", "amount": 200}], "box14b": "102"}
+  ],
+  "w2gs": [{"payer": "Lucky Bear Casino", "box1": 2200, "box4": 0}],
+  "partnerships": [{"name": "Davidson and Davidson", "kind": "P", "ordinary": 1200, "materially_participates": true}]
+ },
+ "facts_note": "Single, born January 20, 2008 (18 at the end of 2026), claimed as a dependent on his parents' return. Partnership nonpassive income 2,200 less nonpassive loss 1,000 = 1,200 (Schedule E line 28A).",
+ "expected": {
+  "1a": 2300,
+  "8": 3400,
+  "9": 5700,
+  "11a": 5700,
+  "12e": 2750,
+  "13a": 200,
+  "15": 2750,
+  "16": 276,
+  "24a": 276,
+  "25d": 985,
+  "34": 709
+ },
+ "hand_work": {
+  "8": "Schedule 1 line 5 (Schedule E line 32: 2,200 - 1,000 = 1,200) + line 8b gambling winnings 2,200 = 3,400",
+  "12e": "Standard Deduction Worksheet for Dependents: earned income 2,300 + 450 = 2,750 (more than 1,350, less than 16,100)",
+  "15": "5,700 - 2,750 - 200 (Schedule 1-A overtime) = 2,750",
+  "16": "Tax Table row 2,750-2,775, midpoint 2,762.50 x 10% = 276",
+  "34": "985 - 276 = 709"
+ },
+ "differences": [
+  {"line": "13a / 15 / 16 / 34", "why": "The form list has no Schedule 1-A. If the $200 overtime deduction isn't claimed, line 15 is 2,950, line 16 is 296 (row 2,950-2,975) and the refund 689."}
+ ]
+}

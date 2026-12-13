@@ -63,7 +63,7 @@ def amt_150db(cls, conv):
 def run(facts, tax_year=2025):
     c = rules(tax_year)
     oos, gaps, L, rows = [], [], {}, []
-    assets = []
+    assets, qpp = [], []
     for a in facts.get("assets_2025") or []:
         if a.get("vehicle") and a.get("business_miles") is not None and a.get("total_miles"):
             a = {**a, "business_use": float(a["business_miles"]) / float(a["total_miles"])}   # i4562 lines 30-36: business miles / total miles
@@ -79,8 +79,7 @@ def run(facts, tax_year=2025):
             if a.get("gvw_pounds") is None and not a.get("suv"):
                 gaps.append({"item": f"{a.get('description')}.gvw", "question": f"What is the gross vehicle weight rating of {a.get('description')}? Over 6,000 pounds isn't limited as a passenger automobile."})
         if a.get("qualified_production_property"):
-            oos.append({"item": "qualified_production_property", "why": f"{a.get('description')}: qualified production property (section 168(n), 100% special depreciation allowance for a "
-                        "nonresidential building used in manufacturing, production or refining, Form 4562 line 14d with an attached statement) is not built."}); continue
+            qpp.append(a); continue
         if a.get("real_property") or str(a.get("cls")) not in c["methods"]:
             oos.append({"item": "real_property", "why": f"{a.get('description')}: real property or a class other than 3-20 year is not built."}); continue
         bu = float(a.get("business_use", 1.0))
@@ -221,6 +220,42 @@ def run(facts, tax_year=2025):
         L["17"] += d
         L["amt_2l"] = L.get("amt_2l", 0) + d - amt_d
         rows.append({"description": p.get("description"), "macrs_basis": dollars(p.get("depreciable_basis")), "convention": conv, "recovery_year": yi + 1, "depreciation": d})
+    # Section 168(n) qualified production property: 100% of the production part of the building on line 14, with a "QPP" statement
+    L["qpp"], notes = [], []
+    q = c.get("qualified_production_property")
+    for a in qpp:
+        name = a.get("description") or "the building"
+        if not q:
+            oos.append({"item": "qualified_production_property", "why": f"{name}: qualified production property isn't available for {tax_year}."}); continue
+        asks = [("construction_began_after_2025_01_19", f"Did construction of {name} begin (or did you acquire it, unused) after January 19, 2025?"),
+                ("original_use", f"Did you put {name} into use first (no one used it before, or it was never used in production before you bought it)?"),
+                ("used_by_taxpayer", f"Do you use {name} in your own production activity (not leased to someone else)?"),
+                ("production_share", f"What share of {name} is used for manufacturing, production or refining (not offices, sales, parking, research or engineering)? A fraction such as 0.8.")]
+        if tax_year == 2025:
+            asks.append(("placed_in_service_after_2025_07_04", f"Was {name} placed in service after July 4, 2025?"))
+        missing = [k for k, _ in asks if a.get(k) is None]
+        for k, qn in asks:
+            if a.get(k) is None:
+                gaps.append({"item": f"{name}.{k}", "question": qn})
+        if missing:
+            continue
+        no = [k for k, _ in asks if k != "production_share" and a.get(k) is False]
+        if no or tax_year >= 2031:
+            oos.append({"item": "qualified_production_property", "why": f"{name}: not qualified production property ({', '.join(no) or 'placed in service after 2030'}): depreciate it as 39-year nonresidential real property, which isn't built."}); continue
+        if a.get("elect_qpp") is False:
+            oos.append({"item": "real_property", "why": f"{name}: you chose not to elect the section 168(n) allowance; 39-year nonresidential real property isn't built."}); continue
+        cost = dollars(a.get("cost"))
+        share = min(1.0, max(0.0, float(a["production_share"])))
+        allow = dollars(cost * share * q["rate"])
+        L["14"] += allow
+        L["qpp"].append({"description": name, "cost": cost, "production_share": share, "allowance": allow})
+        notes.append(f"{name}: {allow:,} of section 168(n) special depreciation (qualified production property) is on line 14. Attach a statement "
+                     "marked \"QPP\" identifying the property; follow the IRS guidance on making the election. If within 10 years the building stops being "
+                     "used for production, part of the allowance is recaptured as ordinary income.")
+        if cost - allow > 0:
+            oos.append({"item": "real_property", "why": f"{name}: the {cost - allow:,} non-production part of the building is 39-year nonresidential real property, which isn't built."})
+    if not L["qpp"]:
+        del L["qpp"]
     L["28"] = sum(v["depreciation"] for v in L["26"]) + sum(v["depreciation"] for v in L["27"])
     L["29"] = sum(v["section_179"] for v in L["26"])
     L["7"] = L["29"]
@@ -230,5 +265,5 @@ def run(facts, tax_year=2025):
             "required": required(facts), "lines": L, "assets": rows, "mid_quarter": mq,
             "gives_lines": {"schedule_c.13": L["22"], "carryforward.section_179_to_2026": L["13"],
                             "form_6251.line_2l": L.get("amt_2l", 0)},
-            "out_of_scope": oos, "open_items": gaps,
+            "out_of_scope": oos, "open_items": gaps, **({"notes": notes} if notes else {}),
             "ready": not oos and not [g for g in gaps if "question" in g]}
