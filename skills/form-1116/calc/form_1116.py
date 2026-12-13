@@ -145,10 +145,72 @@ def excluded_income_and_reduction(items, people):
             reduction += Decimal(T) * min(Decimal(1), num / den)
     return dollars(excluded), dollars(reduction), gaps, refer
 
+KINDS = ("dividends", "interest", "royalties", "capital_gain", "earned", "rent", "other")
+
+def citizen_resident_worksheet(w, facts, c):
+    """Pub. 514 Worksheet. Additional Foreign Tax Credit on U.S. Income, for a U.S. citizen resident in a treaty
+    country whose treaty limits re-sourcing (one worksheet per category). w: {country, category, items: [{kind
+    (dividends|interest|royalties|capital_gain|earned|rent|other), gross, net (earned: after allocable employee
+    expenses; rent: after direct expenses; default gross), us_tax_at_source: full|treaty_rate|exempt, treaty_rate}],
+    residence_tax_on_us_income (line 17), residence_credit_for_us_tax (line 18)}.
+    Returns (lines, gaps, refer)."""
+    t = c["citizen_resident_treaty"]
+    country = t["country_codes"].get(str(w.get("country", "")).upper(), w.get("country"))
+    gaps, refer = [], []
+    if country in t["not_by_worksheet"]:
+        refer.append({"item": "form_1116_citizen_resident_treaty_credit", "why": f"The additional credit under the treaty with {country} isn't figured with the Pub. 514 worksheet; not built."})
+        return None, gaps, refer
+    if country not in t["countries"]:
+        refer.append({"item": "form_1116_citizen_resident_treaty_credit", "why": f"{country}: not one of the treaties with the limited re-sourcing rule listed in Pub. 514; not built."})
+        return None, gaps, refer
+    L = {"country": country, "category": w.get("category", "passive")}
+    col_a = col_b = 0
+    full, rated, exempt = 0, [], []
+    for it in w.get("items") or []:
+        g = dollars(it.get("gross")); n = dollars(it.get("net", it.get("gross")))
+        if it.get("kind") not in KINDS:
+            gaps.append({"gap_id": "treaty_credit_kind", "question": f"What kind of U.S. income is {it.get('kind')!r} (dividends, interest, royalties, capital gain, earned, rent, other)?"})
+        col_a += g; col_b += n
+        mode = it.get("us_tax_at_source")
+        if mode == "full":
+            full += n
+        elif mode == "treaty_rate":
+            if it.get("treaty_rate") is None:
+                gaps.append({"gap_id": "treaty_credit_rate", "question": f"What U.S. tax rate does the {country} treaty allow on this {it.get('kind')} (IRS tax treaty tables)?"})
+            else:
+                rated.append(dollars(Decimal(g) * Decimal(str(it["treaty_rate"]))))
+        elif mode == "exempt":
+            exempt.append(it.get("kind"))
+        else:
+            gaps.append({"gap_id": "treaty_credit_source_tax", "question": f"Under the {country} treaty, may the U.S. tax this {it.get('kind')} of a resident who isn't a U.S. citizen fully, at a reduced treaty rate, or not at all?"})
+    for k in ("residence_tax_on_us_income", "residence_credit_for_us_tax"):
+        if w.get(k) is None:
+            gaps.append({"gap_id": f"treaty_credit_{k}", "question": {"residence_tax_on_us_income": f"How much {country} tax was there on this U.S. income before any {country} credit for U.S. tax (in dollars)?",
+                         "residence_credit_for_us_tax": f"How much credit did {country} allow for U.S. tax on this income (in dollars)?"}[k]})
+    L["8_col_a"], L["8_col_b"] = col_a, col_b
+    L["9"] = max(0, dollars(facts.get("form_1040_line_16")) + dollars(facts.get("schedule_2_line_1z")))
+    L["10"] = dollars(facts.get("form_1040_line_11b"))
+    r = (Decimal(L["9"]) / Decimal(L["10"])) if L["10"] > 0 else Decimal(0)
+    L["11"] = str(r.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))   # no rounding rule given; exact ratio used
+    L["12"] = dollars(r * col_b)
+    L["13b"] = dollars(r * full)
+    L["14c"] = sum(rated)
+    L["16"] = L["13b"] + L["14c"]
+    L["not_taxable_at_source"] = exempt
+    L["17"] = dollars(w.get("residence_tax_on_us_income"))
+    L["18"] = dollars(w.get("residence_credit_for_us_tax"))
+    hi = max(L["16"], L["18"])
+    L["19"] = max(0, L["12"] - hi)
+    L["20a"], L["20b"] = L["17"], hi
+    L["20c"] = max(0, L["17"] - hi)
+    L["21"] = min(L["19"], L["20c"])
+    return L, gaps, refer
+
 def run(facts, tax_year):
     """facts: filing_status; categories {passive|general|foreign_branch: {items: [{country ('RIC' for funds), gross_income,
     qualified_dividends_and_cgd (foreign source part), foreign_tax, person (general category with Form 2555)}],
-    definitely_related_expenses, employee_compensation}}; treaty_resourced [{country, items, definitely_related_expenses,
+    definitely_related_expenses, employee_compensation}}; citizen_resident_credit [Pub. 514 worksheet inputs, see
+    citizen_resident_worksheet]; treaty_resourced [{country, items, definitely_related_expenses,
     citizen_resident_relief}]; carryovers {category (or treaty_resourced_<country>): {by_year {year: prior Schedule B
     line 8}, adjustments {year: amount}, carryback}}; form_2555 {person: Form 2555 lines} (or True when not built);
     itemized (bool), standard_deduction, gross_income_all_sources (IRC 61 gross income from all sources, including
@@ -167,8 +229,9 @@ def run(facts, tax_year):
     for t in facts.get("treaty_resourced") or []:
         cc = t.get("country")
         if t.get("citizen_resident_relief"):
-            refer("form_1116_citizen_resident_treaty_credit", "U.S. income re-sourced only under a treaty's relief rule for U.S. citizens living in that country "
-                  "(the additional credit worksheet in Pub. 514) is not built.")
+            gaps.append({"gap_id": "form_1116_citizen_resident_worksheet", "question": "This U.S. income is re-sourced only under the treaty's rule for U.S. citizens "
+                         "living there: give it as citizen_resident_credit (Pub. 514 worksheet) instead - its kind, amount, the treaty's U.S. tax at source, "
+                         "and the residence country's tax and credit on it."})
         elif not cc:
             gaps.append({"gap_id": "form_1116_treaty_country", "question": "Which treaty country re-sources this income?"})
         elif t.get("items"):
@@ -220,6 +283,22 @@ def run(facts, tax_year):
         exc, red, g2, r2 = excluded_income_and_reduction(cats["general"]["items"], people)
         gaps += g2; oos += r2
         extra["general"] = {"excluded_income": exc, "line_12": red}
+    worksheets, additional = [], 0
+    for w in facts.get("citizen_resident_credit") or []:
+        W, g2, r2 = citizen_resident_worksheet(w, facts, c)
+        gaps += g2; oos += r2
+        if not W:
+            continue
+        k = W["category"]
+        if k not in cats:
+            cats[k] = {"items": []}; extra[k] = {}
+        # the residence-country tax on U.S. income is foreign tax paid in this category (line 8); the additional
+        # credit comes out of the regular limit on line 12 and is added on Part IV line 32 (Pub. 514, line 21)
+        cats[k] = {**cats[k], "items": list(cats[k]["items"]) + [{"country": W["country"], "gross_income": 0, "foreign_tax": W["17"]}]}
+        extra[k]["line_12"] = dollars(extra[k].get("line_12")) + W["21"]
+        worksheets.append(W); additional += W["21"]
+    if worksheets:
+        notes.append("Attach the Pub. 514 worksheet (Additional Foreign Tax Credit on U.S. Income) to Form 1116; Form 8833 isn't needed for this credit.")
     sched_b_in = {}
     for k, v in carry.items():
         if k in cats:
@@ -236,7 +315,7 @@ def run(facts, tax_year):
     for k, L in forms.items():
         ln = c["part_iv_line"]["treaty_resourced" if k.startswith("treaty_resourced_") else k]
         P4[ln] += L["24"]
-    P4["32"] = sum(P4[ln] for ln in ("25", "26", "27", "28", "29", "30", "31"))
+    P4["32"] = sum(P4[ln] for ln in ("25", "26", "27", "28", "29", "30", "31")) + additional   # Pub. 514 worksheet line 21
     P4["33"] = min(line_20, P4["32"])
     P4["34"] = 0
     P4["35"] = P4["33"] - P4["34"]
@@ -248,7 +327,7 @@ def run(facts, tax_year):
                      "Keep each year's Schedule B (Form 1116); next year's line 1 comes from this year's line 8.")
     credit = 0 if oos else P4["35"]
     return {"skill": "form-1116", "tax_year": tax_year, "rules_status": c["status"], "required": bool(forms),
-            "forms": forms, "part_iv": P4, **({"schedule_b": sched_b} if sched_b else {}), **({"carryover_out": carry_out} if carry_out else {}),
+            "forms": forms, "part_iv": P4, **({"citizen_resident_worksheets": worksheets} if worksheets else {}), **({"schedule_b": sched_b} if sched_b else {}), **({"carryover_out": carry_out} if carry_out else {}),
             "adjustment_exception": {"qualifies": ok, "worksheet_needed": needed},
             "excess_foreign_tax": excess, "notes": notes,
             "gives_lines": {"schedule_3.foreign_tax_credit": credit},

@@ -32,16 +32,23 @@ Facts: `form_2555 {person: Form 2555 lines}` (the pipeline passes them), general
 - **Line 12** = foreign tax on that person's items × (line 45 ÷ (line 27 − deductions allocable to all foreign earned income − line 50)). If line 44 is not zero, the skill asks for the total allocable deductions (`deductions_allocable_to_foreign_earned_income`). If the foreign country's tax can't be split from tax on other income, give `foreign_tax_base_if_not_segregable` (the denominator becomes that income).
 
 ## Treaty re-sourced income
-Facts: `treaty_resourced [{country, items, definitely_related_expenses}]`. Each country gets its own Form 1116; Part IV line 30 is their total. Taxman notes that Form 8833 is usually needed (not built). Income re-sourced only under a treaty's relief rule for U.S. citizens resident in that country is **not** a separate category; the additional credit worksheet in Pub. 514 for it is referred out (`citizen_resident_relief`).
+Facts: `treaty_resourced [{country, items, definitely_related_expenses}]`. Each country gets its own Form 1116; Part IV line 30 is their total. Taxman notes that Form 8833 is usually needed (not built). Income re-sourced only under a treaty's relief rule for U.S. citizens resident in that country is **not** a separate category; it uses the Pub. 514 worksheet below.
+
+## U.S. citizens living in a treaty country (Pub. 514 worksheet)
+Facts: `citizen_resident_credit [{country, category, items [{kind, gross, net, us_tax_at_source: full|treaty_rate|exempt, treaty_rate}], residence_tax_on_us_income, residence_credit_for_us_tax}]`, one per category. For the treaties Pub. 514 lists (the U.K., Canada, Germany, France and others; not Australia or New Zealand), for U.S.-source dividends, interest and other income taxed by the country you live in:
+- **Step I:** line 11 = (Form 1040 line 16 + Schedule 2 line 1z) ÷ AGI; line 12 = line 11 × the U.S. income (net).
+- **Step II:** the U.S. tax the treaty allows at source on a non-citizen resident: full items × line 11, plus each item × its treaty rate (the person gives the rate from the IRS tax treaty tables; Taxman stores no rates); exempt items 0.
+- **Step III:** line 21 = smaller of (line 12 − the larger of line 16 or the residence country's credit for U.S. tax) and (the residence tax on the U.S. income − that same amount).
+- The residence tax goes on the category's line 8; line 21 is added to line 12 and to Part IV line 32. Attach the worksheet; Form 8833 isn't needed for this credit.
 
 ## Modeling choice
 Line 3e uses gross income from all sources under IRC §61 (wages, taxable interest, ordinary dividends, net capital gain, taxable IRA / pension / Social Security, other Schedule 1 income). Wages excluded on Form 2555 stay in it, as the instructions require. This is the pipeline's own sum; check it against the return.
 
 ## Refers out (no credit computed)
-Section 951A, section 901(j) and lump-sum categories; the citizen-resident treaty credit; itemized deductions; Schedule 1-A other deductions or a QBI deduction; foreign or U.S. source losses or recapture; a foreign housing deduction (Form 2555 line 50) with Form 1116; international boycott; interest expense when foreign gross income exceeds $5,000; passive income taxed abroad above 37% (high-taxed income); adjustments needed without the exception.
+Section 951A, section 901(j) and lump-sum categories; the citizen-resident credit under the Australia and New Zealand treaties; itemized deductions; Schedule 1-A other deductions or a QBI deduction; foreign or U.S. source losses or recapture; a foreign housing deduction (Form 2555 line 50) with Form 1116; international boycott; interest expense when foreign gross income exceeds $5,000; passive income taxed abroad above 37% (high-taxed income); adjustments needed without the exception.
 
 ## Asks the person
-See `questions.json`: country, category, foreign tax amount in dollars, holding period, carryover by year and category (last year's Schedule B line 8), carryback, treaty re-sourcing, whose wages, Form 2555.
+See `questions.json`: country, category, foreign tax amount in dollars, holding period, carryover by year and category (last year's Schedule B line 8), carryback, treaty re-sourcing, the U.S. income taxed by the country you live in, whose wages, Form 2555.
 
 ## Gives
 `schedule_3.line_1` (Part IV line 35); `schedule_b` and `carryover_out` (next year's Schedule B line 1) when there is a carryover.

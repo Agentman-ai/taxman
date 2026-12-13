@@ -99,7 +99,29 @@ class T(unittest.TestCase):
         self.assertEqual((r["part_iv"]["26"], r["part_iv"]["27"], r["part_iv"]["30"]), (r["forms"]["foreign_branch"]["24"], 900, 300))
         self.assertTrue(any("8833" in n for n in r["notes"]))
         r = f.run({**BASE, "treaty_resourced": [{"country": "UK", "citizen_resident_relief": True, "items": [{"gross_income": 5000, "foreign_tax": 750}]}]}, 2025)
+        self.assertEqual(r["open_items"][0]["gap_id"], "form_1116_citizen_resident_worksheet")
+    def test_citizen_resident_worksheet(self):
+        # U.S. citizen living in the U.K.: U.S. dividends 10,000 (treaty rate 15%), U.S. interest 5,000 (exempt at source)
+        # line 11 = 13,000 / 100,000 = 0.13; line 12 = 0.13 x 15,000 = 1,950; line 16 = 1,500; U.K. tax 3,375, U.K. credit 1,500
+        # line 19 = 1,950 - 1,500 = 450; line 20c = 3,375 - 1,500 = 1,875; line 21 = 450
+        cr = {"country": "UK", "category": "passive", "residence_tax_on_us_income": 3375, "residence_credit_for_us_tax": 1500,
+              "items": [{"kind": "dividends", "gross": 10000, "us_tax_at_source": "treaty_rate", "treaty_rate": "0.15"},
+                        {"kind": "interest", "gross": 5000, "us_tax_at_source": "exempt"}]}
+        r = f.run({**BASE, "citizen_resident_credit": [cr]}, 2025)
+        W = r["citizen_resident_worksheets"][0]
+        self.assertEqual((W["country"], W["8_col_b"], W["11"], W["12"], W["14c"], W["16"], W["19"], W["20c"], W["21"]),
+                         ("United Kingdom", 15000, "0.1300", 1950, 1500, 1500, 450, 1875, 450))
+        # passive form: line 8 = 900 + 3,375; line 12 = 450; line 14 = 3,825; limit 1,300 -> 1,300; Part IV 32 = 1,300 + 450
+        L = r["forms"]["passive"]
+        self.assertEqual((L["8"], L["12"], L["14"], L["24"], L["excess_foreign_tax"]), (4275, 450, 3825, 1300, 2525))
+        self.assertEqual((r["part_iv"]["32"], r["part_iv"]["35"], r["ready"]), (1750, 1750, True))
+        self.assertTrue(any("8833 isn't needed" in n for n in r["notes"]))
+        r = f.run({**BASE, "citizen_resident_credit": [{**cr, "residence_credit_for_us_tax": 1900}]}, 2025)   # U.K. credit above the source tax
+        self.assertEqual(r["citizen_resident_worksheets"][0]["21"], 50)                                     # 1,950 - 1,900
+        r = f.run({**BASE, "citizen_resident_credit": [{**cr, "country": "AU"}]}, 2025)
         self.assertEqual(r["out_of_scope"][0]["item"], "form_1116_citizen_resident_treaty_credit")
+        r = f.run({**BASE, "citizen_resident_credit": [{**cr, "items": [{"kind": "dividends", "gross": 10000, "us_tax_at_source": "treaty_rate"}]}]}, 2025)
+        self.assertEqual(r["open_items"][0]["gap_id"], "treaty_credit_rate")
     def test_2026_draft(self):
         r = f.run({**BASE, "carryovers": {"passive": {"by_year": {"2016": 100}}}}, 2026)
         self.assertEqual((r["rules_status"], r["forms"]["passive"]["10"], r["schedule_b"]["passive"]["columns"]["2016"]["4"]), ("draft", 100, -100))

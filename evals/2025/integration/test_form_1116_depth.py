@@ -47,6 +47,24 @@ class Form1116Depth(unittest.TestCase):
         self.assertEqual((x["forms"]["treaty_resourced_UK"]["treaty_country"], x["part_iv"]["30"]), ("UK", x["forms"]["treaty_resourced_UK"]["24"]))
         self.assertTrue(any("8833" in n for n in x["notes"]))
 
+    def test_citizen_resident_treaty_credit(self):
+        # U.S. citizen living in the U.K., no Form 2555: U.K. wages 160,000 (U.K. tax 40,000), U.S. dividends 6,000
+        # (treaty rate 15%) on which the U.K. charged 2,400 before a 900 credit. Worksheet line 21 = smaller of
+        # (U.S. tax x 6,000 / AGI) - 900 and 2,400 - 900; it is taken out of the passive limit (line 12) and added on line 32.
+        f = {**{k: v for k, v in FACTS.items() if k not in ("form_2555_people", "foreign_tax_carryovers")},
+             "dividends": [{"payer": "US Fund", "box1a_ordinary": 6000, "box1b_qualified": 0}],
+             "citizen_resident_credit": [{"country": "GB", "category": "passive", "residence_tax_on_us_income": 2400, "residence_credit_for_us_tax": 900,
+                                          "items": [{"kind": "dividends", "gross": 6000, "us_tax_at_source": "treaty_rate", "treaty_rate": "0.15"}]}]}
+        r = pipeline.run({"tax_year": 2025, "facts": f})
+        x = r["form_1116"]; W = x["citizen_resident_worksheets"][0]
+        agi, tax = W["10"], W["9"]
+        from decimal import Decimal, ROUND_HALF_UP
+        exp12 = int((Decimal(tax) / Decimal(agi) * 6000).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        self.assertEqual((W["12"], W["16"], W["21"]), (exp12, 900, min(exp12 - 900, 1500)))
+        self.assertEqual(x["forms"]["passive"]["12"], W["21"])
+        self.assertEqual(x["part_iv"]["32"], x["part_iv"]["27"] + x["part_iv"]["28"] + W["21"])
+        self.assertFalse(r["refer_out"])
+
     def test_pdf_line_12(self):
         import fill_pdf
         from pypdf import PdfReader

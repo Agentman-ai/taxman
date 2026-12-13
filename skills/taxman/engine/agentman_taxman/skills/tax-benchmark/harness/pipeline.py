@@ -595,7 +595,9 @@ def run(fx):
                 list(f.get("other_foreign_taxes", [])) + \
                 [{"source": "foreign wages", "country": x.get("country"), "foreign_tax": x.get("foreign_tax"), "passive": False} for x in f.get("foreign_wages", [])] + \
                 [{"source": "treaty re-sourced", "country": t.get("country"), "foreign_tax": x.get("foreign_tax"), "passive": False}
-                 for t in f.get("treaty_resourced_income", []) for x in t.get("items", [])]
+                 for t in f.get("treaty_resourced_income", []) for x in t.get("items", [])] + \
+                [{"source": "residence country tax on U.S. income", "country": w.get("country"), "foreign_tax": w.get("residence_tax_on_us_income"), "passive": False}
+                 for w in f.get("citizen_resident_credit", [])]
     if f.get("deduct_foreign_tax_on_schedule_a") and f.get("itemized_facts"):
         it = dict(f["itemized_facts"]); it["other_taxes"] = main.dollars(it.get("other_taxes", 0)) + sum(main.dollars(i["foreign_tax"]) for i in ftc_items)
         f = {**f, "itemized_facts": it}
@@ -888,7 +890,7 @@ def run(fx):
                          "qbi_deduction": h.get("business_income_deduction", 0), "form_1040_line_16": t["gives_lines"]["form_1040.tax"],
                          "schedule_2_line_1z": 0, "qdcg_worksheet": (t.get("worksheets") or {}).get("gains_worksheet"),
                          "interest_expense": f.get("interest_expense", 0), "prior_carryover": f.get("foreign_tax_carryover", 0),
-                         "carryovers": f.get("foreign_tax_carryovers"), "treaty_resourced": f.get("treaty_resourced_income"),
+                         "carryovers": f.get("foreign_tax_carryovers"), "treaty_resourced": f.get("treaty_resourced_income"), "citizen_resident_credit": f.get("citizen_resident_credit"),
                          "form_2555": {o: r["lines"] | (f.get("form_2555_ftc") or {}).get(o, {}) for o, r in r2555.items()} or None}, Y)
         refer += r16["out_of_scope"] + [x for x in r16["open_items"] if "question" in x]
         trace.append("form-1116")
