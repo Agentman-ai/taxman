@@ -64,12 +64,14 @@ def from_w2s(facts):
     """Expand a list of W-2s, as printed, into the engine's wage facts. Keys the facts already set are kept.
     w2s: [{person: taxpayer|spouse, employer, box1 wages, box2 federal withholding, box3 social security wages,
            box4 social security tax, box5 Medicare wages, box6 Medicare tax, box12: [{code, amount}], box14b (2026: tipped
-           occupation code)}]. Box 12 codes TP and TT give qualified_tips and qualified_overtime unless those facts are set."""
+           occupation code), box13_statutory (enter box 1 as that business's gross_receipts with statutory_employee)}]. Box 12 codes TP and TT give qualified_tips and qualified_overtime unless those facts are set."""
     rows = facts.get("w2s")
     if not rows:
         return facts
     f = {k: v for k, v in facts.items() if k != "w2s"}
-    n = lambda r, b: float(r.get(b) or 0)
+    # Statutory employee (box 13 checked): box 1 goes on Schedule C line 1, not Form 1040 line 1a; withholding and
+    # social security / Medicare wages still count (Form 1040 instructions, line 1a; Instructions for Schedule C, line 1)
+    n = lambda r, b: float(r.get(b) or 0) if not (b == "box1" and r.get("box13_statutory")) else 0.0
     by = lambda b: {p: sum(n(r, b) for r in rows if r.get("person", "taxpayer") == p) for p in ("taxpayer", "spouse")}
     clean = lambda d: {k: (int(v) if v == int(v) else v) for k, v in d.items() if v or k == "taxpayer"}
     total = lambda b: (lambda t: int(t) if t == int(t) else t)(sum(n(r, b) for r in rows))
@@ -415,12 +417,15 @@ FACTS_NEW = {"foreign_wages[].person", "use_form_1116", "treaty_resourced_income
              "trump_accounts", *(f"trump_accounts[].{k}" for k in ("name", "date_of_birth", "us_citizen", "has_valid_ssn", "qualifying_child", "authorized")),
              "dependents[].us_citizen", "dependents[].has_valid_ssn", "taxpayer_has_valid_ssn", "spouse_has_valid_ssn", "students[].has_valid_ssn",
              "residential_clean_energy_carryforward_2025", "educators.taxpayer.itemized_only_expenses", "educators.spouse.itemized_only_expenses",
-             "casualties[].kind", "taxpayer_full_time_student", "students[].felony_drug_conviction", "students[].form_1098t_exception",
+             "casualties[].kind", "taxpayer_full_time_student", "w2s[].box13_statutory", "businesses[].statutory_employee", "businesses[].qbi_eligible",
+             "businesses[].vehicle_records_written", "elect_to_itemize", "estimated_payments", "itemized_facts.charitable_noncash",
+             "itemized_facts.points_not_on_1098", "farms[].cooperative_patron", "businesses[].cooperative_patron", "schedule_1_other_lines.1", "taxable_state_refund", "students[].felony_drug_conviction", "students[].form_1098t_exception",
              "prior_disallowance", *(f"prior_disallowance[].{k}" for k in ("credit", "year", "reason", "allowed_since_after_8862", "only_child_not_qualifying")),
              "form_8862_answers", *(f"form_8862_answers.{k}" for k in ("eic_only_income_misreported", "taxpayer_qualifying_child_of_another",
                                     "spouse_qualifying_child_of_another", "eic_children", "eic_children[].name", "eic_children[].days_lived_in_us",
                                     "eic_children[].born_or_died", "days_main_home_in_us_taxpayer", "days_main_home_in_us_spouse"))}
-DYNAMIC_KEYS = ("foreign_tax_carryovers", "form_2555_ftc")   # keyed by category or person, then year
+DYNAMIC_KEYS = ("foreign_tax_carryovers", "form_2555_ftc", "businesses[].expenses", "farms[].expenses", "farms[].income",
+                "farm_rentals[].expenses", "farm_rentals[].income")   # keyed by form line   # keyed by category or person, then year
 
 
 # Facts for Form 8938 and the FBAR (no benchmark return has foreign accounts yet).

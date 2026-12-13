@@ -1,0 +1,114 @@
+{
+ "id": "ats-2026-02",
+ "tax_year": 2026,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2026, Form 1040 scenario 2 (James and June Brown), draft dated 09/22/2026",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-2-09222026.pdf",
+  "read_via": "text extraction with the PDF's shifted font decoded (+29); Form 1040 page 1, both W-2s, Schedules A and C, and Form 8283 read from the rendered pages"
+ },
+ "answer_key": "None: the IRS scenario leaves the computed lines blank. Expected values are worked by hand from the 2026 draft forms and Rev. Proc. 2025-32.",
+ "facts": {
+  "filing_status": "mfj",
+  "taxpayer_date_of_birth": "1978-08-02",
+  "spouse_date_of_birth": "1979-03-19",
+  "digital_assets": false,
+  "names": {
+   "taxpayer_first": "James",
+   "taxpayer_last": "Brown",
+   "spouse_first": "June",
+   "spouse_last": "Brown"
+  },
+  "w2s": [
+   {
+    "person": "taxpayer",
+    "employer": "Coca-Cola Beverages Northeast",
+    "box1": 29623,
+    "box2": 923,
+    "box3": 29623,
+    "box4": 1837,
+    "box5": 29623,
+    "box6": 430,
+    "box13_statutory": true
+   },
+   {
+    "person": "spouse",
+    "employer": "Extra Space Storage",
+    "box1": 8645,
+    "box2": 170,
+    "box3": 8645,
+    "box4": 536,
+    "box5": 8645,
+    "box6": 125
+   }
+  ],
+  "dependents": [
+   {
+    "first_name": "Jonah",
+    "last_name": "Brown",
+    "date_of_birth": "2010-07-20",
+    "relationship": "son",
+    "months_lived_with_you": 12,
+    "full_time_student": true
+   }
+  ],
+  "businesses": [
+   {
+    "owner": "taxpayer",
+    "name": "Landscaper",
+    "statutory_employee": true,
+    "qbi_eligible": false,
+    "materially_participates": true,
+    "gross_receipts": 29623,
+    "expenses": {
+     "8": 865,
+     "19": 560,
+     "22": 600,
+     "23": 60
+    },
+    "business_miles": 648,
+    "vehicle_records_written": true
+   }
+  ],
+  "estimated_payments": 300,
+  "elect_to_itemize": true,
+  "itemized_facts": {
+   "state_income_or_sales_tax": 1045,
+   "real_estate_tax": 8955,
+   "mortgage_interest_1098": 11150,
+   "points_not_on_1098": 260,
+   "mortgage_insurance_premiums": 2316,
+   "charitable_cash": 250,
+   "charitable_noncash": 730
+  }
+ },
+ "facts_note": "Birth years shown as 19T8 / 19T9 in the decoded text are read as 1978 and 1979 (neither 65 or older). Noncash gift 730 (Form 8283 Section A, clothes and toys).",
+ "expected": {
+  "1a": 8645,
+  "8": 27068,
+  "11a": 35713,
+  "12e": 24527,
+  "15": 11186,
+  "16": 1118,
+  "19": 1118,
+  "23": 0,
+  "25d": 1093,
+  "26": 300,
+  "27a": 3290,
+  "28": 1082,
+  "33": 5765,
+  "34": 5765
+ },
+ "hand_work": {
+  "8": "Statutory employee (W-2 box 13): box 1 29,623 on Schedule C line 1, not line 1a; expenses 865 + 470 (648 miles x 72.5 cents, Notice 2026-10) + 560 + 600 + 60 = 2,555; net 27,068; no SE tax",
+  "12e": "Schedule A (elected, line 19): SALT 1,045 + 8,955 = 10,000; interest 11,150 + 260 points + 2,316 mortgage insurance (deductible again in 2026) = 13,726; gifts 250 + 730 = 980 less 0.5% x 35,713 = 179 -> 801; total 24,527",
+  "16": "Tax Table row 11,150-11,200, midpoint 11,175 x 10% = 1,118",
+  "28": "2,200 - 1,118 = 1,082, under the $1,700 cap and 15% of earned income over $2,500",
+  "27a": "1 child, MFJ: earned income 8,645 + 29,623 (Worksheet B line 3, statutory) = 38,268 -> 4,427 - 15.98% x (38,275 - 31,160) = 3,290; AGI 35,713 gives more, so the smaller 3,290"
+ },
+ "differences": [
+  {
+   "line": "13b",
+   "why": "The scenario says the couple, as patrons of a specified agricultural cooperative, don't qualify for the QBI deduction; entered as qbi_eligible: false on the business."
+  }
+ ]
+}

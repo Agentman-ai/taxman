@@ -1,0 +1,126 @@
+{
+ "id": "ats-2026-03",
+ "tax_year": 2026,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2026, Form 1040 scenario 3 (Lynette Heather), draft dated 09/22/2026",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-3-09222026.pdf",
+  "read_via": "text extraction with the PDF's shifted font decoded (+29); Form 1040 page 1, 1099-R, Schedules 1, D, E, F and Form 4835 read from the rendered pages"
+ },
+ "answer_key": "None: the IRS scenario leaves the computed lines blank. Expected values are worked by hand from the 2026 draft forms and Rev. Proc. 2025-32.",
+ "facts": {
+  "filing_status": "single",
+  "taxpayer_date_of_birth": "1968-10-02",
+  "digital_assets": true,
+  "names": {
+   "taxpayer_first": "Lynette",
+   "taxpayer_last": "Heather"
+  },
+  "forms_1099r": [
+   {
+    "payer": "Primrose Retirement Fund",
+    "box1_gross": 57766,
+    "box2a_taxable": 49568,
+    "box4_withheld": 4980,
+    "box7_codes": "7"
+   }
+  ],
+  "schedule_1_other_lines": {
+   "1": 4089
+  },
+  "sales": [
+   {
+    "description": "Short-term sales (1099-B, basis reported)",
+    "date_acquired": "2026-01-15",
+    "date_sold": "2026-09-15",
+    "proceeds": 15234,
+    "basis": 12768,
+    "basis_reported": true,
+    "reported_on": "1099-B"
+   },
+   {
+    "description": "Long-term sales (1099-B, basis reported)",
+    "date_acquired": "2020-01-15",
+    "date_sold": "2026-09-15",
+    "proceeds": 16321,
+    "basis": 4900,
+    "basis_reported": true,
+    "reported_on": "1099-B"
+   }
+  ],
+  "farms": [
+   {
+    "name": "Floral Plants",
+    "owner": "taxpayer",
+    "method": "cash",
+    "materially_participates": true,
+    "cooperative_patron": true,
+    "all_investment_at_risk": true,
+    "income": {
+     "1a": 9233,
+     "1b": 0
+    },
+    "expenses": {
+     "11": 876,
+     "16": 675,
+     "17": 1488,
+     "26": 1222,
+     "28": 765
+    }
+   }
+  ],
+  "farm_rentals": [
+   {
+    "name": "Crop share",
+    "active_participation": true,
+    "all_investment_at_risk": true,
+    "income": {
+     "1": 19233
+    },
+    "expenses": {
+     "9": 900,
+     "14": 465,
+     "15": 700,
+     "22a": 3222,
+     "26": 2038
+    }
+   }
+  ],
+  "se_optional_method": {
+   "taxpayer": {
+    "farm": true
+   }
+  }
+ },
+ "facts_note": "Taxable refund given by the scenario (4,089) is entered on Schedule 1 line 1 as worked out. Schedule D totals entered as one short-term and one long-term 1099-B row with basis reported (lines 1a and 8a). The patron reduction (Form 8995-A Schedule D) is 0 with no W-2 wages.",
+ "expected": {
+  "5b": 49568,
+  "7a": 13887,
+  "8": 20204,
+  "10": 471,
+  "11a": 83188,
+  "12e": 16100,
+  "15": 66341,
+  "16": 8509,
+  "23": 941,
+  "24a": 9450,
+  "25d": 4980,
+  "37": 4470
+ },
+ "hand_work": {
+  "8": "Schedule 1: taxable refund 4,089 (given) + Schedule F 4,207 (9,233 - 876 - 675 - 1,488 - 1,222 - 765) + Form 4835 net 11,908 via Schedule E (19,233 - 900 - 465 - 700 - 3,222 - 2,038) = 20,204",
+  "7a": "Short-term 15,234 - 12,768 = 2,466; long-term 16,321 - 4,900 = 11,421; 13,887",
+  "23": "Farm optional method: 2/3 x 9,233 = 6,155 net earnings; 12.4% = 763 + 2.9% = 178 -> 941; half (471) on Schedule 1 line 15",
+  "15": "83,188 - 16,100 - QBI 747 (20% x (4,207 - 471)); the patron reduction is 0 with no W-2 wages",
+  "16": "QDCG worksheet: ordinary 54,920 on the Tax Table (row midpoint 54,925) = 6,796; 15% x 11,421 = 1,713; 8,509"
+ },
+ "differences": [
+  {
+   "line": "13b",
+   "why": "The Form 4835 farm rental income is not treated as qualified business income (a rental of land for crop shares without the trade-or-business facts); if the IRS intended it as QBI, line 13b and the lines after it would differ."
+  },
+  {
+   "line": "38",
+   "why": "Estimated tax penalty not figured (no 2025 tax given)."
+  }
+ ]
+}

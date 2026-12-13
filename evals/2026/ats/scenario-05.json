@@ -1,0 +1,52 @@
+{
+ "id": "ats-2026-05",
+ "tax_year": 2026,
+ "source": {
+  "document": "IRS MeF ATS Tax Year 2026, Form 1040 scenario 5 (Sam Wheat), draft dated 09/22/2026",
+  "url": "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-5-09222026.pdf",
+  "read_via": "text extraction with the PDF's shifted font decoded (+29); the W-2 read from the rendered page"
+ },
+ "answer_key": "None: the IRS scenario leaves the computed lines blank. Expected values are worked by hand from the 2026 draft forms and Rev. Proc. 2025-32.",
+ "facts": {
+  "filing_status": "single",
+  "taxpayer_date_of_birth": "1986-02-07",
+  "digital_assets": false,
+  "names": {
+   "taxpayer_first": "Sam",
+   "taxpayer_last": "Wheat"
+  },
+  "w2s": [
+   {
+    "person": "taxpayer",
+    "employer": "Doughnut Castle",
+    "box1": 50510,
+    "box2": 10268,
+    "box3": 50510,
+    "box4": 3132,
+    "box5": 50510,
+    "box6": 732
+   }
+  ]
+ },
+ "facts_note": "Single, born 1986.",
+ "expected": {
+  "1a": 50510,
+  "11a": 50510,
+  "12e": 16100,
+  "15": 34410,
+  "16": 3883,
+  "24a": 3883,
+  "25d": 10268,
+  "34": 6385
+ },
+ "hand_work": {
+  "16": "Tax Table row 34,400-34,450, midpoint 34,425: 1,240 + 12% x 22,025 = 3,883",
+  "34": "10,268 - 3,883 = 6,385"
+ },
+ "differences": [
+  {
+   "line": "35a / Form 8888",
+   "why": "The refund split ($1,000 to savings, the rest to checking) has no tax effect and isn't modeled."
+  }
+ ]
+}

@@ -310,12 +310,13 @@ def run(fx):
                 forms.setdefault("form_6198", []).append({"owner": b.get("owner", "taxpayer"), "name": b.get("name"), "lines": r98["lines"]})
                 r = scm.run(b, Y)
             refer += r["out_of_scope"] + [x for x in r["open_items"] if "question" in x]
-            biz.append({"facts": b, "net": r["gives_lines"]["schedule_1.business_income"], "owner": b.get("owner", "taxpayer"), "gross": r["lines"]["7"]})
+            biz.append({"facts": b, "net": r["gives_lines"]["schedule_1.business_income"], "owner": b.get("owner", "taxpayer"), "gross": r["lines"]["7"],
+                        "se_net": r["gives_lines"]["schedule_se.nonfarm_profit"], "statutory": r["lines"]["1"] if b.get("statutory_employee") else None})
             forms.setdefault("schedule_c", []).append({"owner": b.get("owner", "taxpayer"), "name": b.get("name"), "lines": r["lines"]})
         if biz: trace.append("schedule-c")
         for person in sorted({x["owner"] for x in biz} | set(k1_se) | {x["owner"] for x in farms}):
             w = f.get("social_security_wages", {}).get(person, 0); m = f.get("medicare_wages", {}).get(person, 0)
-            r = sem.run({"filing_status": status, "person": person, "nonfarm_profit": sum(x["net"] for x in biz if x["owner"] == person) + k1_se.get(person, 0),
+            r = sem.run({"filing_status": status, "person": person, "nonfarm_profit": sum(x["se_net"] for x in biz if x["owner"] == person) + k1_se.get(person, 0),
                          "farm_profit": sum(x["net"] for x in farms if x["owner"] == person), "crp_payments_excluded": sum(x["crp"] for x in farms if x["owner"] == person),
                          "unreported_tips_4137": r4137[person]["lines"]["10"] if person in r4137 else 0,
                          "wages_8919": r8919[person]["lines"]["10"] if person in r8919 else 0,
@@ -543,14 +544,17 @@ def run(fx):
     if status == "hoh" and not dg["household.has_hoh_qualifying_person"] and not f.get("hoh_qualifying_person_confirmed"):
         refer.append({"gap_id": "hoh_qualifying_person", "question": "Head of household needs a qualifying person who lived with you more than half the year (or a dependent parent). Who is it?"})
     _sep = {r["person"] for r in se_runs if r["required"]}
+    # EIC Worksheet B line 3: a statutory employee's Schedule C line 1 is earned income (not its net profit)
+    stat = sum(x["statutory"] for x in biz if x.get("statutory") is not None)
     se_net = (sum(r["gives_lines"]["earned_income.self_employment"] for r in se_runs if r["required"])
-              + sum(x["net"] for x in biz + farms if x["owner"] not in _sep) + sum(v for o, v in k1_se.items() if o not in _sep))
+              + sum(x["net"] for x in biz + farms if x["owner"] not in _sep and x.get("statutory") is None) + sum(v for o, v in k1_se.items() if o not in _sep) + stat)
     wages_1z = main.income({**f, **inv, **h})["wages_total"]
     earned = {"taxpayer": f.get("earned_income_taxpayer", f.get("wages_w2", 0) if status != "mfj" else f.get("wages_taxpayer", f.get("wages_w2", 0))),
               "spouse": f.get("earned_income_spouse", f.get("wages_spouse", 0))}
     se_people = {r["person"]: r for r in se_runs if r["required"]}
     for x in biz:
-        if x["owner"] not in se_people: earned[x["owner"]] = earned.get(x["owner"], 0) + x["net"]
+        if x.get("statutory") is not None: earned[x["owner"]] = earned.get(x["owner"], 0) + x["statutory"]
+        elif x["owner"] not in se_people: earned[x["owner"]] = earned.get(x["owner"], 0) + x["net"]
     for o, v in k1_se.items():
         if o not in se_people: earned[o] = earned.get(o, 0) + v
     for x in farms:
@@ -659,7 +663,7 @@ def run(fx):
     qbi_e = sche["gives_lines"]["form_8995.qbi_items"] if sche else []
     if (biz or qbi_e or farms) and "business_income_deduction" not in fx.get("handed_over", {}):
         half_by = {r["person"]: r["gives_lines"]["schedule_1.deductible_se_tax"] for r in se_runs}
-        rows = [{"name": x["facts"].get("name", ""), "net_profit": x["net"], "self_employed_health_insurance": sehi_by_biz.get(i, 0), "retirement_contributions": sep_by_biz.get(i, 0),
+        rows = [{"name": x["facts"].get("name", ""), "net_profit": 0 if x["facts"].get("qbi_eligible") is False else x["net"], "self_employed_health_insurance": sehi_by_biz.get(i, 0), "retirement_contributions": sep_by_biz.get(i, 0),
                  "materially_participates": x["facts"].get("materially_participates")} for i, x in enumerate(biz)]
         if farms:   # each farm is a QBI row, carrying its share of the owner's deductible SE tax (by profit)
             from decimal import Decimal as _Df
@@ -693,6 +697,11 @@ def run(fx):
             forms["form_8995_a"] = {"lines": q["lines"], "businesses": q["businesses"]}
             refer += q["out_of_scope"] + [x for x in q["open_items"] if "question" in x]
         else:
+            patrons = [x["facts"] for x in biz + farms if x["facts"].get("cooperative_patron")]
+            if patrons and any(main.dollars(p_.get("w2_wages")) for p_ in patrons):   # Form 8995-A Schedule D patron reduction
+                refer.append({"item": "cooperative_patron", "why": "Patron of an agricultural or horticultural cooperative with W-2 wages: the Form 8995-A Schedule D reduction is not built."})
+            elif patrons:
+                early_notes.append("Cooperative patron: file Form 8995-A with Schedule D. With no W-2 wages the patron reduction is 0 (the lesser of 9% of the qualified business income from cooperative payments or 50% of the W-2 wages), so the deduction is the same as on Form 8995.")
             q = f8995.run(qf, Y); trace.append("form-8995")
             refer += q["out_of_scope"]
             forms["form_8995"] = {"lines": q["lines"], "line_1": q["line_1"]}

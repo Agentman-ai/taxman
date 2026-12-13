@@ -21,7 +21,8 @@ def run(facts, tax_year):
     meals_full_cost, business_miles (standard mileage method, line 9), home (business use of home facts: form-8829 works out line 30
     from line 29 and hands it back as line_30_from_form_8829),
     all_investment_at_risk (bool, asked only for a loss), line_31_from_form_6198 (the deductible loss form-6198 allows, when some
-    investment isn't at risk), statutory_employee (bool)."""
+    investment isn't at risk), statutory_employee (bool: W-2 box 13 checked; box 1 goes on line 1 with the box checked, no
+    self-employment tax; Instructions for Schedule C, line 1, and Form 1040 instructions, line 1a)."""
     c = load_rules(tax_year)
     oos, gaps = [], []
     g = lambda k: dollars(facts.get(k))
@@ -29,8 +30,6 @@ def run(facts, tax_year):
         gaps.append({"gap_id": "material_participation", "question": f"Did you work in '{facts.get('name','the business')}' regularly and substantially during the year (for example, more than 500 hours)?", "why": "If not, a loss may be limited by the passive activity rules."})
     elif facts.get("materially_participates") is False:
         oos.append({"item": "passive_activity", "why": "You did not materially participate. Passive activity rules (Form 8582) are not built yet."})
-    if facts.get("statutory_employee"):
-        oos.append({"item": "statutory_employee", "why": "Statutory employee income is not built yet."})
     L = {}
     L["1"], L["2"] = g("gross_receipts"), g("returns_allowances")
     L["3"] = L["1"] - L["2"]
@@ -83,7 +82,8 @@ def run(facts, tax_year):
         oos.append({"item": "excess_business_loss_check", "why": "Large business losses may be limited; check is not built yet."}) if L["31"] < -100000 else None
     net = L["31"]
     return {"skill": "schedule-c", "tax_year": tax_year, "rules_status": c["status"], "lines": L,
-            "gives_lines": {"schedule_1.business_income": net, "schedule_se.nonfarm_profit": net, "owner": facts.get("owner", "taxpayer"),
+            "statutory_employee": bool(facts.get("statutory_employee")),
+            "gives_lines": {"schedule_1.business_income": net, "schedule_se.nonfarm_profit": 0 if facts.get("statutory_employee") else net, "owner": facts.get("owner", "taxpayer"),
                             "form_8995.business": {"name": facts.get("name", ""), "net_profit": net},
                             "form_7206.net_profit": net},
             "out_of_scope": oos, "open_items": gaps, "ready": not oos and not gaps}

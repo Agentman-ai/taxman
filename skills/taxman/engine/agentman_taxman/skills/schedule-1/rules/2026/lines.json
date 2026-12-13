@@ -25,7 +25,6 @@
   "16": "Self-employed SEP and solo 401(k) for yourself (self-employed-retirement; SIMPLE and defined benefit refer out)"
  },
  "not_built": {
-  "1": "Taxable refunds of state and local income taxes",
   "2a": "Alimony received",
   "8": "Other income (lines 8a-8z, except 8d from Form 2555, 8f from Form 8889, 8r scholarships and the Form 8814 part of 8z)",
   "12": "Reservist, performing artist and fee-basis official expenses",
@@ -38,5 +37,6 @@
   "10": "8",
   "26": "10"
  },
- "review_2026": "Totals still go to the same Form 1040 lines on the 2026 draft (Schedule 1 lines 10 and 26; Schedule 2 lines 3 and 21). The 2026 drafts reorganize inner lines; no PDF is filled for 2026."
+ "review_2026": "Totals still go to the same Form 1040 lines on the 2026 draft (Schedule 1 lines 10 and 26; Schedule 2 lines 3 and 21). The 2026 drafts reorganize inner lines; no PDF is filled for 2026.",
+ "line_1_source": "Instructions for Schedule 1 (Form 1040), line 1: taxable refunds, credits or offsets of state and local income taxes, from the State and Local Income Tax Refund Worksheet (entered as worked out by the person)"
 }
