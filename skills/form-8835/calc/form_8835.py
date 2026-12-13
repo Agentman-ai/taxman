@@ -39,7 +39,7 @@ def facility(f, tax_year, c, oos, gaps):
     if f.get("elective_payment") or f.get("transfer_election"):
         oos.append({"item": f"8835_{name}_election", "why": f"{name}: elective payment and transfer elections (registration number, Form 3800 columns (f)-(j)) aren't built."})
     if f.get("materially_participates") is None:
-        gaps.append({"gap_id": f"8835_{name}_participation", "question": f"{name}: did you materially participate in running it in 2025 (for example, more than 500 hours)? If not, the credit is a passive activity credit."})
+        gaps.append({"gap_id": f"8835_{name}_participation", "question": f"{name}: did you materially participate in running it in {tax_year} (for example, more than 500 hours)? If not, the credit is a passive activity credit."})
     if not F["5"] or not F["4"]:
         gaps.append({"gap_id": f"8835_{name}_dates", "question": f"{name}: when did construction begin and when was it placed in service?"})
         return F, 0, 0
@@ -50,7 +50,7 @@ def facility(f, tax_year, c, oos, gaps):
         oos.append({"item": f"8835_{name}_45y", "why": f"{name}: construction began after 2024; the clean electricity production credit (Form 7211) isn't built."})
         return F, 0, 0
     if typ == "solar" and pis.year < 2022:
-        oos.append({"item": f"8835_{name}_old_solar", "why": f"{name}: a solar facility placed in service before 2022 isn't a section 45 facility on the 2025 form."})
+        oos.append({"item": f"8835_{name}_old_solar", "why": f"{name}: a solar facility placed in service before 2022 isn't a section 45 facility on the {tax_year} form."})
         return F, 0, 0
     credit_end = _years_later(pis, c["credit_period_years"]["value"])
     kwh = Decimal(str(f.get("kwh_sold") or 0))
@@ -105,7 +105,7 @@ def facility(f, tax_year, c, oos, gaps):
     else:
         k4 = f.get("kwh_in_4_year_period")
         if k4 is None:
-            gaps.append({"gap_id": f"8835_{name}_4yr", "question": f"{name}: the 4-year period after it was placed in service ends {four_end.isoformat()}. How many of the kWh sold in 2025 were produced before then?"})
+            gaps.append({"gap_id": f"8835_{name}_4yr", "question": f"{name}: the 4-year period after it was placed in service ends {four_end.isoformat()}. How many of the kWh sold in {tax_year} were produced before then?"})
             spec = 0
         else:
             spec = dollars(Decimal(F["13"]) * Decimal(str(k4)) / kwh) if kwh else 0

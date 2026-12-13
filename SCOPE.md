@@ -1,7 +1,8 @@
-# Scope: release 2026.0.13 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
+# Scope: release 2026.0.14 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.
+- **Tax year 2026:** a draft estimate on the 2026 rules (Rev. Proc. 2025-32 and the IRS draft forms), including Form 1062 farmland installments, Schedule 3-A and the qualified production property allowance. It can't be filed; no 2026 PDFs are filled until the IRS finalizes them.
 - **Income:**
   - wages (W-2), interest and dividends, capital gains (Schedule D, Form 8949), IRA, pension and annuity distributions, Social Security
   - sole proprietorships (Schedule C), rentals and royalties (Schedule E), farms (Schedule F, Form 4835), partnership, S corporation and trust K-1 amounts

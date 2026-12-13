@@ -88,7 +88,7 @@ def run(facts, tax_year):
         L["15"] = dollars(t.get("excess_2025"))
         L["16"] = L["14"] + L["15"]
         if L["16"] and t.get("value_dec31") is None:
-            gaps.append({"gap_id": f"{who}_trad_value", "question": "What was the total value of your traditional IRAs on December 31, 2025 (including 2025 contributions made in 2026)?"})
+            gaps.append({"gap_id": f"{who}_trad_value", "question": f"What was the total value of your traditional IRAs on December 31, {tax_year} (including {tax_year} contributions made in {tax_year + 1})?"})
         L["17"] = dollars(Decimal(min(L["16"], dollars(t.get("value_dec31")))) * Decimal(c["excess_rate"]["value"]))
     r = facts.get("roth") or {}
     if dollars(r.get("contributions")) or dollars(r.get("prior_excess")):
@@ -109,7 +109,7 @@ def run(facts, tax_year):
             L["23"] = excess
             L["24"] = L["22"] + L["23"]
             if L["24"] and r.get("value_dec31") is None:
-                gaps.append({"gap_id": f"{who}_roth_value", "question": "What was the total value of your Roth IRAs on December 31, 2025 (including 2025 contributions made in 2026)?"})
+                gaps.append({"gap_id": f"{who}_roth_value", "question": f"What was the total value of your Roth IRAs on December 31, {tax_year} (including {tax_year} contributions made in {tax_year + 1})?"})
             L["25"] = dollars(Decimal(min(L["24"], dollars(r.get("value_dec31")))) * Decimal(c["excess_rate"]["value"]))
         L["roth_limit"] = lim
     hs = facts.get("hsa") or {}
@@ -123,7 +123,7 @@ def run(facts, tax_year):
         L["47"] = dollars(hs.get("excess_2025"))
         L["48"] = L["46"] + L["47"]
         if L["48"] and hs.get("value_dec31") is None:
-            gaps.append({"gap_id": f"{who}_hsa_value", "question": "What was the total value of your HSAs on December 31, 2025 (including 2025 contributions made in 2026)? Or withdraw the excess and its earnings by the due date to avoid the 6% tax."})
+            gaps.append({"gap_id": f"{who}_hsa_value", "question": f"What was the total value of your HSAs on December 31, {tax_year} (including {tax_year} contributions made in {tax_year + 1})? Or withdraw the excess and its earnings by the due date to avoid the 6% tax."})
         L["49"] = dollars(Decimal(min(L["48"], dollars(hs.get("value_dec31")))) * Decimal(c["excess_rate"]["value"]))
     tax = L.get("4", 0) + L.get("17", 0) + L.get("25", 0) + L.get("49", 0)
     return {"skill": "form-5329", "tax_year": tax_year, "rules_status": c["status"], "person": who,

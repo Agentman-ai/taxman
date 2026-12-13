@@ -16,7 +16,7 @@ The plugin lives in its own repository, [Agentman-ai/taxman-plugin](https://gith
 | `/taxman:prepare` | Computes the return and fills the IRS PDFs |
 | `/taxman:review` | Checks the prepared return before filing: what to fix, ask and write in |
 | `/taxman:try-irs` | Runs IRS e-file test scenario 8, 12 or 13 and compares every Form 1040 line |
-Then ask: "Help me do my 2025 taxes."
+Then ask: "Help me do my 2025 taxes" or "Estimate my 2026 taxes."
 
 ## Claude (web or desktop)
 - **Plugin:** open **Customize** in the left sidebar (or claude.ai/customize) → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → `Agentman-ai/taxman-plugin`. Then on **Discover**, select **Taxman** and click **Add**. Type `/` in a chat to start. The plugin brings the connector with it; Claude asks you before installing the engine.
@@ -31,7 +31,7 @@ Open [the Taxman plugin](https://agentman.ai/agentskills/plugin/agentman-taxman)
 
 ## Engine only
 ```
-pip install "git+https://github.com/agentman-ai/taxman@2026.0.13"
+pip install "git+https://github.com/agentman-ai/taxman@2026.0.14"
 taxman verify
 taxman prepare facts.json --out out
 taxman review facts.json --out out

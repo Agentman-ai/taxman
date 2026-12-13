@@ -11,7 +11,7 @@ metadata:
 Takes what the engine's pipeline returns (`run()` in `evals/2025/harness/pipeline.py` in the repo; `skills/tax-benchmark/harness/pipeline.py` inside the `taxman` engine) and writes the numbers onto the IRS's own forms. Every number comes from the skills that computed it. If a skill didn't produce a number, its box stays empty.
 
 ## What it needs
-- The `irs-forms` library skill, next to this one (or at `TAXSKILLS_IRS_FORMS_LIBRARY`): the 59 IRS PDFs in `irs-forms/forms/2025/` and their field maps in `irs-forms/maps/2025/maps.json`, which lists each file's URL and sha256. The filler stops if a file is missing or is a different revision, because the IRS renumbers fields between revisions.
+- The `irs-forms` library skill, next to this one (or at `TAXSKILLS_IRS_FORMS_LIBRARY`): the 60 IRS PDFs in `irs-forms/forms/2025/` and their field maps in `irs-forms/maps/2025/maps.json`, which lists each file's URL and sha256. The filler stops if a file is missing or is a different revision, because the IRS renumbers fields between revisions.
 - The pipeline result: `lines` (Form 1040 by line number) and `forms` (each schedule's own lines, the Form 8949 rows, Schedule E properties and K-1 rows).
 - Python with pypdf, and the `qpdf` command (it draws the filled values and flattens the packet).
 - The return's `facts` for names, SSNs, address, dependents, payers and business details. Missing identity fields are left blank for the person to write in.

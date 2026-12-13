@@ -37,7 +37,7 @@ def run(facts, tax_year):
     L = {k: v for k, v in inc.items()}
     if (facts.get("income") or {}).get("5c"):
         L["5c"] = True
-        notes.append("Line 5c: attach the statement electing to include 2025 crop insurance proceeds in 2026 income (Pub. 225, chapter 3).")
+        notes.append(f"Line 5c: attach the statement electing to include {tax_year} crop insurance proceeds in {tax_year + 1} income (Pub. 225, chapter 3).")
     L["7"] = sum(inc.get(k, 0) for k in c["income_lines"]["value"])
     ex = {k: dollars(v) for k, v in (facts.get("expenses") or {}).items() if k in c["expense_lines"]["value"]}
     if ex.get("10"):

@@ -35,7 +35,7 @@ def run(facts, tax_year=2025):
     L["5"] = it["1"] + it["2a"] + it["2b"] + it["2c"] + it["3"] - it["4"]
     s, d = facts.get("simplified"), facts.get("detailed")
     if s is None and d is None:
-        gaps.append({"item": "amount_at_risk", "question": f"{facts.get('activity', 'The activity')}: what was your adjusted basis (amount at risk) at the start of 2025, and what was added and taken out during the year?"})
+        gaps.append({"item": "amount_at_risk", "question": f"{facts.get('activity', 'The activity')}: what was your adjusted basis (amount at risk) at the start of {tax_year}, and what was added and taken out during the year?"})
         s = {}
     if s is not None:
         L["6"] = max(0, dollars(s.get("6"))); L["7"] = dollars(s.get("7")); L["8"] = L["6"] + L["7"]

@@ -22,14 +22,14 @@ def ratio(magi, c):
     r = (Decimal(over) / Decimal(c["phaseout_divisor"]["value"])).quantize(Decimal(1).scaleb(-c["ratio_places"]["value"]), rounding=ROUND_HALF_UP)
     return min(Decimal(1), r)
 
-def eligible(ch, gaps):
+def eligible(ch, gaps, tax_year=2025):
     """Child under 18 for part of the year, or physically or mentally unable to care for themselves; has an SSN, ATIN or ITIN;
     not the spouse's child. Foreign adoptions qualify only once final."""
     name = ch.get("name", "child")
     if ch.get("spouses_child"):
         return False
     if not (ch.get("born_after_2007") or ch.get("disabled")):
-        gaps.append({"gap_id": f"{name}_age", "question": f"Was {name} under 18 during 2025, or unable to care for themselves? Only then is the adoption eligible."}); return False
+        gaps.append({"gap_id": f"{name}_age", "question": f"Was {name} under 18 during {tax_year}, or unable to care for themselves? Only then is the adoption eligible."}); return False
     if not ch.get("identifying_number"):
         gaps.append({"gap_id": f"{name}_tin", "question": f"What is {name}'s SSN? If it won't arrive in time, apply for an ATIN (Form W-7A); for a child who isn't a U.S. citizen or resident, an ITIN (Form W-7)."}); return False
     return True
@@ -47,7 +47,7 @@ def part_iii(facts, c, gaps):
     L["29"] = 0
     for ch in kids:
         name = ch.get("name", "child")
-        if not eligible(ch, gaps):
+        if not eligible(ch, gaps, c.get("tax_year", 2025)):
             per[name] = 0; continue
         l21 = max(0, c["max_per_child"]["value"] - dollars(ch.get("prior_benefits")))
         l24 = l21 if (ch.get("special_needs") and ch.get("final_in_2025")) else min(l21, dollars(ch["w2_box12_t"]))
@@ -79,7 +79,7 @@ def run(facts, tax_year):
         name = ch.get("name", "child")
         if ch.get("foreign") and not (ch.get("final_in_2025") or ch.get("final_before_2025")):
             continue      # foreign adoption: no credit until final
-        if not eligible(ch, []) or not (dollars(ch.get("qualified_expenses")) or (ch.get("special_needs") and ch.get("final_in_2025"))):
+        if not eligible(ch, [], tax_year) or not (dollars(ch.get("qualified_expenses")) or (ch.get("special_needs") and ch.get("final_in_2025"))):
             continue
         l2 = c["max_per_child"]["value"]; l3 = dollars(ch.get("prior_credit_expenses")); l4 = max(0, l2 - l3)
         if ch.get("special_needs") and ch.get("final_in_2025"):

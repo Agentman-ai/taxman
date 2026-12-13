@@ -42,7 +42,7 @@ def run(facts, tax_year):
             if facts.get("basis_prior") is None and l7:
                 gaps.append({"gap_id": f"{who}_basis", "question": "What is your total basis in traditional IRAs from your last Form 8606 (line 14)? Enter 0 if you never made nondeductible contributions."})
             if facts.get("traditional_value_dec31") is None:
-                gaps.append({"gap_id": f"{who}_ira_value", "question": "What was the total value of all your traditional, SEP and SIMPLE IRAs on December 31, 2025 (your year-end statements)?"})
+                gaps.append({"gap_id": f"{who}_ira_value", "question": f"What was the total value of all your traditional, SEP and SIMPLE IRAs on December 31, {tax_year} (your year-end statements)?"})
             L["4"] = g("contributions_made_2026")
             L["5"] = L["3"] - L["4"]
             ws = {int(k): v for k, v in (facts.get("worksheet_1_1") or {}).items()}
@@ -81,7 +81,7 @@ def run(facts, tax_year):
         L["18"] = L["16"] - L["17"]
     if l19:
         if facts.get("roth_basis_contributions") is None:
-            gaps.append({"gap_id": f"{who}_roth_basis", "question": "What is the total of all your regular Roth IRA contributions (1998 through 2025), less any you already took out in earlier years?"})
+            gaps.append({"gap_id": f"{who}_roth_basis", "question": f"What is the total of all your regular Roth IRA contributions (1998 through {tax_year}), less any you already took out in earlier years?"})
         L["19"] = l19
         lim = max(0, c["first_home_lifetime_limit"]["value"] - g("prior_first_home"))
         L["20"] = min(g("first_home_expenses"), lim, l19)

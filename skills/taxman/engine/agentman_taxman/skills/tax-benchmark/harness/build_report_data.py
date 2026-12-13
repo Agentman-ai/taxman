@@ -20,6 +20,11 @@ AREA = {"form-1040": "Core return", "filing-status-dependents": "Core return", "
         "schedule-e": "Rentals, K-1s and sales", "form-8582": "Rentals, K-1s and sales", "form-4797": "Rentals, K-1s and sales", "schedule-h": "Household employment",
         "form-8283": "Deductions", "form-4952": "Deductions", "form-4684": "Deductions", "form-8829": "Self-employment", "form-4562": "Self-employment",
         "form-7203": "Rentals, K-1s and sales", "form-6198": "Self-employment", "form-8995-a": "Self-employment",
+        "form-2555": "Living abroad", "form-8938": "Living abroad", "fincen-114": "Living abroad", "foreign-currency": "Living abroad",
+        "schedule-f": "Farms", "schedule-j": "Farms", "form-4835": "Farms", "form-1062": "Farms",
+        "form-3800": "Credits", "form-8582-cr": "Credits", "form-8835": "Credits", "self-employed-retirement": "Self-employment",
+        "form-8919": "Core return", "form-4137": "Core return", "irs-pdf-output": "Core return", "form-8915-f": "Retirement",
+        "form-6781": "Investment income", "form-4547": "Family credits",
         "form-2210": "Core return", "form-8936": "Credits", "form-8615": "Family credits", "form-8814": "Family credits", "form-6252": "Rentals, K-1s and sales"}
 
 def junit(path_to_tests):
@@ -89,4 +94,32 @@ with open(os.path.join(OUT, "policyengine.csv"), "w", newline="") as fh:
             elif (r["id"], k) in KNOWN: s, why = "explained", KNOWN[(r["id"], k)]
             else: s, why = "unexplained", ""
             w.writerow([r["id"], LABEL[k], round(float(o), 2), round(float(p), 2), round(d, 2), s, why])
+
+# Tax year 2026 (draft): the IRS ATS 2026 scenarios worked by hand, and every test in evals/2026
+EV26 = os.path.join(HERE, "..", "..", "2026")
+sys.path.insert(0, os.path.join(ROOT, "taxman", "engine"))
+from agentman_taxman import cli as _cli   # noqa: E402
+with open(os.path.join(OUT, "ats2026_lines.csv"), "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["scenario", "taxpayer", "line", "expected", "got", "result"])
+    for p in sorted(glob.glob(os.path.join(EV26, "ats", "scenario-*.json"))):
+        fx = json.load(open(p))
+        with tempfile.TemporaryDirectory() as d:
+            fp = os.path.join(d, "f.json")
+            json.dump({"tax_year": fx["tax_year"], **fx["facts"]}, open(fp, "w"))
+            r = json.load(open(_cli.estimate(fp, d)["result"]))["result"]
+        got = dict(r["lines"])
+        got["schedule_h_8"] = (r.get("schedule_h") or {}).get("8")
+        got["schedule_3_5a"] = (r.get("energy_credits") or {}).get("5a")
+        got["form_2441_credit"] = r.get("child_care_credit")
+        got["education_nonrefundable"] = r.get("education_credits")
+        who = re.search(r"\(([^)]+)\)", fx["source"]["document"])
+        for line, want in fx["expected"].items():
+            g = int(float(got[line]))
+            w.writerow([f"Scenario {int(fx['id'].rsplit('-', 1)[1]):02d}", who.group(1) if who else "", line, want, g, "exact" if g == want else "differs"])
+with open(os.path.join(OUT, "tests_2026.csv"), "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["suite", "test", "result"])
+    for cls, name, ok in junit(EV26):
+        suite = next((x for x in cls.split(".") if x.startswith("test_")), cls)
+        suite = "Draft guards" if suite == "test_reference_2026" and not cls.endswith("Reference2026") else suite
+        w.writerow([{"test_ats_2026": "IRS test scenarios", "test_law_2026": "2026 law changes", "test_reference_2026": "Reference returns", "Draft guards": "Draft guards"}.get(suite, suite), nice(name), "pass" if ok else "fail"])
 print("wrote", OUT)

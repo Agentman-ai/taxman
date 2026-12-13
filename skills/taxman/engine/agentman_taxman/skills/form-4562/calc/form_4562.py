@@ -71,7 +71,7 @@ def run(facts, tax_year=2025):
             oos.append({"item": "listed_property", "why": f"{a.get('description')}: listed property other than vehicles is not built."}); continue
         if a.get("vehicle"):
             if a.get("business_use") is None:
-                gaps.append({"item": f"{a.get('description')}.miles", "question": f"How many miles was {a.get('description')} driven in 2025 in total, and how many for the business?"}); continue
+                gaps.append({"item": f"{a.get('description')}.miles", "question": f"How many miles was {a.get('description')} driven in {tax_year} in total, and how many for the business?"}); continue
             if float(a["business_use"]) <= 0.5:   # Pub. 946 ch. 5: not predominantly business use: ADS straight line, no 179 or special allowance (line 27)
                 a = {**a, "ads": True}
             if a.get("written_evidence") is None:

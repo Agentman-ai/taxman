@@ -14,7 +14,7 @@ metadata:
 
 # Filing status, dependents and the standard deduction
 
-**Status: beta. Tax year 2025 only, final rules.** See DISCLAIMER.md in the Taxman repo (github.com/agentman-ai/taxman).
+**Status: beta. Tax year 2025 (final rules) and 2026 (draft rules).** See DISCLAIMER.md in the Taxman repo (github.com/agentman-ai/taxman).
 
 Everything needed is in this folder. Do the arithmetic only by running `calc/filing_status_dependents.py`.
 

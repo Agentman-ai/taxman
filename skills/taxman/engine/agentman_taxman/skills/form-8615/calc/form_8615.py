@@ -142,7 +142,7 @@ def run(facts, tax_year, tax):
     thr = c["threshold"]["value"]
     applies, why = must_file(ch, tax_year, c) if ch.get("date_of_birth") else (None, "date of birth needed")
     if applies is None:
-        gaps.append({"gap_id": "8615_dob", "question": "What is the child's date of birth? Form 8615 depends on the child's age at the end of 2025."})
+        gaps.append({"gap_id": "8615_dob", "question": f"What is the child's date of birth? Form 8615 depends on the child's age at the end of {tax_year}."})
     none = lambda reason: {**base, "required": False, "applies": False, "reason": reason, "lines": L,
                            "gives_lines": {"form_1040.tax": None}, "out_of_scope": oos, "open_items": gaps, "ready": not oos and not gaps}
     if L["1"] <= thr:

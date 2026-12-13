@@ -27,12 +27,12 @@ def person_ok(p, c):
     if p.get("date_of_birth") and date.fromisoformat(p["date_of_birth"]) > date.fromisoformat(c["born_after"]):
         return False, f"The {who} was born after January 1, 2008.", []
     if p.get("claimed_as_dependent"):
-        return False, f"The {who} is claimed as a dependent on someone else's 2025 return.", []
+        return False, f"The {who} is claimed as a dependent on someone else's {c['tax_year']} return.", []
     if p.get("student"):
-        return False, f"The {who} was a student (full-time for part of 5 or more months of 2025).", []
+        return False, f"The {who} was a student (full-time for part of 5 or more months of {c['tax_year']}).", []
     gaps = []
     if p.get("student") is None:
-        gaps.append({"gap_id": f"student_{who}", "question": f"Was the {who} enrolled full-time at a school (or in a full-time on-farm training course) during any part of 5 or more months of 2025?"})
+        gaps.append({"gap_id": f"student_{who}", "question": f"Was the {who} enrolled full-time at a school (or in a full-time on-farm training course) during any part of 5 or more months of {c['tax_year']}?"})
     if not p.get("date_of_birth"):
         gaps.append({"gap_id": f"dob_{who}", "question": f"What is the {who}'s date of birth?"})
     return True, None, gaps

@@ -59,7 +59,7 @@ def run(facts, tax_year):
             continue
         dep = dollars(d.get("depreciation")) if kind in ("1250", "1245") else 0
         if kind in ("1250", "1245") and d.get("depreciation") is None:
-            gaps.append({"gap_id": f"4797_{name}_depreciation", "question": f"{name}: how much depreciation was allowed or allowable from when it was placed in service through the sale date (including 2025)?"})
+            gaps.append({"gap_id": f"4797_{name}_depreciation", "question": f"{name}: how much depreciation was allowed or allowable from when it was placed in service through the sale date (including {tax_year})?"})
         price = dollars(d.get("sales_price"))
         basis = dollars(d.get("cost_basis")) + dollars(d.get("selling_expenses"))
         adj = basis - dep

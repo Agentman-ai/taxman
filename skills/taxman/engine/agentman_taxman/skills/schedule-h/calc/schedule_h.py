@@ -65,13 +65,13 @@ def run(facts, tax_year):
             missing_q = True
     tot_futa = sum(wage(e) for e in futa_emps)
     if missing_q and max(q) < c["futa_quarter_threshold"]["value"] <= tot_futa and not facts.get("quarter_2024_over_1000"):
-        gaps.append({"gap_id": "sch_h_quarters", "question": "How much cash did you pay your household employees in each quarter of 2025 (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)? FUTA applies if any quarter reached $1,000."})
+        gaps.append({"gap_id": "sch_h_quarters", "question": f"How much cash did you pay your household employees in each quarter of {tax_year} (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)? FUTA applies if any quarter reached $1,000."})
     C = max(q) >= c["futa_quarter_threshold"]["value"] or bool(facts.get("quarter_2024_over_1000")) or (missing_q and tot_futa >= 4 * c["futa_quarter_threshold"]["value"])
     for e in emps:
         if e.get("relationship") == "parent" and e.get("parent_exception") is None and wage(e) >= c["cash_wage_threshold"]["value"]:
             gaps.append({"gap_id": f"sch_h_{e.get('name')}_parent", "question": f"Does {e.get('name')} (your parent) care for your child who is under 18 or needs adult care, while you are divorced and not remarried, widowed, or married to a spouse who can't provide that care? Only then do their wages count for social security and Medicare."})
         if e.get("under_18") and e.get("household_work_principal_occupation") is None and wage(e) >= c["cash_wage_threshold"]["value"]:
-            gaps.append({"gap_id": f"sch_h_{e.get('name')}_under_18", "question": f"{e.get('name')} was under 18 in 2025. Is household work their main occupation (not a student)? If not, their wages don't count for social security and Medicare."})
+            gaps.append({"gap_id": f"sch_h_{e.get('name')}_under_18", "question": f"{e.get('name')} was under 18 in {tax_year}. Is household work their main occupation (not a student)? If not, their wages don't count for social security and Medicare."})
     L = {"A": A, "B": B if not A else None, "C": C if not (A or B) else None}
     if not (A or B or C):
         return _out(c, tax_year, False, L, oos, gaps, notes)
@@ -98,7 +98,7 @@ def run(facts, tax_year):
         sts = facts.get("states") or []
         st_names = sorted({s.get("state") for s in sts if s.get("state")} | {e.get("state") for e in futa_emps if e.get("state")})
         if not sts:
-            gaps.append({"gap_id": "sch_h_state", "question": "Which state did you pay unemployment contributions to for your household employee, how much, and was it all paid by April 15, 2026?"})
+            gaps.append({"gap_id": "sch_h_state", "question": f"Which state did you pay unemployment contributions to for your household employee, how much, and was it all paid by April 15, {tax_year + 1}?"})
         L["10"] = len(st_names) == 1 and not any(s in c["credit_reduction"]["value"] for s in st_names)
         L["11"] = all(not dollars(s.get("contributions_paid_late")) and s.get("paid_all_by_due", True) for s in sts) if sts else None
         L["12"] = facts.get("all_futa_wages_state_taxable", True)
@@ -155,7 +155,8 @@ def run(facts, tax_year):
             futa = L["24"]
     L["26"] = futa + L["25"]
     if A or B:
-        notes.append({"item": "sch_h_w2", "note": "File Form W-2 (Copy A with Form W-3, 'Hshld. emp.' box checked) with the SSA and give copies to each household employee by February 2, 2026."})
+        w2_due = {2025: "February 2, 2026", 2026: "February 1, 2027"}.get(tax_year, f"January 31, {tax_year + 1}")   # January 31, moved to the next business day
+        notes.append({"item": "sch_h_w2", "note": f"File Form W-2 (Copy A with Form W-3, 'Hshld. emp.' box checked) with the SSA and give copies to each household employee by {w2_due}."})
     if L["26"]:
         notes.append({"item": "sch_h_estimated_tax", "note": "Schedule H tax is paid with your return. To avoid an underpayment penalty, cover it with more withholding (new Form W-4) or estimated payments."})
     return _out(c, tax_year, True, L, oos, gaps, notes)

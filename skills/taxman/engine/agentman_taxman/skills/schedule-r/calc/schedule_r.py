@@ -55,7 +55,7 @@ def run(facts, tax_year):
     for k, p in ppl.items():
         if st[k] == "disabled":
             if p.get("reached_mandatory_retirement_age") is None:
-                gaps.append({"gap_id": f"{k}_mandatory_retirement", "question": f"On January 1, 2025, had the {k} reached the age at which the employer would have required retirement? Disability pay after that age doesn't count."})
+                gaps.append({"gap_id": f"{k}_mandatory_retirement", "question": f"On January 1, {tax_year}, had the {k} reached the age at which the employer would have required retirement? Disability pay after that age doesn't count."})
             elif p["reached_mandatory_retirement_age"]:
                 st[k] = None
             if st[k] and p.get("physician_statement") is None:

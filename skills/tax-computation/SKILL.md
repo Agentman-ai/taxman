@@ -14,7 +14,7 @@ metadata:
 
 # Tax computation
 
-**Status: beta. Tax year 2025 only, final rules.**
+**Status: beta. Tax year 2025 (final rules) and 2026 (draft rules, from Rev. Proc. 2025-32 and the 2026 draft Tax Table).**
 
 Everything needed is in this folder. Do the arithmetic only by running `calc/tax_computation.py`. Never read a tax amount from memory or work it out by hand.
 

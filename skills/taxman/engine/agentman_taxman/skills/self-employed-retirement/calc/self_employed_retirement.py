@@ -59,7 +59,7 @@ def run(facts, tax_year):
         room = max(0, c["elective_deferral_limit"]["value"] - dollars(facts.get("elective_deferrals_other_plans")))
         W["9"] = min(deferrals, room)
         if deferrals > W["9"]:
-            open_items.append({"question": f"{who}: elective deferrals of {deferrals} exceed the {c['elective_deferral_limit']['value']} limit across all plans; the excess ({deferrals - W['9']}) isn't deductible and must be distributed by April 15, 2026 (Pub. 560).", "item": "excess_deferrals"})
+            open_items.append({"question": f"{who}: elective deferrals of {deferrals} exceed the {c['elective_deferral_limit']['value']} limit across all plans; the excess ({deferrals - W['9']}) isn't deductible and must be distributed by April 15, {tax_year + 1} (Pub. 560).", "item": "excess_deferrals"})
         W["10"] = W["8"] - W["9"]
         W["11"] = W["3"] - W["9"]
         W["12"] = max(0, dollars(D(W["11"]) / 2))
@@ -70,7 +70,7 @@ def run(facts, tax_year):
             age = facts.get("age_at_year_end")
             lim = c["catch_up_limit_age_60_63"]["value"] if age in (60, 61, 62, 63) else c["catch_up_limit"]["value"]
             if age is None or age < 50:
-                open_items.append({"question": f"{who}: catch-up contributions need age 50 or over at the end of 2025; age not given or under 50.", "item": "catch_up_age"})
+                open_items.append({"question": f"{who}: catch-up contributions need age 50 or over at the end of {tax_year}; age not given or under 50.", "item": "catch_up_age"})
                 catch = 0
             W["16"] = W["14"] - W["15"]
             W["17"] = min(catch, lim)

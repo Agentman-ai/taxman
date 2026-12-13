@@ -179,7 +179,7 @@ def run(facts, tax_year, taxfn):
          "form_3800.line_32": by(is_spec, "credit"), "form_3800.line_33": by(is_spec, "allowed"),
          "form_3800.passive_allowed_items": [{"line": r["form_3800_line"], "year": r.get("year") or tax_year, "amount": r["allowed"]} for r in rows if r["allowed"]]}
     if unallowed_total:
-        notes.append(f"${unallowed_total:,} of passive activity credit isn't allowed for 2025; it carries forward by activity (keep Worksheet 9).")
+        notes.append(f"${unallowed_total:,} of passive activity credit isn't allowed for {tax_year}; it carries forward by activity (keep Worksheet 9).")
     return {"skill": "form-8582-cr", "tax_year": tax_year, "rules_status": c["status"], "required": bool(L["5"]), "lines": L,
             "allocation": rows, "unallowed_to_2026": [{"activity": r["activity"], "form_3800_line": r["form_3800_line"], "kind": r["worksheet"], "amount": r["unallowed"]}
                                                       for r in rows if r["unallowed"]],

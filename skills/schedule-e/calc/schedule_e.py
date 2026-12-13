@@ -153,7 +153,7 @@ def _property(p, i, facts, tax_year, c, oos, gaps):
     elif "18" not in ex and typ not in ("5", "6"):
         _ask(gaps, f"sche_{name}_depreciation", f"{name}: what depreciation did you claim last year (or the building's cost without land and the date it was first rented)?")
     if p.get("placed_in_service_2025_other_property"):
-        oos.append({"item": f"sche_{name}_4562", "why": f"{name}: appliances, improvements or other property placed in service in 2025 need Form 4562 (MACRS, special allowance, section 179); not built."})
+        oos.append({"item": f"sche_{name}_4562", "why": f"{name}: appliances, improvements or other property placed in service in {tax_year} need Form 4562 (MACRS, special allowance, section 179); not built."})
     if col.get("used_as_home"):
         W, sched = worksheet_5_1(p, ex, share, bool(facts.get("itemizing")), facts["filing_status"], c)
         col["worksheet_5_1"] = W
@@ -357,7 +357,7 @@ def run(facts, tax_year):
         if col.get("personal_part_interest_taxes"):
             info.append({"item": f"sche_{col['name']}_schedule_a", "note": f"{col['name']}: the personal-use share of mortgage interest ({col['personal_part_interest_taxes']['12']}) and taxes ({col['personal_part_interest_taxes']['16']}) isn't a rental expense; it may be deductible on Schedule A."})
         if col.get("form_4562_line_19"):
-            info.append({"item": f"sche_{col['name']}_form_4562", "note": f"{col['name']}: placed in service in 2025, so Form 4562 is required (Part III line 19{col['form_4562_line_19']['19']})."})
+            info.append({"item": f"sche_{col['name']}_form_4562", "note": f"{col['name']}: placed in service in {tax_year}, so Form 4562 is required (Part III line 19{col['form_4562_line_19']['19']})."})
     for r, x in zip(farm, f40):
         if r.get("qbi_trade_or_business"):
             qbi.append({"name": r.get("name"), "net_profit": x["amount"]})

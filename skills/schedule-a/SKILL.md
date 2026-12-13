@@ -19,7 +19,7 @@ metadata:
 
 # Schedule A: itemized deductions
 
-**Status: beta. Tax year 2025, final rules.** See DISCLAIMER.md in the Taxman repo (github.com/agentman-ai/taxman). `rules/2026/` holds draft work toward the 2026 release; this release doesn't use it.
+**Status: beta. Tax year 2025 (final rules) and 2026 (draft rules in `rules/2026/`, used for 2026 estimates).** See DISCLAIMER.md in the Taxman repo (github.com/agentman-ai/taxman).
 
 Everything needed to complete this schedule is in this folder. Don't look anything up while preparing a return. Do the arithmetic only by running `calc/schedule_a.py`; never work out a line yourself.
 

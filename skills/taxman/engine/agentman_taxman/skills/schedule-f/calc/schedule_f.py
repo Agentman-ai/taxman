@@ -46,13 +46,13 @@ def run(facts, tax_year):
         L["1c"] = inc.get("1a", 0) - inc.get("1b", 0)
         L["9"] = sum(L.get(k, 0) for k in c["gross_income_lines_cash"]["value"])
         if (facts.get("income") or {}).get("6c"):
-            notes.append("Line 6c: attach the statement electing to include 2025 crop insurance proceeds in 2026 income (Pub. 225, chapter 3).")
+            notes.append(f"Line 6c: attach the statement electing to include {tax_year} crop insurance proceeds in {tax_year + 1} income (Pub. 225, chapter 3).")
     ex = {k: dollars(v) for k, v in (facts.get("expenses") or {}).items()}
     L.update({k: v for k, v in ex.items() if k in c["expense_lines"]["value"]})
     L["33"] = sum(ex.get(k, 0) for k in c["expense_lines"]["value"])
     net = L["9"] - L["33"]
     if facts.get("materially_participates") is None:
-        gaps.append({"gap_id": f"{name}_material_participation", "question": f"Did you materially participate in '{name}' in 2025 (for example, more than 500 hours)?"})
+        gaps.append({"gap_id": f"{name}_material_participation", "question": f"Did you materially participate in '{name}' in {tax_year} (for example, more than 500 hours)?"})
     elif facts.get("materially_participates") is False and (net < 0 or facts.get("prior_unallowed_passive")):
         oos.append({"item": f"{name}_passive", "why": "A farm you didn't materially participate in: a loss (or prior-year unallowed loss) goes through Form 8582, which isn't wired for Schedule F."})
     if net < 0:

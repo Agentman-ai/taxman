@@ -206,7 +206,7 @@ def run(facts, tax_year, taxfn=None):
                                 "file_form_2210": False, "gives_lines": {"form_1040.line_38": 0},
                                 "out_of_scope": oos, "open_items": [], "ready": not oos}
     if facts.get("prior_year_no_liability"):
-        return none("No tax liability for 2024 (full 12-month year, citizen or resident all year): no penalty.")
+        return none(f"No tax liability for {tax_year - 1} (full 12-month year, citizen or resident all year): no penalty.")
     min_owed = c["minimum_owed"]["value"]
     L = part_i(facts, c)
     if L["4"] < min_owed or L["7"] < min_owed:

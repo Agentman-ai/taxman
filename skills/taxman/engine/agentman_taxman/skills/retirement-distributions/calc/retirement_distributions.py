@@ -55,7 +55,7 @@ def one(form, c, tax_year, i, route_8606=()):
         to8606 = {"line": "19", "amount": max(0, gross - dollars(form.get("rolled_over")))}; taxable = 0   # Form 8606 Part III
         if form.get("rolled_over"): exceptions.add("rollover")
     elif is_ira and (owner in route_8606 or form.get("nondeductible_basis")) and owner not in route_8606:
-        gaps.append({"gap_id": f"{name}_ira_basis", "question": "You have nondeductible contributions in your traditional IRAs. What is your total basis from your last Form 8606 (line 14) and the value of all your traditional IRAs on December 31, 2025?"}); taxable = gross
+        gaps.append({"gap_id": f"{name}_ira_basis", "question": f"You have nondeductible contributions in your traditional IRAs. What is your total basis from your last Form 8606 (line 14) and the value of all your traditional IRAs on December 31, {tax_year}?"}); taxable = gross
     else:
         if box2a in (None, "") and not is_ira:
             if form.get("box2b_not_determined"):

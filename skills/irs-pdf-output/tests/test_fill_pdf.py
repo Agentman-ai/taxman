@@ -1,6 +1,6 @@
 """Fill real returns and read the values back out of the PDFs.
 
-Needs the irs-forms library skill next to this one: the 59 IRS PDFs and maps/2025/maps.json (skipped if the PDFs aren't there).
+Needs the irs-forms library skill next to this one: the 60 IRS PDFs and maps/2025/maps.json (skipped if the PDFs aren't there).
 """
 import json, os, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))

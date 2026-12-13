@@ -66,7 +66,7 @@ def vehicle(v, facts, c):
         return out, gaps, oos
     ok, checked_2024 = magi_ok(facts, c["magi_limit_new" if new else "magi_limit_used"])   # 8c-8d / 13b-13c
     if ok is None:
-        gaps.append({"gap_id": "8936_magi_2024", "question": "Your 2025 modified AGI is over the clean vehicle limit. What was your 2024 AGI and filing status? The credit is allowed if either year is under the limit."})
+        gaps.append({"gap_id": "8936_magi_2024", "question": f"Your {c['tax_year']} modified AGI is over the clean vehicle limit. What was your {c['tax_year'] - 1} AGI and filing status? The credit is allowed if either year is under the limit."})
         return out, gaps, oos
     if not ok:
         out["status"] = "modified AGI over the limit in 2024 and 2025: no credit"

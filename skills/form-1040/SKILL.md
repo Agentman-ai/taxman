@@ -14,7 +14,7 @@ metadata:
 
 # Form 1040: the main return
 
-**Status: beta. Tax year 2025 line layout, final.**
+**Status: beta. Tax year 2025 line layout (final) and the 2026 draft layout (`rules/2026/lines.json`).**
 
 Everything needed is in this folder. Do the arithmetic only by running `calc/form_1040.py`.
 

@@ -12,8 +12,8 @@ def load_rules(tax_year):
         return json.load(fh)
 
 QUESTIONS_14_17 = {
-    "14": "Did {name} live with you for more than half of 2025?",
-    "15": "Did {name} meet the requirements to be your qualifying child for the child tax credit (including being under 17 at the end of 2025)?",
+    "14": "Did {name} live with you for more than half of {year}?",
+    "15": "Did {name} meet the requirements to be your qualifying child for the child tax credit (including being under 17 at the end of {year})?",
     "16": "Is {name} your dependent?",
     "17": "Is {name} a U.S. citizen, national or resident?"}
 
@@ -63,7 +63,7 @@ def run(facts, tax_year):
     if status.get("eic") == "file_8862":
         L["3"] = bool(a.get("eic_only_income_misreported"))
         if not L["3"]:
-            L["4"] = bool(need("8862_line_4", "Could you (or your spouse, if filing jointly) be claimed as a qualifying child of another taxpayer for 2025?",
+            L["4"] = bool(need("8862_line_4", f"Could you (or your spouse, if filing jointly) be claimed as a qualifying child of another taxpayer for {tax_year}?",
                                a.get("taxpayer_qualifying_child_of_another")) or (mfj and a.get("spouse_qualifying_child_of_another")))
             if L["4"]:
                 allowed["eic"] = False; why["eic"] = "Line 4: you (or your spouse) could be someone's qualifying child."
@@ -71,7 +71,7 @@ def run(facts, tax_year):
                 L["6"] = True; L["5"] = [k.get("name") for k in a["eic_children"]]
                 L["7"], L["8"] = {}, {}
                 for k in a["eic_children"]:
-                    d = need(f"8862_line_7_{k.get('name')}", f"How many days did {k.get('name')} live with you in the United States in 2025?", k.get("days_lived_in_us"))
+                    d = need(f"8862_line_7_{k.get('name')}", f"How many days did {k.get('name')} live with you in the United States in {tax_year}?", k.get("days_lived_in_us"))
                     L["7"][k.get("name")] = d
                     if k.get("born_or_died"):
                         L["8"][k.get("name")] = k["born_or_died"]
@@ -79,9 +79,9 @@ def run(facts, tax_year):
                         blocked_eic.append(k.get("name"))
             else:
                 L["6"] = False
-                L["9a"] = need("8862_line_9a", "How many days in 2025 was your main home in the United States?", a.get("days_main_home_in_us_taxpayer"))
+                L["9a"] = need("8862_line_9a", f"How many days in {tax_year} was your main home in the United States?", a.get("days_main_home_in_us_taxpayer"))
                 if mfj:
-                    L["9b"] = need("8862_line_9b", "How many days in 2025 was your spouse's main home in the United States?", a.get("days_main_home_in_us_spouse"))
+                    L["9b"] = need("8862_line_9b", f"How many days in {tax_year} was your spouse's main home in the United States?", a.get("days_main_home_in_us_spouse"))
                 L["10a"] = a.get("taxpayer_age"); L["10b"] = a.get("spouse_age") if mfj else None
                 L["11a"] = bool(a.get("taxpayer_claimable_as_dependent")); L["11b"] = bool(mfj and a.get("spouse_claimable_as_dependent"))
                 ages = [x for x in (L["10a"], L["10b"]) if x is not None]
@@ -102,7 +102,7 @@ def run(facts, tax_year):
                    "16": k.get("is_dependent"), "17": k.get("us_citizen_national_resident")}
             for ln, v in ans.items():
                 if v is None and (is_child or ln in ("16", "17")):
-                    gaps.append({"gap_id": f"8862_line_{ln}_{k.get('name')}", "question": QUESTIONS_14_17[ln].format(name=k.get("name"))})
+                    gaps.append({"gap_id": f"8862_line_{ln}_{k.get('name')}", "question": QUESTIONS_14_17[ln].format(name=k.get("name"), year=tax_year)})
             L["14-17"][k.get("name")] = ans
             if any(v is False for v in ans.values()):
                 blocked_ctc.append(k.get("name"))

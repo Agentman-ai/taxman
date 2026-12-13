@@ -120,9 +120,9 @@ def run(facts, tax_year):
     carryforward = [{"line": u["line"], "year": u["year"], "amount": u["left"]} for u in used if u["left"] and u["year"] < tax_year]
     back = min(unused_current, dollars(facts.get("carryback_room_2024"))) if facts.get("carryback_room_2024") is not None else 0
     if unused_current:
-        notes.append(f"${unused_current:,} of 2025 credit is unused. It is first carried back to 2024 (amend with Form 1040-X; IRC 39) as far as the 2024 tax limit allows; the rest carries forward up to 20 years.")
+        notes.append(f"${unused_current:,} of {tax_year} credit is unused. It is first carried back to {tax_year - 1} (amend with Form 1040-X; IRC 39) as far as the {tax_year - 1} tax limit allows; the rest carries forward up to 20 years.")
         if facts.get("carryback_room_2024") is None:
-            notes.append("The 2024 carryback room isn't known, so the whole unused 2025 credit is shown as carried forward to 2026.")
+            notes.append(f"The {tax_year - 1} carryback room isn't known, so the whole unused {tax_year} credit is shown as carried forward to {tax_year + 1}.")
     left = unused_current - back
     for u in used:
         if u["year"] == tax_year and u["left"] and left:

@@ -12,17 +12,17 @@ Builds `facts.json` from the person's documents and answers. Beta. Not tax advic
 
 ## First: scope screen (before any documents)
 Ask these five questions in one short list before asking for documents. For each yes, say plainly what Taxman doesn't cover, so the person can decide whether to go on before they gather anything.
-1. **Did you live or work outside the U.S. in 2025?** Taxman handles the foreign earned income exclusion (Form 2555) and the foreign tax credit (Form 1116), including both on the same return (the credit is reduced for tax on the excluded income).
+1. **Did you live or work outside the U.S. during the year?** Taxman handles the foreign earned income exclusion (Form 2555) and the foreign tax credit (Form 1116), including both on the same return (the credit is reduced for tax on the excluded income).
 2. **Did you pay foreign income tax, or do you have unused foreign tax from earlier years?** Covered: carryovers (from last year's Schedule B (Form 1116) line 8, by year and category), passive, general, foreign branch and treaty re-sourced income, and the extra credit for U.S. citizens living in a treaty country such as the U.K. (Pub. 514 worksheet). Not covered: section 951A, section 901(j) and lump-sum categories, that extra credit under the Australia and New Zealand treaties, and the foreign tax credit with itemized deductions.
 3. **Are you taking a position under a tax treaty** (for example, how a foreign pension is treated)? Treaty positions and Form 8833 aren't covered, except income re-sourced by a treaty on Form 1116 (Taxman notes that Form 8833 is usually needed for it).
 4. **Do you have bank, brokerage or pension accounts outside the U.S., or hold foreign shares directly?** Taxman works out whether Form 8938 and the FBAR are required, puts Form 8938 in the packet, and lists the accounts for the FBAR. The FBAR itself is filed online with FinCEN, not with the return. Interests in foreign trusts or estates aren't covered.
-5. **Was either of you a nonresident or dual-status alien for 2025?** Form 1040-NR and dual-status returns aren't covered.
+5. **Was either of you a nonresident or dual-status alien for the year?** Form 1040-NR and dual-status returns aren't covered.
 
 If the return needs something Taxman doesn't cover, say so now and suggest a tax professional for that part. Go on only if the person still wants Taxman for the parts it covers, and remind them that Taxman stops when it reaches a case it refers out.
 
 ## Checklist, in this order
 1. **Who:** filing status (`single`, `mfj`, `mfs`, `hoh`, `qss`), names, dates of birth, blindness, address. Ask whether anyone else can claim them as a dependent, the digital-asset question on page 1 of Form 1040 (`digital_assets`: true or false), and whether their main home was in the U.S. for more than half of 2025 (`main_home_in_us`).
-2. **Dependents:** name, date of birth, relationship, months lived with them in 2025, and whether a full-time student. For a child born in 2025-2028, also whether a U.S. citizen (`us_citizen`) with a valid SSN (`has_valid_ssn`): the child can get the $1,000 Trump account deposit (Form 4547, `form-4547`; no tax effect).
+2. **Dependents:** name, date of birth, relationship, months lived with them during the year, and whether a full-time student. For a child born in 2025-2028, also whether a U.S. citizen (`us_citizen`) with a valid SSN (`has_valid_ssn`): the child can get the $1,000 Trump account deposit (Form 4547, `form-4547`; no tax effect).
 3. **Wages:** every W-2, entered box by box (see below). Pay from a foreign employer, or on a foreign tax year (the U.K.'s April to April), or anything in a foreign currency: put it together with `foreign-currency` (`taxman convert`) first, then enter the dollar amounts. From 2026 W-2s, keep box 12 codes TP (cash tips), TT (qualified overtime) and TA (employer Trump account contributions) and box 14b (tipped occupation code): TP and TT become the Schedule 1-A tips and overtime facts. Foreign wages and the foreign tax on them go in `foreign_wages` (country, `person`, gross_income, foreign_tax); unused foreign tax from earlier years in `foreign_tax_carryovers` (from last year's Schedule B (Form 1116) line 8, by category and year; see `form-1116`).
 4. **Investments:**
    - 1099-INT and 1099-DIV.
@@ -35,7 +35,7 @@ If the return needs something Taxman doesn't cover, say so now and suggest a tax
    - Mortgage interest (1098), property and state taxes, gifts to charity, medical costs.
    - Student loan interest, education costs (1098-T), child or dependent care, HSA. For 2026: whether you (or, filing jointly, your spouse) and each dependent student have a valid SSN (`taxpayer_has_valid_ssn`, `students[].has_valid_ssn`), and educator expenses that only qualify as an itemized deduction (`educators.<person>.itemized_only_expenses`).
    - Marketplace health coverage (1095-A), energy improvements, clean vehicles.
-8. **Payments:** estimated payments made for 2025 (date and amount), any extension payment, and last year's refund applied to 2025.
+8. **Payments:** estimated payments made for the year (date and amount), any extension payment, and last year's refund applied to it.
 
 For anything beyond this list:
 - `taxman questions` prints every question the form skills ask (259 questions across 57 skills), grouped by skill.

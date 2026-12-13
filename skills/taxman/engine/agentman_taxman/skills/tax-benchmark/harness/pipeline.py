@@ -1162,7 +1162,7 @@ def run(fx):
     refundable = (h["earned_income_credit"] + h["additional_child_credit"] + h["american_opportunity_credit"] + h["refundable_adoption_credit"]
                   + s3["lines"]["9"])
     withheld = tot["withholding_total"] + s3["lines"]["11"]
-    est = [{"date": "2025-04-15", "amount": f["prior_year_overpayment_applied"]}] if f.get("prior_year_overpayment_applied") else []
+    est = [{"date": f"{Y}-04-15", "amount": f["prior_year_overpayment_applied"]}] if f.get("prior_year_overpayment_applied") else []
     est += list(f.get("estimated_tax_payments") or [])
     if (py.get("tax") is not None or py.get("no_liability")) and (f.get("estimated_tax_payments") is not None or tot["amount_owed"] > 0):
         owed = max(0, tot["total_tax"] - tot["payments_total"])

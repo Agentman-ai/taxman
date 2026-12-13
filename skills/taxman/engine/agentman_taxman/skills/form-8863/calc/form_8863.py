@@ -31,11 +31,11 @@ def aotc_eligible(s, c):
     if s.get("aotc_claimed_prior_years", 0) > c["aotc"]["max_prior_years_claimed"]:
         return False, "AOTC already claimed for this student for 4 prior years (line 23).", gaps
     if not s.get("half_time_in_degree_program"):
-        return False, "Not enrolled at least half-time in a degree, certificate or credential program for an academic period beginning in 2025 (line 24).", gaps
+        return False, f"Not enrolled at least half-time in a degree, certificate or credential program for an academic period beginning in {c['tax_year']} (line 24).", gaps
     if s.get("completed_first_4_years"):
-        return False, "Completed the first 4 years of postsecondary education before 2025 (line 25).", gaps
+        return False, f"Completed the first 4 years of postsecondary education before {c['tax_year']} (line 25).", gaps
     if s.get("felony_drug_conviction"):
-        return False, "Felony drug conviction before the end of 2025 (line 26).", gaps
+        return False, f"Felony drug conviction before the end of {c['tax_year']} (line 26).", gaps
     if s.get("has_tin") is False:
         return False, "Student had no TIN by the return due date.", gaps
     if not (s.get("institution") or {}).get("ein"):
@@ -66,10 +66,10 @@ def refundable_restricted(facts, tax_year, c):
         return False, []
     gaps = []
     if dob[5:] == "01-01" and age == c["refundable_restriction_age"]["under"] - 1:
-        gaps.append({"gap_id": "age_24_jan_1", "question": "You were born on January 1. Confirm whether you count as under 24 at the end of 2025 (see the line 7 instructions)."})
+        gaps.append({"gap_id": "age_24_jan_1", "question": f"You were born on January 1. Confirm whether you count as under 24 at the end of {tax_year} (see the line 7 instructions)."})
     parent = facts.get("parent_alive_end_of_year")
     if parent is None:
-        gaps.append({"gap_id": "parent_alive", "question": "Was at least one of your parents alive at the end of 2025?"})
+        gaps.append({"gap_id": "parent_alive", "question": f"Was at least one of your parents alive at the end of {tax_year}?"})
         return True, gaps
     if not parent:
         return False, gaps
@@ -77,13 +77,13 @@ def refundable_restricted(facts, tax_year, c):
         return True, gaps
     half = facts.get("earned_income_less_than_half_of_support")
     if half is None:
-        gaps.append({"gap_id": "earned_vs_support", "question": "Was your 2025 earned income less than half of your own support (food, housing, clothing, medical, education)?"})
+        gaps.append({"gap_id": "earned_vs_support", "question": f"Was your {tax_year} earned income less than half of your own support (food, housing, clothing, medical, education)?"})
         return True, gaps
     if age == 18:
         return bool(half), gaps
     ft = facts.get("taxpayer_full_time_student")
     if ft is None:
-        gaps.append({"gap_id": "taxpayer_full_time_student", "question": "Were you a full-time student for at least 5 months of 2025?"})
+        gaps.append({"gap_id": "taxpayer_full_time_student", "question": f"Were you a full-time student for at least 5 months of {tax_year}?"})
         return True, gaps
     return bool(ft and half), gaps
 
@@ -105,7 +105,7 @@ def run(facts, tax_year):
     elif facts.get("taxpayer_claimed_as_dependent"):
         why = "You can be claimed as a dependent on someone else's return, so only that person can claim the credit for your expenses."
     if facts.get("nonresident_alien"):
-        oos.append({"item": "nonresident_alien", "why": "Nonresident alien for part of 2025 (no education credit unless treated as a resident): refer out."})
+        oos.append({"item": "nonresident_alien", "why": f"Nonresident alien for part of {tax_year} (no education credit unless treated as a resident): refer out."})
     if facts.get("foreign_income_exclusion"):
         oos.append({"item": "magi_with_exclusions", "why": "MAGI with Form 2555 / 4563 or Puerto Rico exclusions (Pub. 970 worksheet) is not built."})
     if (c.get("valid_ssn_required") or {}).get("value"):
@@ -132,7 +132,7 @@ def run(facts, tax_year):
     for s in students:
         p = {"name": s.get("name"), "relationship": s.get("relationship")}
         if not s.get("received_1098t") and not s.get("form_1098t_exception"):
-            gaps.append({"gap_id": "form_1098t", "question": f"Did {s.get('name', 'the student')} get a 2025 Form 1098-T from the school? If not, did you request it after January 31, 2026, or is the school not required to send one?"})
+            gaps.append({"gap_id": "form_1098t", "question": f"Did {s.get('name', 'the student')} get a {tax_year} Form 1098-T from the school? If not, did you request it after January 31, {tax_year + 1}, or is the school not required to send one?"})
         ok, reason, g = aotc_eligible(s, c)
         if ok and s.get("name") in blocked:
             ok, reason, g = False, "Form 8862: AOTC can't be claimed for this student this year (ban, or line 19a/19b).", []

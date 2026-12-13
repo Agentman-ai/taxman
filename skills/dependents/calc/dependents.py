@@ -43,9 +43,9 @@ def one(p, hh, c, i):
         member_all_year = (p.get("months_lived_with_you") or 0) >= 12 or p.get("born_or_died_in_year")
         related = rel in c["qr_relatives_not_living_with"]["value"]
         if p.get("gross_income") is None and (related or member_all_year):
-            gaps.append({"gap_id": f"{name}_income", "question": f"What was {name}'s gross income in 2025 (not counting tax-free Social Security)?", "why": "A relative who isn't a qualifying child can be a dependent only with gross income under $5,200."})
+            gaps.append({"gap_id": f"{name}_income", "question": f"What was {name}'s gross income in {c['tax_year']} (not counting tax-free Social Security)?", "why": f"A relative who isn't a qualifying child can be a dependent only with gross income under ${c['qr_gross_income_limit']['value']:,}."})
         if p.get("you_provided_over_half_support") is None and (related or member_all_year):
-            gaps.append({"gap_id": f"{name}_support", "question": f"Did you provide more than half of {name}'s total support in 2025?"})
+            gaps.append({"gap_id": f"{name}_support", "question": f"Did you provide more than half of {name}'s total support in {c['tax_year']}?"})
         qr = ((related or member_all_year) and (p.get("gross_income") or 0) < c["qr_gross_income_limit"]["value"]
               and bool(p.get("you_provided_over_half_support")) and not p.get("claimable_by_another_taxpayer") and joint_ok)
     dep = (qc or qr) and citizen_ok

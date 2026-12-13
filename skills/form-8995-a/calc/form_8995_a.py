@@ -39,7 +39,7 @@ def run(facts, tax_year):
             if b.get(k):
                 oos.append({"item": f"8995a_{k}", "why": f"{b.get('name')}: {why} isn't built."})
         if ti > thr and (b.get("w2_wages") is None or b.get("ubia") is None) and D(b.get("net_profit")) > 0:
-            gaps.append({"gap_id": f"8995a_{b.get('name')}_wages", "question": f"{b.get('name')}: what W-2 wages did it pay in 2025, and what is the original cost (UBIA) of its depreciable property still in use? Above ${thr:,.0f} the deduction is limited by them."})
+            gaps.append({"gap_id": f"8995a_{b.get('name')}_wages", "question": f"{b.get('name')}: what W-2 wages did it pay in {tax_year}, and what is the original cost (UBIA) of its depreciable property still in use? Above ${thr:,.0f} the deduction is limited by them."})
         if b.get("specified_service") is None and ti > thr:
             gaps.append({"gap_id": f"8995a_{b.get('name')}_sstb", "question": f"{b.get('name')}: is it a specified service business (health, law, accounting, consulting, financial services, performing arts, athletics, or one whose main asset is the owner's skill or reputation)?"})
     if D(facts.get("ptp_income")):

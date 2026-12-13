@@ -100,7 +100,7 @@ def run(facts, tax_year):
         prior_x = dollars(p.get("prior_excess"))
         lim = dollar_limit(p.get("date_of_birth"), c)
         if (trad or prior_x) and lim is None:
-            gaps.append({"gap_id": f"{who}_dob", "question": f"What is the {who}'s date of birth? Age 50 by the end of 2025 raises the IRA limit to $8,000."}); continue
+            gaps.append({"gap_id": f"{who}_dob", "question": f"What is the {who}'s date of birth? Age 50 by the end of {tax_year} raises the IRA limit to ${c['contribution_limit_50_plus']['value']:,}."}); continue
         if not trad and not prior_x:
             out[who] = {"contributions": 0, "deduction": 0, "nondeductible": 0, "excess": 0, "limit": min(lim or 0, comp_lim.get(who, 0))}
             continue
@@ -118,7 +118,7 @@ def run(facts, tax_year):
                 used_ws, m_used = True, exact
                 d_lo = d_hi = worksheet_1_2(exact, rng, joint_cov, lim == c["contribution_limit_50_plus"]["value"], comp_lim[who], min(trad, lim), c)
             if d_lo != d_hi:
-                gaps.append({"gap_id": f"{who}_worksheet_1_1", "question": "Your IRA deduction is partly phased out and depends on how much of this year's IRA distributions or conversions is taxable. What was your IRA basis at the end of 2024 (last Form 8606, line 14) and the value of all your traditional, SEP and SIMPLE IRAs on December 31, 2025?"}); continue
+                gaps.append({"gap_id": f"{who}_worksheet_1_1", "question": f"Your IRA deduction is partly phased out and depends on how much of this year's IRA distributions or conversions is taxable. What was your IRA basis at the end of {tax_year - 1} (last Form 8606, line 14) and the value of all your traditional, SEP and SIMPLE IRAs on December 31, {tax_year}?"}); continue
             if facts.get("social_security_benefits") and min(lo, exact if exact is not None else lo) < rng[1]:
                 oos.append({"item": f"{who}_ira_deduction_with_social_security", "why": "With social security benefits and a workplace plan, the IRA deduction needs Pub 590-A Appendix B worksheets. Not built yet."}); continue
             d = d_lo

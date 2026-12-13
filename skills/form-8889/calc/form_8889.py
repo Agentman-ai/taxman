@@ -76,7 +76,7 @@ def run(facts, tax_year):
         age65 = bool(dob and dob <= cut)
         turned_65 = bool(dob and not age65 and dob[:4] == str(int(cut[:4])))
         if L["16"] and turned_65 and not (facts.get("disabled") or facts.get("died")) and facts.get("taxable_after_65") is None:
-            gaps.append({"gap_id": f"{who}_hsa_65_date", "question": "You turned 65 in 2025. How much of the taxable HSA distribution was taken after your 65th birthday? That part has no 20% tax."})
+            gaps.append({"gap_id": f"{who}_hsa_65_date", "question": f"You turned 65 in {tax_year}. How much of the taxable HSA distribution was taken after your 65th birthday? That part has no 20% tax."})
         exempt = age65 or facts.get("disabled") or facts.get("died")
         subject = 0 if exempt else max(0, L["16"] - (g("taxable_after_65") if turned_65 else 0))
         L["17a"] = bool(L["16"] and subject < L["16"])

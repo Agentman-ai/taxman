@@ -42,7 +42,7 @@ def run(facts, tax_year):
         if b.get("trading"):
             oos.append({"item": "form_8960_trading", "why": "A trading business is subject to NIIT; not built."})
         elif b.get("materially_participates") is None:
-            gaps.append({"gap_id": "8960_material_participation", "question": f"Did you materially participate in {b.get('name') or 'your business'} in 2025 (for example, worked in it more than 500 hours)? If not, its income may be net investment income."})
+            gaps.append({"gap_id": "8960_material_participation", "question": f"Did you materially participate in {b.get('name') or 'your business'} in {tax_year} (for example, worked in it more than 500 hours)? If not, its income may be net investment income."})
         elif b["materially_participates"]:
             adj -= dollars(b.get("net"))     # nonpassive, non-trading trade or business: excluded from NII (line 4b)
         else:
