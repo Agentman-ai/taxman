@@ -31,8 +31,9 @@ Open [the Taxman plugin](https://agentman.ai/agentskills/plugin/agentman-taxman)
 
 ## Engine only
 ```
-pip install "git+https://github.com/agentman-ai/taxman@2026.0.14"
+pip install "git+https://github.com/agentman-ai/taxman@2026.0.15"
 taxman verify
 taxman prepare facts.json --out out
 taxman review facts.json --out out
 ```
+Each GitHub release also carries the engine as a wheel (`agentman_taxman-<release>-py3-none-any.whl`), with its SHA-256 in the release's `SHA256SUMS`. To install exactly the file that was released, pin it: `pip install "https://github.com/agentman-ai/taxman/releases/download/<release>/agentman_taxman-<release>-py3-none-any.whl#sha256=<hash>"`. This is the command the Taxman connector gives.

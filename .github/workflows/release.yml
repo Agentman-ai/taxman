@@ -15,11 +15,17 @@ jobs:
           v=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
           test "$GITHUB_REF_NAME" = "$v" || { echo "tag $GITHUB_REF_NAME != pyproject version $v"; exit 1; }
       - run: pip install pypdf pikepdf && ./scripts/validate-skills.sh && pip install . && taxman verify
+      - name: Build the engine wheel (the connector serves it pinned by its SHA-256)
+        run: |
+          pip install build && python -m build --wheel --outdir dist .
+          test -f "dist/agentman_taxman-${GITHUB_REF_NAME}-py3-none-any.whl"
+          python -m venv /tmp/wheelcheck && /tmp/wheelcheck/bin/pip install -q dist/*.whl
+          test "$(/tmp/wheelcheck/bin/taxman version)" = "$GITHUB_REF_NAME" && /tmp/wheelcheck/bin/taxman verify | grep -q " 0 differ"
       - name: Build skill zips (SKILL.md at the root of each archive)
         run: |
           mkdir -p dist
           for d in skills/*/; do n=$(basename "$d"); (cd "$d" && zip -qr "../../dist/$n.zip" . -x '*__pycache__*'); done
-          (cd dist && sha256sum *.zip > SHA256SUMS)
+          (cd dist && sha256sum *.zip *.whl > SHA256SUMS)
       - uses: softprops/action-gh-release@v2
         with:
           files: "dist/*"
