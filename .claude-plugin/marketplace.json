@@ -14,7 +14,7 @@
         "source": "github",
         "repo": "Agentman-ai/taxman-plugin"
       },
-      "description": "Do your 2025 federal Form 1040 in Claude: slash commands plus the Taxman connector, which serves the current instructions and engine. Benchmarked against IRS test returns, PolicyEngine and TurboTax.",
+      "description": "Do your federal Form 1040 in Claude: 2025 returns and 2026 draft estimates. Slash commands plus the Taxman connector, which serves the current instructions and engine. Benchmarked against IRS test returns, PolicyEngine and TurboTax.",
       "author": {
         "name": "Agentman",
         "url": "https://agentman.ai"
@@ -27,7 +27,8 @@
         "form-1040",
         "irs",
         "tax-year-2025",
-        "turbotax-alternative"
+        "turbotax-alternative",
+        "tax-year-2026"
       ],
       "category": "finance"
     }
