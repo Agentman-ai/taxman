@@ -1,0 +1,481 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "California",
+ "source": "Franchise Tax Board 2025 forms and instructions (Form 540, Schedule CA (540), Schedule P (540), FTB 3514)",
+ "rate_schedules": {
+  "value": {
+   "single": [
+    {
+     "over": 0,
+     "not_over": 11079,
+     "base": "0.00",
+     "rate": "0.01"
+    },
+    {
+     "over": 11079,
+     "not_over": 26264,
+     "base": "110.79",
+     "rate": "0.02"
+    },
+    {
+     "over": 26264,
+     "not_over": 41452,
+     "base": "414.49",
+     "rate": "0.04"
+    },
+    {
+     "over": 41452,
+     "not_over": 57542,
+     "base": "1022.01",
+     "rate": "0.06"
+    },
+    {
+     "over": 57542,
+     "not_over": 72724,
+     "base": "1987.41",
+     "rate": "0.08"
+    },
+    {
+     "over": 72724,
+     "not_over": 371479,
+     "base": "3201.97",
+     "rate": "0.093"
+    },
+    {
+     "over": 371479,
+     "not_over": 445771,
+     "base": "30986.19",
+     "rate": "0.103"
+    },
+    {
+     "over": 445771,
+     "not_over": 742953,
+     "base": "38638.27",
+     "rate": "0.113"
+    },
+    {
+     "over": 742953,
+     "not_over": null,
+     "base": "72219.84",
+     "rate": "0.123"
+    }
+   ],
+   "mfj": [
+    {
+     "over": 0,
+     "not_over": 22158,
+     "base": "0.00",
+     "rate": "0.01"
+    },
+    {
+     "over": 22158,
+     "not_over": 52528,
+     "base": "221.58",
+     "rate": "0.02"
+    },
+    {
+     "over": 52528,
+     "not_over": 82904,
+     "base": "828.98",
+     "rate": "0.04"
+    },
+    {
+     "over": 82904,
+     "not_over": 115084,
+     "base": "2044.02",
+     "rate": "0.06"
+    },
+    {
+     "over": 115084,
+     "not_over": 145448,
+     "base": "3974.82",
+     "rate": "0.08"
+    },
+    {
+     "over": 145448,
+     "not_over": 742958,
+     "base": "6403.94",
+     "rate": "0.093"
+    },
+    {
+     "over": 742958,
+     "not_over": 891542,
+     "base": "61972.37",
+     "rate": "0.103"
+    },
+    {
+     "over": 891542,
+     "not_over": 1485906,
+     "base": "77276.52",
+     "rate": "0.113"
+    },
+    {
+     "over": 1485906,
+     "not_over": null,
+     "base": "144439.65",
+     "rate": "0.123"
+    }
+   ],
+   "hoh": [
+    {
+     "over": 0,
+     "not_over": 22173,
+     "base": "0.00",
+     "rate": "0.01"
+    },
+    {
+     "over": 22173,
+     "not_over": 52530,
+     "base": "221.73",
+     "rate": "0.02"
+    },
+    {
+     "over": 52530,
+     "not_over": 67716,
+     "base": "828.87",
+     "rate": "0.04"
+    },
+    {
+     "over": 67716,
+     "not_over": 83805,
+     "base": "1436.31",
+     "rate": "0.06"
+    },
+    {
+     "over": 83805,
+     "not_over": 98990,
+     "base": "2401.65",
+     "rate": "0.08"
+    },
+    {
+     "over": 98990,
+     "not_over": 505208,
+     "base": "3616.45",
+     "rate": "0.093"
+    },
+    {
+     "over": 505208,
+     "not_over": 606251,
+     "base": "41394.72",
+     "rate": "0.103"
+    },
+    {
+     "over": 606251,
+     "not_over": 1010417,
+     "base": "51802.15",
+     "rate": "0.113"
+    },
+    {
+     "over": 1010417,
+     "not_over": null,
+     "base": "97472.91",
+     "rate": "0.123"
+    }
+   ]
+  },
+  "note": "Schedule X: single and married/RDP filing separately; Schedule Y: married/RDP filing jointly and qualifying surviving spouse/RDP; Schedule Z: head of household",
+  "source": "2025 California Tax Rate Schedules, ftb.ca.gov/forms/2025/2025-540-tax-rate-schedules.pdf, and FTB Tax News October 2025"
+ },
+ "tax_table": {
+  "value": {
+   "up_to": 100000,
+   "row_width": 100,
+   "method": "the tax at the row's midpoint, (at least + but not over) / 2 rounded down to a whole dollar, figured with the rate schedule and rounded to the nearest dollar; rows run 1-50, 51-150, 151-250 ... 99,951-100,000"
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 31 (tax table for taxable income of $100,000 or less) and the 2025 California Tax Table; the method reproduces all 2,997 table cells (tests/test_tax_table.py)"
+ },
+ "standard_deduction": {
+  "value": {
+   "single": 5706,
+   "mfs": 5706,
+   "mfj": 11412,
+   "hoh": 11412,
+   "qss": 11412
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 18, California Standard Deduction Chart for Most People"
+ },
+ "dependent_standard_deduction": {
+  "value": {
+   "earned_income_plus": 450,
+   "minimum": 1350
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, California Standard Deduction Worksheet for Dependents (line 1 is line 2 of the federal worksheet: earned income plus $450; line 2 minimum $1,350)"
+ },
+ "exemption_credit": {
+  "value": {
+   "personal": 153,
+   "blind": 153,
+   "senior": 153,
+   "dependent": 475
+  },
+  "note": "Form 540 lines 7-10 multiply the count by these; joint filers enter 2 on line 7 ($306)",
+  "source": "2025 Form 540, lines 7-10, and FTB Tax News October 2025"
+ },
+ "senior_born_on_or_before": {
+  "value": "1961-01-01",
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 9: 65 or older by December 31, 2025; a 65th birthday on January 1, 2026 counts"
+ },
+ "agi_limitation": {
+  "value": {
+   "threshold": {
+    "single": 252203,
+    "mfs": 252203,
+    "mfj": 504411,
+    "qss": 504411,
+    "hoh": 378310
+   },
+   "step": {
+    "mfs": 1250,
+    "other": 2500
+   },
+   "reduction_per_step": 6
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 32, AGI Limitation Worksheet; the same thresholds start the itemized deductions limitation (Schedule CA (540), Part II, line 29)"
+ },
+ "itemized_limitation": {
+  "value": {
+   "rate_of_excess_agi": "0.06",
+   "max_share_of_deductions": "0.80"
+  },
+  "source": "2025 Instructions for Schedule CA (540), in the 2025 Personal Income Tax Booklet, Part II, line 29, Itemized Deductions Worksheet"
+ },
+ "misc_deduction_floor": {
+  "value": "0.02",
+  "source": "Schedule CA (540) 2025, Part II, line 24"
+ },
+ "charity_cash_limit": {
+  "value": "0.50",
+  "source": "2025 Instructions for Schedule CA (540), in the 2025 Personal Income Tax Booklet, Part II, lines 11 and 12: California limits the deduction to 50% of federal AGI"
+ },
+ "renters_credit": {
+  "value": {
+   "agi_limit": {
+    "single": 53994,
+    "mfs": 53994,
+    "mfj": 107988,
+    "hoh": 107988,
+    "qss": 107988
+   },
+   "amount": {
+    "single": 60,
+    "mfs": 60,
+    "mfs_full": 120,
+    "mfj": 120,
+    "mfj_one_spouse_homeowner": 60,
+    "hoh": 120,
+    "qss": 120
+   }
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, Nonrefundable Renter's Credit Qualification Record (line 46)"
+ },
+ "behavioral_health_services_tax": {
+  "value": {
+   "threshold": 1000000,
+   "rate": "0.01"
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 62 (Behavioral Health Services Tax, formerly Mental Health Services Tax)"
+ },
+ "student_loan_interest": {
+  "value": {
+   "max": 2500,
+   "phaseout_start": {
+    "single": 85000,
+    "hoh": 85000,
+    "qss": 85000,
+    "mfj": 170000
+   },
+   "phaseout_range": {
+    "single": 15000,
+    "hoh": 15000,
+    "qss": 15000,
+    "mfj": 30000
+   }
+  },
+  "source": "2025 Instructions for Schedule CA (540), in the 2025 Personal Income Tax Booklet, Part I, Section C, line 21, Student Loan Interest Deduction Worksheet"
+ },
+ "schedule_p": {
+  "value": {
+   "exemption": {
+    "single": 92749,
+    "hoh": 92749,
+    "mfj": 123667,
+    "qss": 123667,
+    "mfs": 61830
+   },
+   "phaseout_start": {
+    "single": 347808,
+    "hoh": 347808,
+    "mfj": 463745,
+    "qss": 463745,
+    "mfs": 231868
+   },
+   "phaseout_rate": "0.25",
+   "rate": "0.07",
+   "medical_floor": "0.025",
+   "mfs_amti_add_start": 479188,
+   "mfs_amti_add_max": 61830,
+   "child_minimum": 9750,
+   "qualified_taxpayer_gross_receipts": 1000000
+  },
+  "source": "2025 Schedule P (540) and its instructions, ftb.ca.gov/forms/2025/2025-540-p.pdf and 2025-540-p-instructions.html, Part I and Part II, line 22 Exemption Worksheet, line 21 worksheet"
+ },
+ "form_540_line_61_screen": {
+  "value": {
+   "mfj": 123667,
+   "qss": 123667,
+   "single": 92749,
+   "hoh": 92749,
+   "mfs": 61830
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 61 (you may owe AMT if total income is more than these and you claim certain deductions, exclusions or credits)"
+ },
+ "caleitc": {
+  "value": {
+   "agi_limit": 32901,
+   "investment_income_limit": 4814,
+   "min_age_no_child": 18,
+   "agi_lookup_threshold": {
+    "0": 4661,
+    "1": 6998,
+    "2": 9823,
+    "3": 9823
+   },
+   "max_children": 3,
+   "days_in_ca_required": 183
+  },
+  "source": "2025 FTB 3514 and the FTB 3514 Booklet 2025, ftb.ca.gov/forms/2025/2025-3514.pdf and 2025-3514-booklet.pdf, Steps 1-6 and the California Earned Income Tax Credit Worksheet; the credit table is in eitc_table.json"
+ },
+ "yctc": {
+  "value": {
+   "max": 1189,
+   "phaseout_start": 27425,
+   "reduction_per_100": "21.71",
+   "under_age": 6,
+   "agi_limit": 32900,
+   "net_loss_limit": 35640
+  },
+  "source": "2025 FTB 3514 and the FTB 3514 Booklet 2025, ftb.ca.gov/forms/2025/2025-3514.pdf and 2025-3514-booklet.pdf, Part VII and Step 8"
+ },
+ "use_tax_lookup": {
+  "value": [
+   [
+    10000,
+    1
+   ],
+   [
+    20000,
+    1
+   ],
+   [
+    30000,
+    2
+   ],
+   [
+    40000,
+    3
+   ],
+   [
+    50000,
+    4
+   ],
+   [
+    60000,
+    5
+   ],
+   [
+    70000,
+    6
+   ],
+   [
+    80000,
+    7
+   ],
+   [
+    90000,
+    8
+   ],
+   [
+    100000,
+    9
+   ],
+   [
+    125000,
+    11
+   ],
+   [
+    150000,
+    14
+   ],
+   [
+    175000,
+    16
+   ],
+   [
+    200000,
+    19
+   ]
+  ],
+  "over_rate": "0.0001",
+  "note": "[CA AGI below which, use tax]; more than $199,999: AGI x 0.010%",
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 91, Estimated Use Tax Lookup Table (only for individual non-business items under $1,000 each)"
+ },
+ "estimated_penalty_screen": {
+  "value": {
+   "tax_due": 500,
+   "tax_due_mfs": 250,
+   "withholding_share": "0.90"
+  },
+  "source": "2025 Personal Income Tax Booklet (Form 540 instructions), ftb.ca.gov/forms/2025/2025-540-booklet.pdf, line 100"
+ },
+ "lines": {
+  "value": {
+   "7": "Personal exemptions",
+   "8": "Blind exemptions",
+   "9": "Senior exemptions",
+   "10": "Dependent exemptions",
+   "11": "Exemption amount",
+   "12": "State wages (W-2 box 16)",
+   "13": "Federal AGI",
+   "14": "California subtractions (Schedule CA, Part I, line 27, column B)",
+   "15": "Subtotal",
+   "16": "California additions (Schedule CA, Part I, line 27, column C)",
+   "17": "California AGI",
+   "18": "Itemized or standard deduction",
+   "19": "Taxable income",
+   "31": "Tax",
+   "32": "Exemption credits",
+   "33": "Line 31 less line 32",
+   "35": "Add lines 33 and 34",
+   "40": "Child and dependent care expenses credit",
+   "46": "Nonrefundable renter's credit",
+   "47": "Total credits",
+   "48": "Line 35 less line 47",
+   "61": "Alternative minimum tax",
+   "62": "Behavioral Health Services Tax",
+   "63": "Other taxes and credit recapture",
+   "64": "Total tax",
+   "71": "California income tax withheld",
+   "72": "Estimated tax and other payments",
+   "73": "Withholding (592-B, 593)",
+   "75": "California EITC",
+   "76": "Young Child Tax Credit",
+   "77": "Foster Youth Tax Credit",
+   "78": "Total payments",
+   "91": "Use tax",
+   "92": "Individual shared responsibility penalty",
+   "93": "Payments balance",
+   "94": "Use tax balance",
+   "95": "Payments after ISR penalty",
+   "96": "ISR penalty balance",
+   "97": "Overpaid tax",
+   "98": "Applied to 2026 estimated tax",
+   "99": "Overpaid tax available this year",
+   "100": "Tax due",
+   "110": "Total contributions",
+   "111": "Amount you owe",
+   "115": "Refund or no amount due"
+  },
+  "source": "2025 Form 540"
+ }
+}

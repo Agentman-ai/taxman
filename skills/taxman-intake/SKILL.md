@@ -23,6 +23,7 @@ Ask these five questions in one short list before asking for documents. For each
 3. **Are you taking a position under a tax treaty** (for example, how a foreign pension is treated)? Treaty positions and Form 8833 aren't covered, except income re-sourced by a treaty on Form 1116 (Taxman notes that Form 8833 is usually needed for it).
 4. **Do you have bank, brokerage or pension accounts outside the U.S., or hold foreign shares directly?** Taxman works out whether Form 8938 and the FBAR are required, puts Form 8938 in the packet, and lists the accounts for the FBAR. The FBAR itself is filed online with FinCEN, not with the return. Interests in foreign trusts or estates aren't covered.
 5. **Was either of you a nonresident or dual-status alien for the year?** Form 1040-NR and dual-status returns aren't covered.
+6. **Which state did you live in, and did you move during the year?** Taxman also prepares the California return (Form 540) for someone who lived in California all of 2025. Other states, part-year residents and nonresidents (Form 540NR), and income taxed by two states aren't covered.
 
 If the return needs something Taxman doesn't cover, say so now and suggest a tax professional for that part. Go on only if the person still wants Taxman for the parts it covers, and remind them that Taxman stops when it reaches a case it refers out.
 
@@ -42,6 +43,7 @@ If the return needs something Taxman doesn't cover, say so now and suggest a tax
    - Student loan interest, education costs (1098-T), child or dependent care, HSA. For 2026: whether you (or, filing jointly, your spouse) and each dependent student have a valid SSN (`taxpayer_has_valid_ssn`, `students[].has_valid_ssn`), and educator expenses that only qualify as an itemized deduction (`educators.<person>.itemized_only_expenses`).
    - Marketplace health coverage (1095-A), energy improvements, clean vehicles.
 8. **Payments:** estimated payments made for the year (date and amount), any extension payment, and last year's refund applied to it.
+9. **California (full-year residents, tax year 2025):** W-2 boxes 15-17 on every W-2 (`box15_state`, `box16_state_wages`, `box17_state_tax`), and a `california` block: county, California tax withheld from 1099s (`withholding_1099`), California estimated payments, how much tax-exempt interest came from California bonds or funds (`tax_exempt_interest_from_california`), whether they rented their main home in California for half the year (`renter`), out-of-state purchases without sales tax (`use_tax`, 0 if none), and full-year health coverage (`full_year_health_coverage`). `taxman questions` lists them under ca-540.
 
 For anything beyond this list:
 - `taxman questions` prints every question the form skills ask (259 questions across 57 skills), grouped by skill.

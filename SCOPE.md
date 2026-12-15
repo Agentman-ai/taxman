@@ -1,4 +1,4 @@
-# Scope: release 2026.0.15 (tax year 2025; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
+# Scope: release 2026.0.16 (tax year 2025, with California Form 540 for full-year residents; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.
@@ -11,9 +11,10 @@
 - **Other taxes:** self-employment, AMT, Additional Medicare, net investment income, household employment, IRA and HSA additional taxes, kiddie tax, estimated-tax penalty.
 - **Foreign assets:** Form 8938 (specified foreign financial assets), and the FBAR (FinCEN 114) requirement test with each account's maximum value.
 - **Output:** the official IRS 2025 PDFs, filled and flattened, in attachment order, for print-and-mail filing.
+- **California (tax year 2025):** Form 540 for a full-year resident, with Schedule CA (540), Schedule P (540) AMT, FTB 3514 (California EITC and Young Child Tax Credit), the renter's credit and the Behavioral Health Services Tax, on the FTB's PDFs (`skills/ca-540`).
 
 ## Not supported
-- State and local returns.
+- State and local returns other than California Form 540 for a full-year resident (tax year 2025). California part-year and nonresident returns (540NR), the other-state tax credit (Schedule S), and the California items `ca-540` refers out (its SKILL.md lists them).
 - E-file. Returns are printed, signed and mailed.
 - Amended returns (1040-X), other tax years, nonresident returns (1040-NR).
 - Business entity returns (1065, 1120, 1120-S, 1041).

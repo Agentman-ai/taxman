@@ -1,0 +1,1 @@
+{"run_when_any":[{"fact":"california"},{"fact":"address.state","equals":"CA"}]}
