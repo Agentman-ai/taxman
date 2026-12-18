@@ -194,13 +194,27 @@ def check_forms(forms_dir, tax_year, maps):
     return problems
 
 
+def _open_plain(path):
+    """A form PDF as pypdf can read it. Some states publish their fill-in forms encrypted with an empty password
+    (North Carolina's use AES-256), which pypdf can open only with the optional cryptography package; pikepdf, already
+    a dependency, removes the encryption in memory. The file on disk is unchanged."""
+    import io, pikepdf
+    with pikepdf.open(path) as pdf:
+        if not pdf.is_encrypted:
+            return path
+        buf = io.BytesIO()
+        pdf.save(buf)
+    buf.seek(0)
+    return buf
+
+
 def form_class():
     FP = federal_filler()
 
     class StateForm(FP.Form):
         def __init__(self, mp, path):
             self.map = mp
-            self.reader = FP.PdfReader(path)
+            self.reader = FP.PdfReader(_open_plain(path))
             self.text, self.checks, self.pages = {}, [], None
 
         def box(self, key):
