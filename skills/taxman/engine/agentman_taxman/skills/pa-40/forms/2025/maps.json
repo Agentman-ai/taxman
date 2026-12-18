@@ -1,0 +1,1197 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "pa40_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40.pdf",
+    "sha256": "fcd7648601f3ce5a7a258be49c54aa1c604e1c61c1fe9175351451ac6087d8b3"
+   },
+   "pa40a_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40a.pdf",
+    "sha256": "dd32da96a856d033725e772c9a7dc4339131b4abe776e4caa4e7de722c0cbfce"
+   },
+   "pa40b_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40b.pdf",
+    "sha256": "c6d8f5cdd63045e1e40b6deeced2c80b23006b7700befe3b8f0c430f2b40a0d4"
+   },
+   "pa40d_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40d.pdf",
+    "sha256": "154a86698c3c7e81d2487ce518c767a8253781a7aa2b8fcd9974d8bb5ce4b30e"
+   },
+   "pa40e_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40e.pdf",
+    "sha256": "29d280d23a5b6d1d1799efcbe947efd509fa4606e39cfd19287124cb599ab30f"
+   },
+   "pa40t_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40t.pdf",
+    "sha256": "305e077fa827ae8d7ecbc0295db4838b1f9bfeda8297d8284dee5e668c4ff8e1"
+   },
+   "pa40o_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40o.pdf",
+    "sha256": "06ff7081ab1dd95ea5956969a61db7d58a97b5159471c7b505df102ec6eed9f5"
+   },
+   "pa40sp_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40sp.pdf",
+    "sha256": "cf8c6d0b819f90fa56993f0647895e7e4000e36e42607c36a6a89d9170d82a5b"
+   },
+   "pa40dc_2025.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40dc.pdf",
+    "sha256": "6abbe9cbaf97a405392191dbe311bead6bcbde876faa8f6349aad2fe9a3cd795"
+   },
+   "pa40gl.pdf": {
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/pa-40_pa-41g-l.pdf",
+    "sha256": "b30072eb0bacf5c2cb4cd15344f1a6b9fabc01de99820c5508381c8004c3cd68"
+   }
+  }
+ },
+ "forms": {
+  "pa40": {
+   "pdf": "pa40_2025.pdf",
+   "header": {
+    "ssn": "Enter SSN shown first without dashes or spaces",
+    "sp_ssn": "Enter SSN of spouse without dashes or spaces",
+    "last": "Use all caps to enter taxpayer's last name",
+    "first": "Use all caps to enter taxpayer's first name",
+    "mi": "Use Cap For Your Middle Initial",
+    "sp_first": "Use all caps to enter spouse's first name",
+    "sp_mi": "Use Cap For Your Spouse's Middle Initial",
+    "sp_last": "Use all caps to enter spouse's last name if different from above",
+    "street": "Use all caps to enter First Line of Address",
+    "street2": "Use all caps to enter Second Line of Address",
+    "city": "Use all caps to enter City or Post Office",
+    "state": "Use all caps to enter two character State abbreviation",
+    "zip": "Enter five digit Zip Code",
+    "country": "Use all caps to enter two character Country Code",
+    "phone": "Enter Daytime Telephone Number without parenthesis, dashes or spaces",
+    "school_code": "Enter five digit School Code from list on pags 42 & 43",
+    "school_district": "Name of School District",
+    "occupation": "Your Occupation",
+    "sp_occupation": "Spouse's occupation",
+    "page2_name": "Name(s)",
+    "deduction_code": "Code",
+    "dependents_19b": "Dependents"
+   },
+   "checkboxes": {
+    "resident": [
+     0,
+     "Residency Status",
+     "/1"
+    ],
+    "status_S": [
+     0,
+     "Filing Status",
+     "/1"
+    ],
+    "status_J": [
+     0,
+     "Filing Status",
+     "/2"
+    ],
+    "status_M": [
+     0,
+     "Filing Status",
+     "/3"
+    ],
+    "loss_4": [
+     0,
+     "4. Loss",
+     "/none"
+    ],
+    "loss_5": [
+     0,
+     "5. Loss",
+     "/none"
+    ],
+    "loss_6": [
+     0,
+     "6. Loss",
+     "/none"
+    ],
+    "sp_U": [
+     1,
+     "Tax Forgiveness",
+     "/1"
+    ],
+    "sp_M": [
+     1,
+     "Tax Forgiveness",
+     "/2"
+    ],
+    "sp_D": [
+     1,
+     "Tax Forgiveness",
+     "/3"
+    ]
+   },
+   "lines": {
+    "1a": "1a. Gross Compensation",
+    "1b": "1b. Unreimbursed Employee Business Expenses",
+    "1c": "1c. Net Compensation",
+    "2": "2. Interest Income",
+    "3": "3. Dividend  and Capital Gains Distributions Income",
+    "4": "4. Net Income or Loss from the Operation of a Business, etc",
+    "5": "5. Net Gain or Loss from Sale, etc. of Property",
+    "6": "6. Net Income or Loss from Rents, etc",
+    "7": "7. Estate or Trust income",
+    "8": "8. Gambling and Lottery Winnings",
+    "9": "9. Total PA Taxable Income",
+    "10": "10.  Other Deductions",
+    "11": "11. Adjusted PA Taxable Income",
+    "12": "12. PA Tax Liability. Multiply Line 11 by 3.07%",
+    "13": "13. Total PA Tax Withheld",
+    "14": "14. Credit from your PA Income Tax Return",
+    "15": "15. Estimated Installment Payments",
+    "16": "16. Extension Payment",
+    "17": "17. Nonredsident Tax Withheld",
+    "18": "18.Total Estimated Payments and Credits",
+    "20": "20. Total Eligibility Income",
+    "21": "21. Tax Forgiveness Credit",
+    "22": "22. Resident Credit",
+    "23": "23.Total Other Credits",
+    "24": "24. Total Payments and Credits",
+    "25": "25. USE TAX",
+    "26": "26. TAX DUE",
+    "27": "27.Penalties and Interest",
+    "28": "28. TOTAL PAYMENT",
+    "29": "29. OVERPAYMENT",
+    "30": "30. Refund",
+    "31": "31. Credit",
+    "32": "32. Refund donation line",
+    "32_code": "32. Refund",
+    "33": "33. Refund donation line",
+    "33_code": "33. Refund",
+    "34": "34. Refund donation line",
+    "34_code": "34. Refund",
+    "35": "35. Refund donation line",
+    "35_code": "35. Refund",
+    "36": "36. Refund donation line",
+    "36_code": "36. Refund"
+   },
+   "zero_shown": [
+    "9",
+    "11",
+    "12",
+    "25"
+   ]
+  },
+  "pa40a": {
+   "pdf": "pa40a_2025.pdf",
+   "header": {
+    "name": "Name (if filing jointly, use name shown first on the PA-40)",
+    "ssn": "Enter the Social Security number shown first on the PA-40"
+   },
+   "lines": {
+    "1": "1. Enter the amount of interest income reported on your federal retur1. Enter the amount of interest income reported on your federal retur1. Enter the amount of interest income reported on your federal return",
+    "2": "2. Enter the amount of tax-exempt interest income reported on Line 2a of your federal return",
+    "3": "3. Enter the amount of any other addition adjustments - See the instructions",
+    "4": "4. Add the amounts on Lines 1, 2 and 3 and enter the result",
+    "5": "5. Enter the amount of interest income from federal Schedule(s) K-1",
+    "6": "6. Enter the amount of interest income from direct obligations of the Commonwealth of Pennsylvania",
+    "7": "7. Enter the amount of interest income from direct obligations of the U.S. government",
+    "8": "8. Enter the amount of any other reduction adjustments - See the instructions",
+    "9": "9. Add the amounts on Lines 5, 6, 7 and 8 and enter the result",
+    "10": "10. Subtract the amount on Line 9 from the amount on Line 4 and enter the result",
+    "11": "11. Enter the amount of any distributions from Life Insurance, Annuity or Endowment Contracts included in federal taxable income",
+    "12": "12. Enter the amount of any distributions from Charitable Gift Annuities included in federal taxable income",
+    "13": "13. Enter the amount of any distributions from IRC Section 529 Qualified Tuition Programs for non-educational purposes",
+    "14": "14. Enter the amount of any distributions from Health/Medical Savings Accounts included in federal taxable income",
+    "15": "15. Enter the amount of interest income from PA S corporations and partnership(s), from your PA Schedule(s) RK-1 or federal Schedule(s) K-1",
+    "16": "16. Add the amounts on Lines 10 through 15 and enter the result here and include on Line 2 of your PA-40"
+   },
+   "checkboxes": {
+    "who_taxpayer": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the interest income",
+     "/1"
+    ],
+    "who_spouse": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the interest income",
+     "/2"
+    ],
+    "who_joint": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the interest income",
+     "/3"
+    ]
+   },
+   "zero_shown": [
+    "16"
+   ]
+  },
+  "pa40b": {
+   "pdf": "pa40b_2025.pdf",
+   "header": {
+    "name": "Name (if filing jointly, use name shown first on the PA-40)",
+    "ssn": "Enter the Social Security number shown first on the PA-40"
+   },
+   "lines": {
+    "1": "1. Dividend income from Line 3b of your federal return",
+    "2": "2. Enter the amount of dividend income from federal Schedule K-1(s)",
+    "3": "3. Enter the amount of Pennsylvania exempt-interest dividend income. See the instructions",
+    "4": "4. Enter the amount of any other reduction adjustments - See the instructions",
+    "5": "5. Add the amounts on Lines 2, 3 and 4 and enter the result",
+    "6": "6. Subtract the amount on Line 5 from the amount on Line 1 and enter the result",
+    "7": "7. Enter the amount of any tax exempt-interest dividends - See the instructions",
+    "8": "8. Enter the amount of any other addition adjustments - See the instructions",
+    "9c": "9c. Enter the amount of the payments of earnings and profits included in Line 9a received in the current year. See the instructions",
+    "10": "10. Enter the amount of any capital gains distributions - See the instructions",
+    "11": "11. Enter the amount of any dividend income from PA S corporation(s) and partnerships, from your PA Schedule(s) RK-1 or federal Schedule(s) K-1",
+    "12": "12. Add the amounts on Lines 6, 7, 8, 9c, 10 and 11 and enter the result here and include on Line 3 of your PA-40"
+   },
+   "checkboxes": {
+    "who_taxpayer": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the dividend and capital gains distributions income",
+     "/1"
+    ],
+    "who_spouse": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the dividend and capital gains distributions income",
+     "/2"
+    ],
+    "who_joint": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the dividend and capital gains distributions income",
+     "/3"
+    ]
+   },
+   "zero_shown": [
+    "12"
+   ]
+  },
+  "pa40d": {
+   "pdf": "pa40d_2025.pdf",
+   "header": {
+    "name": "Enter the name of the taxpayer shown first on the PA-40",
+    "ssn": "Enter the Social Security Number shown first on the PA-40"
+   },
+   "rows": [
+    {
+     "a": "1i a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1i b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1i c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1i d. - Enter the gross sales price less expenses of sale",
+     "e": "1i e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1i f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1i f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1ii a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1ii b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1ii c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1ii d. - Enter the gross sales price less expenses of sale",
+     "e": "1ii e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1ii f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1ii f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1iii a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1iii b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1iii c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1iii d. - Enter the gross sales price less expenses of sale",
+     "e": "1iii e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1iii f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1iii f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1iv a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1iv b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1iv c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1iv d. - Enter the gross sales price less expenses of sale",
+     "e": "1iv e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1iv f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1iv f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1v a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1v b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1v c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1v d. - Enter the gross sales price less expenses of sale",
+     "e": "1v e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1v f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1v f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1vi a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1vi b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1vi c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1vi d. - Enter the gross sales price less expenses of sale",
+     "e": "1vi e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1vi f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1vi f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1vii a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1vii b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1vii c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1vii d. - Enter the gross sales price less expenses of sale",
+     "e": "1vii e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1vii f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1vii f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1viii a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1viii b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1viii c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1viii d. - Enter the gross sales price less expenses of sale",
+     "e": "1viii e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1viii f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1viii f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1ix a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1ix b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1ix c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1ix d. - Enter the gross sales price less expenses of sale",
+     "e": "1ix e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1ix f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1ix f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1x a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1x b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1x c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1x d. - Enter the gross sales price less expenses of sale",
+     "e": "1x e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1x f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1x f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1xi a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1xi b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1xi c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1xi d. - Enter the gross sales price less expenses of sale",
+     "e": "1xi e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1xi f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1xi f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    },
+    {
+     "a": "1xii a. - Enter a description of the property sold. Example: 100 shares of XYZ stock or 10 acres in Dauphin County",
+     "b": "1xii b. - Enter the date acquired in the MM/DD/YY format",
+     "c": "1xii c. - Enter the date sold in the MM/DD/YY format",
+     "d": "1xii d. - Enter the gross sales price less expenses of sale",
+     "e": "1xii e. - Enter the cost or adjusted basis of the property sold",
+     "f": "1xii f. - Enter the gain or loss. Subtract Column (e) from Column (d) and enter the result here",
+     "loss": [
+      0,
+      "1xii f. - Select the oval if Column (e) is more than Column (d)",
+      "/1."
+     ]
+    }
+   ],
+   "lines": {
+    "3": "3. - Add all positive amounts from Line 1 and subtract all amounts from Line 1 shown as losses and enter the net result",
+    "12": "12. - Add all positive amounts from Lines 3 through 11 and subtract all amounts from Lines 2 through 10 shown as losses and enter the net result here and include in Line 5 of your PA-40. See the instructions"
+   },
+   "checkboxes": {
+    "who_taxpayer": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the sale, exchange or disposition of property gain or loss",
+     "/1"
+    ],
+    "who_spouse": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the sale, exchange or disposition of property gain or loss",
+     "/2"
+    ],
+    "who_joint": [
+     0,
+     "Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the sale, exchange or disposition of property gain or loss",
+     "/3"
+    ],
+    "digital_yes": [
+     0,
+     "Digital Assets Yes/No",
+     "/1"
+    ],
+    "digital_no": [
+     0,
+     "Digital Asset Yes/No",
+     "/2"
+    ],
+    "loss_3": [
+     0,
+     "Select the oval if the net result for Line 3 is less than zero",
+     "/1."
+    ],
+    "loss_12": [
+     0,
+     "Select the oval if the net result for Line 12 is less than zero",
+     "/1."
+    ]
+   },
+   "pages": [
+    0
+   ]
+  },
+  "pa40e": {
+   "pdf": "pa40e_2025.pdf",
+   "header": {
+    "name": "Enter the name of the taxpayer filing this schedule",
+    "ssn": "Enter the Social Security number (shown first) or FEIN"
+   },
+   "properties": [
+    {
+     "address": "A. Enter the complete address of the property",
+     "type": "A. Enter the property type code number from the list below",
+     "description": "A. Enter a description of the property. See the instructions",
+     "for_profit_yes": [
+      0,
+      "Description A1 Y/N",
+      "/1"
+     ],
+     "for_profit_no": [
+      0,
+      "Description A1 Y/N",
+      "/2"
+     ],
+     "who_taxpayer": [
+      0,
+      "A. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/1"
+     ],
+     "who_spouse": [
+      0,
+      "A. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/2"
+     ],
+     "who_joint": [
+      0,
+      "A. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/3"
+     ],
+     "in_pa_yes": [
+      0,
+      "A. Click on the appropriate Yes or No oval to indicate if the property rental location is in PA. See the instructions",
+      "/1"
+     ],
+     "in_pa_no": [
+      0,
+      "A. Click on the appropriate Yes or No oval to indicate if the property rental location is in PA. See the instructions",
+      "/2"
+     ],
+     "short_yes": [
+      0,
+      "A. Click on the appropriate Yes or No oval to indicate if the property has been rented for any period less than 30 days. See the instructions",
+      "/1"
+     ],
+     "short_no": [
+      0,
+      "A. Click on the appropriate Yes or No oval to indicate if the property has been rented for any period less than 30 days. See the instructions",
+      "/2"
+     ],
+     "loss_21": [
+      0,
+      "21A. LOSS",
+      "/3"
+     ],
+     "lines": {
+      "1": "1A. - Enter the total amount of rent received for the property",
+      "2": "2A. - Enter the gross amount of royalties received for the property",
+      "3": "3A. Enter the amount of advertising expense for the property",
+      "4": "4A. Enter the amount of automobile and travel expense for the property",
+      "5": "5A. Enter the amount of cleaning and maintenance expense for the pproperty",
+      "6": "6A. Enter the amount of commissions expense for the property",
+      "7": "7A. Enter the amount of insurance expense for the property",
+      "8": "8A. Enter the amount of legal and professional fees expense for the property",
+      "9": "9A. Enter the amount of management fees expense for the property",
+      "10": "10A. Enter the amount of mortgage interest expense for the property",
+      "11": "11A. Enter the amount of other interest expense for the property",
+      "12": "12A. Enter the amount of repairs expense for the property",
+      "13": "13A. Enter the amount of supplies expense for the property",
+      "14": "14A. Enter the amount of taxes - not based on net income - expense for the property",
+      "15": "15A. Enter the amount of utilities expense for the property",
+      "16": "16A. Enter the amount of depreciation expense for the property",
+      "17": "17A. Enter the depletion amount for the property",
+      "18": "18A. Enter the amount of other expenses for the property",
+      "19": "19A. Enter the total expenses. Add the amounts from Lines 3 through 18",
+      "20": "20A. If Lines 1 or 2 are more than Line 19, subtract Line 18 from Lines 1 or 2 and enter the result",
+      "21": "21A. If Lines 1 or 2 are less than Line 19, subtract Line 18 from Lines 1 or 2 and enter the result"
+     }
+    },
+    {
+     "address": "B. Enter the complete address of the property",
+     "type": "B. Enter the property type code number from the list below",
+     "description": "B. Enter a description of the property. See the instructions",
+     "for_profit_yes": [
+      0,
+      "Description A2 Y/N",
+      "/3"
+     ],
+     "for_profit_no": [
+      0,
+      "Description A2 Y/N",
+      "/4"
+     ],
+     "who_taxpayer": [
+      0,
+      "B. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/1"
+     ],
+     "who_spouse": [
+      0,
+      "B. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/2"
+     ],
+     "who_joint": [
+      0,
+      "B. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/3"
+     ],
+     "in_pa_yes": [
+      0,
+      "B. Click on the appropriate Yes or No oval to indicate if the property rental location is in PA. See the instructions",
+      "/1"
+     ],
+     "in_pa_no": [
+      0,
+      "B. Click on the appropriate Yes or No oval to indicate if the property rental location is in PA. See the instructions",
+      "/2"
+     ],
+     "short_yes": [
+      0,
+      "B. Click on the appropriate Yes or No oval to indicate if the property has been rented for any period less than 30 days. See the instructions",
+      "/1"
+     ],
+     "short_no": [
+      0,
+      "B. Click on the appropriate Yes or No oval to indicate if the property has been rented for any period less than 30 days. See the instructions",
+      "/2"
+     ],
+     "loss_21": [
+      0,
+      "21B. LOSS",
+      "/3"
+     ],
+     "lines": {
+      "1": "1B. - Enter the total amount of rent received for the property",
+      "2": "2B. - Enter the gross amount of royalties received for the property",
+      "3": "3B. Enter the amount of advertising expense for the property",
+      "4": "4B. Enter the amount of automobile and travel expense for the property",
+      "5": "5B. Enter the amount of cleaning and maintenance expense for the pproperty",
+      "6": "6B. Enter the amount of commissions expense for the property",
+      "7": "7B. Enter the amount of insurance expense for the property",
+      "8": "8B. Enter the amount of legal and professional fees expense for the property",
+      "9": "9B. Enter the amount of management fees expense for the property",
+      "10": "10B. Enter the amount of mortgage interest expense for the property",
+      "11": "11B. Enter the amount of other interest expense for the property",
+      "12": "12B. Enter the amount of repairs expense for the property",
+      "13": "13B. Enter the amount of supplies expense for the property",
+      "14": "14B. Enter the amount of taxes - not based on net income - expense for the property",
+      "15": "15B. Enter the amount of utilities expense for the property",
+      "16": "16B. Enter the amount of depreciation expense for the property",
+      "17": "17B. Enter the depletion amount for the property",
+      "18": "18B. Enter the amount of other expenses for the property",
+      "19": "19B. Enter the total expenses. Add the amounts from Lines 3 through 18",
+      "20": "20B. If Lines 1 or 2 are more than Line 19, subtract Line 18 from Lines 1 or 2 and enter the result",
+      "21": "21B. If Lines 1 or 2 are less than Line 19, subtract Line 18 from Lines 1 or 2 and enter the result"
+     }
+    },
+    {
+     "address": "C. Enter the complete address of the property",
+     "type": "C. Enter the property type code number from the list below",
+     "description": "C. Enter a description of the property. See the instructions",
+     "for_profit_yes": [
+      0,
+      "Description A3 Y/N",
+      "/5"
+     ],
+     "for_profit_no": [
+      0,
+      "Description A3 Y/N",
+      "/6"
+     ],
+     "who_taxpayer": [
+      0,
+      "C. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/1"
+     ],
+     "who_spouse": [
+      0,
+      "C. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/2"
+     ],
+     "who_joint": [
+      0,
+      "C. Click on the appropriate oval for taxpayer/spouse/joint to indicate who is reporting the rents, royalties, patents or copyrights income or loss for each property",
+      "/3"
+     ],
+     "in_pa_yes": [
+      0,
+      "C. Click on the appropriate Yes or No oval to indicate if the property rental location is in PA. See the instructions",
+      "/1"
+     ],
+     "in_pa_no": [
+      0,
+      "C. Click on the appropriate Yes or No oval to indicate if the property rental location is in PA. See the instructions",
+      "/2"
+     ],
+     "short_yes": [
+      0,
+      "C. Click on the appropriate Yes or No oval to indicate if the property has been rented for any period less than 30 days. See the instructions",
+      "/1"
+     ],
+     "short_no": [
+      0,
+      "C. Click on the appropriate Yes or No oval to indicate if the property has been rented for any period less than 30 days. See the instructions",
+      "/2"
+     ],
+     "loss_21": [
+      0,
+      "21C. LOSS",
+      "/3"
+     ],
+     "lines": {
+      "1": "1C. - Enter the total amount of rent received for the property",
+      "2": "2C. - Enter the gross amount of royalties received for the property",
+      "3": "3C. Enter the amount of advertising expense for the property",
+      "4": "4C. Enter the amount of automobile and travel expense for the property",
+      "5": "5C. Enter the amount of cleaning and maintenance expense for the pproperty",
+      "6": "6C. Enter the amount of commissions expense for the property",
+      "7": "7C. Enter the amount of insurance expense for the property",
+      "8": "8C. Enter the amount of legal and professional fees expense for the property",
+      "9": "9C. Enter the amount of management fees expense for the property",
+      "10": "10C. Enter the amount of mortgage interest expense for the property",
+      "11": "11C. Enter the amount of other interest expense for the property",
+      "12": "12C. Enter the amount of repairs expense for the property",
+      "13": "13C. Enter the amount of supplies expense for the property",
+      "14": "14C. Enter the amount of taxes - not based on net income - expense for the property",
+      "15": "15C. Enter the amount of utilities expense for the property",
+      "16": "16C. Enter the amount of depreciation expense for the property",
+      "17": "17C. Enter the depletion amount for the property",
+      "18": "18C. Enter the amount of other expenses for the property",
+      "19": "19C. Enter the total expenses. Add the amounts from Lines 3 through 18",
+      "20": "20C. If Lines 1 or 2 are more than Line 19, subtract Line 18 from Lines 1 or 2 and enter the result",
+      "21": "21C. If Lines 1 or 2 are less than Line 19, subtract Line 18 from Lines 1 or 2 and enter the result"
+     }
+    }
+   ],
+   "lines": {
+    "23": "23. Enter the net income or loss from non short-term rentals reported on Lines 20 and 21",
+    "25": "25. Add Lines 23 and 24. See the instructions when any property or entity reports a loss"
+   },
+   "checkboxes": {
+    "broker_no": [
+     0,
+     "Rental payments through a third party broker?",
+     "/2"
+    ],
+    "loss_23": [
+     0,
+     "Select the oval if the amount reported on Line 23 is a loss",
+     "/3"
+    ],
+    "loss_25": [
+     0,
+     "Select the oval if the amount reported on Line 25 is a loss",
+     "/3"
+    ]
+   },
+   "pages": [
+    0
+   ]
+  },
+  "pa40t": {
+   "pdf": "pa40t_2025.pdf",
+   "header": {
+    "name": "Name (if filing jointly, use name shown first on the PA-40)",
+    "ssn": "Enter the Social Security number shown first on the PA-40"
+   },
+   "taxpayer": {
+    "1": "1(a) – Enter the taxpayer’s total winnings from all federal Forms W-2G",
+    "2": "2(a) – Enter the taxpayer’s total winnings from all other gambling, betting and lottery activities. See the instructions",
+    "3": "3(a) – Add the amounts on Lines 1(a) and 2(a) and enter the total here",
+    "4": "4(a) – Enter the taxpayer’s total costs from tickets, bets and other wagering. See the instructions.activities",
+    "5": "5(a) – Subtract Line 4(a) from Line 3(a) and enter the result here. If Line 4(a) is more than Line 3(a), enter zero"
+   },
+   "spouse": {
+    "1": "1(b) – Enter the spouse’s total winnings from all federal Forms W-2G",
+    "2": "2(b) – Enter the spouse’s total winnings from all other gambling, betting and lottery activities. See the instructions",
+    "3": "3(b) – Add the amounts on Lines 1(b) and 2(b) and enter the total here",
+    "4": "4(b) – Enter the spouse’s total costs from tickets, bets and other wagering. See the instructions.activities",
+    "5": "5(b) – Subtract Line 4(b) from Line 3(b) and enter the result here. If Line 4(b) is more than Line 3(b),enter zero"
+   },
+   "pages": [
+    0
+   ],
+   "lines": {
+    "6": "6 – Add the Line 5(a) and 5(b) amounts and enter the result here and on Line 8 of the PA-40",
+    "7": "7 – Enter the total amounts of any PA tax withheld from federal Forms W-2G here and include on Line 13 of the PA-40"
+   }
+  },
+  "pa40o": {
+   "pdf": "pa40o_2025.pdf",
+   "header": {
+    "name": "Name (if filing jointly, use name shown first on the PA-40)",
+    "ssn": "Enter the Social Security number shown first on the PA-40"
+   },
+   "r529": [
+    {
+     "name": "PART I - NAME (1)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (1)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (1)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (1)"
+    },
+    {
+     "name": "PART I - NAME (2)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (2)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (2)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (2)"
+    },
+    {
+     "name": "PART I - NAME (3)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (3)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (3)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (3)"
+    },
+    {
+     "name": "PART I - NAME (4)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (4)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (4)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (4)"
+    },
+    {
+     "name": "PART I - NAME (5)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (5)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (5)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (5)"
+    },
+    {
+     "name": "PART I - NAME (6)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (6)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (6)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (6)"
+    },
+    {
+     "name": "PART I - NAME (7)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (7)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (7)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (7)"
+    },
+    {
+     "name": "PART I - NAME (8)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (8)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (8)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (8)"
+    },
+    {
+     "name": "PART I - NAME (9)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (9)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (9)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (9)"
+    },
+    {
+     "name": "PART I - NAME (10)",
+     "ssn": "PART I - SOCIAL SECURITY NUMBER  (10)",
+     "taxpayer": "CONTRIBUTIONS BY TAXPAYER  (10)",
+     "spouse": "CONTRIBUTIONS BY SPOUSE (10)"
+    }
+   ],
+   "able": [
+    {
+     "name": "PART II - NAME (1)",
+     "ssn": "PART II - SOCIAL SECURITY NUMBER  (1)",
+     "taxpayer": "PART II - CONTRIBUTIONS BY TAXPAYER  (1)",
+     "spouse": "PART II - CONTRIBUTIONS BY SPOUSE (1)"
+    },
+    {
+     "name": "PART II - NAME (2)",
+     "ssn": "PART II - SOCIAL SECURITY NUMBER  (2)",
+     "taxpayer": "PART II - CONTRIBUTIONS BY TAXPAYER  (2)",
+     "spouse": "PART II - CONTRIBUTIONS BY SPOUSE (2)"
+    },
+    {
+     "name": "PART II - NAME (3)",
+     "ssn": "PART II - SOCIAL SECURITY NUMBER  (3)",
+     "taxpayer": "PART II - CONTRIBUTIONS BY TAXPAYER  (3)",
+     "spouse": "PART II - CONTRIBUTIONS BY SPOUSE (3)"
+    }
+   ],
+   "taxpayer": {
+    "2": "Total IRC Section 529 Contributions  TAXPAYER",
+    "4": "PART II - CONTRIBUTIONS BY TAXPAYER  - Total",
+    "5": "PART III - Medical Savings Account contributions allowed for federal purposes TAXPAYER 5(c)",
+    "6": "PART III - Health Savings Account contributions allowed for federal purposes TAXPAYER 6(c)",
+    "7": "PART III - Student Loan Interest Deduction TAXPAYER 7(c)",
+    "8": "PART III - Add Lines 2, 4, 5, 6, and 7 and enter amounts here TAXPAYER 8(c)",
+    "9": "PART III - Total income reported on PA-40 Line 9 TAXPAYER 8(c)",
+    "10": "PART III - Lesser of Line 7 or Line 8 for taxpayer and/or spouse. TAXPAYER 9(c)"
+   },
+   "spouse": {
+    "2": "Total IRC Section 529 Contributions  SPOUSE",
+    "4": "PART II - CONTRIBUTIONS BY SPOUSE - Total",
+    "5": "PART III - Medical Savings Account contributions allowed for federal purposes SPOUSE 5(d)",
+    "6": "PART III - Health Savings Account contributions allowed for federal purposes SPOUSE 6(d)",
+    "7": "PART III - Student Loan Interest Deduction TAXPAYER 7(d)",
+    "8": "PART III - Add Lines 2, 4, 5, 6, and 7 and enter amounts here SPOUSE 8(d)",
+    "9": "PART III - Total income reported on PA-40 Line 9 SPOUSE 8(d)",
+    "10": "PART III - Lesser of Line 7 or Line 8 for taxpayer and/or spouse. SPOUSE 9(d)"
+   },
+   "pages": [
+    0
+   ],
+   "lines": {
+    "11": "PART III - Total Other Deductions 11"
+   }
+  },
+  "pa40sp": {
+   "pdf": "pa40sp_2025.pdf",
+   "header": {
+    "name": "Enter the name of the taxpayer claiming Tax Forgiveness",
+    "ssn": "Enter the Social Security number shown first on the return",
+    "sp_name": "Enter the spouse’s name (even if filing separately)",
+    "sp_ssn": "Enter the spouse’s Social Security number",
+    "dependents_2": "Enter the total number of dependents listed on Line 1",
+    "p2_name": "Enter the taxpayer’s name (name shown first)",
+    "p2_ssn": "Enter the taxpayer’s Social Security number"
+   },
+   "dependents": [
+    {
+     "name": "1i.- Enter the dependent’s first and last name",
+     "age": "1i. – Enter the dependent’s age",
+     "relationship": "1i. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1i. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1ii.- Enter the dependent’s first and last name",
+     "age": "1ii. – Enter the dependent’s age",
+     "relationship": "1ii. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1ii. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1iii.- Enter the dependent’s first and last name",
+     "age": "1iii. – Enter the dependent’s age",
+     "relationship": "1iii. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1iii. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1iv.- Enter the dependent’s first and last name",
+     "age": "1iv. – Enter the dependent’s age",
+     "relationship": "1iv. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1iv. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1v.- Enter the dependent’s first and last name",
+     "age": "1v. – Enter the dependent’s age",
+     "relationship": "1v. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1v. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1vi.- Enter the dependent’s first and last name",
+     "age": "1vi. – Enter the dependent’s age",
+     "relationship": "1vi. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1vi. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1vii.- Enter the dependent’s first and last name",
+     "age": "1vii. – Enter the dependent’s age",
+     "relationship": "1vii. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1vii. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1viii.- Enter the dependent’s first and last name",
+     "age": "1viii. – Enter the dependent’s age",
+     "relationship": "1viii. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1viii. – Enter the dependent’s Social Security number"
+    },
+    {
+     "name": "1ix.- Enter the dependent’s first and last name",
+     "age": "1ix. – Enter the dependent’s age",
+     "relationship": "1ix. – Enter the dependent’s relationship (child, step-child, foster child, adopted child or grandchild) to the taxpayer. See the instructions",
+     "ssn": "1ix. – Enter the dependent’s Social Security number"
+    }
+   ],
+   "colA": {
+    "1": "1. – Enter the total taxable income from Line 9 of the PA-40 return when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I",
+    "2": "2. – Enter the total amount of any alimony received when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "3": "3. - Enter the total amount of any nontaxable interest, dividends and gains and/or annualized income when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "4": "4, - Enter the total amount of any insurance proceeds and inheritances when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "5": "5. – Enter the total amount of any gifts, awards or prizes received when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "6": "6. – If a nonresident or part-year resident, enter the total amount of any non-PA income received when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "7": "7. - Enter the total amount of any nontaxable military income received when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "8": "8, - Enter the total amount of any gain excluded from the sale of a residence when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "9": "9. – Enter the total amount of any nontaxable education assistance received when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "10": "10. – Enter the total amount of any cash received for personal purposes from outside the home when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I. See the instructions",
+    "11": "11 – Add the Column A amounts for Lines 1 through 10 and enter the result here"
+   },
+   "lines": {
+    "12": "12. – Enter the PA tax liability from Line 12 of the PA-40 return when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I",
+    "13": "13 – Enter the amount of any resident credit included on Line 22 of the PA-40 return when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I",
+    "14": "14. – Subtract Line 13 from Line 12 and enter the result here when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I",
+    "15": "15 – Enter the appropriate percentage of Tax Forgiveness as a decimal from the appropriate eligibility income table found on Page 4 of the instructions  for this form while using the total number of dependents from Section II, Line 2",
+    "16": "16 – Multiply Line 14 by the decimal on Line 15 and enter the result here and on Line 21 of the PA-40 return when completing the ovals for Lines 1a, 1b, 2, 3a or 4 in Section I"
+   },
+   "checkboxes": {
+    "q1_no": [
+     0,
+     "1. – Enter: Yes, if a dependent on another taxpayer’s federal tax return; or, No, if not a dependent on another taxpayer’s federal return",
+     "/No"
+    ],
+    "s1": [
+     0,
+     "Click on the appropriate filing status of: unmarried; separated; married; or, deceased. See the instructions",
+     "/1"
+    ],
+    "s1a": [
+     0,
+     "Click on the appropriate status of: single/unmarried/divorced; or, single and claimed as a dependent on another taxpayer’s return. See the instructions",
+     "/1"
+    ],
+    "s3": [
+     0,
+     "Click on the appropriate filing status of: unmarried; separated; married; or, deceased. See the instructions",
+     "/3"
+    ],
+    "s3a": [
+     0,
+     "Click on the appropriate status of: married; married filing separately; married with spouse who is a dependent on another’s return; or, separated and lived apart for less than six months. See the instructions",
+     "/3"
+    ]
+   },
+   "pages": [
+    0,
+    1
+   ]
+  },
+  "pa40dc": {
+   "pdf": "pa40dc_2025.pdf",
+   "header": {
+    "name": "Name (if filing jointly, use name shown first on the PA-40)",
+    "ssn": "Enter the Social Security number shown first on the return",
+    "sp_name": "Enter the spouse’s name (even if filing separately)",
+    "sp_ssn": "Enter the spouse’s Social Security number"
+   },
+   "providers": [
+    {
+     "name": "1. - Enter Care Provider's Name #1",
+     "address": "1. - Enter Full Address of Care Provider #1",
+     "tin": "1. - Enter the Social Security or FEIN #1",
+     "amount": "1. - Enter Amount Paid #1",
+     "ein": [
+      0,
+      "1. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a FEIN (federal employer identification number) #1",
+      "/2"
+     ]
+    },
+    {
+     "name": "2. - Enter Care Provider's Name #2",
+     "address": "2. - Enter Full Address of Care Provider #2",
+     "tin": "2. - Enter the Social Security or FEIN #2",
+     "amount": "2. - Enter Amount Paid #2",
+     "ein": [
+      0,
+      "2. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a FEIN (federal employer identification number) #2",
+      "/2"
+     ]
+    },
+    {
+     "name": "3. - Enter Care Provider's Name #3",
+     "address": "3. - Enter Full Address of Care Provider #3",
+     "tin": "3. - Enter the Social Security or FEIN #3",
+     "amount": "3. - Enter Amount Paid #3",
+     "ein": [
+      0,
+      "3. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a FEIN (federal employer identification number) #3",
+      "/2"
+     ]
+    },
+    {
+     "name": "4. - Enter Care Provider's Name #4",
+     "address": "4. - Enter Full Address of Care Provider #4",
+     "tin": "4. - Enter the Social Security or FEIN #4",
+     "amount": "4. - Enter Amount Paid #4",
+     "ein": [
+      0,
+      "4. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a FEIN (federal employer identification number) #4",
+      "/2"
+     ]
+    },
+    {
+     "name": "5. - Enter Care Provider's Name #5",
+     "address": "5. - Enter Full Address of Care Provider #5",
+     "tin": "5. - Enter the Social Security or FEIN #5",
+     "amount": "5. - Enter Amount Paid #5",
+     "ein": [
+      0,
+      "5. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a FEIN (federal employer identification number) #5",
+      "/2"
+     ]
+    }
+   ],
+   "persons": [
+    {
+     "first": "1. - Enter Qualifying Individuals First Name #1",
+     "last": "1. - Enter Qualifying Individuals Last Name #1",
+     "dob": "1. - DOB (MM/DD/YYYY) #1",
+     "ssn": "1. - Enter the Social Security or ITIN #1",
+     "ssn_box": [
+      0,
+      "1. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a ITIN (individual taxpayer identification number) #1",
+      "/1"
+     ],
+     "relationship": "1. - Provide the taxpayer’s relationship to each qualifying person listed #1",
+     "expenses": "1. - Enter the amount of qualified expenses for each qualifying person #1"
+    },
+    {
+     "first": "2. - Enter Qualifying Individuals First Name #2",
+     "last": "2. - Enter Qualifying Individuals Last Name #2",
+     "dob": "2. - DOB (MM/DD/YYYY) #2",
+     "ssn": "2. - Enter the Social Security or ITIN #2",
+     "ssn_box": [
+      0,
+      "2. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a ITIN (individual taxpayer identification number) #2",
+      "/1"
+     ],
+     "relationship": "2. - Provide the taxpayer’s relationship to each qualifying person listed #2",
+     "expenses": "2. - Enter the amount of qualified expenses for each qualifying person #2"
+    },
+    {
+     "first": "3. - Enter Qualifying Individuals First Name #3",
+     "last": "3. - Enter Qualifying Individuals Last Name #3",
+     "dob": "3. - DOB (MM/DD/YYYY) #3",
+     "ssn": "3. - Enter the Social Security or ITIN #3",
+     "ssn_box": [
+      0,
+      "3. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a ITIN (individual taxpayer identification number) #3",
+      "/1"
+     ],
+     "relationship": "3. - Provide the taxpayer’s relationship to each qualifying person listed #3",
+     "expenses": "3. - Enter the amount of qualified expenses for each qualifying person #3"
+    },
+    {
+     "first": "4. - Enter Qualifying Individuals First Name #4",
+     "last": "4. - Enter Qualifying Individuals Last Name #4",
+     "dob": "4. - DOB (MM/DD/YYYY) #4",
+     "ssn": "4. - Enter the Social Security or ITIN #4",
+     "ssn_box": [
+      0,
+      "4. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a ITIN (individual taxpayer identification number) #4",
+      "/1"
+     ],
+     "relationship": "4. - Provide the taxpayer’s relationship to each qualifying person listed #4",
+     "expenses": "4. - Enter the amount of qualified expenses for each qualifying person #4"
+    },
+    {
+     "first": "5. - Enter Qualifying Individuals First Name #5",
+     "last": "5. - Enter Qualifying Individuals Last Name #5",
+     "dob": "5. - DOB (MM/DD/YYYY) #5",
+     "ssn": "5. - Enter the Social Security or ITIN #5",
+     "ssn_box": [
+      0,
+      "5. – Complete the appropriate oval to indicate if the ID provided is a SSN (Social Security number) or a ITIN (individual taxpayer identification number) #5",
+      "/1"
+     ],
+     "relationship": "5. - Provide the taxpayer’s relationship to each qualifying person listed #5",
+     "expenses": "5. - Enter the amount of qualified expenses for each qualifying person #5"
+    }
+   ],
+   "lines": {
+    "1": "1. - Enter the total number of qualifying persons from Section II from all Schedules DC. #1",
+    "2": "2. - Enter the amount as shown on line 2 of your Federal Schedule 3 #2"
+   },
+   "pages": [
+    0
+   ]
+  },
+  "pa40gl": {
+   "pdf": "pa40gl.pdf",
+   "header": {
+    "year": "Enter the last two digits of the return tax year for the filing of the PA Schedule G-L",
+    "name": "Enter the name of the taxpayer claiming the credit. See the instructions",
+    "ssn": "Enter the Social Security number or federal employer identification number of the taxpayer claiming the credit. See the instructions",
+    "state": "1. - Enter the name of the state for which the credit is claimed. See the instructions"
+   },
+   "lines": {
+    "A2a": "A.2. a. Compensation",
+    "B2a": "B.2. a. Compensation",
+    "A2c": "A.2.c. Net Compensation",
+    "B2c": "B.2.c. Net Compensation",
+    "C2c": "C.2.c. Net Compensation",
+    "A2d": "A.2.d. Interest",
+    "B2d": "B.2.d. Interest",
+    "C2d": "C.2.d. Interest",
+    "A2e": "A.2.e. Dividends",
+    "B2e": "B.2.e. Dividends",
+    "C2e": "C.2.e. Dividends",
+    "A2f": "A.2. f. Net Income or Loss from Business, Profession or Farm",
+    "B2f": "B.2.f. Net Income or Loss from Business, Profession or Farm",
+    "C2f": "C.2.f. Net Income or Loss from Business, Profession or Farm",
+    "A2g": "A.2.g. IGain or Loss from Sale, Exchange or Disposition of Property",
+    "B2g": "B.2.g. Gain or Loss from Sale, Exchange or Disposition of Property",
+    "C2g": "C.2.g. Gain or Loss from Sale,",
+    "A2h": "A.2.h. Income or Loss from Rents, Royalties, Patents and Copyrights",
+    "B2h": "B.2.h. Income or Loss from Rents, Royalties, Patents and Copyrights",
+    "C2h": "C.2.h. Dividends",
+    "A2i": "A.2. i. Estate or Trust Income",
+    "B2i": "B.2.i. IEstate or Trust Income",
+    "C2i": "C.2.i. Estate or Trust Income",
+    "A2j": "A.2.j. IGambling and Lottery Winnings",
+    "B2j": "B.2.j. Gambling and Lottery Winnings",
+    "C2j": "C.2.j. Gambling and Lottery Winnings",
+    "3": "3. Income subject to tax in the other state or countryC.2.h. Dividends",
+    "4a": "4. a.Tax due or assessed in the other state or country",
+    "4b": "4. b. Tax paid in the other state or country",
+    "4c": "4. c. Enter the lesser of Line 4a or Line 4b",
+    "4d": "4.d. Less: adjustments",
+    "4e": "4. e. Adjusted tax paid in the other state or country",
+    "5": "5. Line 3 x 3.07% (0.0307)",
+    "6": "6. PA Resident Credit",
+    "s3_1": "1. - Enter the amount from Section I, Column C, Line 3 here",
+    "s3_2": "2. – Add the amounts from Section I, Column B, Lines 2c through 2j and enter the result here",
+    "s3_3": "3b. – Divide the amount from Section III, Line 1 by the amount from Section III, Line 2 and enter the result here as a decimal using six decimal places. See the instructions",
+    "s3_3i": "3a. – Divide the amount from Section III, Line 1 by the amount from Section III, Line 2 and enter the result here as a decimal using six decimal places. See the instructions",
+    "s3_4": "4b. – Subtract the decimal amount on Section III, Line 3 from 1.000000 and enter the result here using six decimal places",
+    "s3_4i": "4a. – Subtract the decimal amount on Section III, Line 3 from 1.000000 and enter the result here using six decimal places",
+    "s3_5": "5. – Multiply the decimal amount on Section III, Line 4 by the amount on Section I, Line 4c and enter the result here and on Section I, Line 4d"
+   },
+   "pages": [
+    0
+   ]
+  }
+ }
+}

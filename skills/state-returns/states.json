@@ -2,5 +2,6 @@
  {"state": "CA", "name": "California", "skill": "ca-540", "module": "ca_540", "filler": "fill_ca", "facts_key": "california", "stem": "ca", "form": "Form 540", "tax_years": [2025], "summary_key": "form_540"},
  {"state": "NY", "name": "New York", "skill": "ny-it201", "module": "ny_it201", "filler": "fill_ny", "facts_key": "new_york", "stem": "ny", "form": "Form IT-201", "tax_years": [2025], "summary_key": "form_it201", "residency": ["full_year"]},
  {"state": "NY", "name": "New York", "skill": "ny-it203", "module": "ny_it203", "filler": "fill_ny203", "facts_key": "new_york", "stem": "ny", "form": "Form IT-203", "tax_years": [2025], "summary_key": "form_it203", "residency": ["nonresident", "part_year"]},
- {"state": "NJ", "name": "New Jersey", "skill": "nj-1040", "module": "nj_1040", "filler": "fill_nj", "facts_key": "new_jersey", "stem": "nj", "form": "Form NJ-1040", "tax_years": [2025], "summary_key": "form_nj1040"}
+ {"state": "NJ", "name": "New Jersey", "skill": "nj-1040", "module": "nj_1040", "filler": "fill_nj", "facts_key": "new_jersey", "stem": "nj", "form": "Form NJ-1040", "tax_years": [2025], "summary_key": "form_nj1040"},
+ {"state": "PA", "name": "Pennsylvania", "skill": "pa-40", "module": "pa_40", "filler": "fill_pa", "facts_key": "pennsylvania", "stem": "pa", "form": "Form PA-40", "tax_years": [2025], "summary_key": "form_pa40"}
 ]}

@@ -27,6 +27,17 @@ def load_map(name, tax_year):
     return _maps(tax_year)["forms"][name]
 
 
+def _qualified(a):
+    """A field's full name: its /T and every parent's, joined by periods."""
+    parts, o = [], a
+    while o is not None:
+        if o.get("/T") is not None:
+            parts.append(str(o["/T"]))
+        o = o.get("/Parent")
+        o = o.get_object() if o is not None else None
+    return ".".join(reversed(parts))
+
+
 def money(v, blank_zero=True):
     """Whole dollars, comma grouped; negatives in parentheses; 0 and None blank."""
     if v is None or v == "" or isinstance(v, bool):
@@ -106,8 +117,7 @@ class Form:
                 a = a.get_object()
                 par = a.get("/Parent")
                 names.add(str(a.get("/T") or (par.get_object().get("/T") if par else "")))
-                if par and a.get("/T") is not None and par.get_object().get("/T") is not None:
-                    names.add(f'{par.get_object()["/T"]}.{a["/T"]}')     # a widget named under a parent field (NY IT-203 item I)
+                names.add(_qualified(a))     # a widget under parent fields (NY IT-203 item I; PA names with periods nest)
             vals = {k: v for k, v in self.text.items() if k in names}
             if vals:
                 w.update_page_form_field_values(page, vals, auto_regenerate=False, flatten=False)
@@ -118,7 +128,8 @@ class Form:
                 parent = par.get_object() if par else None
                 t = str(a.get("/T") or (parent.get("/T") if parent else ""))
                 pt = str(parent.get("/T")) if parent is not None else ""
-                if not (t == name or t.startswith(name + "[") or pt == name or pt.startswith(name + "[")):
+                q = _qualified(a) if a.get("/T") is not None else _qualified(parent) if parent is not None else ""
+                if not (t == name or t.startswith(name + "[") or pt == name or pt.startswith(name + "[") or q == name):
                     continue
                 states = [k for k in (a.get("/AP", {}).get("/N", {}) or {}).keys() if k != "/Off"]
                 on = state in states

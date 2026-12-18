@@ -74,6 +74,7 @@ def fact_paths():
         k = s["facts_key"]
         out.add(k)
         out.update(f"{k}.{p}" for p in j["paths"])
+        out.update(j.get("federal_paths", []))          # facts outside the state block that only the state reads
         dynamic.update(f"{k}.{p}" for p in j.get("open_keys", []))
     return out, dynamic
 

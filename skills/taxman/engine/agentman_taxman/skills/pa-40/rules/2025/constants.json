@@ -1,0 +1,23 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "Pennsylvania Personal Income Tax, Form PA-40 (full-year resident)",
+ "source": "2025 PA-40 IN, Pennsylvania Personal Income Tax Return Instructions (PA-40 IN 04-25), and the 2025 PA-40 schedules' instructions, www.pa.gov/agencies/revenue.",
+ "tax_rate": {"value": "0.0307", "source": "PA-40 IN (2025), Line 12: multiply Line 11 by 3.07 percent (0.0307)."},
+ "rounding": {"value": "whole dollars, half up", "source": "PA-40 IN (2025), Rounding Numbers: eliminate any amount under $0.50 and increase any amount of $0.50 or more to the next dollar."},
+ "reciprocal_states": {"value": ["IN", "MD", "NJ", "OH", "VA", "WV"], "source": "PA-40 IN (2025), Reciprocal Compensation Agreement States: compensation of a PA resident isn't taxed by these states; a PA resident whose employer withheld their tax files there for a refund (no resident credit)."},
+ "ira_exempt_age": {"value": "59.5", "source": "PA-40 IN (2025), Individual Retirement Accounts, Withdrawals: IRA distributions are not taxable if received on or after reaching age 59 1/2."},
+ "deduction_529_cap": {"value": 19000, "source": "PA-40 IN (2025), Line 10 and PA-40 Schedule O: IRC Section 529 contributions up to $19,000 per beneficiary, per taxpayer and per spouse."},
+ "deduction_able_cap": {"value": 19000, "source": "PA-40 IN (2025), Line 10: IRC Section 529A PA ABLE contributions limited to the annual federal gift tax exclusion, $19,000."},
+ "student_loan_interest_cap": {"value": 2500, "source": "PA-40 Schedule O instructions (2025), What's New and Line 7: the student loan interest deduction allowed for federal purposes, not more than $2,500 a year."},
+ "tax_forgiveness": {"value": {"unmarried_base": 6500, "married_base": 13000, "per_dependent": 9500, "step": 250, "step_decimal": "0.10", "steps": 9},
+   "source": "PA-40 IN (2025), Eligibility Income Tables 1 and 2 (page 39): 100% forgiveness up to $6,500 (unmarried) or $13,000 (married) plus $9,500 per dependent child; each $250 more lowers it by 10 points, down to 10%; above that, none. tests check the rule against the printed rows."},
+ "dc_cap": {"value": {"income_limit": 43000, "one": [1050, 600], "two_or_more": [2100, 1200]},
+   "source": "PA-40 Schedule DC instructions (2025): the credit is the federal Form 2441 line 9a amount, not more than $1,050 (one qualifying person) or $2,100 (two or more) with income of $43,000 and under, $600 or $1,200 over $43,000; refundable."},
+ "use_tax_chart": {"value": {"rows": [[15000, 8, 7, 6], [30000, 17, 14, 12], [50000, 22, 19, 17], [75000, 30, 26, 23], [100000, 43, 37, 32], [150000, 59, 52, 44], [200000, 76, 66, 57]],
+   "over": {"philadelphia": ["0.0004", 100], "allegheny": ["0.00035", 88], "other": ["0.0003", 75]}, "columns": ["income_up_to", "philadelphia", "allegheny", "other"]},
+   "source": "PA-40 IN (2025), Line 25, Table 1 - Estimated Use Tax Due, by PA-40 Line 9."},
+ "wptc": {"value": {"rate": "0.10", "max": 805}, "source": "Working Pennsylvanians Tax Credit (Act of Nov. 12, 2025; pa.gov/wptc): 10 percent of the federal earned income credit, up to $805, refundable. For 2025 it has no PA-40 line: the department figures it from the federal return, which must be enclosed."},
+ "mailing": {"value": {"payment": "PA DEPT OF REVENUE, PAYMENT ENCLOSED, 1 REVENUE PLACE, HARRISBURG PA 17129-0001", "refund": "PA DEPT OF REVENUE, REFUND OR CREDIT REQUESTED, 3 REVENUE PLACE, HARRISBURG PA 17129-0003", "neither": "PA DEPT OF REVENUE, NO PAYMENT OR NO REFUND, 2 REVENUE PLACE, HARRISBURG PA 17129-0002"},
+   "source": "PA-40 IN (2025), Mailing your return."}
+}
