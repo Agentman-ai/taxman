@@ -14,7 +14,7 @@ jobs:
         run: |
           v=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
           test "$GITHUB_REF_NAME" = "$v" || { echo "tag $GITHUB_REF_NAME != pyproject version $v"; exit 1; }
-      - run: pip install pypdf pikepdf && ./scripts/validate-skills.sh && pip install . && taxman verify
+      - run: pip install pypdf pikepdf pyyaml && ./scripts/validate-skills.sh && pip install . && taxman verify
       - name: Build the engine wheel (the connector serves it pinned by its SHA-256)
         run: |
           pip install build && python -m build --wheel --outdir dist .

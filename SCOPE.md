@@ -1,4 +1,4 @@
-# Scope: release 2026.0.17 (tax year 2025, with California Form 540 and New York Form IT-201 for full-year residents; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
+# Scope: release 2026.0.18 (tax year 2025, with California Form 540 and New York Form IT-201 for full-year residents; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.

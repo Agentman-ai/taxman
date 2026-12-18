@@ -8,6 +8,13 @@ for d in skills/*/; do
   name=$(awk '/^---/{c++; next} c==1 && /^name:/{sub(/^name:[ ]*/,""); gsub(/"/,""); print; exit}' "$f")
   [ "$name" = "$n" ] || { echo "name mismatch: folder $n, SKILL.md says '$name'"; fail=1; }
   grep -q '^description:' "$f" || { echo "no description: $n"; fail=1; }
+  # The frontmatter must be valid YAML (an unquoted ": " inside a value breaks it), with string name and description.
+  python3 -c '
+import sys, yaml
+t = open(sys.argv[1], encoding="utf-8").read().split("---", 2)
+d = yaml.safe_load(t[1])
+assert isinstance(d, dict) and isinstance(d.get("name"), str) and isinstance(d.get("description"), str) and d["description"].strip()
+' "$f" 2>/dev/null || { echo "frontmatter is not valid YAML with a name and description: $n"; fail=1; }
 done
 grep -rl "tax-knowledge-standards\|tax-contracts" skills/*/SKILL.md && { echo "dangling skill reference"; fail=1; }
 diff <(sed -n '/^---$/,/^---$/!p' skills/taxman-intake/SKILL.md | sed '/^$/d') <(tail -n +2 skills/taxman/intake.md | sed '/^$/d') >/dev/null \
