@@ -1,0 +1,12 @@
+{"tax_year": 2025, "filing_status": "mfj", "digital_assets": false,
+ "names": {"taxpayer_first": "Tom", "taxpayer_last": "Becker", "spouse_first": "Lisa", "spouse_last": "Becker"}, "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "88 High St", "city": "Columbus", "state": "OH", "zip": "43215"},
+ "taxpayer_date_of_birth": "1980-02-02", "spouse_date_of_birth": "1982-07-19",
+ "w2s": [{"person": "taxpayer", "employer": "Buckeye Insurance", "box1": 85000, "box2": 7000, "box3": 85000, "box4": 5270, "box5": 85000, "box6": 1233,
+          "box15_state": "OH", "box16_state_wages": 85000, "box17_state_tax": 2100},
+         {"person": "spouse", "employer": "OhioHealth", "box1": 45000, "box2": 2500, "box3": 45000, "box4": 2790, "box5": 45000, "box6": 653,
+          "box15_state": "OH", "box16_state_wages": 45000, "box17_state_tax": 1000}],
+ "interest": [{"payer": "Huntington", "box1_interest": 900, "box3_treasury_interest": 600}],
+ "dependents": [{"first_name": "Max", "last_name": "Becker", "relationship": "son", "date_of_birth": "2014-09-09", "months_lived_with_you": 12, "ssn": ""}],
+ "ohio": {"school_district_number": "2503", "county": "FRAN", "school_district_income_tax": false, "use_tax": 0,
+          "contributions_529": [{"beneficiary": "Max Becker", "amount": 5000}]}}

@@ -233,6 +233,24 @@ def _blank_off_states(pdf):
                 n["/Off"] = pdf.make_stream(b"", {"/Type": pikepdf.Name.XObject, "/Subtype": pikepdf.Name.Form, "/BBox": [0, 0, 1, 1]})
 
 
+def _drop_buttons(pdf):
+    """Remove push buttons (Print, Reset Form): they are screen controls, not part of the return."""
+    import pikepdf
+    for page in pdf.pages:
+        annots = page.obj.get("/Annots")
+        if annots is None:
+            continue
+        keep = []
+        for a in annots:
+            par = a.get("/Parent")
+            ft = a.get("/FT") or (par.get("/FT") if par is not None else None)
+            ff = int(a.get("/Ff") or (par.get("/Ff") if par is not None else 0) or 0)
+            if not (ft == "/Btn" and ff & 65536):
+                keep.append(a)
+        if len(keep) != len(annots):
+            page.obj["/Annots"] = pikepdf.Array(keep)
+
+
 def packet(files, path):
     """Merge filled forms (path, pages or None) into one flattened packet."""
     import pikepdf
@@ -240,6 +258,7 @@ def packet(files, path):
         for p, pages in files:
             src = pikepdf.Pdf.open(p)
             _blank_off_states(src)
+            _drop_buttons(src)
             states = [(a, a.get("/AS")) for page in src.pages for a in page.obj.get("/Annots") or [] if a.get("/AS") is not None]
             src.generate_appearance_streams()
             for a, st in states:   # qpdf's pass can turn an Off box on when its field's value names a sibling; keep what was set

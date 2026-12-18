@@ -1,0 +1,8 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Nina", "taxpayer_last": "Ross"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "700 Vine St", "city": "Cincinnati", "state": "OH", "zip": "45202"},
+ "taxpayer_date_of_birth": "1988-01-25",
+ "w2s": [{"person": "taxpayer", "employer": "Queen City Media", "box1": 40000, "box2": 3000, "box3": 40000, "box4": 2480, "box5": 40000, "box6": 580,
+          "box15_state": "OH", "box16_state_wages": 40000, "box17_state_tax": 700}],
+ "businesses": [{"name": "Ross Design", "owner": "taxpayer", "materially_participates": true, "gross_receipts": 70000, "expenses": {"18": 10000}}],
+ "ohio": {"school_district_number": "3101", "school_district_income_tax": false, "use_tax": 0, "estimated_payments": 400}}

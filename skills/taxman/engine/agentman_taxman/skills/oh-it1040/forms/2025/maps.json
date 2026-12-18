@@ -1,0 +1,679 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "oh_it1040_bundle_2025.pdf": {
+    "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/1040-bundle-original-fi.pdf",
+    "sha256": "4e6432e23df3bf181a8e9d7ee5d5bb7e2e96a6a21dd65fa39c625fb8a7e2f57c"
+   },
+   "oh_itrc_2025.pdf": {
+    "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/itrc-fi.pdf",
+    "sha256": "ebd9960d6a8004d6803f0f22238f989043db794e9ebc9aa9fcb3d5588112cb48"
+   }
+  }
+ },
+ "forms": {
+  "it1040": {
+   "pdf": "oh_it1040_bundle_2025.pdf",
+   "sections": {
+    "it1040": [
+     0,
+     1
+    ],
+    "adjustments": [
+     2,
+     3
+    ],
+    "business": [
+     4,
+     5
+    ],
+    "credits": [
+     6,
+     7
+    ],
+    "dependents": [
+     8,
+     9
+    ],
+    "withholding": [
+     10,
+     11
+    ]
+   },
+   "header": {
+    "ssn": "TP_SSN",
+    "sp_ssn": "SP_SSN",
+    "sd": "SD_NUM",
+    "first": "TP_FN",
+    "mi": "TP_MI",
+    "last": "TP_LN",
+    "sp_first": "SP_FN",
+    "sp_mi": "SP_MI",
+    "sp_last": "SP_LN",
+    "street": "ADDRESS1",
+    "street2": "ADDRESS2",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "county": "COUNTY",
+    "ssn_p2": "TP_SSN1",
+    "exemptions": "L4_EXEMPT",
+    "phone": "PHONE_NUM"
+   },
+   "checkboxes": {
+    "res_taxpayer": [
+     0,
+     "CHK_PRIM_RES",
+     "/1"
+    ],
+    "res_spouse": [
+     0,
+     "CHK_SP_RES",
+     "/1"
+    ],
+    "status_single": [
+     0,
+     "CHK_FILING_STATUS",
+     "/1"
+    ],
+    "status_mfj": [
+     0,
+     "CHK_FILING_STATUS",
+     "/2"
+    ],
+    "status_mfs": [
+     0,
+     "CHK_FILING_STATUS",
+     "/3"
+    ],
+    "claimed": [
+     0,
+     "CHK_CLAIM_DEP",
+     "/1"
+    ]
+   },
+   "lines": {
+    "1": "L1",
+    "2a": "L2A",
+    "2b": "L2B",
+    "3": "L3",
+    "4": "L4",
+    "5": "L5",
+    "6": "L6",
+    "7": "L7",
+    "7a": "L7a",
+    "8a": "L8A",
+    "8b": "L8B",
+    "8c": "L8C",
+    "9": "L9",
+    "10": "L10",
+    "11": "L11",
+    "12": "L12",
+    "13": "L13",
+    "14": "L14",
+    "15": "L15",
+    "16": "L16",
+    "17": "L17",
+    "18": "L18",
+    "19": "L19",
+    "20": "L20",
+    "21": "L21",
+    "22": "L22",
+    "23": "L23",
+    "24": "L24",
+    "25g": "L25G",
+    "26": "L26"
+   },
+   "neg": {
+    "1": "L1_NEG",
+    "3": "L3_NEG",
+    "19": "L19_NEG"
+   },
+   "adjustments": {
+    "1": "SchedA_L1",
+    "2": "SchedA_L2",
+    "3": "SchedA_L3",
+    "4": "SchedA_L4",
+    "5": "SchedA_L5",
+    "6": "SchedA_L6",
+    "7": "SchedA_L7",
+    "8": "SchedA_L8",
+    "9": "SchedA_L9",
+    "10": "SchedA_L10",
+    "11": "SchedA_L11",
+    "12": "SchedA_L12",
+    "13": "SchedA_L13",
+    "14": "SchedA_L14",
+    "15": "SchedA_L15",
+    "16": "SchedA_L16",
+    "17": "SchedA_L17",
+    "18": "SchedA_L18",
+    "19": "SchedA_L19",
+    "20": "SchedA_L20",
+    "21": "SchedA_L21",
+    "22": "SchedA_L22",
+    "23": "SchedA_L23",
+    "24": "SchedA_L24",
+    "25": "SchedA_L25",
+    "26": "SchedA_L26",
+    "27": "SchedA_L27",
+    "28": "SchedA_L28",
+    "29": "SchedA_L29",
+    "30": "SchedA_L30",
+    "31": "SchedA_L31",
+    "32": "SchedA_L32",
+    "33": "SchedA_L33",
+    "34": "SchedA_L34",
+    "35": "SchedA_L35",
+    "36": "SchedA_L36",
+    "37": "SchedA_L37",
+    "38": "SchedA_L38",
+    "39": "SchedA_L39",
+    "40": "SchedA_L40",
+    "41": "SchedA_L41",
+    "42": "SchedA_L42",
+    "43": "SchedA_L43",
+    "44": "SchedA_L44",
+    "45": "SchedA_L45",
+    "46": "SchedA_L46",
+    "47": "SchedA_L47"
+   },
+   "business": {
+    "1": "SchedITBUS_L1",
+    "2": "SchedITBUS_L2",
+    "3": "SchedITBUS_L3",
+    "4": "SchedITBUS_L4",
+    "5": "SchedITBUS_L5",
+    "6": "SchedITBUS_L6",
+    "7": "SchedITBUS_L7",
+    "8": "SchedITBUS_L8",
+    "9": "SchedITBUS_L9",
+    "10": "SchedITBUS_L10",
+    "11": "SchedITBUS_L11",
+    "12": "SchedITBUS_L12",
+    "13": "SchedITBUS_L13",
+    "14": "SchedITBUS_L14",
+    "15": "SchedITBUS_L15",
+    "16": "SchedITBUS_L16"
+   },
+   "business_neg": {
+    "2": "SchedITBUS_L2_NEG",
+    "3": "SchedITBUS_L3_NEG",
+    "4": "SchedITBUS_L4_NEG",
+    "6": "SchedITBUS_L6_NEG",
+    "9": "SchedITBUS_L9_NEG",
+    "10": "SchedITBUS_L10_NEG"
+   },
+   "sources": [
+    {
+     "id": "SchedITBUS_L1_FEIN_SSN",
+     "pct": "SchedITBUS_L1_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L1_SP_PCT_INT",
+     "name": "SchedITBUS_L1_NAME"
+    },
+    {
+     "id": "SchedITBUS_L2_FEIN_SSN",
+     "pct": "SchedITBUS_L2_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L2_SP_PCT_INT",
+     "name": "SchedITBUS_L2_NAME"
+    },
+    {
+     "id": "SchedITBUS_L3_FEIN_SSN",
+     "pct": "SchedITBUS_L3_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L3_SP_PCT_INT",
+     "name": "SchedITBUS_L3_NAME"
+    },
+    {
+     "id": "SchedITBUS_L4_FEIN_SSN",
+     "pct": "SchedITBUS_L4_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L4_SP_PCT_INT",
+     "name": "SchedITBUS_L4_NAME"
+    },
+    {
+     "id": "SchedITBUS_L5_FEIN_SSN",
+     "pct": "SchedITBUS_L5_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L5_SP_PCT_INT",
+     "name": "SchedITBUS_L5_NAME"
+    },
+    {
+     "id": "SchedITBUS_L6_FEIN_SSN",
+     "pct": "SchedITBUS_L6_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L6_SP_PCT_INT",
+     "name": "SchedITBUS_L6_NAME"
+    },
+    {
+     "id": "SchedITBUS_L7_FEIN_SSN",
+     "pct": "SchedITBUS_L7_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L7_SP_PCT_INT",
+     "name": "SchedITBUS_L7_NAME"
+    },
+    {
+     "id": "SchedITBUS_L8_FEIN_SSN",
+     "pct": "SchedITBUS_L8_PRIM_PCT_INT",
+     "sp_pct": "SchedITBUS_L8_SP_PCT_INT",
+     "name": "SchedITBUS_L8_NAME"
+    }
+   ],
+   "credits": {
+    "1": "SchedC_L1",
+    "2": "SchedC_L2",
+    "3": "SchedC_L3",
+    "4": "SchedC_L4",
+    "5": "SchedC_L5",
+    "6": "SchedC_L6",
+    "7": "SchedC_L7",
+    "8": "SchedC_L8",
+    "9": "SchedC_L9",
+    "10": "SchedC_L10",
+    "11": "SchedC_L11",
+    "12": "SchedC_L12",
+    "13": "SchedC_L13",
+    "14": "SchedC_L14",
+    "15": "SchedC_L15",
+    "16": "SchedC_L16",
+    "17": "SchedC_L17",
+    "18": "SchedC_L18",
+    "19": "SchedC_L19",
+    "20": "SchedC_L20",
+    "21": "SchedC_L21",
+    "22": "SchedC_L22",
+    "23": "SchedC_L23",
+    "24": "SchedC_L24",
+    "25": "SchedC_L25",
+    "26": "SchedC_L26",
+    "27": "SchedC_L27",
+    "28": "SchedC_L28",
+    "29": "SchedC_L29",
+    "30": "SchedC_L30",
+    "31": "SchedC_L31",
+    "32": "SchedC_L32",
+    "33": "SchedC_L33",
+    "34": "SchedC_L34",
+    "35": "SchedC_L35",
+    "36": "SchedC_L36",
+    "37": "SchedC_L37",
+    "38": "SchedC_L38",
+    "39": "SchedC_L39",
+    "40": "SchedC_L40",
+    "41": "SchedC_L41",
+    "42": "SchedC_L42",
+    "43": "SchedC_L43",
+    "44": "SchedC_L44",
+    "45": "SchedC_L45",
+    "46": "SchedC_L46",
+    "47": "SchedC_L47"
+   },
+   "jfc_pct": "SchedC_L12_JFC",
+   "dependents": [
+    {
+     "ssn": "SchedJ_L1_DEP_SSN",
+     "dob": "SchedJ_L1_DEP_DOB",
+     "rel": "SchedJ_L1_DEP_RS",
+     "first": "SchedJ_L1_DEP_FN",
+     "mi": "SchedJ_L1_DEP_MI",
+     "last": "SchedJ_L1_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L2_DEP_SSN",
+     "dob": "SchedJ_L2_DEP_DOB",
+     "rel": "SchedJ_L2_DEP_RS",
+     "first": "SchedJ_L2_DEP_FN",
+     "mi": "SchedJ_L2_DEP_MI",
+     "last": "SchedJ_L2_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L3_DEP_SSN",
+     "dob": "SchedJ_L3_DEP_DOB",
+     "rel": "SchedJ_L3_DEP_RS",
+     "first": "SchedJ_L3_DEP_FN",
+     "mi": "SchedJ_L3_DEP_MI",
+     "last": "SchedJ_L3_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L4_DEP_SSN",
+     "dob": "SchedJ_L4_DEP_DOB",
+     "rel": "SchedJ_L4_DEP_RS",
+     "first": "SchedJ_L4_DEP_FN",
+     "mi": "SchedJ_L4_DEP_MI",
+     "last": "SchedJ_L4_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L5_DEP_SSN",
+     "dob": "SchedJ_L5_DEP_DOB",
+     "rel": "SchedJ_L5_DEP_RS",
+     "first": "SchedJ_L5_DEP_FN",
+     "mi": "SchedJ_L5_DEP_MI",
+     "last": "SchedJ_L5_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L6_DEP_SSN",
+     "dob": "SchedJ_L6_DEP_DOB",
+     "rel": "SchedJ_L6_DEP_RS",
+     "first": "SchedJ_L6_DEP_FN",
+     "mi": "SchedJ_L6_DEP_MI",
+     "last": "SchedJ_L6_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L7_DEP_SSN",
+     "dob": "SchedJ_L7_DEP_DOB",
+     "rel": "SchedJ_L7_DEP_RS",
+     "first": "SchedJ_L7_DEP_FN",
+     "mi": "SchedJ_L7_DEP_MI",
+     "last": "SchedJ_L7_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L8_DEP_SSN",
+     "dob": "SchedJ_L8_DEP_DOB",
+     "rel": "SchedJ_L8_DEP_RS",
+     "first": "SchedJ_L8_DEP_FN",
+     "mi": "SchedJ_L8_DEP_MI",
+     "last": "SchedJ_L8_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L9_DEP_SSN",
+     "dob": "SchedJ_L9_DEP_DOB",
+     "rel": "SchedJ_L9_DEP_RS",
+     "first": "SchedJ_L9_DEP_FN",
+     "mi": "SchedJ_L9_DEP_MI",
+     "last": "SchedJ_L9_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L10_DEP_SSN",
+     "dob": "SchedJ_L10_DEP_DOB",
+     "rel": "SchedJ_L10_DEP_RS",
+     "first": "SchedJ_L10_DEP_FN",
+     "mi": "SchedJ_L10_DEP_MI",
+     "last": "SchedJ_L10_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L11_DEP_SSN",
+     "dob": "SchedJ_L11_DEP_DOB",
+     "rel": "SchedJ_L11_DEP_RS",
+     "first": "SchedJ_L11_DEP_FN",
+     "mi": "SchedJ_L11_DEP_MI",
+     "last": "SchedJ_L11_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L12_DEP_SSN",
+     "dob": "SchedJ_L12_DEP_DOB",
+     "rel": "SchedJ_L12_DEP_RS",
+     "first": "SchedJ_L12_DEP_FN",
+     "mi": "SchedJ_L12_DEP_MI",
+     "last": "SchedJ_L12_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L13_DEP_SSN",
+     "dob": "SchedJ_L13_DEP_DOB",
+     "rel": "SchedJ_L13_DEP_RS",
+     "first": "SchedJ_L13_DEP_FN",
+     "mi": "SchedJ_L13_DEP_MI",
+     "last": "SchedJ_L13_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L14_DEP_SSN",
+     "dob": "SchedJ_L14_DEP_DOB",
+     "rel": "SchedJ_L14_DEP_RS",
+     "first": "SchedJ_L14_DEP_FN",
+     "mi": "SchedJ_L14_DEP_MI",
+     "last": "SchedJ_L14_DEP_LN"
+    },
+    {
+     "ssn": "SchedJ_L15_DEP_SSN",
+     "dob": "SchedJ_L15_DEP_DOB",
+     "rel": "SchedJ_L15_DEP_RS",
+     "first": "SchedJ_L15_DEP_FN",
+     "mi": "SchedJ_L15_DEP_MI",
+     "last": "SchedJ_L15_DEP_LN"
+    }
+   ],
+   "w2": [
+    {
+     "ps": "SchedW_B_L1_PS",
+     "ein": "SchedW_B_L1_EIN",
+     "wages": "SchedW_B_L1_WAGE",
+     "fitw": "SchedW_B_L1_FITW",
+     "ohid": "SchedW_B_L1_OHID",
+     "ohwages": "SchedW_B_L1_OHWAGE",
+     "ohtax": "SchedW_B_L1_OHIT"
+    },
+    {
+     "ps": "SchedW_B_L2_PS",
+     "ein": "SchedW_B_L2_EIN",
+     "wages": "SchedW_B_L2_WAGE",
+     "fitw": "SchedW_B_L2_FITW",
+     "ohid": "SchedW_B_L2_OHID",
+     "ohwages": "SchedW_B_L2_OHWAGE",
+     "ohtax": "SchedW_B_L2_OHIT"
+    },
+    {
+     "ps": "SchedW_B_L3_PS",
+     "ein": "SchedW_B_L3_EIN",
+     "wages": "SchedW_B_L3_WAGE",
+     "fitw": "SchedW_B_L3_FITW",
+     "ohid": "SchedW_B_L3_OHID",
+     "ohwages": "SchedW_B_L3_OHWAGE",
+     "ohtax": "SchedW_B_L3_OHIT"
+    },
+    {
+     "ps": "SchedW_B_L4_PS",
+     "ein": "SchedW_B_L4_EIN",
+     "wages": "SchedW_B_L4_WAGE",
+     "fitw": "SchedW_B_L4_FITW",
+     "ohid": "SchedW_B_L4_OHID",
+     "ohwages": "SchedW_B_L4_OHWAGE",
+     "ohtax": "SchedW_B_L4_OHIT"
+    },
+    {
+     "ps": "SchedW_B_L5_PS",
+     "ein": "SchedW_B_L5_EIN",
+     "wages": "SchedW_B_L5_WAGE",
+     "fitw": "SchedW_B_L5_FITW",
+     "ohid": "SchedW_B_L5_OHID",
+     "ohwages": "SchedW_B_L5_OHWAGE",
+     "ohtax": "SchedW_B_L5_OHIT"
+    },
+    {
+     "ps": "SchedW_B_L6_PS",
+     "ein": "SchedW_B_L6_EIN",
+     "wages": "SchedW_B_L6_WAGE",
+     "fitw": "SchedW_B_L6_FITW",
+     "ohid": "SchedW_B_L6_OHID",
+     "ohwages": "SchedW_B_L6_OHWAGE",
+     "ohtax": "SchedW_B_L6_OHIT"
+    },
+    {
+     "ps": "SchedW_B_L7_PS",
+     "ein": "SchedW_B_L7_EIN",
+     "wages": "SchedW_B_L7_WAGE",
+     "fitw": "SchedW_B_L7_FITW",
+     "ohid": "SchedW_B_L7_OHID",
+     "ohwages": "SchedW_B_L7_OHWAGE",
+     "ohtax": "SchedW_B_L7_OHIT"
+    }
+   ],
+   "withholding_total": "SchedW_A"
+  },
+  "itrc": {
+   "pdf": "oh_itrc_2025.pdf",
+   "header": {
+    "ssn": "SSN"
+   },
+   "states": {
+    "AL": [
+     "AL Income",
+     "AL Tax"
+    ],
+    "AR": [
+     "AR Income",
+     "AR Tax"
+    ],
+    "AZ": [
+     "AZ Income",
+     "AZ Tax"
+    ],
+    "CA": [
+     "CA Income",
+     "CA Tax"
+    ],
+    "CO": [
+     "CO Income",
+     "CO Tax"
+    ],
+    "CT": [
+     "CT Income",
+     "CT Tax"
+    ],
+    "DC": [
+     "DC Income",
+     "DC Tax"
+    ],
+    "DE": [
+     "DE Income",
+     "DE Tax"
+    ],
+    "GA": [
+     "GA Income",
+     "GA Tax"
+    ],
+    "HI": [
+     "HI Income",
+     "HI Tax"
+    ],
+    "IA": [
+     "IA Income",
+     "IA Tax"
+    ],
+    "ID": [
+     "ID Income",
+     "ID Tax"
+    ],
+    "IL": [
+     "IL Income",
+     "IL Tax"
+    ],
+    "IN": [
+     "IN Income",
+     "IN Tax"
+    ],
+    "KS": [
+     "KS Income",
+     "KS Tax"
+    ],
+    "KY": [
+     "KY Income",
+     "KY Tax"
+    ],
+    "LA": [
+     "LA Income",
+     "LA Tax"
+    ],
+    "MA": [
+     "MA Income",
+     "MA Tax"
+    ],
+    "MD": [
+     "MD Income",
+     "MD Tax"
+    ],
+    "ME": [
+     "ME Income",
+     "ME Tax"
+    ],
+    "MI": [
+     "MI Income",
+     "MI Tax"
+    ],
+    "MN": [
+     "MN Income",
+     "MN Tax"
+    ],
+    "MO": [
+     "MO Income",
+     "MO Tax"
+    ],
+    "MS": [
+     "MS Income",
+     "MS Tax"
+    ],
+    "MT": [
+     "MT Income",
+     "MT Tax"
+    ],
+    "NC": [
+     "NC Income",
+     "NC Tax"
+    ],
+    "ND": [
+     "ND Income",
+     "ND Tax"
+    ],
+    "NE": [
+     "NE Income",
+     "NE Tax"
+    ],
+    "NJ": [
+     "NJ Income",
+     "NJ Tax"
+    ],
+    "NM": [
+     "NM Income",
+     "NM Tax"
+    ],
+    "NY": [
+     "NY Income",
+     "NY Tax"
+    ],
+    "OK": [
+     "OK Income",
+     "OK Tax"
+    ],
+    "OR": [
+     "OR Income",
+     "OR Tax"
+    ],
+    "PA": [
+     "PA Income",
+     "PA Tax"
+    ],
+    "RI": [
+     "RI Income",
+     "RI Tax"
+    ],
+    "SC": [
+     "SC Income",
+     "SC Tax"
+    ],
+    "UT": [
+     "UT Income",
+     "UT Tax"
+    ],
+    "VA": [
+     "VA Income",
+     "VA Tax"
+    ],
+    "VT": [
+     "VT Income",
+     "VT Tax"
+    ],
+    "WI": [
+     "WI Income",
+     "WI Tax"
+    ],
+    "WV": [
+     "WV Income",
+     "WV Tax"
+    ]
+   },
+   "lines": {
+    "1": "SUM_A",
+    "2": "SUM_B",
+    "3": "OAGI",
+    "4": "RATIO",
+    "5": "SOC",
+    "6": "LINE_6",
+    "7": "LINE_7"
+   }
+  }
+ }
+}
