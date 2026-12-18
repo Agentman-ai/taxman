@@ -1,0 +1,12 @@
+{
+ "note": "Every path under facts.virginia that skills/va-760 reads. taxman check accepts these; open_keys take any key beneath them.",
+ "paths": ["residency", "locality", "locality_code", "tax_exempt_interest_from_va", "us_obligation_fund_dividends",
+  "military_benefits", "military_benefits.taxpayer", "military_benefits.spouse", "basic_military_pay", "basic_military_pay.taxpayer", "basic_military_pay.spouse",
+  "commonwealth_savers", "commonwealth_savers[]", "commonwealth_savers[].amount", "commonwealth_savers[].owner_age_70_or_older",
+  "deducted_sales_tax", "spouse_adjusted_federal_agi", "spouse_vagi", "dependents_vagi", "dependent_on_another_return",
+  "other_states", "other_states[]", "other_states[].state", "other_states[].income", "other_states[].tax", "other_states[].filing_status", "other_states[].who",
+  "use_tax", "untaxed_purchases", "untaxed_purchases.general", "untaxed_purchases.food_hygiene",
+  "withholding", "withholding_1099", "estimated_payments", "prior_year_overpayment_applied", "extension_payments", "apply_to_next_year",
+  "commonwealth_savers_refund_contribution", "voluntary_contributions", "partnerships", "business_credits", "net_operating_loss"],
+ "open_keys": []
+}

@@ -1,0 +1,540 @@
+{
+ "tax_year": 2025,
+ "source": "Form 760 Instructions (2025): List of Localities and Mailing Addresses (locality codes), and Line 33 Sales and Use Tax: 7% Historic Triangle; 6.3% Danville, Charlotte, Gloucester, Halifax, Henry, Northampton, Patrick, Pittsylvania; 6% Hampton Roads, Northern Virginia and Central Virginia regions; 5.3% elsewhere; 1% on food for home consumption and personal hygiene products.",
+ "food_rate": "0.01",
+ "localities": {
+  "Accomack County": {
+   "code": "001",
+   "use_tax_rate": "0.053"
+  },
+  "Albemarle County": {
+   "code": "003",
+   "use_tax_rate": "0.053"
+  },
+  "Alexandria City": {
+   "code": "510",
+   "use_tax_rate": "0.06"
+  },
+  "Alleghany County": {
+   "code": "005",
+   "use_tax_rate": "0.053"
+  },
+  "Amelia County": {
+   "code": "007",
+   "use_tax_rate": "0.053"
+  },
+  "Amherst County": {
+   "code": "009",
+   "use_tax_rate": "0.053"
+  },
+  "Appomattox County": {
+   "code": "011",
+   "use_tax_rate": "0.053"
+  },
+  "Arlington County": {
+   "code": "013",
+   "use_tax_rate": "0.06"
+  },
+  "Augusta County": {
+   "code": "015",
+   "use_tax_rate": "0.053"
+  },
+  "Bath County": {
+   "code": "017",
+   "use_tax_rate": "0.053"
+  },
+  "Bedford County": {
+   "code": "019",
+   "use_tax_rate": "0.053"
+  },
+  "Bland County": {
+   "code": "021",
+   "use_tax_rate": "0.053"
+  },
+  "Botetourt County": {
+   "code": "023",
+   "use_tax_rate": "0.053"
+  },
+  "Bristol City": {
+   "code": "520",
+   "use_tax_rate": "0.053"
+  },
+  "Brunswick County": {
+   "code": "025",
+   "use_tax_rate": "0.053"
+  },
+  "Buchanan County": {
+   "code": "027",
+   "use_tax_rate": "0.053"
+  },
+  "Buckingham County": {
+   "code": "029",
+   "use_tax_rate": "0.053"
+  },
+  "Buena Vista City": {
+   "code": "530",
+   "use_tax_rate": "0.053"
+  },
+  "Campbell County": {
+   "code": "031",
+   "use_tax_rate": "0.053"
+  },
+  "Caroline County": {
+   "code": "033",
+   "use_tax_rate": "0.053"
+  },
+  "Carroll County": {
+   "code": "035",
+   "use_tax_rate": "0.053"
+  },
+  "Charles City County": {
+   "code": "036",
+   "use_tax_rate": "0.06"
+  },
+  "Charlotte County": {
+   "code": "037",
+   "use_tax_rate": "0.063"
+  },
+  "Charlottesville City": {
+   "code": "540",
+   "use_tax_rate": "0.053"
+  },
+  "Chesapeake City": {
+   "code": "550",
+   "use_tax_rate": "0.06"
+  },
+  "Chesterfield County": {
+   "code": "041",
+   "use_tax_rate": "0.06"
+  },
+  "Clarke County": {
+   "code": "043",
+   "use_tax_rate": "0.053"
+  },
+  "Colonial Heights City": {
+   "code": "570",
+   "use_tax_rate": "0.053"
+  },
+  "Covington City": {
+   "code": "580",
+   "use_tax_rate": "0.053"
+  },
+  "Craig County": {
+   "code": "045",
+   "use_tax_rate": "0.053"
+  },
+  "Culpeper County": {
+   "code": "047",
+   "use_tax_rate": "0.053"
+  },
+  "Cumberland County": {
+   "code": "049",
+   "use_tax_rate": "0.053"
+  },
+  "Danville City": {
+   "code": "590",
+   "use_tax_rate": "0.063"
+  },
+  "Dickenson County": {
+   "code": "051",
+   "use_tax_rate": "0.053"
+  },
+  "Dinwiddie County": {
+   "code": "053",
+   "use_tax_rate": "0.053"
+  },
+  "Emporia City": {
+   "code": "595",
+   "use_tax_rate": "0.053"
+  },
+  "Essex County": {
+   "code": "057",
+   "use_tax_rate": "0.053"
+  },
+  "Fairfax City": {
+   "code": "600",
+   "use_tax_rate": "0.06"
+  },
+  "Fairfax County": {
+   "code": "059",
+   "use_tax_rate": "0.06"
+  },
+  "Falls Church City": {
+   "code": "610",
+   "use_tax_rate": "0.06"
+  },
+  "Fauquier County": {
+   "code": "061",
+   "use_tax_rate": "0.053"
+  },
+  "Floyd County": {
+   "code": "063",
+   "use_tax_rate": "0.053"
+  },
+  "Fluvanna County": {
+   "code": "065",
+   "use_tax_rate": "0.053"
+  },
+  "Franklin City": {
+   "code": "620",
+   "use_tax_rate": "0.06"
+  },
+  "Franklin County": {
+   "code": "067",
+   "use_tax_rate": "0.053"
+  },
+  "Frederick County": {
+   "code": "069",
+   "use_tax_rate": "0.053"
+  },
+  "Fredericksburg City": {
+   "code": "630",
+   "use_tax_rate": "0.053"
+  },
+  "Galax City": {
+   "code": "640",
+   "use_tax_rate": "0.053"
+  },
+  "Giles County": {
+   "code": "071",
+   "use_tax_rate": "0.053"
+  },
+  "Gloucester County": {
+   "code": "073",
+   "use_tax_rate": "0.063"
+  },
+  "Goochland County": {
+   "code": "075",
+   "use_tax_rate": "0.06"
+  },
+  "Grayson County": {
+   "code": "077",
+   "use_tax_rate": "0.053"
+  },
+  "Greene County": {
+   "code": "079",
+   "use_tax_rate": "0.053"
+  },
+  "Greensville County": {
+   "code": "081",
+   "use_tax_rate": "0.053"
+  },
+  "Halifax County": {
+   "code": "083",
+   "use_tax_rate": "0.063"
+  },
+  "Hampton City": {
+   "code": "650",
+   "use_tax_rate": "0.06"
+  },
+  "Hanover County": {
+   "code": "085",
+   "use_tax_rate": "0.06"
+  },
+  "Harrisonburg City": {
+   "code": "660",
+   "use_tax_rate": "0.053"
+  },
+  "Henrico County": {
+   "code": "087",
+   "use_tax_rate": "0.06"
+  },
+  "Henry County": {
+   "code": "089",
+   "use_tax_rate": "0.063"
+  },
+  "Highland County": {
+   "code": "091",
+   "use_tax_rate": "0.053"
+  },
+  "Hopewell City": {
+   "code": "670",
+   "use_tax_rate": "0.053"
+  },
+  "Isle of Wight County": {
+   "code": "093",
+   "use_tax_rate": "0.06"
+  },
+  "James City County": {
+   "code": "095",
+   "use_tax_rate": "0.07"
+  },
+  "King George County": {
+   "code": "099",
+   "use_tax_rate": "0.053"
+  },
+  "King William County": {
+   "code": "101",
+   "use_tax_rate": "0.053"
+  },
+  "King and Queen County": {
+   "code": "097",
+   "use_tax_rate": "0.053"
+  },
+  "Lancaster County": {
+   "code": "103",
+   "use_tax_rate": "0.053"
+  },
+  "Lee County": {
+   "code": "105",
+   "use_tax_rate": "0.053"
+  },
+  "Lexington City": {
+   "code": "678",
+   "use_tax_rate": "0.053"
+  },
+  "Loudoun County": {
+   "code": "107",
+   "use_tax_rate": "0.06"
+  },
+  "Louisa County": {
+   "code": "109",
+   "use_tax_rate": "0.053"
+  },
+  "Lunenburg County": {
+   "code": "111",
+   "use_tax_rate": "0.053"
+  },
+  "Lynchburg City": {
+   "code": "680",
+   "use_tax_rate": "0.053"
+  },
+  "Madison County": {
+   "code": "113",
+   "use_tax_rate": "0.053"
+  },
+  "Manassas City": {
+   "code": "683",
+   "use_tax_rate": "0.06"
+  },
+  "Manassas Park City": {
+   "code": "685",
+   "use_tax_rate": "0.06"
+  },
+  "Martinsville City": {
+   "code": "690",
+   "use_tax_rate": "0.053"
+  },
+  "Mathews County": {
+   "code": "115",
+   "use_tax_rate": "0.053"
+  },
+  "Mecklenburg County": {
+   "code": "117",
+   "use_tax_rate": "0.053"
+  },
+  "Middlesex County": {
+   "code": "119",
+   "use_tax_rate": "0.053"
+  },
+  "Montgomery County": {
+   "code": "121",
+   "use_tax_rate": "0.053"
+  },
+  "Nelson County": {
+   "code": "125",
+   "use_tax_rate": "0.053"
+  },
+  "New Kent County": {
+   "code": "127",
+   "use_tax_rate": "0.06"
+  },
+  "Newport News City": {
+   "code": "700",
+   "use_tax_rate": "0.06"
+  },
+  "Norfolk City": {
+   "code": "710",
+   "use_tax_rate": "0.06"
+  },
+  "Northampton County": {
+   "code": "131",
+   "use_tax_rate": "0.063"
+  },
+  "Northumberland County": {
+   "code": "133",
+   "use_tax_rate": "0.053"
+  },
+  "Norton City": {
+   "code": "720",
+   "use_tax_rate": "0.053"
+  },
+  "Nottoway County": {
+   "code": "135",
+   "use_tax_rate": "0.053"
+  },
+  "Orange County": {
+   "code": "137",
+   "use_tax_rate": "0.053"
+  },
+  "Page County": {
+   "code": "139",
+   "use_tax_rate": "0.053"
+  },
+  "Patrick County": {
+   "code": "141",
+   "use_tax_rate": "0.063"
+  },
+  "Petersburg City": {
+   "code": "730",
+   "use_tax_rate": "0.053"
+  },
+  "Pittsylvania County": {
+   "code": "143",
+   "use_tax_rate": "0.063"
+  },
+  "Poquoson City": {
+   "code": "735",
+   "use_tax_rate": "0.06"
+  },
+  "Portsmouth City": {
+   "code": "740",
+   "use_tax_rate": "0.06"
+  },
+  "Powhatan County": {
+   "code": "145",
+   "use_tax_rate": "0.06"
+  },
+  "Prince Edward County": {
+   "code": "147",
+   "use_tax_rate": "0.053"
+  },
+  "Prince George County": {
+   "code": "149",
+   "use_tax_rate": "0.053"
+  },
+  "Prince William County": {
+   "code": "153",
+   "use_tax_rate": "0.06"
+  },
+  "Pulaski County": {
+   "code": "155",
+   "use_tax_rate": "0.053"
+  },
+  "Radford City": {
+   "code": "750",
+   "use_tax_rate": "0.053"
+  },
+  "Rappahannock County": {
+   "code": "157",
+   "use_tax_rate": "0.053"
+  },
+  "Richmond City": {
+   "code": "760",
+   "use_tax_rate": "0.06"
+  },
+  "Richmond County": {
+   "code": "159",
+   "use_tax_rate": "0.053"
+  },
+  "Roanoke City": {
+   "code": "770",
+   "use_tax_rate": "0.053"
+  },
+  "Roanoke County": {
+   "code": "161",
+   "use_tax_rate": "0.053"
+  },
+  "Rockbridge County": {
+   "code": "163",
+   "use_tax_rate": "0.053"
+  },
+  "Rockingham County": {
+   "code": "165",
+   "use_tax_rate": "0.053"
+  },
+  "Russell County": {
+   "code": "167",
+   "use_tax_rate": "0.053"
+  },
+  "Salem City": {
+   "code": "775",
+   "use_tax_rate": "0.053"
+  },
+  "Scott County": {
+   "code": "169",
+   "use_tax_rate": "0.053"
+  },
+  "Shenandoah County": {
+   "code": "171",
+   "use_tax_rate": "0.053"
+  },
+  "Smyth County": {
+   "code": "173",
+   "use_tax_rate": "0.053"
+  },
+  "Southampton County": {
+   "code": "175",
+   "use_tax_rate": "0.06"
+  },
+  "Spotsylvania County": {
+   "code": "177",
+   "use_tax_rate": "0.053"
+  },
+  "Stafford County": {
+   "code": "179",
+   "use_tax_rate": "0.053"
+  },
+  "Staunton City": {
+   "code": "790",
+   "use_tax_rate": "0.053"
+  },
+  "Suffolk City": {
+   "code": "800",
+   "use_tax_rate": "0.06"
+  },
+  "Surry County": {
+   "code": "181",
+   "use_tax_rate": "0.053"
+  },
+  "Sussex County": {
+   "code": "183",
+   "use_tax_rate": "0.053"
+  },
+  "Tazewell County": {
+   "code": "185",
+   "use_tax_rate": "0.053"
+  },
+  "Virginia Beach City": {
+   "code": "810",
+   "use_tax_rate": "0.06"
+  },
+  "Warren County": {
+   "code": "187",
+   "use_tax_rate": "0.053"
+  },
+  "Washington County": {
+   "code": "191",
+   "use_tax_rate": "0.053"
+  },
+  "Waynesboro City": {
+   "code": "820",
+   "use_tax_rate": "0.053"
+  },
+  "Westmoreland County": {
+   "code": "193",
+   "use_tax_rate": "0.053"
+  },
+  "Williamsburg City": {
+   "code": "830",
+   "use_tax_rate": "0.07"
+  },
+  "Winchester City": {
+   "code": "840",
+   "use_tax_rate": "0.053"
+  },
+  "Wise County": {
+   "code": "195",
+   "use_tax_rate": "0.053"
+  },
+  "Wythe County": {
+   "code": "197",
+   "use_tax_rate": "0.053"
+  },
+  "York County": {
+   "code": "199",
+   "use_tax_rate": "0.07"
+  }
+ },
+ "general_rate": "0.053"
+}

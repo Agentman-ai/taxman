@@ -1,0 +1,153 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "Virginia Individual Income Tax, Form 760 (full-year resident)",
+ "source": "2025 Form 760 Resident Individual Income Tax Instructions, the 2025 Form 760, Schedule ADJ and Schedule OSC, and the 2025 Tax Rate Schedule and Tax Table, tax.virginia.gov.",
+ "rate_schedule": {
+  "value": [
+   [
+    3000,
+    "0",
+    "0.02",
+    0
+   ],
+   [
+    5000,
+    "60",
+    "0.03",
+    3000
+   ],
+   [
+    17000,
+    "120",
+    "0.05",
+    5000
+   ],
+   [
+    null,
+    "720",
+    "0.0575",
+    17000
+   ]
+  ],
+  "source": "2025 Tax Rate Schedule: not over $3,000, 2%; $3,000-$5,000, $60 + 3% of excess over $3,000; $5,000-$17,000, $120 + 5% of excess over $5,000; over $17,000, $720 + 5.75% of excess over $17,000. Rows: [not over, base, rate, of excess over]."
+ },
+ "standard_deduction": {
+  "value": {
+   "single": 8750,
+   "mfj": 17500,
+   "mfs": 8750,
+   "hoh": 8750,
+   "qss": 8750
+  },
+  "source": "Form 760 Instructions (2025), Line 11: Filing Status 1 $8,750; Filing Status 2 $17,500; Filing Status 3 $8,750 (head of household and qualifying surviving spouse file as Filing Status 1 in Virginia)."
+ },
+ "exemption": {
+  "value": 930,
+  "source": "Form 760 Instructions (2025), Exemptions: $930 for you, your spouse and each dependent (Exemption Section A)."
+ },
+ "exemption_age_blind": {
+  "value": 800,
+  "source": "Form 760 Instructions (2025), Exemptions: $800 each for 65 or older and blind (Exemption Section B)."
+ },
+ "filing_threshold": {
+  "value": {
+   "mfj": 23900,
+   "other": 11950
+  },
+  "source": "Form 760 Instructions (2025): no tax if VAGI is less than $11,950 (single or married filing separately) or $23,900 (married filing jointly)."
+ },
+ "age_deduction": {
+  "value": {
+   "amount": 12000,
+   "limit_single": 50000,
+   "limit_married": 75000,
+   "born_on_or_before_full": "1939-01-01",
+   "born_on_or_before_65": "1961-01-01"
+  },
+  "source": "Form 760 Instructions (2025), Line 4 and the Age Deduction Worksheet: $12,000 each for those born on or before January 1, 1961; born on or before January 1, 1939, no income test; otherwise reduced $1 for each $1 of adjusted federal AGI above $50,000 (single) or $75,000 (married, combined), split equally when both spouses qualify."
+ },
+ "spouse_tax_adjustment": {
+  "value": {
+   "max": 259,
+   "bracket": 17000
+  },
+  "source": "Form 760 Instructions (2025), Spouse Tax Adjustment Worksheet: at most $259; $259 when the smaller separate income exceeds $17,000 and taxable income exceeds $34,000."
+ },
+ "low_income_credit": {
+  "value": {
+   "per_exemption": 300,
+   "poverty": [
+    15650,
+    21150,
+    26650,
+    32150,
+    37650,
+    43150,
+    48650,
+    54150
+   ],
+   "poverty_each_additional": 5500
+  },
+  "source": "Form 760 Instructions (2025), Schedule ADJ Lines 10-13: $300 per personal and dependent exemption when family VAGI is not more than the Poverty Guideline Table amount for the number of exemptions (1: $15,650 ... 8: $54,150; $5,500 each additional); not with the 65-or-older or blind exemptions."
+ },
+ "eitc_rate": {
+  "value": "0.20",
+  "source": "Schedule ADJ (2025), Line 16b: 20% of the federal earned income credit, refundable (2025 and 2026)."
+ },
+ "plan_529_limit": {
+  "value": 4000,
+  "source": "Form 760 Instructions (2025), Deduction Code 104: the lesser of $4,000 or the amount contributed to each Commonwealth Savers account; the full amount at 70 or older."
+ },
+ "reciprocal_states": {
+  "value": [
+   "KY",
+   "MD",
+   "PA",
+   "WV",
+   "DC"
+  ],
+  "source": "Form 760 Instructions (2025), Schedule OSC: no credit for wages taxed by the District of Columbia, Kentucky, Maryland, Pennsylvania or West Virginia when exempt there under reciprocity; claim a refund from that state."
+ },
+ "mailing": {
+  "value": {
+   "refund": "VIRGINIA DEPARTMENT OF TAXATION, P.O. BOX 1498, RICHMOND VA 23218-1498",
+   "payment": "VIRGINIA DEPARTMENT OF TAXATION, P.O. BOX 760, RICHMOND VA 23218-0760"
+  },
+  "source": "Form 760 Instructions (2025), Mailing Addresses: refunds P.O. Box 1498; tax due P.O. Box 760, Richmond (or your Commissioner of the Revenue)."
+ },
+ "military_benefits_max": {
+  "value": 40000,
+  "source": "Form 760 Instructions (2025), Subtraction Code 60: military benefits subtraction up to $40,000 per qualifying person for taxable year 2025."
+ },
+ "basic_military_pay": {
+  "value": {
+   "max": 15000,
+   "zero_at": 30000
+  },
+  "source": "Form 760 Instructions (2025), Subtraction Code 38: up to $15,000 of basic military pay; the $15,000 is reduced $1 for each $1 of basic military pay over $15,000, and no subtraction at $30,000 or more. Bars the low-income credit and the Virginia earned income credit."
+ },
+ "itemized_limit_threshold": {
+  "value": {
+   "mfj": 399200,
+   "qss": 399200,
+   "hoh": 365950,
+   "single": 332700,
+   "mfs": 199600,
+   "rate": "0.03",
+   "max_share": "0.80"
+  },
+  "source": "2025 Virginia Schedule A Instructions, Line 17: limited itemized deduction worksheet when federal AGI is over $399,200 (joint, QSS), $365,950 (HOH), $332,700 (single) or $199,600 (MFS); 3% of the excess, at most 80% of the itemized deductions other than medical, investment interest, casualty and gambling losses."
+ },
+ "medical_floor": {
+  "value": "0.10",
+  "source": "2025 Virginia Schedule A Instructions, Line 4: medical expenses only above 10% of federal adjusted gross income."
+ },
+ "salt_cap": {
+  "value": {
+   "mfs": 20000,
+   "other": 40000
+  },
+  "source": "2025 Virginia Schedule A Instructions (rev. 06/26), Virginia SALT cap amount: generally $20,000 married filing separately and $40,000 for others for 2025 (Tax Bulletin 26-1); applies to sales tax claimed on Line 5a and to Line 5a in the limited itemized deduction worksheet."
+ }
+}

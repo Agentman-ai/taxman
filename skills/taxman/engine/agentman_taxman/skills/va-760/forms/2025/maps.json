@@ -1,0 +1,282 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "va760_2025.pdf": {
+    "url": "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/760-2025.pdf",
+    "sha256": "bb271a15f9ad173ed900bb23dc7d154c0cb2056bdd05957fb25e5faedbc27575"
+   },
+   "va760_schedule_adj_2025.pdf": {
+    "url": "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-adj-2025.pdf",
+    "sha256": "5184d027e8de44a54d0f6db498fbdf87ddb2da36a2882abb29f060164109cc26"
+   },
+   "va760_schedule_a_2025.pdf": {
+    "url": "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-2025.pdf",
+    "sha256": "32e1ae8f48bc4e606cce16fd25bf93457e70edd7a4b110dfb2893a45ed93eef8"
+   },
+   "va760_schedule_osc_2025.pdf": {
+    "url": "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-osc-2025.pdf",
+    "sha256": "f8a9af9d6f3d5d8846bfa20287037df692f20e487015184e520dc8ddafaadd31"
+   }
+  }
+ },
+ "forms": {
+  "f760": {
+   "pdf": "va760_2025.pdf",
+   "header": {
+    "first": "Your Name",
+    "mi": "Middle initial",
+    "last": "Last name including suffix",
+    "last4": "First four letters of last name",
+    "ssn": "SSN 1",
+    "sp_ssn": "Spouse SSN",
+    "sp_last4": "First four letters of last name_spouse",
+    "sp_first": "Spouse Name",
+    "sp_mi": "Middle initial_spouse",
+    "sp_last": "Spouse Last Name",
+    "street": "Address",
+    "dob": "Your Birthdate",
+    "sp_dob": "Spouse Birthdate",
+    "locality": "Locality Code",
+    "city": "City, Town OR Post Office",
+    "state": "State",
+    "zip": "Zip Code",
+    "status": "Filing Status",
+    "mfs_name": "Spouse Name_2",
+    "ssn2": "SSN 2",
+    "ex_spouse": "Spouse if Filing Status 2",
+    "ex_deps": "Dependents",
+    "exA_n": "Total Exemptions Section A",
+    "exA": "Total Exemptions Dollar Amount Section A",
+    "you65": "You over 65",
+    "sp65": "Spouse over 65",
+    "youblind": "You Blind",
+    "spblind": "Spouse Blind",
+    "exB_n": "Total Exemptions Section B",
+    "exB": "Total Exemption Dollar Amount Section B",
+    "age_you": "You Age Deduction",
+    "age_spouse": "Spouse Age Deduction",
+    "sta_amount": "17a Spouse Tax Adjustment Dollar Amount",
+    "sp_vagi": "17. Spouse Tax Adjustment",
+    "eic_amount": "Earned Income Credit Amount",
+    "phone": "Your Phone Number"
+   },
+   "checkboxes": {
+    "fed_hoh": [
+     0,
+     "Federal Head of household",
+     "/spouse"
+    ],
+    "eic": [
+     0,
+     "Earned Income Credit",
+     "/savings"
+    ],
+    "sched_c": [
+     0,
+     "Schedule C filed with Federal",
+     "/savings"
+    ],
+    "loss1": [
+     0,
+     "Loss 1",
+     "/Yes"
+    ],
+    "loss3": [
+     0,
+     "Loss 3",
+     "/Yes"
+    ],
+    "loss9": [
+     0,
+     "loss 9",
+     "/Yes"
+    ],
+    "loss15": [
+     0,
+     "loss 15",
+     "/Yes"
+    ],
+    "no_use_tax": [
+     1,
+     "Fill in oval if no sales tax is due",
+     "/spouse"
+    ]
+   },
+   "lines": {
+    "1": "1. Federal Adjusted Gross Income",
+    "2": "2. Additions",
+    "3": "3. Add Lines 1 and 2",
+    "4": "4. Total Age Deduction",
+    "5": "5. Soc Sec and Rail benefits",
+    "6": "6. State Income tax refund or overpayment",
+    "7": "7. Subtractions",
+    "8": "8. Add lines 4,5,6 and 7",
+    "9": "9. Virginia Adjusted Gross Income",
+    "10": "10. Itemized Deductions",
+    "11": "11. Standard Deduction",
+    "12": "12. Total Exemptions Section A plus Section B above",
+    "13": "13 Total Deductions",
+    "14": "14. Add Lines 10,11, 12 and 13",
+    "15": "15. Virginia Taxable income",
+    "16": "16. Amount of tax",
+    "18": "18. Net Amount of Tax",
+    "19a": "19a Your Virginia Witholding",
+    "19b": "19b Spouse's Virginia Witholding",
+    "20": "20. Estimated Payments Made",
+    "21": "21. 2022 Overpayment applied to 2023",
+    "22": "22. Extension Payments",
+    "23": "23. Tax Credit for Low Income or Earned Income",
+    "24": "24. Credit for Taxes paid to another State",
+    "25": "25. Credits from SCH CR",
+    "26": "26. Add Lines 19a Through 25",
+    "27": "27. Tax you owe",
+    "28": "28. Overpayment",
+    "29": "29. Overpayment credited to next year",
+    "30": "30. Virginia529 and ABLE Contributions",
+    "31": "31.  Other Contributions from SCH VAC",
+    "32": "32. Addition to Tax , Penalty and Interest",
+    "33": "33. Consumer's Use Tax",
+    "34": "34. Add lines 29 Through 33",
+    "35": "35. Amount You Owe",
+    "36": "36. Your Refund"
+   }
+  },
+  "adj": {
+   "pdf": "va760_schedule_adj_2025.pdf",
+   "header": {
+    "ssn": "Your SSN",
+    "names": "Names as shown on Virginia return",
+    "p2_name": "Your Name_2",
+    "p2_ssn": "Your Social Security Number_3",
+    "p2_vagi": "Your Virginia Adjusted Gross Income",
+    "p2_sp_name": "Spouse Name_2",
+    "p2_sp_ssn": "Spouse Social Security Number_2",
+    "p2_sp_vagi": "Spouse Virginia Adjusted Gross Income"
+   },
+   "checkboxes": {},
+   "lines": {
+    "1": "1. Interest and Obligations",
+    "3": "3. Total Additions",
+    "4": "4. Income from obligations",
+    "6b_code": "6b Subtraction Code",
+    "6b": "6b Amount",
+    "6c_code": "6c Subtraction Code",
+    "6c": "6c Amount",
+    "6d_code": "6d Subtraction Code",
+    "6d": "6d Amount",
+    "7": "7. Total Subtractions",
+    "8a_code": "8a Deduction Code",
+    "8a": "8a Amount",
+    "8b_code": "8b Deduction Code",
+    "8b": "8b Amount",
+    "8c_code": "8c Deduction Code",
+    "8c": "8c Amount",
+    "9": "9. Total Deductions",
+    "c10": "10. Total Family Virginia Adj Gross Income",
+    "c11": "11. total number of Exemptions",
+    "c12": "12. Personal and Dependent Exemptions",
+    "c13": "13. Multiply Line 12 by 300",
+    "c14": "14. Enter EIC claimed on Federal Return",
+    "c16b": "16b Multiply Line 14 by 20% (.20)",
+    "c17": "17. credit amount"
+   }
+  },
+  "sa": {
+   "pdf": "va760_schedule_a_2025.pdf",
+   "header": {
+    "ssn": "Your SSN",
+    "names": "Your Name",
+    "status": "Filing Status Claimed"
+   },
+   "checkboxes": {
+    "sales": [
+     0,
+     "5a. Fill in oval if claiming deduction for general sales taxes",
+     "/savings"
+    ]
+   },
+   "lines": {
+    "1": "1. Medical and Dental Expenses",
+    "2": "2. Adjusted Gross Income",
+    "3": "3. Multiply Line 2 by 10% (.10)",
+    "4": "4. Subtract Line 3 from Line 1",
+    "5a": "5a. State and Local Income Taxes or General Sales Taxes",
+    "5b": "5b. State and Local Real Estate Taxes",
+    "5c": "5c. State and Local Personal Property Taxes",
+    "6": "6. Other Deductible Taxes",
+    "7": "7. Add Lines 5a, 5b, 5c and 6",
+    "8a": "8a. Home Mortgage Interest & Points from Form 1098",
+    "8b": "8b. Home Mortgage Interest Not Reported on Form 1098",
+    "8c": "8c. Points Not Reported on Form 1098",
+    "8e": "8e. Add Lines 8a through 8c",
+    "9": "9. Investment Interest",
+    "10": "10. Add Lines 8e and 9",
+    "11": "11. Gifts by Cash or Check",
+    "12": "12. Other than by Cash or Check",
+    "13": "13. Carryover from Prior Year",
+    "14": "14. Add Lines 11 through 13",
+    "15": "15. Casualty & Theft Losses from Form 4684",
+    "16c": "16c. Add Lines 16a and 16b",
+    "17": "17. Add Lines 4, 7, 10, 14, 15 & 16c",
+    "18": "18. Amount from Worksheet Part B, Line 15 or Line 5a and Line 6 Above",
+    "19": "19. Virginia Itemized Deductions, Subtract Line 18 from Line 17"
+   },
+   "worksheet": {
+    "1": "1. Enter the total amount from Virginia Schedule A, Lines 4, 5a, 5b, 5c, 6, 10, 14, 15, and 16c",
+    "2": "2. Enter total from Virginia Schedule A, Lines 4, 9 & 15 and 16a",
+    "3": "3. Subtract Line 2 from Line 1",
+    "4": "4. Multiply Line 3 above by 80% (0.80)",
+    "5": "5. Enter the total from Line 1 of Form 760, 760PY or 763 or amount from Line 5 of Conformity Worksheet",
+    "6": "6. Enter Amount of Itemized Deduction Threshold",
+    "7": "7. Subtract Line 6 from Line 5",
+    "8": "8. Multiply Line 7 above by 3% (0.03)",
+    "9": "9. Enter the smaller of Line 4 or Line 8",
+    "10": "10. Enter the amount from Line 3 above",
+    "11": "11. Divide Line 9 by Line 10",
+    "12a": "12a. Subtract Line 9 from Line 1",
+    "13": "13. Enter state and local income tax from Schedule A, Line 5a",
+    "14": "14. Multiply Line 13 by Line 11"
+   }
+  },
+  "osc": {
+   "pdf": "va760_schedule_osc_2025.pdf",
+   "header": {
+    "ssn": "SSN",
+    "names": "Names as shown on Virginia return"
+   },
+   "checkboxes": {},
+   "rows": [
+    {
+     "1": "1 Filing Status",
+     "2": "2 Person Claiming Credit",
+     "3": "3 Qualifying Income",
+     "4": "4 Virginia Taxable Income",
+     "5": "5 Qualifying Tax Liability",
+     "6": "6 Other State",
+     "7": "7 Virginia Income Tax",
+     "8": "8 Income Percentage",
+     "8d": "8a Income Percentage Decimal",
+     "9": "9 Multiply",
+     "10": "10 Credit"
+    },
+    {
+     "1": "11 Filing Status",
+     "2": "12 Person Claiming Credit",
+     "3": "13 Qualifying Income",
+     "4": "14 Virginia Taxable Income",
+     "5": "15 Qualifying Tax Liability",
+     "6": "16  Other State",
+     "7": "17  Virginia Income Tax",
+     "8": "18 Income Percentage",
+     "8d": "18a  Income Percentage Decimal",
+     "9": "19 Multiply",
+     "10": "20  Credit"
+    }
+   ],
+   "lines": {
+    "21": "21 Total Credit"
+   }
+  }
+ }
+}

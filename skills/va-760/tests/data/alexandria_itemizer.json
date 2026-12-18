@@ -1,0 +1,53 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Grace",
+  "taxpayer_last": "Lin"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "220 King St",
+  "city": "Alexandria",
+  "state": "VA",
+  "zip": "22314"
+ },
+ "taxpayer_date_of_birth": "1980-09-09",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Potomac Consulting",
+   "box1": 210000,
+   "box2": 40000,
+   "box3": 176100,
+   "box4": 10918,
+   "box5": 210000,
+   "box6": 3045,
+   "box15_state": "VA",
+   "box16_state_wages": 210000,
+   "box17_state_tax": 11500
+  }
+ ],
+ "itemized_facts": {
+  "mortgage_interest_1098": 24000,
+  "state_income_or_sales_tax": 11500,
+  "real_estate_tax": 6000,
+  "charitable_cash": 5000
+ },
+ "virginia": {
+  "locality": "Alexandria",
+  "use_tax": "0",
+  "other_states": [
+   {
+    "state": "NJ",
+    "income": 20000,
+    "tax": 600,
+    "filing_status": 1,
+    "who": 1
+   }
+  ]
+ }
+}
