@@ -1,0 +1,922 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "il-1040_2025.pdf": {
+    "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040.pdf",
+    "sha256": "7af662f99b31f6aa0d00df5ae93c2a50c4c15e01a0c1dcf5f722fc0bde0799cd"
+   },
+   "il-1040-schedule-m_2025.pdf": {
+    "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-m.pdf",
+    "sha256": "831d8b38496ecf9f7697b85cd6c9aa172d6bb5a10d679b998ec0a5088161abfb"
+   },
+   "il-1040-schedule-icr_2025.pdf": {
+    "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-icr.pdf",
+    "sha256": "30d34605e1ce9b46238fb8e900e7157f8065125787ac42e2f97989b5055a823e"
+   },
+   "il-1040-schedule-il-e-eic_2025.pdf": {
+    "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-il-e-eic.pdf",
+    "sha256": "1b3f6bf8d9e54cbb98001f75eb7031e908a2bbf837ac1bbe8c877c656ca41695"
+   },
+   "il-1040-schedule-cr_2025.pdf": {
+    "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-cr.pdf",
+    "sha256": "9068d913dac8151e2f2f487f7fe8347c7bfa37c74fd14e29f2a41d7ab3d37952"
+   },
+   "il-1040-schedule-il-wit_2025.pdf": {
+    "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-il-wit.pdf",
+    "sha256": "4fd926e767d546d54047888f7064bc169641db485e830c6e730263e946248190"
+   }
+  }
+ },
+ "forms": {
+  "il1040": {
+   "pdf": "il-1040_2025.pdf",
+   "header": {
+    "first": "step1-A-firstnamemi",
+    "last": "step1-A-lastname",
+    "dob": "Step1-A-dob",
+    "ssn": "step1-A-ssn",
+    "sp_first": "step1-A-spousefirstnamemi",
+    "sp_last": "step1-A-spouselastname",
+    "sp_dob": "step1-A-spousedob",
+    "sp_ssn": "step1-A-spousessn",
+    "street": "step1-A-mailingaddress",
+    "apt": "step1-A-aptno",
+    "city": "step1-A-city",
+    "state": "step1-A-state",
+    "zip": "step1-A-zip",
+    "county": "step1-A-county",
+    "email": "step1-A-email",
+    "phone_area": "DaytimeAreaCode_1",
+    "phone": "phone_number_1",
+    "routing": "Routing number",
+    "account": "Account number"
+   },
+   "checkboxes": {
+    "status_single": [
+     0,
+     "filing_status",
+     "/single"
+    ],
+    "status_mfj": [
+     0,
+     "filing_status",
+     "/married filing jointly"
+    ],
+    "status_mfs": [
+     0,
+     "filing_status",
+     "/married filing separately"
+    ],
+    "status_qss": [
+     0,
+     "filing_status",
+     "/widowed"
+    ],
+    "status_hoh": [
+     0,
+     "filing_status",
+     "/head of household"
+    ],
+    "dep_you": [
+     0,
+     "dependent_you",
+     "/you"
+    ],
+    "dep_spouse": [
+     0,
+     "dependent_status",
+     "/spouse"
+    ],
+    "over65_taxpayer": [
+     0,
+     "over_65_you",
+     "/you"
+    ],
+    "over65_spouse": [
+     0,
+     "over_65_spouse",
+     "/spouse"
+    ],
+    "blind_taxpayer": [
+     0,
+     "blind_you",
+     "/you"
+    ],
+    "blind_spouse": [
+     0,
+     "blind",
+     "/spouse"
+    ],
+    "refund_dd": [
+     1,
+     "refund",
+     "/direct deposit"
+    ],
+    "refund_check": [
+     1,
+     "refund",
+     "/paper check"
+    ],
+    "acct_checking": [
+     1,
+     "account_type",
+     "/checking"
+    ],
+    "acct_savings": [
+     1,
+     "account_type",
+     "/savings"
+    ],
+    "hc_self": [
+     1,
+     "Self",
+     "/On"
+    ],
+    "hc_spouse": [
+     1,
+     "Spouse_3",
+     "/On"
+    ],
+    "hc_dependents": [
+     1,
+     "Dependents",
+     "/On"
+    ]
+   },
+   "lines": {
+    "1": "Federally adjusted income",
+    "2": "Federally tax-exempt interest",
+    "3": "Other additions",
+    "4": "Total income",
+    "5": "step3-5",
+    "6": "step3-6",
+    "7": "step3-7",
+    "8": "Total of your subtractions",
+    "9": "Illinois base income",
+    "10a": "Exemption amount",
+    "10b": "65 or older exemption amount",
+    "10c": "Legally blind exemption amount",
+    "10d": "Claiming dependents",
+    "10": "Exemption allowance",
+    "11": "Illinois net income from Schedule NR",
+    "12": "Multiply residency rate",
+    "13": "Recapture of investment tax credits",
+    "14": "Income tax",
+    "15": "Income tax paid to another state",
+    "16": "Schedule ICR",
+    "17": "Credit amount from Schedule 1299-C",
+    "18": "Total of your credits",
+    "19": "Tax after nonrefundable credits",
+    "20": "Household employment tax",
+    "21": "Use tax",
+    "22": "Compassionate Use of Medical Cannabis Program Act",
+    "23": "Total Tax",
+    "24": "Total tax from Page 1",
+    "25": "Illinois Income Tax withheld",
+    "26": "Estimated payments",
+    "27": "Pass-through withholding",
+    "28": "Pass-through entity tax credit",
+    "29": "Earned Income Tax Credit from Schedule IL-E/EIC",
+    "30": "Child Tax credit from Sch.IL-EITC",
+    "31": "Total payments and refundable credit",
+    "32": "If Line 31 is greater",
+    "33": "If Line 24 is greater",
+    "34": "Late-payment penalty for underpayment",
+    "35": "Voluntary charitable donations",
+    "36": "Total penalty and donations",
+    "37": "Overpayment amount",
+    "38": "Refunded to you",
+    "40": "Amount to be credited forwarded",
+    "41": "Amount you owe"
+   },
+   "zero_shown": [
+    "4",
+    "9",
+    "11",
+    "14",
+    "21",
+    "23",
+    "24",
+    "31"
+   ]
+  },
+  "ilm": {
+   "pdf": "il-1040-schedule-m_2025.pdf",
+   "pages": [
+    0,
+    1,
+    2
+   ],
+   "header": {
+    "name": "Your name as shown on Form IL1040",
+    "ssn3": "Your SSN-3",
+    "ssn2": "Your SSN-2",
+    "ssn4": "Your SSN-4"
+   },
+   "checkboxes": {},
+   "rows13": [
+    [
+     "Column A  Account Number",
+     "Column B  Contribution Amount1"
+    ],
+    [
+     "Column A  Account Number2",
+     "Column B  Contribution Amount2"
+    ],
+    [
+     "Column A  Account Number3",
+     "Column B  Contribution Amount3"
+    ],
+    [
+     "Column A  Account Number4",
+     "Column B  Contribution Amount4"
+    ],
+    [
+     "Column A  Account Number5",
+     "Column B  Contribution Amount5"
+    ],
+    [
+     "Column A  Account Number6",
+     "Column B  Contribution Amount6"
+    ],
+    [
+     "Column A  Account Number7",
+     "Column B  Contribution Amount7"
+    ],
+    [
+     "Column A  Account Number8",
+     "Column B  Contribution Amount8"
+    ],
+    [
+     "Column A  Account Number9",
+     "Column B  Contribution Amount9"
+    ],
+    [
+     "Column A  Account Number10",
+     "Column B  Contribution Amount10"
+    ]
+   ],
+   "total13a": "Total - Add Column B, Lines 1-10 and enter here",
+   "rows20": [
+    [
+     "Column A Contribution Amount1_2",
+     "Column B  Contribution Amount1_2"
+    ],
+    [
+     "Column A Contribution Amount2_2",
+     "Column B  Contribution Amount2_2"
+    ],
+    [
+     "Column A Contribution Amount3_2",
+     "Column B  Contribution Amount3_2"
+    ],
+    [
+     "Column A Contribution Amount4_2",
+     "Column B  Contribution Amount4_2"
+    ]
+   ],
+   "total20a": "Total - Add Column B, Lines 1-4 and enter here",
+   "lines": {
+    "12": "Total Additions. Add Lines 1 through 11",
+    "13": "Enter the lesser amount from Page 1, Line 13a or $10,000 ($20,000 if married filing a joint return",
+    "20": "Enter the lesser amount of Line 20a or $10,000 ($20,000 if married filing a joint return)",
+    "22": "U.S. Treasury bonds, bills, notes, savings bonds, and U.S. agency interest from federal Form 1040 or 1040-SR",
+    "32": "Add Lines 13 through 31 and enter the amount here",
+    "33": "Enter the amount from Page 2, Line 32",
+    "42": "Add Lines 33 through 41"
+   }
+  },
+  "ilicr": {
+   "pdf": "il-1040-schedule-icr_2025.pdf",
+   "pages": [
+    0,
+    1,
+    2
+   ],
+   "header": {
+    "name": "Your name",
+    "ssn3": "Your SSN3",
+    "ssn2": "Your SSN2",
+    "ssn4": "Your SSN4"
+   },
+   "checkboxes": {},
+   "lines": {
+    "1": "Tax amount",
+    "2": "Credit amount",
+    "3": "Subtract L2 - L1",
+    "4a": "Illinois Property Tax amt",
+    "4e": "Deductible",
+    "4f": "Subtract L4e - L4a",
+    "4g": "Multiply L4f",
+    "5": "Compare L3 - L4g",
+    "6": "Subtract L5 - L3",
+    "7a": "K-12 education",
+    "7c": "Subtract L7b - L7a",
+    "7d": "Multiply L7c",
+    "8": "Compare L6 - L7d",
+    "9": "Subtract Line 8 from Line 6",
+    "11": "Compare Lines 9 and 10c",
+    "12": "Subtract Line 11 from Line 9",
+    "13": "Add Lines 5, 8, and 11"
+   },
+   "students": [
+    {
+     "name": "Student's name - 1",
+     "ssn3": "SSN3 - 1",
+     "ssn2": "SSN2 - 1",
+     "ssn4": "SSN4 - 1",
+     "grade": "Grade - 1",
+     "school": "School name - 1",
+     "city": "School city - 1",
+     "tuition": "Total tuition - 1",
+     "type": "School Type - 1"
+    },
+    {
+     "name": "Student's name - 2",
+     "ssn3": "SSN3 - 2",
+     "ssn2": "SSN2 - 2",
+     "ssn4": "SSN4 - 2",
+     "grade": "Grade - 2",
+     "school": "School name - 2",
+     "city": "School city - 2",
+     "tuition": "Total tuition - 2",
+     "type": "School type - 2"
+    },
+    {
+     "name": "Student's name - 3",
+     "ssn3": "SSN3 - 3",
+     "ssn2": "SSN2 - 3",
+     "ssn4": "SSN4 - 3",
+     "grade": "Grade - 3",
+     "school": "School name - 3",
+     "city": "School city - 3",
+     "tuition": "Total tuition - 3",
+     "type": "School type - 3"
+    },
+    {
+     "name": "Student's name - 4",
+     "ssn3": "SSN3 - 4",
+     "ssn2": "SSN2 - 4",
+     "ssn4": "SSN4 - 4",
+     "grade": "Grade - 4",
+     "school": "School name - 4",
+     "city": "School city - 4",
+     "tuition": "Total tuition - 4",
+     "type": "School type - 4"
+    },
+    {
+     "name": "Student's name - 5",
+     "ssn3": "SSN3 - 5",
+     "ssn2": "SSN2 - 5",
+     "ssn4": "SSN4 - 5",
+     "grade": "Grade - 5",
+     "school": "School name - 5",
+     "city": "School city - 5",
+     "tuition": "Total tuition - 5",
+     "type": "School type - 5"
+    },
+    {
+     "name": "Student's name - 6",
+     "ssn3": "SSN3 - 6",
+     "ssn2": "SSN2 - 6",
+     "ssn4": "SSN4 - 6",
+     "grade": "Grade - 6",
+     "school": "School name - 6",
+     "city": "School city - 6",
+     "tuition": "Total tuition - 6",
+     "type": "School type - 6"
+    },
+    {
+     "name": "Student's name - 7",
+     "ssn3": "SSN3 - 7",
+     "ssn2": "SSN2 - 7",
+     "ssn4": "SSN4 - 7",
+     "grade": "Grade - 7",
+     "school": "School name - 7",
+     "city": "School city - 7",
+     "tuition": "Total tuition - 7",
+     "type": "School type - 7"
+    },
+    {
+     "name": "Student's name - 8",
+     "ssn3": "SSN3 - 8",
+     "ssn2": "SSN2 - 8",
+     "ssn4": "SSN4 - 8",
+     "grade": "Grade - 8",
+     "school": "School name - 8",
+     "city": "School city - 8",
+     "tuition": "Total tuition - 8",
+     "type": "School type - 8"
+    },
+    {
+     "name": "Student's name - 9",
+     "ssn3": "SSN3 - 9",
+     "ssn2": "SSN2 - 9",
+     "ssn4": "SSN4 - 9",
+     "grade": "Grade - 9",
+     "school": "School name - 9",
+     "city": "School city - 9",
+     "tuition": "Total tuition - 9",
+     "type": "School type - 9"
+    },
+    {
+     "name": "Student's name - 10",
+     "ssn3": "SSN3 - 10",
+     "ssn2": "SSN2 - 10",
+     "ssn4": "SSN4 - 10",
+     "grade": "Grade - 10",
+     "school": "School name - 10",
+     "city": "School city - 10",
+     "tuition": "Total tuition - 10",
+     "type": "School type - 10"
+    }
+   ],
+   "students_total": "Tuition total",
+   "county": [
+    "County - 1",
+    "County - 2",
+    "County - 3"
+   ],
+   "pin": [
+    "Property number - 1",
+    "Property number - 2",
+    "Property number - 3"
+   ]
+  },
+  "ilee": {
+   "pdf": "il-1040-schedule-il-e-eic_2025.pdf",
+   "pages": [
+    0,
+    1,
+    2
+   ],
+   "header": {
+    "name": "Your name as shown on your Form IL1040",
+    "ssn3": "Your SSN3",
+    "ssn2": "Your SSN2",
+    "ssn4": "Your SSN4"
+   },
+   "deps": [
+    {
+     "first": "Dependents first nameRow1",
+     "last": "Dependents last nameRow1",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow1",
+     "rel": "Dependents relationship to youRow1",
+     "dob": "Dependents date of birth mmddyyyyRow1",
+     "months": "Number of months living with you",
+     "student": [
+      0,
+      "full_time_1",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_1",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow2",
+     "last": "Dependents last nameRow2",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow2",
+     "rel": "Dependents relationship to youRow2",
+     "dob": "Dependents date of birth mmddyyyyRow2",
+     "months": "Number of months living with you_2",
+     "student": [
+      0,
+      "full_time_2",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_2",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow3",
+     "last": "Dependents last nameRow3",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow3",
+     "rel": "Dependents relationship to youRow3",
+     "dob": "Dependents date of birth mmddyyyyRow3",
+     "months": "Number of months living with you_3",
+     "student": [
+      0,
+      "full_time_3",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_3",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow4",
+     "last": "Dependents last nameRow4",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow4",
+     "rel": "Dependents relationship to youRow4",
+     "dob": "Dependents date of birth mmddyyyyRow4",
+     "months": "Number of months living with you_4",
+     "student": [
+      0,
+      "full_time_4",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_4",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow5",
+     "last": "Dependents last nameRow5",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow5",
+     "rel": "Dependents relationship to youRow5",
+     "dob": "Dependents date of birth mmddyyyyRow5",
+     "months": "Number of months living with you_5",
+     "student": [
+      0,
+      "full_time_5",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_5",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow6",
+     "last": "Dependents last nameRow6",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow6",
+     "rel": "Dependents relationship to youRow6",
+     "dob": "Dependents date of birth mmddyyyyRow6",
+     "months": "Number of months living with you_6",
+     "student": [
+      0,
+      "full_time_6",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_6",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow7",
+     "last": "Dependents last nameRow7",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow7",
+     "rel": "Dependents relationship to youRow7",
+     "dob": "Dependents date of birth mmddyyyyRow7",
+     "months": "Number of months living with you_7",
+     "student": [
+      0,
+      "full_time_7",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_7",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow8",
+     "last": "Dependents last nameRow8",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow8",
+     "rel": "Dependents relationship to youRow8",
+     "dob": "Dependents date of birth mmddyyyyRow8",
+     "months": "Number of months living with you_8",
+     "student": [
+      0,
+      "full_time_8",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_8",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow9",
+     "last": "Dependents last nameRow9",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow9",
+     "rel": "Dependents relationship to youRow9",
+     "dob": "Dependents date of birth mmddyyyyRow9",
+     "months": "Number of months living with you_9",
+     "student": [
+      0,
+      "full_time_9",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_9",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Dependents first nameRow10",
+     "last": "Dependents last nameRow10",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow10",
+     "rel": "Dependents relationship to youRow10",
+     "dob": "Dependents date of birth mmddyyyyRow10",
+     "months": "Number of months living with you_10",
+     "student": [
+      0,
+      "full_time_10",
+      "/Yes"
+     ],
+     "disabled": [
+      0,
+      "disability_10",
+      "/Yes"
+     ]
+    }
+   ],
+   "dep_count": "X 2850",
+   "dep_total": "Mutiplied total number of dependents",
+   "kids": [
+    {
+     "first": "Childs first nameRow1",
+     "last": "Childs last nameRow1",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow1_2",
+     "rel": "Childs relationship to youRow1",
+     "dob": "Childs date of birth mmddyyyyRow1",
+     "months": "Number of months living with you_11",
+     "student": [
+      1,
+      "full_time_12",
+      "/Yes"
+     ],
+     "disabled": [
+      1,
+      "disability_11",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Childs first nameRow2",
+     "last": "Childs last nameRow2",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow2_2",
+     "rel": "Childs relationship to youRow2",
+     "dob": "Childs date of birth mmddyyyyRow2",
+     "months": "Number of months living with you_12",
+     "student": [
+      1,
+      "full_time_13",
+      "/Yes"
+     ],
+     "disabled": [
+      1,
+      "disability_12",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "Childs first nameRow3",
+     "last": "Childs last nameRow3",
+     "ssn": "Social Security number or Individual Taxpayer Identification numberRow3_2",
+     "rel": "Childs relationship to youRow3",
+     "dob": "Childs date of birth mmddyyyyRow3",
+     "months": "Number of months living with you_13",
+     "student": [
+      1,
+      "full_time_14",
+      "/Yes"
+     ],
+     "disabled": [
+      1,
+      "disability_13",
+      "/Yes"
+     ]
+    }
+   ],
+   "checkboxes": {
+    "ctc_child": [
+     2,
+     "One child is your dependent",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "6": "Federal Earned Income Credit amount",
+    "7": "Multiply L6",
+    "8i": "Residents / Non-Residents rate - 1",
+    "8d": "Residents / Non-Residents rate - 2",
+    "9": "Multiply L7 - L8",
+    "11": "Illinois Income Tax Credit",
+    "12": "Mulitiply L11"
+   }
+  },
+  "ilcr": {
+   "pdf": "il-1040-schedule-cr_2025.pdf",
+   "pages": [
+    0,
+    1,
+    2
+   ],
+   "header": {
+    "name": "Your name as shown on your Form IL1040",
+    "ssn3": "Your SSN-3",
+    "ssn2": "Your SSN-2",
+    "ssn4": "Your SSN-4"
+   },
+   "checkboxes": {},
+   "A": {
+    "1": "Step 2: Line 1 - Column A : Wages, salaries, tips, etc. (federal Form 1040 or 1040-SR, Line 1z)",
+    "2": "Step 2: Line 2 - Column A : Taxable interest (federal Form 1040 or 1040-SR, Line 2b)",
+    "3": "Step 2: Line 3 - Column A : Ordinary dividends (federal Form 1040 or 1040-SR, Line 3b)",
+    "4": "Step 2: Line 4 - Column A : Taxable refunds, credits, or offsets of state and local income taxes (federal Form 1040 or 1040-SR, Schedule 1, Line 1)",
+    "5": "Step 2: Line 5 - Column A : Alimony received (federal Form 1040 or 1040-SR, Schedule 1, Line 2a)",
+    "6": "Step 2: Line 6 - Column A : Business income or loss (federal Form 1040 or 1040-SR, Schedule1, Line 3)",
+    "7": "Step 2: Line 7 - Column A : Capital gain or loss (federal Form 1040 or 1040-SR, Line 7a)",
+    "8": "Step 2: Line 8 - Column A : Other gains or losses (federal Form 1040 or 1040-SR, Schedule 1, Line 4)",
+    "9": "Step 2: Line 9 - Column A : Taxable IRAs distributions (federal Form 1040 or 1040-SR, Line 4b)",
+    "10": "Step 2: Line 10 - Column A : Pensions and annuities (federal Forms 1040 or 1040 -SR, Line 5b)",
+    "11": "Step 2: Line 11 - Column A : Rental real estate, royalties, partnerships, S corporations, trusts, etc. (federal Form 1040 or 1040-SR, Schedule 1, Line 5)",
+    "12": "Step 2: Line 12 - Column A : Farm income or loss (federal Form 1040 or 1040-SR, Schedule 1, Line 6)",
+    "13": "Step 2: Line 13 - Column A : Unemployment compensation  (federal Form 1040 or 1040-SR, Schedule 1, Line 7)",
+    "14": "Step 2: Line 14 - Column A : Taxable Social Security benefits (federal Form 1040 or 1040-SR, Line 6b)",
+    "15": "Step 2: Line 15 - Column A : Other income. See instructions.  (federal Form 1040 or 1040-SR, Schedule 1, Line 9) Identify each item",
+    "16": "Step 2: Line 16 - Column A : Add Columns A and B, Lines 1 through 15",
+    "17": "Step 2: Line 17 - Column A : Enter the amounts from Page 1, Line 16",
+    "18": "Step 2: Line 18 - Column A : Educator expenses (federal Form 1040 or 1040-SR, Schedule 1, Line 11)",
+    "19": "Step 2: Line 19 - Column A : Certain business expenses of reservists, performing artists, and fee - basis government officials (federal Form 1040 or 1040-SR, Schedule 1, Line 12)",
+    "20": "Step 2: Line 20 - Column A : Health savings account deduction (federal Form 1040 or 1040-SR, Scedule 1, Line 13)",
+    "21": "Step 2: Line 21 - Column A : Moving expenses for members of the Armed Forces (federal Form 1040 or 1040-SR, Schedule 1, Line 14)",
+    "22": "Step 2: Line 22 - Column A : Deductible part of self-employment tax (federal Form 1040 or 1040-SR, Schedule 1, Line 15)",
+    "23": "Step 2: Line 23 - Column A : Self-employed SEP, SIMPLE, and qualified plans (fed. Form 1040 or 1040-SR, Schedule 1, Line 16)",
+    "24": "Step 2: Line 24 - Column A : Self-employed health insurance deduction (fed. Form 1040 or 1040-SR, Schedule 1, Line 17)",
+    "25": "Step 2: Line 25 - Column A : Penalty on early withdrawal of savings (federal Form 1040 or 1040-SR, Schedule 1, Line 18)",
+    "26": "Step 2: Line 26 - Column A : Alimony paid (federal Form 1040 or 1040-SR, Schedule 1, Line 19a)",
+    "27": "Step 2: Line 27 - Column A : IRA deduction (federal Frm 1040 or 1040-SR, Schedule 1, Line 20)",
+    "28": "Step 2: Line 28 - Column A : Student loan interest deduction (federal Form 1040 or 1040-SR, Schedule 1, Line 21)",
+    "30": "Step 2: Line 30 - Column A : Archer MSA deduction (federal Form 1040 or 1040-SR, Schedule 1, Line 23)",
+    "31": "Step 2: Line 31 - Column A : Other adjustments. See instructions",
+    "32": "Step 2: Line 32 - Column A : Add Columns A and B, Lines 18 through 31",
+    "33": "Step 2: Line 33 - Column A : Subtract Columns A and B, Line 32 from Line 17",
+    "34": "Step 3: Line 34 - Column A : Federally tax-exempt interest and dividend income (Form IL-1040, Line 2)",
+    "35": "Step 3: Line 35 - Column A : Other additions (Form IL-1040, Line 3)",
+    "36": "Step 3: Line 36 - Column A : Add Columns A and B, Lines 33, 34, and 35",
+    "37": "Step 3: Line 37 - Column A : Federally taxed Social Security and retirement income (Form IL-1040, Line 5)",
+    "38": "Step 3: Line 38 - Column A : Illinois Income Tax overpayment included on your federal Form 1040 or 1040-SR, Schedule 1, Line 1. (Form IL-1040, Line 6)",
+    "39": "Step 3: Line 39 - Column A : Other subtractions (Form IL-1040, Line 7)",
+    "40": "Step 3: Line 40 - Column A : Add Columns A and B, Lines 37 through 39",
+    "41": "Step 3: Line 41 - Column A : Subtract Columns A and B, Line 40 from Line 36. If Line 40 is larger than Line 36, enter zero",
+    "42": "Step 4: Line 42 - Column A : Enter the amount from Line 41, Column A and Column B"
+   },
+   "B": {
+    "1": "Step 2: Line 1 - Column B : Wages, salaries, tips, etc. (federal Form 1040 or 1040-SR, Line 1z)",
+    "2": "Step 2: Line 2 - Column B : Taxable interest (federal Form 1040 or 1040-SR, Line 2b)",
+    "3": "Step 2: Line 3 - Column B : Ordinary dividends (federal Form 1040 or 1040-SR, Line 3b)",
+    "6": "Step 2: Line 6 - Column B : Business income or loss (federal Form 1040 or 1040-SR, Schedule 1, Line 3)",
+    "7": "Step 2: Line 7 - Column B : Capital gain or loss (federal Form 1040or 1040-SR, Line 7a)",
+    "8": "Step 2: Line 8 - Column B : Other gains or losses (federal Form 1040 or 1040-SR, Schedule 1, Line 4)",
+    "11": "Step 2: Line 11 - Column B : Rental real estate, royalties, partnerships, S corporations, trusts, etc. (federal Form 1040 or 1040-SR, Schedule 1, Line 5)",
+    "12": "Step 2: Line 12 - Column B : Farm income or loss (federal Form 1040 or 1040-SR, Schedule 1, Line 6)",
+    "13": "Step 2: Line 13 - Column B : Unemployment compensation (federal Form 1040 or 1040-SR, Schedule 1, Line 7)",
+    "15": "Step 2: Line 15 - Column B : Other income. See instructions.  (federal Form 1040 or 1040-SR, Schedule 1, Line 9)  Identify each item",
+    "16": "Step 2: Line 16 - Column B : Add Columns A and B, Lines 1 through 15",
+    "17": "Step 2: Line 17 - Column B : Enter the amounts from Page 1, Line 16",
+    "18": "Step 2: Line 18 - Column B : Educator expenses (federal Form 1040 or 1040-SR, Schedule 1, Line 11)",
+    "19": "Step 2: Line 19 - Column B : Certain business expenses of reservists, performing artists, and fee - basis government officials (federal Form 1040 or 1040-SR, Schedule 1, Line 12)",
+    "20": "Step 2: Line 20 - Column B : Health savings account deduction (federal Form 1040 or 1040-SR, Scedule 1, Line 13)",
+    "21": "Step 2: Line 21 - Column B : Moving expenses for members of the Armed Forces (federal Form 1040 or 1040-SR, Schedule 1, Line 14)",
+    "22": "Step 2: Line 22 - Column B : Deductible part of self-employment tax (federal Form 1040 or 1040-SR, Schedule 1, Line 15)",
+    "23": "Step 2: Line 23 - Column B : Self-employed SEP, SIMPLE, and qualified plans (fed. Form 1040 or 1040-SR, Schedule 1, Line 16)",
+    "24": "Step 2: Line 24 - Column B : Self-employed health insurance deduction (fed. Form 1040 or 1040-SR, Schedule 1, Line 17)",
+    "25": "Step 2: Line 25 - Column B : Penalty on early withdrawal of savings (federal Form 1040 or 1040-SR, Schedule 1, Line 18)",
+    "26": "Step 2: Line 26 - Column B : Alimony paid (federal Form 1040 or 1040-SR, Schedule 1, Line 19a)",
+    "27": "Step 2: Line 27 - Column B : IRA deduction (federal Frm 1040 or 1040-SR, Schedule 1, Line 20)",
+    "28": "Step 2: Line 28 - Column B : Student loan interest deduction (federal Form 1040 or 1040-SR, Schedule 1, Line 21)",
+    "30": "Step 2: Line 30 - Column B : Archer MSA deduction (federal Form 1040 or 1040-SR, Schedule 1, Line 23)",
+    "31": "Step 2: Line 31 - Column B : Other adjustments. See instructions",
+    "32": "Step 2: Line 32 - Column B : Add Columns A and B, Lines 18 through 31",
+    "33": "Step 2: Line 33 - Column B : Subtract Columns A and B, Line 32 from Line 17",
+    "34": "Step 3: Line 34 - Column B : Federally tax-exempt interest and dividend income (Form IL-1040, Line 2)",
+    "35": "Step 3: Line 35 - Column B : Other additions (Form IL-1040, Line 3)",
+    "36": "Step 3: Line 36 - Column B : Add Columns A and B, Lines 33, 34, and 35",
+    "37": "Step 3: Line 37 - Column B : Federally taxed Social Security and retirement income (Form IL-1040, Line 5)",
+    "39": "Step 3: Line 39 - Column B : Other subtractions (Form IL-1040, Line 7)",
+    "40": "Step 3: Line 40 - Column B : Add Columns A and B, Lines 37 through 39",
+    "41": "Step 3: Line 41 - Column B : Subtract Columns A and B, Line 40 from Line 36. If Line 40 is larger than Line 36, enter zero",
+    "42": "Step 4: Line 42 - Column B : Enter the amount from Line 41, Column A and Column B"
+   },
+   "lines": {
+    "43i": "Step 4: Line 43 - Left Decimal - 43 - Divide Column B, Line 42 by Column A, Line 42 (round to three decimal places).  Enter the appropriate decimal.  If Column B, Line 42 is greater than Column A, Line 42, enter 1.000.  Enter this amount on Step 6, Line 53",
+    "43d": "Step 4: Line 43 - Right Decimal - 43 - Divide Column B, Line 42 by Column A, Line 42 (round to three decimal places).  Enter the appropriate decimal.  If Column B, Line 42 is greater than Column A, Line 42, enter 1.000.  Enter this amount on Step 6, line 53,",
+    "44": "Step 5: Line 44 - Enter the base income from your Form IL-1040, Line 9",
+    "45i": "Step 5: Line 45 - Left Decimal - 45 - Divide Column A, Line 42 by Line 44 (round to 3 decimal places). Enter the appropriate decimal.  If Column A, Line 42 is greater than Line 44, enter 1.000",
+    "45d": "Step 5: Line 45 - Right Decimal - 45 - Divide Column A, Line 42 by Line 44 (round to 3 decimal places).  Enter the appropriate decimal.  If Column A,  Line 42 is greater than Line 44, enter 1.000",
+    "46": "Step 5: Line 46 - Enter the exemption amount from Form IL-1040, Line 10",
+    "47": "Step 5: Line 47 - Multiply Line 45 by Line 46",
+    "48": "Step 5: Line 48 - Subtract Line 47 from Column A, Line 42",
+    "49": "Step 5: Line 49 - Multply Line 48 by 4.95% (.0495). Enter this amount on Step 6, Line 52, and continue on to Step 6, Line 50",
+    "51": "Step 6: Line 51 - Enter the total amount of income tax paid to other states on Illinois base income (see instructions).  Include only: State tax, city, or local government tax paid from the return filed with that entity.  Do not use the withholding listed on Form W-2.  City or local government withholding from Form W-2 when a tax return is not required to be filed",
+    "52": "Step 6: Line 52 - Illinois Residents: Enter your Illinois tax due from Form IL-1040, Line 12.  Part-year Residents: Enter the amount from Step 5, Line 49",
+    "53i": "Step 6: Line 53 - Left Decimal - 53 - Enter the decimal amount from Step 4, Line 43 here",
+    "53d": "Step 6: Line 53 - Right Decimal - 53 - Enter the decimal amount from Step 4, Line 43 here",
+    "54": "Step 6: Line 54 - Multiply Line 52 by Line 53",
+    "55": "Step 6: Line 55 - Compare the amounts on Lines 51 and 54. Enter ther lesser amount here and on Form IL-1040, Line 15.  This is your tax credit"
+   },
+   "other15": "Step 2: Line 15a - Other Income"
+  },
+  "ilwit": {
+   "pdf": "il-1040-schedule-il-wit_2025.pdf",
+   "pages": [
+    0
+   ],
+   "header": {
+    "name": "Your name",
+    "ssn3": "Your SSN-3",
+    "ssn2": "Your SSN-2",
+    "ssn4": "Your SSN-4",
+    "sp_name": "Spouse's name",
+    "sp_ssn3": "Spouse's SSN-3",
+    "sp_ssn2": "Spouse's SSN-2",
+    "sp_ssn4": "Spouse's SSN-4"
+   },
+   "rows": [
+    {
+     "type": "Form type - 1",
+     "ein": "EIN - 1",
+     "fed": "Federal wages - 1",
+     "il": "Illinois wages - 1",
+     "wh": "Illinois withheld - 1"
+    },
+    {
+     "type": "Form type - 2",
+     "ein": "EIN - 2",
+     "fed": "Federal wages - 2",
+     "il": "Illinois wages - 2",
+     "wh": "Illinois withheld - 2"
+    },
+    {
+     "type": "Form type - 3",
+     "ein": "EIN - 3",
+     "fed": "Federal wages - 3",
+     "il": "Illinois wages - 3",
+     "wh": "Illinois withheld - 3"
+    },
+    {
+     "type": "Form type - 4",
+     "ein": "EIN - 4",
+     "fed": "Federal wages - 4",
+     "il": "Illinois wages - 4",
+     "wh": "Illinois withheld - 4"
+    },
+    {
+     "type": "Form type - 5",
+     "ein": "EIN - 5",
+     "fed": "Federal wages - 5",
+     "il": "Illinois wages - 5",
+     "wh": "Illinois withheld - 5"
+    },
+    {
+     "type": "Form type - 6",
+     "ein": "EIN - 6",
+     "fed": "Federal wages - 6",
+     "il": "Illinois wages - 6",
+     "wh": "Illinois withheld - 6"
+    },
+    {
+     "type": "Form type - 7",
+     "ein": "EIN - 7",
+     "fed": "Federal wages - 7",
+     "il": "Illinois wages - 7",
+     "wh": "Illinois withheld - 7"
+    },
+    {
+     "type": "Form type - 8",
+     "ein": "EIN - 8",
+     "fed": "Federal wages - 8",
+     "il": "Illinois wages - 8",
+     "wh": "Illinois withheld - 8"
+    },
+    {
+     "type": "Form type - 9",
+     "ein": "EIN - 9",
+     "fed": "Federal wages - 9",
+     "il": "Illinois wages - 9",
+     "wh": "Illinois withheld - 9"
+    },
+    {
+     "type": "Form type - 10",
+     "ein": "EIN - 10",
+     "fed": "Federal wages - 10",
+     "il": "Illinois wages - 10",
+     "wh": "Illinois withheld - 10"
+    }
+   ],
+   "total": "Total amount",
+   "checkboxes": {},
+   "lines": {}
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Dan",
+  "taxpayer_last": "Kowalski",
+  "spouse_first": "Erin",
+  "spouse_last": "Kowalski"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "220 Maple Ave",
+  "city": "Naperville",
+  "state": "IL",
+  "zip": "60540"
+ },
+ "taxpayer_date_of_birth": "1982-04-10",
+ "spouse_date_of_birth": "1984-09-02",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Fox Valley Logistics",
+   "box1": 98000,
+   "box2": 9000,
+   "box3": 98000,
+   "box4": 6076,
+   "box5": 98000,
+   "box6": 1421,
+   "box15_state": "IL",
+   "box16_state_wages": 98000,
+   "box17_state_tax": 4600
+  },
+  {
+   "person": "spouse",
+   "employer": "DuPage Schools",
+   "box1": 52000,
+   "box2": 3000,
+   "box3": 52000,
+   "box4": 3224,
+   "box5": 52000,
+   "box6": 754,
+   "box15_state": "IL",
+   "box16_state_wages": 52000,
+   "box17_state_tax": 2400
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Treasury Direct",
+   "box1_interest": 0,
+   "box3_treasury_interest": 800
+  },
+  {
+   "payer": "Wintrust",
+   "box1_interest": 1200
+  }
+ ],
+ "dependents": [
+  {
+   "first_name": "Leo",
+   "last_name": "Kowalski",
+   "relationship": "son",
+   "date_of_birth": "2015-06-01",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Ava",
+   "last_name": "Kowalski",
+   "relationship": "daughter",
+   "date_of_birth": "2010-02-14",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "illinois": {
+  "property_tax_paid": 9600,
+  "use_tax": "table",
+  "college_savings_contributions": [
+   {
+    "account": "Bright Start 1",
+    "amount": 6000
+   },
+   {
+    "account": "Bright Start 2",
+    "amount": 6000
+   }
+  ],
+  "k12_students": [
+   {
+    "name": "Leo Kowalski",
+    "grade": 4,
+    "school": "Elmwood Elementary",
+    "school_city": "Naperville",
+    "school_type": "public",
+    "expenses": 650
+   },
+   {
+    "name": "Ava Kowalski",
+    "grade": 10,
+    "school": "Naperville Central HS",
+    "school_city": "Naperville",
+    "school_type": "public",
+    "expenses": 800
+   }
+  ],
+  "properties": [
+   {
+    "county": "DuPage",
+    "pin": "07-14-205-011"
+   }
+  ],
+  "county": "DuPage"
+ }
+}

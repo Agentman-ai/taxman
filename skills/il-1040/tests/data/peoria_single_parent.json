@@ -1,0 +1,8 @@
+{"tax_year": 2025, "filing_status": "hoh", "digital_assets": false,
+ "names": {"taxpayer_first": "Keisha", "taxpayer_last": "Morgan"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "9 Adams St", "city": "Peoria", "state": "IL", "zip": "61602"},
+ "taxpayer_date_of_birth": "1993-01-15",
+ "w2s": [{"person": "taxpayer", "employer": "OSF Clinic", "box1": 24000, "box2": 0, "box3": 24000, "box4": 1488, "box5": 24000, "box6": 348,
+          "box15_state": "IL", "box16_state_wages": 24000, "box17_state_tax": 900}],
+ "dependents": [{"first_name": "Jaylen", "last_name": "Morgan", "relationship": "son", "date_of_birth": "2018-05-05", "months_lived_with_you": 12, "ssn": ""}],
+ "illinois": {"homeowner": false, "use_tax": 0}}

@@ -1,0 +1,54 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Ray",
+  "taxpayer_last": "Olsen",
+  "spouse_first": "Judy",
+  "spouse_last": "Olsen"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "5 Lincoln Rd",
+  "city": "Springfield",
+  "state": "IL",
+  "zip": "62704"
+ },
+ "taxpayer_date_of_birth": "1956-03-01",
+ "spouse_date_of_birth": "1959-12-30",
+ "forms_1099r": [
+  {
+   "owner": "taxpayer",
+   "payer": "IMRF",
+   "box1_gross": 40000,
+   "box2a_taxable": 40000,
+   "box7_codes": "7"
+  },
+  {
+   "owner": "spouse",
+   "payer": "Fidelity IRA",
+   "box1_gross": 15000,
+   "box2a_taxable": 15000,
+   "box7_codes": "7",
+   "ira_sep_simple": true
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Busey Bank",
+   "box1_interest": 3000
+  }
+ ],
+ "illinois": {
+  "property_tax_paid": 4200,
+  "use_tax": 25
+ },
+ "social_security_benefits": [
+  28000,
+  14000
+ ]
+}

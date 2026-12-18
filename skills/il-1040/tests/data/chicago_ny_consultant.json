@@ -1,0 +1,47 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Priya",
+  "taxpayer_last": "Nair"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "400 N State St Apt 12",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "60654"
+ },
+ "taxpayer_date_of_birth": "1990-08-08",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Manhattan Advisory",
+   "box1": 120000,
+   "box2": 20000,
+   "box3": 120000,
+   "box4": 7440,
+   "box5": 120000,
+   "box6": 1740,
+   "box15_state": "IL",
+   "box16_state_wages": 120000,
+   "box17_state_tax": 3000
+  }
+ ],
+ "illinois": {
+  "homeowner": false,
+  "use_tax": "table",
+  "other_states": [
+   {
+    "state": "NY",
+    "income_by_line": {
+     "1": 40000
+    },
+    "tax": 2140
+   }
+  ]
+ }
+}

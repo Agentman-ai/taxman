@@ -1,0 +1,22 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "Illinois Individual Income Tax, Form IL-1040 (full-year resident)",
+ "source": "2025 IL-1040 Instructions (R-12/25) and the 2025 Schedules M, ICR, IL-E/EITC, CR and IL-WIT with their instructions, tax.illinois.gov.",
+ "tax_rate": {"value": "0.0495", "source": "IL-1040 (2025), Line 12: multiply Line 11 by 4.95% (.0495)."},
+ "exemption": {"value": 2850, "source": "IL-1040 Instructions (2025), Exemption Allowance and Line 10a chart: $2,850 per exemption; Schedule IL-E/EITC Step 2 Line 1: $2,850 per dependent."},
+ "exemption_extra": {"value": 1000, "source": "IL-1040 (2025), Lines 10b and 10c: $1,000 for each box checked (65 or older; legally blind)."},
+ "income_limit": {"value": {"mfj": 500000, "other": 250000}, "source": "IL-1040 Instructions (2025), Line 10 Income Exceptions and Lines 15-16: no exemption allowance, property tax credit or K-12 credit with federal AGI over $500,000 (married filing jointly) or $250,000 (any other status)."},
+ "property_tax_rate": {"value": "0.05", "source": "Schedule ICR (2025), Line 4g: 5% of Illinois property tax paid on the principal residence (less any business portion)."},
+ "k12": {"value": {"floor": 250, "rate": "0.25", "max": 750}, "source": "Schedule ICR (2025), Lines 7b-7d: no credit for the first $250; 25% of the rest, at most $750."},
+ "college_savings_cap": {"value": {"mfj": 20000, "other": 10000}, "source": "Schedule M (2025), Lines 13 and 20: Bright Start, Bright Directions and College Illinois contributions, and Illinois ABLE contributions, each up to $10,000 ($20,000 married filing jointly)."},
+ "eitc_rate": {"value": "0.20", "source": "Schedule IL-E/EITC (2025), Line 7: 20% of the federal earned income credit."},
+ "ctc_rate": {"value": "0.40", "source": "Schedule IL-E/EITC (2025), Step 5, Line 12, and IL-1040 Instructions Line 30: 40% of the Illinois EITC with at least one dependent child under 12 on the last day of 2025."},
+ "ctc_child_age": {"value": 12, "source": "Schedule IL-E/EITC (2025), Line 10."},
+ "reciprocal_states": {"value": ["IA", "KY", "MI", "WI"], "source": "IL-1040 Instructions and Schedule CR (2025): wages earned in Iowa, Kentucky, Michigan or Wisconsin are covered by reciprocal agreements: no credit on them."},
+ "cr_decimal_places": {"value": 3, "source": "Schedule CR (2025), Line 43: round to three decimal places; 1.000 if Column B exceeds Column A."},
+ "use_tax_table": {"value": {"rows": [[10000, 3], [20000, 8], [30000, 13], [40000, 18], [50000, 23], [75000, 31], [100000, 44]], "over_rate": "0.0005"},
+   "source": "IL-1040 Instructions (2025), Line 21, Use Tax (UT) Table by federal AGI (Line 1); above $100,000, AGI x 0.05%."},
+ "mailing": {"value": {"payment": "ILLINOIS DEPARTMENT OF REVENUE, PO BOX 19027, SPRINGFIELD IL 62794-9027", "no_payment": "ILLINOIS DEPARTMENT OF REVENUE, PO BOX 19041, SPRINGFIELD IL 62794-9041"},
+   "source": "IL-1040 Instructions (2025), Mailing your income tax return."}
+}
