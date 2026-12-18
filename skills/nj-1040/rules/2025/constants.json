@@ -1,0 +1,326 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "New Jersey",
+ "source": "NJ Division of Taxation 2025 Form NJ-1040, its instructions, Schedule NJ-COJ and Schedule NJ-HCC (nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025)",
+ "filing_threshold": {
+  "value": {
+   "single": 10000,
+   "mfs": 10000,
+   "mfj": 20000,
+   "hoh": 20000,
+   "qss": 20000
+  },
+  "source": "Form NJ-1040 Instructions (2025), Do You Have to File (page 3) and line 29"
+ },
+ "exemptions": {
+  "value": {
+   "regular": 1000,
+   "senior": 1000,
+   "senior_born_on_or_before": "1960-12-31",
+   "blind_disabled": 1000,
+   "veteran": 6000,
+   "dependent": 1500,
+   "college_student": 1000,
+   "college_born_on_or_after": "2004-01-01"
+  },
+  "source": "Form NJ-1040 Instructions (2025), lines 6-12"
+ },
+ "brackets": {
+  "value": {
+   "single": [
+    [
+     0,
+     "0.014"
+    ],
+    [
+     20000,
+     "0.0175"
+    ],
+    [
+     35000,
+     "0.035"
+    ],
+    [
+     40000,
+     "0.05525"
+    ],
+    [
+     75000,
+     "0.0637"
+    ],
+    [
+     500000,
+     "0.0897"
+    ],
+    [
+     1000000,
+     "0.1075"
+    ]
+   ],
+   "mfj": [
+    [
+     0,
+     "0.014"
+    ],
+    [
+     20000,
+     "0.0175"
+    ],
+    [
+     50000,
+     "0.0245"
+    ],
+    [
+     70000,
+     "0.035"
+    ],
+    [
+     80000,
+     "0.05525"
+    ],
+    [
+     150000,
+     "0.0637"
+    ],
+    [
+     500000,
+     "0.0897"
+    ],
+    [
+     1000000,
+     "0.1075"
+    ]
+   ]
+  },
+  "source": "Form NJ-1040 Instructions (2025), Tax Rate Schedules A and B (page 63); the subtraction amounts printed there equal the brackets applied in turn, except $1,154.50 in Table B (the brackets give $1,155), which applies only below $100,000 where the table is used"
+ },
+ "tax_table": {
+  "value": {
+   "under": 100000,
+   "width": 50,
+   "rule": "tax at the row midpoint, the brackets applied in turn, rounded half up (rows $0-$50, then $50 wide)"
+  },
+  "source": "Form NJ-1040 Instructions (2025), 2025 Tax Table (pages 54-62); checked against 1,824 rows in tests"
+ },
+ "pension_exclusion": {
+  "value": {
+   "age": 62,
+   "income_limit": 150000,
+   "full": {
+    "mfj": 100000,
+    "single": 75000,
+    "hoh": 75000,
+    "qss": 75000,
+    "mfs": 50000
+   },
+   "tiers": [
+    [
+     100000,
+     null
+    ],
+    [
+     125000,
+     {
+      "mfj": "0.50",
+      "single": "0.375",
+      "hoh": "0.375",
+      "qss": "0.375",
+      "mfs": "0.25"
+     }
+    ],
+    [
+     150000,
+     {
+      "mfj": "0.25",
+      "single": "0.1875",
+      "hoh": "0.1875",
+      "qss": "0.1875",
+      "mfs": "0.125"
+     }
+    ]
+   ],
+   "other_retirement_earned_income_limit": 3000
+  },
+  "source": "Form NJ-1040 Instructions (2025), line 28a chart and Worksheet D"
+ },
+ "medical_floor": {
+  "value": "0.02",
+  "source": "Form NJ-1040 Instructions (2025), Worksheet F"
+ },
+ "property_tax": {
+  "value": {
+   "rent_share": "0.18",
+   "deduction_max": 15000,
+   "deduction_max_mfs_same_home": 7500,
+   "credit": 50,
+   "credit_mfs_same_home": 25,
+   "deduction_better_by": 50,
+   "deduction_better_by_mfs": 25
+  },
+  "source": "Form NJ-1040 Instructions (2025), lines 40a, 41, 56; Worksheets G and H"
+ },
+ "use_tax_chart": {
+  "value": {
+   "rows": [
+    [
+     15000,
+     14
+    ],
+    [
+     30000,
+     44
+    ],
+    [
+     50000,
+     64
+    ],
+    [
+     75000,
+     84
+    ],
+    [
+     100000,
+     106
+    ],
+    [
+     150000,
+     134
+    ],
+    [
+     200000,
+     170
+    ]
+   ],
+   "over_rate": "0.000852",
+   "over_cap": 494
+  },
+  "source": "Form NJ-1040 Instructions (2025), Worksheet K, Estimated Use Tax Chart (income on line 29)"
+ },
+ "eitc": {
+  "value": {
+   "rate": "0.40"
+  },
+  "source": "Form NJ-1040 Instructions (2025), line 58 (40% of the federal EIC)"
+ },
+ "child_care": {
+  "value": {
+   "rows": [
+    [
+     30000,
+     "0.50"
+    ],
+    [
+     60000,
+     "0.40"
+    ],
+    [
+     90000,
+     "0.30"
+    ],
+    [
+     120000,
+     "0.20"
+    ],
+    [
+     150000,
+     "0.10"
+    ]
+   ]
+  },
+  "source": "Form NJ-1040 Instructions (2025), Worksheet J (percentage of the federal credit allowed, by line 42)"
+ },
+ "child_tax_credit": {
+  "value": {
+   "age_up_to": 5,
+   "born_on_or_after": "2020-01-01",
+   "rows": [
+    [
+     30000,
+     1000
+    ],
+    [
+     40000,
+     800
+    ],
+    [
+     50000,
+     600
+    ],
+    [
+     60000,
+     400
+    ],
+    [
+     80000,
+     200
+    ]
+   ]
+  },
+  "source": "Form NJ-1040 Instructions (2025), line 65"
+ },
+ "coj_percent_places": {
+  "value": 7,
+  "source": "Schedule NJ-COJ line 3 instructions: seven decimal places"
+ },
+ "jurisdiction_codes": {
+  "value": {
+   "AL": "01",
+   "AZ": "03",
+   "AR": "04",
+   "CA": "05",
+   "CO": "06",
+   "CT": "07",
+   "DE": "08",
+   "GA": "10",
+   "HI": "11",
+   "ID": "12",
+   "IL": "13",
+   "IN": "14",
+   "IA": "15",
+   "KS": "16",
+   "KY": "17",
+   "LA": "18",
+   "ME": "19",
+   "MD": "20",
+   "MA": "21",
+   "MI": "22",
+   "MN": "23",
+   "MS": "24",
+   "MO": "25",
+   "MT": "26",
+   "NE": "27",
+   "NH": "29",
+   "NM": "31",
+   "NY": "32",
+   "NC": "33",
+   "ND": "34",
+   "OH": "35",
+   "OK": "36",
+   "OR": "37",
+   "PA": "38",
+   "RI": "39",
+   "SC": "40",
+   "TN": "42",
+   "UT": "44",
+   "VT": "45",
+   "VA": "46",
+   "WA": "54",
+   "WV": "48",
+   "WI": "49",
+   "DC": "51",
+   "PHILADELPHIA": "52",
+   "OTHER": "53",
+   "MULTIPLE": "99"
+  },
+  "source": "Form NJ-1040 Instructions (2025), line 44 jurisdiction codes"
+ },
+ "excess_contributions": {
+  "value": {
+   "ui_wf_swf": "184.02",
+   "di": "380.42",
+   "fli": "545.82"
+  },
+  "source": "Form NJ-1040 Instructions (2025), lines 59-61 maximum employee contributions"
+ }
+}

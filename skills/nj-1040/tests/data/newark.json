@@ -1,0 +1,9 @@
+{"tax_year": 2025, "filing_status": "hoh", "digital_assets": false,
+ "names": {"taxpayer_first": "Rosa", "taxpayer_last": "Diaz"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "10 Broad St", "city": "Newark", "state": "NJ", "zip": "07102"},
+ "taxpayer_date_of_birth": "1994-06-06",
+ "w2s": [{"person": "taxpayer", "employer": "Hospital", "box1": 28000, "box2": 0, "box3": 28000, "box4": 1736, "box5": 28000, "box6": 406,
+          "box15_state": "NJ", "box16_state_wages": 28000, "box17_state_tax": 250}],
+ "dependents": [{"first_name": "Leo", "last_name": "Diaz", "relationship": "son", "date_of_birth": "2021-09-09", "months_lived_with_you": 12}],
+ "child_care": {"expenses_paid": 3000, "providers": [{"name": "Sunshine Daycare", "tin": "22-3333333"}]},
+ "new_jersey": {"county_municipality_code": "0714", "use_tax": "chart", "full_year_health_coverage": true, "property": {"rent_paid": 15600}}}

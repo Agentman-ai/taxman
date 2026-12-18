@@ -1,0 +1,1362 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "nj1040_2025.pdf": {
+    "url": "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/1040.pdf",
+    "sha256": "3d15ad99f3ced62a38eb53c25bd53830a0b9e3927abcb75030ef06ec4c7eb6a3"
+   },
+   "njhcc_2025.pdf": {
+    "url": "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/schedule-njhcc.pdf",
+    "sha256": "a1bdf9b4ffb094eabcd612adde7e1d4bab7177e7d6cd8d943b84111c72e15d45"
+   },
+   "njcoj_2025.pdf": {
+    "url": "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/schedulenjcoj.pdf",
+    "sha256": "33da250759b41423063093fa18f563f9438b67ce6c8dc074cb8a7a9aa525f0f5"
+   }
+  },
+  "note": "NJ-1040 digit boxes located by position: each line's row of one-character boxes next to the printed line number, read left to right; the last two boxes are cents"
+ },
+ "forms": {
+  "nj1040": {
+   "pdf": "nj1040_2025.pdf",
+   "header": {
+    "ssn": [
+     "undefined",
+     "undefined_2",
+     "Your Social Security Number required",
+     "Text3",
+     "Text4",
+     "Text5",
+     "Text6",
+     "Text7",
+     "Text8"
+    ],
+    "spouse_ssn": [
+     "undefined_3",
+     "undefined_4",
+     "undefined_5",
+     "Text9",
+     "Text10",
+     "Text11",
+     "Text12",
+     "Text13",
+     "Text14"
+    ],
+    "mfs_spouse_ssn": [
+     "undefined_7",
+     "undefined_8",
+     "Enter spousesCU partners SSN",
+     "Text31",
+     "Text32",
+     "Text33",
+     "Text34",
+     "Text35",
+     "Text36"
+    ],
+    "name": "Last Name First Name Initial Joint Filers enter first name and middle initial of each Enter spousesCU partners last name ONLY if different",
+    "address": "SpousesCU Partners SSN if filing jointly",
+    "city": "CountyMunicipality Code See Table page 50",
+    "state": "State",
+    "zip": "ZIP Code",
+    "county_code": [
+     "CM4",
+     "CM3",
+     "CM2",
+     "CM1"
+    ],
+    "page_name": [
+     "Names as shown on Form NJ1040",
+     "Names as shown on Form NJ1040_2",
+     "Names as shown on Form NJ1040_3"
+    ],
+    "page_ssn": [
+     "Your Social Security Number",
+     "Your Social Security Number_2",
+     "Your Social Security Number_3"
+    ]
+   },
+   "exemptions": {
+    "6": {
+     "count": "Domestic",
+     "amount": "x  1000",
+     "boxes": [
+      "Check Box39",
+      "Check Box40"
+     ]
+    },
+    "7": {
+     "count": "undefined_9",
+     "amount": "x  1000_2",
+     "boxes": [
+      "Check Box41",
+      "Check Box42"
+     ]
+    },
+    "8": {
+     "count": "undefined_10",
+     "amount": "x  1000_3",
+     "boxes": [
+      "Check Box43",
+      "Check Box44"
+     ]
+    },
+    "9": {
+     "count": "undefined_11",
+     "amount": "x  6000",
+     "boxes": [
+      "Check Box45",
+      "Check Box46"
+     ]
+    },
+    "10": {
+     "count": [
+      "Text47",
+      "undefined_12"
+     ],
+     "amount": "x  1500"
+    },
+    "11": {
+     "count": [
+      "Text48",
+      "undefined_13"
+     ],
+     "amount": "x  1500_2"
+    },
+    "12": {
+     "count": [
+      "Text49",
+      "undefined_14"
+     ],
+     "amount": "x  1000_4"
+    }
+   },
+   "dependents": [
+    {
+     "name": "Last Name First Name Middle Initial 1",
+     "ssn": [
+      "undefined_18",
+      "undefined_19",
+      "undefined_20",
+      "Text54",
+      "Text55",
+      "Text56",
+      "Text57",
+      "Text58",
+      "Text59"
+     ],
+     "year": [
+      "Birth Year",
+      "Text60",
+      "Text61",
+      "Text62"
+     ]
+    },
+    {
+     "name": "Last Name First Name Middle Initial 2",
+     "ssn": [
+      "undefined_21",
+      "undefined_22",
+      "undefined_23",
+      "undefined_24",
+      "Text65",
+      "Text66",
+      "Text67",
+      "Text68",
+      "Text69"
+     ],
+     "year": [
+      "Text70",
+      "Text71",
+      "Text72",
+      "Text73"
+     ]
+    },
+    {
+     "name": "Last Name First Name Middle Initial 3",
+     "ssn": [
+      "undefined_25",
+      "undefined_26",
+      "undefined_27",
+      "undefined_28",
+      "Text75",
+      "Text76",
+      "Text77",
+      "Text78",
+      "Text79"
+     ],
+     "year": [
+      "Text80",
+      "Text81",
+      "Text82",
+      "Text83"
+     ]
+    },
+    {
+     "name": "Last Name First Name Middle Initial 4",
+     "ssn": [
+      "undefined_29",
+      "undefined_30",
+      "undefined_31",
+      "undefined_32",
+      "Text85",
+      "Text86",
+      "Text87",
+      "Text88",
+      "Text89"
+     ],
+     "year": [
+      "Text90",
+      "Text91",
+      "Text92",
+      "Text93"
+     ]
+    }
+   ],
+   "checkboxes": {
+    "status_single": [
+     0,
+     "Group1",
+     "/Choice1"
+    ],
+    "status_mfj": [
+     0,
+     "Group1",
+     "/Choice2"
+    ],
+    "status_mfs": [
+     0,
+     "Group1",
+     "/Choice3"
+    ],
+    "status_hoh": [
+     0,
+     "Group1",
+     "/Choice4"
+    ],
+    "status_qss": [
+     0,
+     "Group1",
+     "/Choice5"
+    ],
+    "digital_yes": [
+     0,
+     "Groupda",
+     "/0"
+    ],
+    "digital_no": [
+     0,
+     "Groupda",
+     "/1"
+    ],
+    "6_spouse": [
+     0,
+     "Check Box39",
+     "/Yes"
+    ],
+    "7_self": [
+     0,
+     "Check Box41",
+     "/Yes"
+    ],
+    "7_spouse": [
+     0,
+     "Check Box42",
+     "/Yes"
+    ],
+    "8_self": [
+     0,
+     "Check Box43",
+     "/Yes"
+    ],
+    "8_spouse": [
+     0,
+     "Check Box44",
+     "/Yes"
+    ],
+    "9_self": [
+     0,
+     "Check Box45",
+     "/Yes"
+    ],
+    "9_spouse": [
+     0,
+     "Check Box46",
+     "/Yes"
+    ],
+    "40b_homeowner": [
+     1,
+     "Group182",
+     "/Choice1"
+    ],
+    "40b_tenant": [
+     1,
+     "Group182",
+     "/Choice2"
+    ],
+    "40b_both": [
+     1,
+     "Group182",
+     "/Choice3"
+    ],
+    "53c_oval": [
+     2,
+     "Check Box147",
+     "/Yes"
+    ],
+    "6_domestic_partner": [
+     0,
+     "Check Box40",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "15": {
+     "page": 1,
+     "digits": [
+      "15",
+      "undefined_36",
+      "undefined_37",
+      "undefined_38",
+      "Text100",
+      "Text101",
+      "Text103",
+      "Text104",
+      "Text105",
+      "Text106"
+     ]
+    },
+    "16a": {
+     "page": 1,
+     "digits": [
+      "undefined_43",
+      "undefined_39",
+      "undefined_40",
+      "undefined_41",
+      "Text107",
+      "108",
+      "109",
+      "110",
+      "111",
+      "112"
+     ]
+    },
+    "16b": {
+     "page": 1,
+     "digits": [
+      "16b",
+      "undefined_42",
+      "16a",
+      "undefined_44",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117"
+     ]
+    },
+    "17": {
+     "page": 1,
+     "digits": [
+      "17",
+      "undefined_45",
+      "undefined_46",
+      "undefined_47",
+      "118",
+      "119",
+      "120",
+      "121",
+      "122",
+      "123"
+     ]
+    },
+    "18": {
+     "page": 1,
+     "digits": [
+      "18",
+      "undefined_48",
+      "undefined_49",
+      "undefined_50",
+      "124",
+      "125",
+      "126",
+      "127",
+      "128",
+      "129"
+     ]
+    },
+    "19": {
+     "page": 1,
+     "digits": [
+      "19",
+      "undefined_51",
+      "undefined_52",
+      "undefined_53",
+      "130",
+      "131",
+      "132",
+      "133",
+      "134",
+      "135"
+     ]
+    },
+    "20a": {
+     "page": 1,
+     "digits": [
+      "20a",
+      "undefined_54",
+      "undefined_55",
+      "undefined_56",
+      "136",
+      "137",
+      "138",
+      "139",
+      "140",
+      "141"
+     ]
+    },
+    "20b": {
+     "page": 1,
+     "digits": [
+      "20b",
+      "undefined_57",
+      "142",
+      "143",
+      "undefined_58",
+      "144",
+      "145",
+      "undefined_59",
+      "146"
+     ]
+    },
+    "21": {
+     "page": 1,
+     "digits": [
+      "21",
+      "147",
+      "undefined_60",
+      "148",
+      "149",
+      "undefined_61",
+      "150",
+      "151",
+      "undefined_62",
+      "152"
+     ]
+    },
+    "22": {
+     "page": 1,
+     "digits": [
+      "22",
+      "153",
+      "undefined_63",
+      "154",
+      "155",
+      "undefined_64",
+      "156",
+      "157",
+      "undefined_65",
+      "158"
+     ]
+    },
+    "23": {
+     "page": 1,
+     "digits": [
+      "23",
+      "159",
+      "undefined_66",
+      "160",
+      "161",
+      "undefined_67",
+      "162",
+      "163",
+      "undefined_68",
+      "164"
+     ]
+    },
+    "24": {
+     "page": 1,
+     "digits": [
+      "24",
+      "165",
+      "undefined_69",
+      "166",
+      "167",
+      "undefined_70",
+      "168",
+      "169",
+      "undefined_71",
+      "170"
+     ]
+    },
+    "25": {
+     "page": 1,
+     "digits": [
+      "25",
+      "171",
+      "undefined_72",
+      "172",
+      "173",
+      "undefined_73",
+      "174",
+      "175",
+      "undefined_74",
+      "176"
+     ]
+    },
+    "26": {
+     "page": 1,
+     "digits": [
+      "26",
+      "177",
+      "undefined_75",
+      "178",
+      "179",
+      "undefined_76",
+      "180",
+      "181",
+      "undefined_77",
+      "182"
+     ]
+    },
+    "27": {
+     "page": 1,
+     "digits": [
+      "263",
+      "27",
+      "183",
+      "undefined_78",
+      "184",
+      "185",
+      "undefined_79",
+      "186",
+      "187",
+      "undefined_80",
+      "188"
+     ]
+    },
+    "28a": {
+     "page": 1,
+     "digits": [
+      "28a",
+      "189",
+      "190",
+      "undefined_81",
+      "191",
+      "192",
+      "undefined_82",
+      "193"
+     ]
+    },
+    "28b": {
+     "page": 1,
+     "digits": [
+      "28b",
+      "194",
+      "195",
+      "undefined_83",
+      "196",
+      "197",
+      "undefined_84",
+      "198"
+     ]
+    },
+    "28c": {
+     "page": 1,
+     "digits": [
+      "28c",
+      "199",
+      "200",
+      "undefined_85",
+      "201",
+      "202",
+      "undefined_86",
+      "203"
+     ]
+    },
+    "29": {
+     "page": 1,
+     "digits": [
+      "270",
+      "29",
+      "204",
+      "undefined_87",
+      "205",
+      "206",
+      "undefined_88",
+      "207",
+      "208",
+      "undefined_89",
+      "209"
+     ]
+    },
+    "30": {
+     "page": 1,
+     "digits": [
+      "30",
+      "210",
+      "211",
+      "undefined_90",
+      "212",
+      "213",
+      "undefined_91",
+      "214"
+     ]
+    },
+    "31": {
+     "page": 1,
+     "digits": [
+      "31",
+      "215",
+      "216",
+      "undefined_92",
+      "217",
+      "218",
+      "undefined_93",
+      "219"
+     ]
+    },
+    "32": {
+     "page": 1,
+     "digits": [
+      "32",
+      "220",
+      "221",
+      "undefined_94",
+      "222",
+      "223",
+      "undefined_95",
+      "224"
+     ]
+    },
+    "33": {
+     "page": 1,
+     "digits": [
+      "33",
+      "225",
+      "226",
+      "undefined_96",
+      "227",
+      "228",
+      "undefined_97",
+      "229"
+     ]
+    },
+    "34": {
+     "page": 1,
+     "digits": [
+      "34",
+      "230",
+      "231",
+      "undefined_98",
+      "232",
+      "233",
+      "undefined_99",
+      "234"
+     ]
+    },
+    "35": {
+     "page": 1,
+     "digits": [
+      "35",
+      "235",
+      "236",
+      "undefined_100",
+      "237",
+      "238",
+      "undefined_101",
+      "239"
+     ]
+    },
+    "36": {
+     "page": 1,
+     "digits": [
+      "36",
+      "240",
+      "241",
+      "undefined_102",
+      "242",
+      "243",
+      "undefined_103",
+      "244"
+     ]
+    },
+    "37a": {
+     "page": 1,
+     "digits": [
+      "38b Block",
+      "257",
+      "258",
+      "259",
+      "260",
+      "undefined_110",
+      "261"
+     ]
+    },
+    "37b": {
+     "page": 1,
+     "digits": [
+      "264",
+      "265",
+      "266",
+      "267",
+      "268",
+      "269"
+     ]
+    },
+    "37c": {
+     "page": 1,
+     "digits": [
+      "271",
+      "272",
+      "Qualifier",
+      "273",
+      "274",
+      "275",
+      "276"
+     ]
+    },
+    "38": {
+     "page": 1,
+     "digits": [
+      "278",
+      "undefined_104",
+      "246",
+      "247",
+      "undefined_105",
+      "248",
+      "249",
+      "undefined_106",
+      "250"
+     ]
+    },
+    "39": {
+     "page": 1,
+     "digits": [
+      "279",
+      "38a Total Property Taxes 18 of Rent Paid See instructions page 23 38a",
+      "251",
+      "undefined_107",
+      "252",
+      "253",
+      "undefined_108",
+      "254",
+      "255",
+      "undefined_109",
+      "256"
+     ]
+    },
+    "40a": {
+     "page": 1,
+     "digits": [
+      "39",
+      "280",
+      "undefined_112",
+      "281",
+      "282",
+      "undefined_113",
+      "283",
+      "37",
+      "245",
+      "24539a#2"
+     ]
+    },
+    "41": {
+     "page": 1,
+     "digits": [
+      "undefined_116",
+      "41",
+      "undefined_117",
+      "undefined_118",
+      "Text1",
+      "Text2",
+      "Text18"
+     ]
+    },
+    "42": {
+     "page": 2,
+     "digits": [
+      "Enter Code4332",
+      "40",
+      "undefined_114",
+      "Text19",
+      "Text20",
+      "Text30",
+      "Text37",
+      "Text38",
+      "Text39",
+      "Text40",
+      "Text41"
+     ]
+    },
+    "43": {
+     "page": 2,
+     "digits": [
+      "Enter Code4332243ew",
+      "4036y54ethdf",
+      "42",
+      "undefined_119",
+      "undefined_120",
+      "Text43",
+      "Text44",
+      "Text45",
+      "Text46",
+      "Text63"
+     ]
+    },
+    "44": {
+     "page": 2,
+     "digits": [
+      "Enter Code4332243ew56u6yt",
+      "4036y54ethdf56tykhj6z3",
+      "43",
+      "undefined_121",
+      "undefined_122",
+      "Text64",
+      "Text74",
+      "Text84",
+      "Text94",
+      "Text95"
+     ],
+     "prefix": [
+      "Enter Code",
+      "Text42"
+     ]
+    },
+    "45": {
+     "page": 2,
+     "digits": [
+      "Enter Code4332243ewR@434",
+      "4036y54ethdf!!!##$$",
+      "45",
+      "undefined_125",
+      "undefined_126",
+      "Text99",
+      "Text102",
+      "Text108",
+      "Text109",
+      "Text110"
+     ]
+    },
+    "46": {
+     "page": 2,
+     "digits": [
+      "444rthgf",
+      "undefined_1235ehvbncvw",
+      "44",
+      "undefined_123",
+      "undefined_124",
+      "Text96",
+      "Text97",
+      "Text98"
+     ]
+    },
+    "47": {
+     "page": 2,
+     "digits": [
+      "46",
+      "undefined_127",
+      "undefined_128",
+      "Text111",
+      "Text112",
+      "Text113",
+      "Text114",
+      "Text115"
+     ]
+    },
+    "48": {
+     "page": 2,
+     "digits": [
+      "47",
+      "undefined_129",
+      "undefined_130",
+      "Text116",
+      "Text117",
+      "Text118",
+      "Text119",
+      "Text120"
+     ]
+    },
+    "49": {
+     "page": 2,
+     "digits": [
+      "48",
+      "undefined_131",
+      "undefined_132",
+      "Text121",
+      "Text122",
+      "Text123",
+      "Text124",
+      "Text125"
+     ]
+    },
+    "50": {
+     "page": 2,
+     "digits": [
+      "Enter Code4332243ew6576z66z##",
+      "4036y54ethdf(*H",
+      "49",
+      "undefined_133",
+      "undefined_134",
+      "Text126",
+      "Text127",
+      "Text128",
+      "Text129",
+      "Text130"
+     ]
+    },
+    "51": {
+     "page": 2,
+     "digits": [
+      "50",
+      "50_2",
+      "50_3",
+      "Text131",
+      "Text132",
+      "Text133",
+      "Text134",
+      "50_7"
+     ]
+    },
+    "52": {
+     "page": 2,
+     "digits": [
+      "51",
+      "undefined_137",
+      "undefined_138",
+      "Text136",
+      "Text137",
+      "Text138",
+      "Text139",
+      "Text140"
+     ]
+    },
+    "53c": {
+     "page": 2,
+     "digits": [
+      "52",
+      "undefined_139",
+      "undefined_140",
+      "Text141",
+      "Text142",
+      "Text143",
+      "Text144",
+      "Text145"
+     ]
+    },
+    "54": {
+     "page": 2,
+     "digits": [
+      "Enter Code4332243ew^^%$#",
+      "4036y54ethdf%%^87",
+      "53",
+      "undefined_141",
+      "undefined_142",
+      "Text148",
+      "Text149",
+      "Text150",
+      "Text151",
+      "Text152"
+     ]
+    },
+    "55": {
+     "page": 2,
+     "digits": [
+      "undefined_1471qerw",
+      "undefined_114",
+      "undefined_143",
+      "undefined_144",
+      "undefined_145",
+      "Text153",
+      "Text154",
+      "Text155",
+      "Text156",
+      "Text157"
+     ]
+    },
+    "56": {
+     "page": 2,
+     "digits": [
+      "Text161",
+      "Text162",
+      "Text163",
+      "Text164"
+     ]
+    },
+    "57": {
+     "page": 2,
+     "digits": [
+      "56!#$$",
+      "56",
+      "undefined_147",
+      "undefined_148",
+      "undefined_149",
+      "Text160",
+      "55",
+      "undefined_146",
+      "Text158",
+      "Text159"
+     ]
+    },
+    "58": {
+     "page": 2,
+     "digits": [
+      "58",
+      "undefined_152",
+      "undefined_153",
+      "Text170",
+      "Text171",
+      "Text172"
+     ]
+    },
+    "59": {
+     "page": 2,
+     "digits": [
+      "59",
+      "undefined_154",
+      "undefined_155",
+      "Text173",
+      "Text174",
+      "Text175"
+     ]
+    },
+    "60": {
+     "page": 2,
+     "digits": [
+      "Text165",
+      "Text166",
+      "Text167",
+      "Text176",
+      "Text177",
+      "Text178"
+     ]
+    },
+    "61": {
+     "page": 2,
+     "digits": [
+      "60",
+      "undefined_156",
+      "undefined_157",
+      "Text176",
+      "Text177",
+      "Text178"
+     ]
+    },
+    "62": {
+     "page": 2,
+     "digits": [
+      "61",
+      "undefined_158",
+      "undefined_159",
+      "Text179",
+      "Text180",
+      "Text181"
+     ]
+    },
+    "63": {
+     "page": 2,
+     "digits": [
+      "63#4ytg",
+      "63",
+      "undefined_163",
+      "undefined_164",
+      "undefined_165",
+      "Text187",
+      "Text188",
+      "Text189",
+      "Text190",
+      "Text191"
+     ]
+    },
+    "64": {
+     "page": 2,
+     "digits": [
+      "undefined_168",
+      "Text192",
+      "Text193",
+      "Text194",
+      "Text195",
+      "Text196"
+     ]
+    },
+    "65": {
+     "page": 2,
+     "digits": [
+      "undefined_162",
+      "Text182",
+      "Text183",
+      "Text184",
+      "Text185",
+      "Text186"
+     ],
+     "prefix": [
+      "64"
+     ]
+    },
+    "66": {
+     "page": 2,
+     "digits": [
+      "undefined_167",
+      "66page2!!",
+      "62",
+      "undefined_160",
+      "undefined_161",
+      "66",
+      "undefined_172",
+      "Text202",
+      "Text203",
+      "Text204"
+     ]
+    },
+    "67": {
+     "page": 2,
+     "digits": [
+      "67AA12vvff434tei7yt#",
+      "67AA12vvff434te",
+      "67AA12133vvve367AA12vvff434te",
+      "67AA127434ERDFvfr67AA12vvff434te",
+      "67AA12697TDFGCXDqaffw67AA12vvff434te",
+      "672wqreafd67AA12vvff434te",
+      "undefined_173t24wsd67AA12vvff434te",
+      "Text20523rwefa67AA12vvff434te",
+      "Text2061ddwQz1267AA12vvff434te",
+      "Text20711231167AA12vvff434te"
+     ]
+    },
+    "68": {
+     "page": 3,
+     "digits": [
+      "74112###5z5643",
+      "7412###5z564312###5z5643",
+      "undefined_18112###5z564312###5z5643",
+      "undefined_18212###5z564312###5z5643",
+      "undefined_18312###5z564312###5z5643",
+      "Text22912###5z564312###5z5643",
+      "Text23012###5z564312###5z5643",
+      "Text23112###5z564312###5z5643",
+      "Text23212###5z564312###5z5643",
+      "Text23312###5z564312###5z5643"
+     ]
+    },
+    "69": {
+     "page": 3,
+     "digits": [
+      "74112###5z564396669",
+      "7412###5z564312###5z56434396669",
+      "undefined_18112###5z564312###5z56434396669",
+      "undefined_18212###5z564312###5z56434396669",
+      "undefined_18312###5z564312###5z56443966693",
+      "68",
+      "undefined_17268",
+      "Text20268",
+      "Text20368",
+      "Text20468"
+     ]
+    },
+    "70": {
+     "page": 3,
+     "digits": [
+      "68abb",
+      "undefined_1726868abb",
+      "Text2026868abb",
+      "Text2036868abb",
+      "Text2046868abb"
+     ]
+    },
+    "71": {
+     "page": 3,
+     "digits": [
+      "6767AA12vvff434te67AA12vvff434te",
+      "undefined_173$%$R67AA12vvff434te67AA12vvff434te",
+      "Text205%$Rw67AA12vvff434te67AA12vvff434te",
+      "Text206$$@#67AA12vvff434te67AA12vvff434terf",
+      "Text207$#@#wr67AA12vvff434te67AA12vvff434te67AA12vvff434tedq"
+     ]
+    },
+    "72": {
+     "page": 3,
+     "digits": [
+      "6871a",
+      "undefined_17471a",
+      "Text20871a",
+      "Text20971a",
+      "Text21071a"
+     ]
+    },
+    "73": {
+     "page": 3,
+     "digits": [
+      "697172aaa",
+      "undefined_1757172aaa",
+      "Text2117172aaa",
+      "Text2127172aaa",
+      "Text2137172aaa12~"
+     ]
+    },
+    "74": {
+     "page": 3,
+     "digits": [
+      "70aaa744372aaa",
+      "undefined_176aaa744372aaa",
+      "Text214aaa744372aaa",
+      "Text215aaa744372aaa",
+      "Text216aaa744372aaa"
+     ]
+    },
+    "75": {
+     "page": 3,
+     "digits": [
+      "71",
+      "undefined_177",
+      "Text218",
+      "Text219",
+      "Text220"
+     ],
+     "prefix": [
+      "Enter Code_2",
+      "Text217"
+     ]
+    },
+    "76": {
+     "page": 3,
+     "digits": [
+      "72",
+      "undefined_178",
+      "Text222",
+      "Text223",
+      "Text224"
+     ],
+     "prefix": [
+      "Enter Code_3",
+      "Text221"
+     ]
+    },
+    "77": {
+     "page": 3,
+     "digits": [
+      "73",
+      "Text280",
+      "Text226",
+      "Text227",
+      "Text228"
+     ],
+     "prefix": [
+      "undefined_179",
+      "Text225"
+     ]
+    },
+    "78": {
+     "page": 3,
+     "digits": [
+      "74112###",
+      "74",
+      "undefined_181",
+      "undefined_182",
+      "undefined_183",
+      "Text229",
+      "Text230",
+      "Text231",
+      "Text232",
+      "Text233"
+     ]
+    },
+    "79": {
+     "page": 3,
+     "digits": [
+      "754112###",
+      "75",
+      "undefined_184",
+      "undefined_185",
+      "undefined_186",
+      "Text234",
+      "Text235",
+      "Text236",
+      "Text237",
+      "Text238"
+     ]
+    },
+    "80": {
+     "page": 3,
+     "digits": [
+      "764112###",
+      "76",
+      "undefined_187",
+      "undefined_188",
+      "undefined_189",
+      "Text240",
+      "Text241",
+      "Text242",
+      "Text243",
+      "Text244"
+     ]
+    },
+    "13": {
+     "page": 0,
+     "digits": [
+      "undefined_15",
+      "undefined_16",
+      "undefined_17",
+      "Text50",
+      "Text51",
+      "Text52",
+      "Text53"
+     ]
+    }
+   },
+   "zero_shown": [
+    "51"
+   ]
+  },
+  "njhcc": {
+   "pdf": "njhcc_2025.pdf",
+   "header": {
+    "name": "Names as shown on Form NJ1040",
+    "ssn": "Social Security Number"
+   },
+   "checkboxes": {
+    "yes": [
+     0,
+     "Group1",
+     "/Choice1"
+    ],
+    "no": [
+     0,
+     "Group1",
+     "/Choice2"
+    ]
+   },
+   "lines": {}
+  },
+  "njcoj": {
+   "pdf": "njcoj_2025.pdf",
+   "header": {
+    "name": "Names as shown on Form NJ1040",
+    "ssn": "Social Security Number"
+   },
+   "checkboxes": {},
+   "jurisdiction": "Income properly taxed by both New Jersey and other jurisdiction Instructions page 31",
+   "code": [
+    "code1",
+    "code2"
+   ],
+   "lines": {
+    "1": "1",
+    "2": "2",
+    "3": "Max Allowable Credit",
+    "4A": "4",
+    "4B": "4_2",
+    "5a": "5a",
+    "5A": "5",
+    "6A": "6",
+    "6B": " 0 6",
+    "7A": "8",
+    "7B": " 0 7",
+    "8A": "7",
+    "8B": " 0 8",
+    "9a": "9a",
+    "9A": "9",
+    "9B": " 0 9"
+   }
+  }
+ }
+}

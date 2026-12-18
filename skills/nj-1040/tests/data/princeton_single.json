@@ -1,0 +1,9 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Ann", "taxpayer_last": "Lowe"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "1 Main St", "city": "Princeton", "state": "NJ", "zip": "08540"},
+ "taxpayer_date_of_birth": "1961-02-02",
+ "w2s": [{"person": "taxpayer", "employer": "Univ", "box1": 42000, "box2": 3000, "box3": 42000, "box4": 2604, "box5": 42000, "box6": 609,
+          "box15_state": "NJ", "box16_state_wages": 42000, "box17_state_tax": 1500}],
+ "forms_1099r": [{"payer": "Pension Co", "box1_gross": 70000, "box2a_taxable": 70000, "box7_codes": "7", "owner": "taxpayer"}],
+ "new_jersey": {"county_municipality_code": "1114", "use_tax": "chart", "full_year_health_coverage": true, "contributions_taxed_by_new_jersey": false,
+                "property": {"property_taxes_paid": 16000}}}

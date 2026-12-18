@@ -1,6 +1,6 @@
 ---
 name: state-returns
-description: Shared machinery for Taxman's state income tax returns - the registry of states Taxman prepares (states.json - California Form 540, New York Form IT-201), how a state return is chosen from the facts (a state block or the home address), W-2 state and local boxes 15-20, the federal Schedule A a state starts from, the state PDF writer, and what every state skill provides. Read when adding a state or when taxman prepare or review produces a state return.
+description: Shared machinery for Taxman's state income tax returns - the registry of states Taxman prepares (states.json - California Form 540, New York Form IT-201, New Jersey Form NJ-1040), how a state return is chosen from the facts (a state block or the home address), W-2 state and local boxes 15-20, the federal Schedule A a state starts from, the state PDF writer, and what every state skill provides. Read when adding a state or when taxman prepare or review produces a state return.
 license: Apache-2.0
 metadata:
   display_name: "State returns"
