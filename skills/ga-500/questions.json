@@ -1,0 +1,7 @@
+{"questions":[
+ {"id":"w2_state","ask":"From each W-2, what are boxes 15-17 (state and the employer's Georgia withholding ID, state wages, state tax withheld)?","fact":"w2s[].box15_state, w2s[].box16_state_wages, w2s[].box17_state_tax","why":"Line 24 is Georgia tax withheld; each W-2 is listed in the income statement boxes on pages 3-4."},
+ {"id":"exempt_interest","ask":"Of your tax-exempt interest, how much came from Georgia state or local bonds? Any mutual fund dividends from U.S. government obligations?","fact":"georgia.tax_exempt_interest_from_georgia, georgia.us_obligation_fund_dividends","why":"Georgia adds back other states' bond interest (Schedule 1 Line 1) and subtracts U.S. obligation interest (Line 10)."},
+ {"id":"path2college","ask":"Did you contribute to a Path2College 529 plan in 2025? For each beneficiary, how much?","fact":"georgia.path2college_contributions","why":"Schedule 1 Line 9: up to $4,000 per beneficiary ($8,000 on a joint return)."},
+ {"id":"other_state_taxes","ask":"Of the state income tax on your federal Schedule A, how much was paid to states other than Georgia?","fact":"georgia.other_state_income_taxes_on_schedule_a","why":"Line 12b: Georgia removes other states' income taxes from itemized deductions."},
+ {"id":"other_state","ask":"Did you pay income tax to another state on 2025 income? Which state, the income it taxed (its adjusted gross income for you), and the tax on that state's return?","fact":"georgia.other_states","why":"Line 18: other states' tax credit. Include a copy of that return."}
+]}

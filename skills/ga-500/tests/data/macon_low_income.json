@@ -1,0 +1,9 @@
+{"tax_year": 2025, "filing_status": "hoh", "digital_assets": false,
+ "names": {"taxpayer_first": "Dana", "taxpayer_last": "Brooks"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "300 Cherry St", "city": "Macon", "state": "GA", "zip": "31201"},
+ "taxpayer_date_of_birth": "1996-12-01",
+ "w2s": [{"person": "taxpayer", "employer": "Middle GA Market", "box1": 18500, "box2": 0, "box3": 18500, "box4": 1147, "box5": 18500, "box6": 268,
+          "box15_state": "GA", "box16_state_wages": 18500, "box17_state_tax": 150}],
+ "dependents": [{"first_name": "Kai", "last_name": "Brooks", "relationship": "son", "date_of_birth": "2019-02-02", "months_lived_with_you": 12, "ssn": ""}],
+ "child_care": {"expenses_paid": 2000, "providers": [{"name": "Tiny Steps", "tin": "58-1234567"}]},
+ "georgia": {}}

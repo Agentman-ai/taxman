@@ -1,0 +1,13 @@
+{"tax_year": 2025, "filing_status": "mfj", "digital_assets": false,
+ "names": {"taxpayer_first": "Marcus", "taxpayer_last": "Greene", "spouse_first": "Tanya", "spouse_last": "Greene"}, "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "1200 Peachtree St NE", "city": "Atlanta", "state": "GA", "zip": "30309"},
+ "taxpayer_date_of_birth": "1979-08-15", "spouse_date_of_birth": "1981-03-30",
+ "w2s": [{"person": "taxpayer", "employer": "Delta Ops", "box1": 140000, "box2": 18000, "box3": 140000, "box4": 8680, "box5": 140000, "box6": 2030,
+          "box15_state": "GA", "box16_state_wages": 140000, "box17_state_tax": 6500},
+         {"person": "spouse", "employer": "Emory Health", "box1": 70000, "box2": 6000, "box3": 70000, "box4": 4340, "box5": 70000, "box6": 1015,
+          "box15_state": "GA", "box16_state_wages": 70000, "box17_state_tax": 3200}],
+ "interest": [{"payer": "Truist", "box1_interest": 1000, "box3_treasury_interest": 500}],
+ "dependents": [{"first_name": "Jada", "last_name": "Greene", "relationship": "daughter", "date_of_birth": "2012-05-05", "months_lived_with_you": 12, "ssn": ""},
+                {"first_name": "Eli", "last_name": "Greene", "relationship": "son", "date_of_birth": "2015-10-10", "months_lived_with_you": 12, "ssn": ""}],
+ "itemized_facts": {"mortgage_interest_1098": 22000, "state_income_or_sales_tax": 9700, "real_estate_tax": 7000, "charitable_cash": 4000},
+ "georgia": {"path2college_contributions": [{"beneficiary": "Jada Greene", "amount": 10000}, {"beneficiary": "Eli Greene", "amount": 3000}]}}

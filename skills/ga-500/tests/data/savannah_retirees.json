@@ -1,0 +1,9 @@
+{"tax_year": 2025, "filing_status": "mfj", "digital_assets": false,
+ "names": {"taxpayer_first": "Walter", "taxpayer_last": "Price", "spouse_first": "June", "spouse_last": "Price"}, "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "18 Abercorn St", "city": "Savannah", "state": "GA", "zip": "31401"},
+ "taxpayer_date_of_birth": "1957-01-20", "spouse_date_of_birth": "1962-09-09",
+ "forms_1099r": [{"owner": "taxpayer", "payer": "Georgia ERS", "box1_gross": 48000, "box2a_taxable": 48000, "box7_codes": "7"},
+                 {"owner": "spouse", "payer": "Schwab IRA", "box1_gross": 30000, "box2a_taxable": 30000, "box7_codes": "7", "ira_sep_simple": true}],
+ "social_security_benefits": [26000, 0],
+ "interest": [{"payer": "Ameris", "box1_interest": 4000}],
+ "georgia": {"withholding": 1200}}

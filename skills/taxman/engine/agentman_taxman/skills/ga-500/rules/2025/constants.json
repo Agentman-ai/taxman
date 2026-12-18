@@ -1,0 +1,16 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "Georgia Individual Income Tax, Form 500 (full-year resident)",
+ "source": "2025 IT-511 Individual Income Tax Instructions Booklet and the 2025 Form 500 (Rev. 07/09/25) with Schedules 1 and 2 and Form IND-CR, dor.georgia.gov.",
+ "tax_rate": {"value": "0.0519", "source": "Form 500 (2025), Line 16: multiply Line 15c by 5.19%, round to the nearest dollar; IT-511 What's New: 5.19% from January 1, 2025."},
+ "standard_deduction": {"value": {"mfj": 24000, "single": 12000, "mfs": 12000, "hoh": 12000, "qss": 12000}, "source": "IT-511 (2025), Line 11: married filing jointly $24,000; single, married filing separately, head of household, qualifying surviving spouse $12,000."},
+ "dependent_exemption": {"value": 4000, "source": "Form 500 (2025), Line 14: number of dependents on Line 7c times $4,000."},
+ "retirement_exclusion": {"value": {"age_62": 35000, "age_65": 65000, "earned_max": 5000}, "source": "Form 500 Schedule 1 page 2 (2025), Line 16: $35,000 if 62-64 (or under 62 and permanently disabled), $65,000 if 65 or older; Line 4: earned income counted up to $5,000."},
+ "path2college_limit": {"value": {"mfj": 8000, "other": 4000}, "source": "IT-511 (2025), Schedule 1 subtraction 15: Path2College 529 contributions up to $4,000 per beneficiary ($8,000 on a joint return)."},
+ "low_income_credit": {"value": {"agi_limit": 20000, "rows": [[5999, 26], [7999, 20], [9999, 14], [14999, 8], [19999, 5]]}, "source": "IT-511 (2025), Low Income Credit Worksheet: federal AGI under $20,000; credit per exemption (self, spouse, children, plus one for each 65 or older): under $6,000 $26; $6,000-$7,999 $20; $8,000-$9,999 $14; $10,000-$14,999 $8; $15,000-$19,999 $5."},
+ "itemizer_credit": {"value": 300, "source": "IT-511 (2025), Line 19: Georgia Eligible Itemizer Tax Credit, up to $300 per taxpayer for residents who itemize, not more than the tax."},
+ "child_care_rate": {"value": "0.50", "source": "IT-511 (2025), What's New and IND-CR 202: 50% of the federal child and dependent care credit."},
+ "mailing": {"value": {"payment": "GEORGIA DEPARTMENT OF REVENUE PROCESSING CENTER, PO BOX 740399, ATLANTA GA 30374-0399", "refund": "GEORGIA DEPARTMENT OF REVENUE PROCESSING CENTER, PO BOX 740392, ATLANTA GA 30374-0392"},
+   "source": "Form 500 (2025), page 5, Lines 45-46."}
+}

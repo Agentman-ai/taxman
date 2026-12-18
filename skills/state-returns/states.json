@@ -5,5 +5,6 @@
  {"state": "NJ", "name": "New Jersey", "skill": "nj-1040", "module": "nj_1040", "filler": "fill_nj", "facts_key": "new_jersey", "stem": "nj", "form": "Form NJ-1040", "tax_years": [2025], "summary_key": "form_nj1040"},
  {"state": "PA", "name": "Pennsylvania", "skill": "pa-40", "module": "pa_40", "filler": "fill_pa", "facts_key": "pennsylvania", "stem": "pa", "form": "Form PA-40", "tax_years": [2025], "summary_key": "form_pa40"},
  {"state": "IL", "name": "Illinois", "skill": "il-1040", "module": "il_1040", "filler": "fill_il", "facts_key": "illinois", "stem": "il", "form": "Form IL-1040", "tax_years": [2025], "summary_key": "form_il1040"},
- {"state": "OH", "name": "Ohio", "skill": "oh-it1040", "module": "oh_it1040", "filler": "fill_oh", "facts_key": "ohio", "stem": "oh", "form": "Form IT 1040", "tax_years": [2025], "summary_key": "form_it1040"}
+ {"state": "OH", "name": "Ohio", "skill": "oh-it1040", "module": "oh_it1040", "filler": "fill_oh", "facts_key": "ohio", "stem": "oh", "form": "Form IT 1040", "tax_years": [2025], "summary_key": "form_it1040"},
+ {"state": "GA", "name": "Georgia", "skill": "ga-500", "module": "ga_500", "filler": "fill_ga", "facts_key": "georgia", "stem": "ga", "form": "Form 500", "tax_years": [2025], "summary_key": "form_500"}
 ]}

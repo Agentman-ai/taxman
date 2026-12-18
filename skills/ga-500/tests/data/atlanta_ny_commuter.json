@@ -1,0 +1,8 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Alex", "taxpayer_last": "Moore"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "55 Ponce de Leon Ave", "city": "Atlanta", "state": "GA", "zip": "30308"},
+ "taxpayer_date_of_birth": "1988-06-06",
+ "w2s": [{"person": "taxpayer", "employer": "Hudson Media", "box1": 140000, "box2": 25000, "box3": 150000, "box4": 9300, "box5": 150000, "box6": 2175,
+          "box15_state": "NY", "box16_state_wages": 150000, "box17_state_tax": 8200}],
+ "new_york": {"residency": "nonresident", "living_quarters_in_ny": false, "all_work_in_ny": true},
+ "georgia": {}}
