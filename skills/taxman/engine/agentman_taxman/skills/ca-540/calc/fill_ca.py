@@ -11,16 +11,18 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _FORMS = os.path.join(_HERE, "..", "forms")
 
 
-def _federal_filler():
-    p = os.path.join(_HERE, "..", "..", "irs-pdf-output", "calc", "fill_pdf.py")
-    spec = importlib.util.spec_from_file_location("fill_pdf", p)
+def _common():
+    spec = importlib.util.spec_from_file_location("state_common", os.path.join(_HERE, "..", "..", "state-returns", "calc", "state_common.py"))
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
 
 
-FP = _federal_filler()
+SC = _common()
+FP = SC.federal_filler()
 money, mmddyyyy = FP.money, FP.mmddyyyy
+_names = SC.names
+_StateForm = SC.form_class()
 
 
 def maps(tax_year):
@@ -28,37 +30,11 @@ def maps(tax_year):
 
 
 def check_forms(tax_year):
-    import hashlib
-    problems = []
-    for name, s in maps(tax_year)["sources"]["forms"].items():
-        p = os.path.join(_FORMS, str(tax_year), name)
-        if not os.path.exists(p):
-            problems.append(f"{name}: missing; download {s['url']}")
-        elif hashlib.sha256(open(p, "rb").read()).hexdigest() != s["sha256"]:
-            problems.append(f"{name}: a different revision than the one mapped")
-    return problems
+    return SC.check_forms(_FORMS, tax_year, maps(tax_year))
 
 
-class Form(FP.Form):
-    def __init__(self, mp, tax_year):
-        self.map = mp
-        self.reader = FP.PdfReader(os.path.join(_FORMS, str(tax_year), mp["pdf"]))
-        self.text, self.checks, self.pages = {}, [], None
-
-    def box(self, key):
-        cb = self.map["checkboxes"].get(key)
-        if cb:
-            self.checks.append(tuple(cb))
-
-
-def _names(facts):
-    nm, ss = facts.get("names") or {}, facts.get("ssns") or {}
-    first, last = nm.get("taxpayer_first") or "", nm.get("taxpayer_last") or ""
-    sfirst, slast = nm.get("spouse_first") or "", nm.get("spouse_last") or (last if nm.get("spouse_first") else "")
-    full = " ".join(x for x in (first, last) if x)
-    if facts.get("filing_status") == "mfj" and sfirst:
-        full = f"{first} & {sfirst} {slast}".strip()
-    return first, last, sfirst, slast, full, ss.get("taxpayer", ""), ss.get("spouse", "")
+def Form(mp, tax_year):
+    return _StateForm(mp, os.path.join(_FORMS, str(tax_year), mp["pdf"]))
 
 
 def form_540(ca, facts, Y):
@@ -176,13 +152,5 @@ def fill(ca, facts, tax_year, out_dir, stem="return-ca"):
         form = build(ca, facts, tax_year)
         if form is not None:
             files.append((form.write(os.path.join(out_dir, f"{stem}-{key}.pdf")), form.pages))
-    packet = os.path.join(out_dir, f"{stem}-packet.pdf")
-    import pikepdf
-    with pikepdf.Pdf.new() as out:
-        for p, pages in files:
-            src = pikepdf.Pdf.open(p)
-            src.generate_appearance_streams()
-            src.flatten_annotations("all")
-            out.pages.extend([src.pages[i] for i in pages] if pages else src.pages)
-        out.save(packet)
+    packet = SC.packet(files, os.path.join(out_dir, f"{stem}-packet.pdf"))
     return {"packet": packet, "files": [p for p, _ in files]}

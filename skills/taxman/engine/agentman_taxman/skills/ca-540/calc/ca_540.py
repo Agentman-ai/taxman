@@ -7,36 +7,26 @@ facts is the person's facts file as given (W-2s still listed, so box 15-17 can b
 in facts["california"]. fed is what the federal pipeline returns (Form 1040 "lines", "forms", "values", "dependents").
 Every amount is whole dollars. Rules per year in rules/{year}/; the CalEITC table in rules/{year}/eitc_table.json.
 """
-from datetime import date
-from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP
-import importlib.util, json, math, os
+from decimal import Decimal, ROUND_HALF_UP
+import importlib.util, math, os
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_SKILLS = os.path.join(_HERE, "..", "..")
 STATUS_SCHEDULE = {"single": "single", "mfs": "single", "mfj": "mfj", "qss": "mfj", "qw": "mfj", "hoh": "hoh"}
 
 
-def _load(skill, mod):
-    spec = importlib.util.spec_from_file_location(mod, os.path.join(_SKILLS, skill, "calc", mod + ".py"))
+def _common():
+    spec = importlib.util.spec_from_file_location("state_common", os.path.join(_HERE, "..", "..", "state-returns", "calc", "state_common.py"))
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
 
 
+SC = _common()
+D, dollars, _load = SC.D, SC.dollars, SC.load_module
+
+
 def load_rules(tax_year, name="constants.json"):
-    p = os.path.join(_HERE, "..", "rules", str(tax_year), name)
-    if not os.path.exists(p):
-        raise ValueError(f"No California rules for tax year {tax_year}")
-    with open(p) as fh:
-        return json.load(fh)
-
-
-def D(x):
-    return Decimal(str(x or 0))
-
-
-def dollars(x):
-    return int(D(x).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    return SC.load_rules("ca-540", tax_year, name, label="California")
 
 
 def status_key(st):
@@ -68,28 +58,12 @@ def tax(ti, status, c):
 
 
 # ---------------------------------------------------------------- helpers
-def _age_at(dob, on):
-    d, o = date.fromisoformat(dob), date.fromisoformat(on)
-    return o.year - d.year - ((o.month, o.day) < (d.month, d.day))
+_age_at, _walk, _trunc2 = SC.age_at, SC.walk, SC.trunc2
 
 
 def _w2_state(facts):
     """(California wages from W-2 box 16, California tax from box 17, any W-2 without state boxes) from facts['w2s']."""
-    rows = facts.get("w2s") or []
-    ca = [r for r in rows if str(r.get("box15_state") or "").upper() == "CA"]
-    missing = [r for r in rows if r.get("box15_state") is None and r.get("box16_state_wages") is None]
-    return sum(dollars(r.get("box16_state_wages")) for r in ca), sum(dollars(r.get("box17_state_tax")) for r in ca), missing
-
-
-def _walk(v, key):
-    if isinstance(v, dict):
-        for k, x in v.items():
-            if k == key and x:
-                yield x
-            yield from _walk(x, key)
-    elif isinstance(v, list):
-        for x in v:
-            yield from _walk(x, key)
+    return SC.w2_state(facts, "CA")
 
 
 def _lookup_eitc(amount, kids, table):
@@ -99,10 +73,6 @@ def _lookup_eitc(amount, kids, table):
         if lo <= amount <= hi:
             return cr[min(kids, 3)]
     return 0
-
-
-def _trunc2(x):
-    return D(x).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
 
 
 # ---------------------------------------------------------------- Schedule CA, Part I
@@ -192,19 +162,7 @@ def schedule_ca_part_i(facts, fed, ca, c, open_items, oos, notes):
 # ---------------------------------------------------------------- Schedule CA, Part II
 def federal_schedule_a(facts, fed, tax_year, oos):
     """Federal Schedule A lines (column A): from the federal return when it itemized, else figured the same way."""
-    sa = (fed.get("forms") or {}).get("schedule_a")
-    if sa:
-        return dict(sa)
-    it = facts.get("itemized_facts")
-    if not it:
-        return None
-    if facts.get("noncash_gifts") or any(_walk(facts, "home_office")):
-        oos.append({"item": "ca_itemize_without_federal", "why": "Itemizing for California only, with noncash gifts or a home office: the federal Schedule A for California isn't built for that."})
-        return None
-    sam = _load("schedule-a", "schedule_a")
-    L = fed["lines"]
-    r = sam.run({"filing_status": facts.get("filing_status"), "adjusted_gross_income": dollars(L.get("11b", L.get("11a"))), **it}, tax_year)
-    return dict(r["lines"])
+    return SC.federal_schedule_a(facts, fed, tax_year, oos, "ca", "California")
 
 
 def schedule_ca_part_ii(facts, fed, ca, c, status, agi, fsa, open_items, oos):
@@ -294,8 +252,7 @@ def schedule_p(facts, ca, c, status, agi, ti, line17, line18, itemized, p2, line
     return P
 
 
-def fed_earned(facts):
-    return dollars(facts.get("wages_w2")) + sum(dollars(r.get("box1")) for r in facts.get("w2s") or [] if not facts.get("wages_w2"))
+fed_earned = SC.fed_earned
 
 
 # ---------------------------------------------------------------- FTB 3514
@@ -537,3 +494,14 @@ def run(facts, fed, tax_year=2025):
             "open_items": open_items, "out_of_scope": oos, "notes": notes,
             "summary": {"california_agi": L540["17"], "taxable_income": L540["19"], "total_tax": L540["64"], "payments": L540["78"],
                         "refund": L540["115"], "amount_owed": L540["111"]}}
+
+
+def review_checklist(ca, facts):
+    """What to compare, sign, attach and where to mail (taxman review)."""
+    owe = ca["lines"]["111"]
+    return ["Compare Form 540 with your federal return: line 13 is federal AGI, line 12 the box 16 wages on your W-2s.",
+            "Write in the SSNs, sign and date Side 6" + (" (both spouses)" if facts.get("filing_status") == "mfj" else "") + ".",
+            "Attach the W-2s (and any 1099s) that show California tax withheld to the lower front of Side 1; attach Schedule CA, Schedule P or FTB 3514 if they're in the packet.",
+            ("Mail to FRANCHISE TAX BOARD, PO BOX 942867, SACRAMENTO CA 94267-0001 with your payment of $" + f"{owe:,}" + " (or pay at ftb.ca.gov/pay).") if owe else
+            "Mail to FRANCHISE TAX BOARD, PO BOX 942840, SACRAMENTO CA 94240-0001.",
+            "California returns were due April 15, 2026 (automatic extension to October 15, 2026; tax owed was still due April 15)."]

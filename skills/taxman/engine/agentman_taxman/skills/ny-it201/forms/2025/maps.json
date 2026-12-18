@@ -1,0 +1,917 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "it201_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it201_2025_fill_in.pdf",
+    "sha256": "cfe63039ffa4374f5fff67b7d2b37c5bdb802211fac55c69386e8f15c20d3e08"
+   },
+   "it196_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it196_2025_fill_in.pdf",
+    "sha256": "da2499c378a91509fbd0edd8ad3451076f64c2ced649d651c8fea3234a5c9f15"
+   },
+   "it213_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it213_2025_fill_in.pdf",
+    "sha256": "bec59b0410b4098075161320b945a4d91b34337f79f2090b5ec0f42e32415895"
+   },
+   "it215_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it215_2025_fill_in.pdf",
+    "sha256": "a78af9f80c94aa6da2e27f3cbb366582cf65f538d67b070d7d5e0cfe34e787ee"
+   },
+   "it216_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it216_2025_fill_in.pdf",
+    "sha256": "79ab420915b225cb9c3007c43c3bb825e853ac04d7d31d964cf28e65578b2631"
+   },
+   "it270_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it270_2025_fill_in.pdf",
+    "sha256": "7a97ec1670f6ecb6965ab9d15261974c51096c90c75d76ba1b4ca38d4b1fe860"
+   },
+   "it272_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it272_2025_fill_in.pdf",
+    "sha256": "df8241fbe6de37fb73250cdafb4c75892a0584a4c4134fb2a7b0429e0066b1b7"
+   },
+   "it2_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it2_2025_fill_in.pdf",
+    "sha256": "45f6a7b5e67511c3a72c8c3416edd752f37574222240b2830abe59d02bf03901"
+   }
+  },
+  "note": "Field names read from each PDF's form fields (and, for IT-213, the widget positions next to each printed line); checked by filling and rendering (tests/test_ny_pdf.py)"
+ },
+ "forms": {
+  "it201": {
+   "pdf": "it201_2025.pdf",
+   "header": {
+    "tp_first": "TP_first_name",
+    "tp_last": "TP_last_name",
+    "tp_dob": "TP_DOB",
+    "tp_ssn": "TP_SSN",
+    "sp_first": "Spouse_first_name",
+    "sp_last": "Spouse_last_name",
+    "sp_dob": "Spouse_DOB",
+    "sp_ssn": "Spouse_SSN",
+    "street": "TP_mail_address",
+    "apt": "TP_mail_apt",
+    "county": "NYS_county_residence",
+    "city": "TP_mail_city",
+    "state": "TP_mail_state",
+    "zip": "TP_mail_zip",
+    "sd_name": "SD_name",
+    "sd_code": "SD_code",
+    "home_street": "TP_home_address",
+    "home_apt": "TP_home_apt",
+    "home_city": "TP_home_city",
+    "home_zip": "TP_home_zip",
+    "yonkers_months_tp": "D1_Yonkers",
+    "yonkers_months_sp": "D3_Yonkers",
+    "nyc_days": "E2",
+    "nyc_months_tp": "F1_NYC",
+    "nyc_months_sp": "F2_NYC",
+    "page_name": "Name_as_page1"
+   },
+   "dependents": [
+    [
+     "H_first1",
+     "H_last1",
+     "H_relationship1",
+     "H_dependent_ssn1",
+     "H_dependent_dob1"
+    ],
+    [
+     "H_first2",
+     "H_last2",
+     "H_relationship2",
+     "H_dependent_ssn2",
+     "H_dependent_dob2"
+    ],
+    [
+     "H_first3",
+     "H_last3",
+     "H_relationship3",
+     "H_dependent_ssn3",
+     "H_dependent_dob3"
+    ],
+    [
+     "H_first4",
+     "H_last4",
+     "H_relationship4",
+     "H_dependent_ssn4",
+     "H_dependent_dob4"
+    ],
+    [
+     "H_first5",
+     "H_last5",
+     "H_relationship5",
+     "H_dependent_ssn5",
+     "H_dependent_dob5"
+    ],
+    [
+     "H_first6",
+     "H_last6",
+     "H_relationship6",
+     "H_dependent_ssn6",
+     "H_dependent_dob6"
+    ],
+    [
+     "H_first7",
+     "H_last7",
+     "H_relationship7",
+     "H_dependent_ssn7",
+     "H_dependent_dob7"
+    ]
+   ],
+   "more_dependents": [
+    0,
+    "H_additional_dependents",
+    "/yes"
+   ],
+   "checkboxes": {
+    "status_single": [
+     0,
+     "Filing_status",
+     "/1 Single"
+    ],
+    "status_mfj": [
+     0,
+     "Filing_status",
+     "/2 Married Filing Joint Return (enter spouse\u6060 social security number above)"
+    ],
+    "status_mfs": [
+     0,
+     "Filing_status",
+     "/3 Married Filing Seperate Return (enter spouse\u6060 social security number above)"
+    ],
+    "status_hoh": [
+     0,
+     "Filing_status",
+     "/Head of Household (with qualifying person)"
+    ],
+    "status_qss": [
+     0,
+     "Filing_status",
+     "/Qualifying widow(er) with dependent child"
+    ],
+    "d1_yes": [
+     0,
+     "Foreign_account",
+     "/yes"
+    ],
+    "d1_no": [
+     0,
+     "Foreign_account",
+     "/no"
+    ],
+    "d2_1_yes": [
+     0,
+     "yonkers_freeze_credit",
+     "/yes"
+    ],
+    "d2_1_no": [
+     0,
+     "yonkers_freeze_credit",
+     "/no"
+    ],
+    "d2_4_yes": [
+     0,
+     "D4",
+     "/yes"
+    ],
+    "d2_4_no": [
+     0,
+     "D4",
+     "/no"
+    ],
+    "b_yes": [
+     0,
+     "Itemized",
+     "/yes"
+    ],
+    "b_no": [
+     0,
+     "Itemized",
+     "/no"
+    ],
+    "c_yes": [
+     0,
+     "Dependent",
+     "/yes"
+    ],
+    "c_no": [
+     0,
+     "Dependent",
+     "/no"
+    ],
+    "e1_yes": [
+     0,
+     "E1",
+     "/yes"
+    ],
+    "e1_no": [
+     0,
+     "E1",
+     "/no"
+    ],
+    "34_standard": [
+     1,
+     "34Deduction",
+     "/Standard"
+    ],
+    "34_itemized": [
+     1,
+     "34Deduction",
+     "/Itemized"
+    ],
+    "refund_check": [
+     3,
+     "Line78_refund",
+     "/check"
+    ]
+   },
+   "lines": {
+    "1": "Line1",
+    "2": "Line2",
+    "3": "Line3",
+    "4": "Line4",
+    "5": "Line5",
+    "6": "Line6",
+    "7": "Line7",
+    "8": "Line8",
+    "9": "Line9",
+    "10": "Line10",
+    "11": "Line11",
+    "12": "Line12",
+    "13": "Line13",
+    "14": "Line14",
+    "15": "Line15",
+    "16": "Line16",
+    "17": "Line17",
+    "18": "Line18",
+    "19": "Line19",
+    "20": "Line20",
+    "21": "Line21",
+    "22": "Line22",
+    "23": "Line23",
+    "24": "Line24",
+    "25": "Line25",
+    "26": "Line26",
+    "27": "Line27",
+    "28": "Line28",
+    "29": "Line29",
+    "30": "Line30",
+    "31": "Line31",
+    "32": "Line32",
+    "33": "Line33",
+    "34": "Line34",
+    "35": "Line35",
+    "36": "Line36",
+    "37": "Line37",
+    "38": "Line38",
+    "39": "Line39",
+    "40": "Line40",
+    "41": "Line41",
+    "42": "Line42",
+    "43": "Line43",
+    "44": "Line44",
+    "45": "Line45",
+    "46": "Line46",
+    "47": "Line47",
+    "47a": "Line47a",
+    "48": "Line48",
+    "49": "Line49",
+    "50": "Line50",
+    "51": "Line51",
+    "52": "Line52",
+    "53": "Line53",
+    "54": "Line54",
+    "54a": "Line54a",
+    "54b": "Line54b",
+    "54c": "Line54c",
+    "54d": "Line54d",
+    "54e": "Line54e",
+    "55": "Line55",
+    "56": "Line56",
+    "57": "Line57",
+    "58": "Line58",
+    "59": "Line59",
+    "60": "Line60",
+    "61": "Line61",
+    "62": "Line62",
+    "63": "Line63",
+    "64": "Line64",
+    "65": "Line65",
+    "66": "Line66",
+    "67": "Line67",
+    "68": "Line68",
+    "69": "Line69",
+    "69a": "Line69a",
+    "70": "Line70",
+    "70a": "Line70a",
+    "71": "Line71",
+    "72": "Line72",
+    "73": "Line73",
+    "74": "Line74",
+    "75": "Line75",
+    "76": "Line76",
+    "77": "Line77",
+    "78": "Line78",
+    "78a": "Line78a",
+    "78b": "Line78b",
+    "79": "Line79",
+    "80": "Line80",
+    "81": "Line81",
+    "82": "Line82"
+   },
+   "identify": {
+    "16": "15_identify",
+    "18": "18_identify"
+   },
+   "zero_shown": [
+    "33",
+    "59"
+   ]
+  },
+  "it196": {
+   "pdf": "it196_2025.pdf",
+   "header": {
+    "name": "Name",
+    "ssn": "SSN"
+   },
+   "checkboxes": {
+    "5_a": [
+     0,
+     "Line5ab",
+     "/Income"
+    ],
+    "5_b": [
+     0,
+     "Line5ab",
+     "/General"
+    ],
+    "over_no": [
+     1,
+     "Over_line19",
+     "/No"
+    ],
+    "over_yes": [
+     1,
+     "Over_line19",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "1": "Line1",
+    "2": "Line2",
+    "3": "Line3",
+    "4": "Line4",
+    "5": "Line5",
+    "6": "Line6",
+    "7": "Line7",
+    "8": "Line8",
+    "9": "Line9",
+    "10": "Line10",
+    "11": "Line11",
+    "12": "Line12",
+    "14": "Line14",
+    "15": "Line15",
+    "16": "Line16",
+    "17": "Line17",
+    "18": "Line18",
+    "19": "Line19",
+    "20": "Line20",
+    "21": "Line21",
+    "22": "Line22",
+    "23": "Line23",
+    "24": "Line24",
+    "25": "Line25",
+    "26": "Line26",
+    "27": "Line27",
+    "28": "Line28",
+    "29": "Line29",
+    "30": "Line30",
+    "31": "Line31",
+    "32": "Line32",
+    "33": "Line33",
+    "34": "Line34",
+    "35": "Line35",
+    "36": "Line36",
+    "37": "Line37",
+    "38": "Line38",
+    "39": "Line39",
+    "40": "Line40",
+    "41": "Line41",
+    "42": "Line42",
+    "43": "Line43",
+    "44": "Line44",
+    "45": "Line45",
+    "46": "Line46",
+    "47": "Line47",
+    "48": "Line48",
+    "49": "Line49",
+    "16a": "line16a",
+    "16b": "line16b"
+   }
+  },
+  "it213": {
+   "pdf": "it213_2025.pdf",
+   "header": {
+    "name": "Page 1 Zone 6",
+    "ssn": "Page 1 Zone 8"
+   },
+   "checkboxes": {},
+   "lines": {
+    "1": "Page 1 Zone 12",
+    "2": "Page 1 Zone 15",
+    "3": "Page 1 Zone 19",
+    "4": "Page 1 Zone 22",
+    "5": "Page 1 Zone 26",
+    "6": "Page 1 Zone 30",
+    "7": "Page 1 Zone 39",
+    "8": "Page 1 Zone 43",
+    "9": "Page 1 Zone 47"
+   },
+   "children": [
+    {
+     "first": "Page 1 Zone 51",
+     "last": "Page 1 Zone 63",
+     "ssn": "Page 1 Zone 75",
+     "dob": "Page 1 Zone 81"
+    },
+    {
+     "first": "Page 1 Zone 52",
+     "last": "Page 1 Zone 64",
+     "ssn": "Page 1 Zone 76",
+     "dob": "Page 1 Zone 82"
+    },
+    {
+     "first": "Page 1 Zone 53",
+     "last": "Page 1 Zone 65",
+     "ssn": "Page 1 Zone 77",
+     "dob": "Page 1 Zone 83"
+    },
+    {
+     "first": "Page 1 Zone 54",
+     "last": "Page 1 Zone 66",
+     "ssn": "Page 1 Zone 78",
+     "dob": "Page 1 Zone 84"
+    },
+    {
+     "first": "Page 1 Zone 55",
+     "last": "Page 1 Zone 67",
+     "ssn": "Page 1 Zone 79",
+     "dob": "Page 1 Zone 85"
+    },
+    {
+     "first": "Page 1 Zone 56",
+     "last": "Page 1 Zone 68",
+     "ssn": "Page 1 Zone 80",
+     "dob": "Page 1 Zone 86"
+    }
+   ],
+   "counts": [
+    "1",
+    "3"
+   ]
+  },
+  "it215": {
+   "pdf": "it215_2025.pdf",
+   "header": {
+    "name": "Your last name",
+    "ssn": "Your SSN"
+   },
+   "checkboxes": {
+    "1_yes": [
+     0,
+     "Line 1",
+     "/Yes"
+    ],
+    "2_no": [
+     0,
+     "Line 1a",
+     "/No"
+    ],
+    "3_no": [
+     0,
+     "Line 2",
+     "/No"
+    ],
+    "4_yes": [
+     0,
+     "Line 3",
+     "/Yes"
+    ],
+    "4_no": [
+     0,
+     "Line 3",
+     "/No"
+    ],
+    "5_no": [
+     0,
+     "Line 5",
+     "/No"
+    ]
+   },
+   "lines": {
+    "6": "6 dollars15",
+    "7": "7 dollars15",
+    "8": "8 dollars15",
+    "9": "9 dollars15",
+    "10": "10 dollars15",
+    "12": "12 dollars15",
+    "13": "13 dollars15",
+    "14": "14 dollars15",
+    "15": "15 dollars15",
+    "16": "16 dollars15",
+    "27": "27 dollars15",
+    "B1": "Worksheet B 1 dollars15",
+    "B2": "Worksheet B 2 dollars15",
+    "B3": "Worksheet B 3 dollars15",
+    "B4": "Worksheet B 4 dollars15",
+    "B5": "Worksheet B 5 dollars15"
+   },
+   "children": [
+    {
+     "first": "ln34fn1",
+     "last": "ln34ln1",
+     "rel": "ln34real1",
+     "months": "month1",
+     "ssn": "ln34ssn1",
+     "dob": "ln34birth1"
+    },
+    {
+     "first": "ln34fn2",
+     "last": "ln34ln2",
+     "rel": "ln34real2",
+     "months": "month2",
+     "ssn": "ln34ssn2",
+     "dob": "ln34birth2"
+    },
+    {
+     "first": "ln34fn3",
+     "last": "ln34ln3",
+     "rel": "ln34real3",
+     "months": "month3",
+     "ssn": "ln34ssn3",
+     "dob": "ln34birth3"
+    }
+   ]
+  },
+  "it216": {
+   "pdf": "it216_2025.pdf",
+   "header": {
+    "name": "Your last name",
+    "ssn": "Your SSN"
+   },
+   "checkboxes": {
+    "1_no": [
+     0,
+     "Already Filed",
+     "/No"
+    ],
+    "4_yes": [
+     0,
+     "line 4",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "3": "3 total qualifying persons",
+    "3a": "3a dollars16",
+    "5": "5 dollars16",
+    "6": "6 dollars16",
+    "7": "7 dollars16",
+    "8": "8 dollars16",
+    "9": "9 dollars16",
+    "10": "line 10",
+    "11": "11 dollars16",
+    "12": "12 dollars16",
+    "13": "13 first number16",
+    "13_nyagi": "13 IT201 filers dollars16",
+    "14": "14 dollars16",
+    "24": "24 dollars16",
+    "25": "25 dollars16",
+    "23": "23 dollars16"
+   },
+   "providers": [
+    {
+     "name": "2_1_a",
+     "tin": "2_1_c",
+     "amount": "2_1_d",
+     "street": "2_1_b_street",
+     "city": "2_1_b_city",
+     "state": "2_1_state",
+     "zip": "2_1_ZIP"
+    },
+    {
+     "name": "2_2_a",
+     "tin": "2_2_c",
+     "amount": "2_2_d",
+     "street": "2_2_b_street",
+     "city": "2_2_b_city",
+     "state": "2_2_state",
+     "zip": "2_2_ZIP"
+    }
+   ],
+   "persons": [
+    {
+     "first": "3 first name 116",
+     "last": "3 last name 116",
+     "exp": "3 qualified expenses 116",
+     "ssn": "3 social security number16",
+     "dob": "3 Year of Birth16"
+    },
+    {
+     "first": "3 first name 216",
+     "last": "3 last name 216",
+     "exp": "3 qualified expenses 216",
+     "ssn": "3 social security 216",
+     "dob": "3 Year of Birth 216"
+    },
+    {
+     "first": "3 first name 316",
+     "last": "3 last name 316",
+     "exp": "3 qualified expenses 316",
+     "ssn": "3 social security number316",
+     "dob": "3 Year of Birth316"
+    },
+    {
+     "first": "3 first name 416",
+     "last": "3 last name 416",
+     "exp": "3 qualified expenses 416",
+     "ssn": "3 social security 416",
+     "dob": "3 Year of Birth 416"
+    },
+    {
+     "first": "3 first name 516",
+     "last": "3 last name 516",
+     "exp": "3 qualified expenses 516",
+     "ssn": "3 social security 516",
+     "dob": "3 Year of Birth 516"
+    }
+   ]
+  },
+  "it270": {
+   "pdf": "it270_2025.pdf",
+   "header": {
+    "name": "NameReturn",
+    "ssn": "SSN"
+   },
+   "checkboxes": {
+    "A_yes": [
+     0,
+     "LineA",
+     "/Yes"
+    ],
+    "B_no": [
+     0,
+     "LineB",
+     "/No"
+    ],
+    "C_no": [
+     0,
+     "LineC",
+     "/No"
+    ],
+    "D_no": [
+     0,
+     "LineD",
+     "/No"
+    ],
+    "E_no": [
+     0,
+     "LineE",
+     "/No"
+    ]
+   },
+   "lines": {
+    "1": "Line1",
+    "2": "Line2",
+    "3": "Line3",
+    "4": "Line4",
+    "5": "Line5",
+    "6": "Line6",
+    "7": "Line7",
+    "8": "Line8",
+    "9": "Line9",
+    "10": "Line10",
+    "11": "Line11"
+   }
+  },
+  "it272": {
+   "pdf": "it272_2025.pdf",
+   "header": {
+    "name": "name as shown on return",
+    "ssn": "your ssn",
+    "sp_name": "spouses as shown on return",
+    "sp_ssn": "spouses ssn"
+   },
+   "checkboxes": {
+    "1_no": [
+     0,
+     "Line 1",
+     "/No"
+    ],
+    "2_yes": [
+     0,
+     "Line 2",
+     "/Yes"
+    ]
+   },
+   "students": [
+    {
+     "first": "S1_first_name",
+     "last": "S1_last_name",
+     "ssn": "S1_SSN",
+     "dob": "S1_DOB",
+     "ein": "S1_EIN",
+     "school": "S1_Uni name",
+     "exp": "S1_expenses",
+     "lesser": "S1_lesser",
+     "dep": [
+      0,
+      "S1_dependent",
+      "/Yes"
+     ],
+     "ug": [
+      0,
+      "S1_undergrad",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "S2_first_name",
+     "last": "S2_last_name",
+     "ssn": "S2_SSN",
+     "dob": "S2_DOB",
+     "ein": "S2_EIN",
+     "school": "S2_Uni name",
+     "exp": "S2_expenses",
+     "lesser": "S2_lesser",
+     "dep": [
+      0,
+      "S2_dependent",
+      "/Yes"
+     ],
+     "ug": [
+      0,
+      "S2_undergrad",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "S3_first_name",
+     "last": "S3_last_name",
+     "ssn": "S3_SSN",
+     "dob": "S3_DOB",
+     "ein": "S3_EIN",
+     "school": "S3_Uni name",
+     "exp": "S3_expenses",
+     "lesser": "S3_lesser",
+     "dep": [
+      0,
+      "S3_dependent",
+      "/Yes"
+     ],
+     "ug": [
+      0,
+      "S3_undergrad",
+      "/Yes"
+     ]
+    }
+   ],
+   "lines": {
+    "3": "line 3 dollars27",
+    "5": "line 5 dollars",
+    "6": "line 6 dollars",
+    "7": "line 7 dollars27"
+   }
+  },
+  "it2": {
+   "pdf": "it2_2025.pdf",
+   "header": {},
+   "checkboxes": {},
+   "records": [
+    {
+     "ssn": "Box_a",
+     "ein": "Box_b",
+     "employer": "Box_c1",
+     "address": "Box_c2",
+     "city": "Box_c3_city",
+     "state": "Box_c3_state",
+     "zip": "Box_c3_zip",
+     "county": "Box_c3_county",
+     "box1": "Box_1",
+     "box8": "Box_8",
+     "box10": "Box_10",
+     "box11": "Box_11",
+     "box12": [
+      [
+       "Box_12a",
+       "12a_code"
+      ],
+      [
+       "Box_12b",
+       "12b_code"
+      ],
+      [
+       "Box_12c",
+       "12c_code"
+      ],
+      [
+       "Box_12d",
+       "12d_code"
+      ]
+     ],
+     "box14": [
+      [
+       "Box_14a",
+       "14a_description"
+      ],
+      [
+       "Box_14b",
+       "14b_description"
+      ],
+      [
+       "Box_14c",
+       "14c_description"
+      ],
+      [
+       "Box_14d",
+       "14d_description"
+      ]
+     ],
+     "box16a": "Box_16a",
+     "box17a": "Box_17a",
+     "box15b": "Box_15b",
+     "box16b": "Box_16b",
+     "box17b": "Box_17b",
+     "box18a": "Box_18a",
+     "box19a": "Box_19a",
+     "box20a": "Box_20a",
+     "box18b": "Box_18b",
+     "box19b": "Box_19b",
+     "box20b": "Box_20b"
+    },
+    {
+     "ssn": "2_Box_a",
+     "ein": "2_Box_b",
+     "employer": "2_Box_c1",
+     "address": "2_Box_c2",
+     "city": "2_Box_c3_city",
+     "state": "2_Box_c3_state",
+     "zip": "2_Box_c3_zip",
+     "county": "2_Box_c3_county",
+     "box1": "2_Box_1",
+     "box8": "2_Box_8",
+     "box10": "2_Box_10",
+     "box11": "2_Box_11",
+     "box12": [
+      [
+       "2_Box_12a",
+       "2_12a_code"
+      ],
+      [
+       "2_Box_12b",
+       "2_12b_code"
+      ],
+      [
+       "2_Box_12c",
+       "2_12c_code"
+      ],
+      [
+       "2_Box_12d",
+       "2_12d_code"
+      ]
+     ],
+     "box14": [
+      [
+       "2_Box_14a",
+       "2_14a_description"
+      ],
+      [
+       "2_Box_14b",
+       "2_14b_description"
+      ],
+      [
+       "2_Box_14c",
+       "2_14c_description"
+      ],
+      [
+       "2_Box_14d",
+       "2_14d_description"
+      ]
+     ],
+     "box16a": "2_Box_16a",
+     "box17a": "2_Box_17a",
+     "box15b": "2_Box_15b",
+     "box16b": "2_Box_16b",
+     "box17b": "2_Box_17b",
+     "box18a": "2_Box_18a",
+     "box19a": "2_Box_19a",
+     "box20a": "2_Box_20a",
+     "box18b": "2_Box_18b",
+     "box19b": "2_Box_19b",
+     "box20b": "2_Box_20b"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Pat", "taxpayer_last": "Morgan"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "12 State St", "city": "Albany", "state": "NY", "zip": "12207"},
+ "taxpayer_date_of_birth": "1975-05-05",
+ "w2s": [{"person": "taxpayer", "employer": "Big Co", "box1": 400000, "box2": 90000, "box3": 176100, "box4": 10918, "box5": 400000, "box6": 7600,
+          "box15_state": "NY", "box16_state_wages": 400000, "box17_state_tax": 25000}],
+ "itemized_facts": {"state_income_or_sales_tax": 25000, "real_estate_tax": 12000, "mortgage_interest_1098": 20000, "charitable_cash": 10000},
+ "new_york": {"county": "Albany", "school_district": "Albany", "school_district_code": "001", "use_tax": "chart"}}

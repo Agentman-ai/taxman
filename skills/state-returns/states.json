@@ -1,0 +1,4 @@
+{"states": [
+ {"state": "CA", "name": "California", "skill": "ca-540", "module": "ca_540", "filler": "fill_ca", "facts_key": "california", "stem": "ca", "form": "Form 540", "tax_years": [2025], "summary_key": "form_540"},
+ {"state": "NY", "name": "New York", "skill": "ny-it201", "module": "ny_it201", "filler": "fill_ny", "facts_key": "new_york", "stem": "ny", "form": "Form IT-201", "tax_years": [2025], "summary_key": "form_it201"}
+]}

@@ -59,39 +59,43 @@ IDENTITY_PATHS = {"names", "names.taxpayer_first", "names.taxpayer_last", "names
 W2_PATHS = {"w2s", "w2s[]", "w2s[].person", "w2s[].employer", "w2s[].box1", "w2s[].box2", "w2s[].box3", "w2s[].box4",
             "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount", "w2s[].box14b",
             "w2s[].box15_state", "w2s[].box16_state_wages", "w2s[].box17_state_tax"}
-# The California return (skills/ca-540): read only by the state skill, never by the federal engine.
-_CA_RENTER = ("paid_rent_half_year", "property_tax_exempt", "homeowner_exemption", "spouse_homeowner_exemption", "lived_apart_all_year",
-              "claim_full_amount", "lived_with_person_claiming_you")
-CA_PATHS = {"california", *(f"california.{k}" for k in (
-    "residency", "filing_status", "county", "physical_address", "withholding", "withholding_1099", "withholding_592b_593", "estimated_payments",
-    "apply_to_next_year", "contributions", "us_obligation_fund_dividends", "tax_exempt_interest_from_california", "hsa_earnings",
-    "california_lottery_winnings", "california_lottery_losses", "ira_basis_differs", "capital_basis_differs", "moved_for_work",
-    "other_state_income", "foreign_income_tax_in_line_6", "foreign_real_property_taxes", "mortgage_interest_over_federal_limit",
-    "casualty_loss", "misc_deductions", "misc_deductions.unreimbursed_employee_expenses", "misc_deductions.tax_preparation_fees",
-    "misc_deductions.other_expenses", "other_itemized_adjustments", "spouse_itemizes", "renter", *(f"renter.{x}" for x in _CA_RENTER),
-    "use_tax", "full_year_health_coverage", "home_equity_interest_not_for_home", "property_tax_refund", "iso_amt_adjustment", "foster_youth"))}
+# State returns (skills/state-returns registry: ca-540, ny-it201): read only by the state skills, never by the federal engine.
+W2_PATHS |= {"w2s[].box18_local_wages", "w2s[].box19_local_tax", "w2s[].box20_locality"}
+_SC = None
+
+
+def state_common():
+    global _SC
+    if _SC is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("state_common", os.path.join(SKILLS, "state-returns", "calc", "state_common.py"))
+        _SC = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_SC)
+    return _SC
+
+
+def state_returns(facts):
+    """The state returns that go with the federal one (a state block in the facts, or an address in that state)."""
+    return state_common().states_for(facts)
 
 
 def wants_california(facts):
-    """A California return goes with the federal one when the facts have a california block or a California address."""
-    return facts.get("california") is not None or str((facts.get("address") or {}).get("state") or "").upper() == "CA"
+    return any(s["state"] == "CA" for s in state_returns(facts))
 
 
-def california(facts, result, out_dir, pdf=True, tax_year=2025):
-    """Form 540 for a full-year California resident, from the original facts (W-2 state boxes kept) and the federal result."""
-    d = os.path.join(SKILLS, "ca-540", "calc")
-    if d not in sys.path:
-        sys.path.insert(0, d)
-    import ca_540
-    ca = ca_540.run(facts, result, tax_year)
+def state_return(s, facts, result, out_dir, pdf=True, tax_year=2025):
+    """One state's return, from the original facts (W-2 state boxes kept) and the federal result."""
+    SC = state_common()
+    mod = SC.load_module(s["skill"], s["module"])
+    res = mod.run(facts, result, tax_year)
     _, snapshot = _harness()
-    with open(os.path.join(out_dir, "result-ca.json"), "w") as f:
-        json.dump(snapshot.norm(ca), f, indent=1, sort_keys=True)
-    out = {"result": os.path.join(out_dir, "result-ca.json"), "form_540": ca["summary"],
-           "open_questions": [x["question"] for x in ca["open_items"]], "out_of_scope": ca["out_of_scope"], "notes": ca["notes"]}
+    path = os.path.join(out_dir, f"result-{s['stem']}.json")
+    with open(path, "w") as f:
+        json.dump(snapshot.norm(res), f, indent=1, sort_keys=True)
+    out = {"result": path, s["summary_key"]: res["summary"],
+           "open_questions": [x["question"] for x in res["open_items"]], "out_of_scope": res["out_of_scope"], "notes": res["notes"]}
     if pdf:
-        import fill_ca
-        out["packet"] = fill_ca.fill(ca, facts, tax_year, out_dir)["packet"]
+        out["packet"] = SC.load_module(s["skill"], s["filler"]).fill(res, facts, tax_year, out_dir)["packet"]
     return out
 
 
@@ -173,8 +177,8 @@ def prepare(path, out_dir="taxman-out", pdf=True):
             summary["keep_with_records"] = o["records"]   # filled, but not filed: kept outside the packet
         with open(os.path.join(out_dir, "skipped.json"), "w") as f:
             json.dump(o["skipped"], f, indent=1)
-    if wants_california(facts.get("facts", facts)):
-        summary["california"] = california(facts.get("facts", facts), r, out_dir, pdf)
+    for st in state_returns(facts.get("facts", facts)):
+        summary[st["facts_key"]] = state_return(st, facts.get("facts", facts), r, out_dir, pdf)
     summary["next"] = "Run `taxman review` on the same facts file and output folder before giving the packet to the person."
     return summary
 
@@ -235,8 +239,8 @@ def estimate(path, out_dir="taxman-out"):
     for k, note in NOTES_2026.items():
         if facts.get(k):
             out["notes"].append(note)
-    if wants_california(facts.get("facts", facts)):
-        out["notes"].append(f"California: the {year} estimate is federal only. Taxman's California return (Form 540) covers tax year 2025; California's {year} rules aren't built yet.")
+    for st in state_returns(facts.get("facts", facts)):
+        out["notes"].append(f"{st['name']}: the {year} estimate is federal only. Taxman's {st['name']} return ({st['form']}) covers tax year 2025; {st['name']}'s {year} rules aren't built yet.")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "estimate.json"), "w") as f:
         json.dump({**out, "result": _shift_years(res)}, f, indent=1, sort_keys=True)
@@ -351,24 +355,14 @@ def review_return(path, out_dir="taxman-out", today=None):
     skipped = json.load(open(sk)) if os.path.exists(sk) else []
     rv = review(facts, res, out_dir if os.path.isdir(out_dir) else None, today=today, skipped=skipped)
     ff = facts.get("facts", facts)
-    if wants_california(ff):
-        d = os.path.join(SKILLS, "ca-540", "calc")
-        if d not in sys.path:
-            sys.path.insert(0, d)
-        import ca_540
-        ca = ca_540.run(ff, r, 2025)
-        L = ca["lines"]
-        owe = L["111"]
-        rv["california"] = {
-            "ready_to_file": not ca["open_items"] and not ca["out_of_scope"], "summary": ca["summary"],
-            "ask": [x["question"] for x in ca["open_items"]], "not_covered": ca["out_of_scope"], "notes": ca["notes"],
-            "checklist": ["Compare Form 540 with your federal return: line 13 is federal AGI, line 12 the box 16 wages on your W-2s.",
-                          "Write in the SSNs, sign and date Side 6" + (" (both spouses)" if ff.get("filing_status") == "mfj" else "") + ".",
-                          "Attach the W-2s (and any 1099s) that show California tax withheld to the lower front of Side 1; attach Schedule CA, Schedule P or FTB 3514 if they're in the packet.",
-                          ("Mail to FRANCHISE TAX BOARD, PO BOX 942867, SACRAMENTO CA 94267-0001 with your payment of $" + f"{owe:,}" + " (or pay at ftb.ca.gov/pay).") if owe else
-                          "Mail to FRANCHISE TAX BOARD, PO BOX 942840, SACRAMENTO CA 94240-0001.",
-                          "California returns were due April 15, 2026 (automatic extension to October 15, 2026; tax owed was still due April 15)."]}
-        rv["ready_to_file"] = rv["ready_to_file"] and rv["california"]["ready_to_file"]
+    for st in state_returns(ff):
+        mod = state_common().load_module(st["skill"], st["module"])
+        sr = mod.run(ff, r, 2025)
+        rv[st["facts_key"]] = {
+            "ready_to_file": not sr["open_items"] and not sr["out_of_scope"], "summary": sr["summary"],
+            "ask": [x["question"] for x in sr["open_items"]], "not_covered": sr["out_of_scope"], "notes": sr["notes"],
+            "checklist": mod.review_checklist(sr, ff)}
+        rv["ready_to_file"] = rv["ready_to_file"] and rv[st["facts_key"]]["ready_to_file"]
     if os.path.isdir(out_dir):
         with open(os.path.join(out_dir, "review.json"), "w") as f:
             json.dump(rv, f, indent=1)
@@ -512,8 +506,9 @@ def known_paths():
 def check(facts):
     """Warnings for keys no tested return uses (a typo or an unsupported fact is otherwise silently ignored)."""
     facts = facts.get("facts", facts)
-    known = known_paths() | W2_PATHS | IDENTITY_PATHS | CA_PATHS
-    unknown = sorted(p for p in _paths(facts) if p not in known and not any(p.startswith(k + ".") for k in ("itemized_facts.custom", "california.contributions", *DYNAMIC_KEYS)) and p not in DYNAMIC_KEYS)
+    state_paths, state_open = state_common().fact_paths()
+    known = known_paths() | W2_PATHS | IDENTITY_PATHS | state_paths
+    unknown = sorted(p for p in _paths(facts) if p not in known and not any(p.startswith(k + ".") for k in ("itemized_facts.custom", *state_open, *DYNAMIC_KEYS)) and p not in DYNAMIC_KEYS)
     warn = [f"'{p}' is not used by any benchmarked return; the engine may ignore it. Check the spelling against `taxman examples`." for p in unknown]
     if "filing_status" not in facts:
         warn.insert(0, "filing_status is missing (single, mfj, mfs, hoh or qss).")
