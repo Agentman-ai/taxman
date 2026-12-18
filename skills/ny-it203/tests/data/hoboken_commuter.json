@@ -1,0 +1,94 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Dana",
+  "taxpayer_last": "Kim",
+  "spouse_first": "Eli"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "200 Washington St",
+  "apt": "5",
+  "city": "Hoboken",
+  "state": "NJ",
+  "zip": "07030"
+ },
+ "taxpayer_date_of_birth": "1988-03-03",
+ "spouse_date_of_birth": "1989-11-11",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "NYC Bank",
+   "box1": 130000,
+   "box2": 18000,
+   "box3": 130000,
+   "box4": 8060,
+   "box5": 130000,
+   "box6": 1885,
+   "box15_state": "NY",
+   "box16_state_wages": 130000,
+   "box17_state_tax": 7200
+  },
+  {
+   "person": "spouse",
+   "employer": "Jersey Co",
+   "box1": 60000,
+   "box2": 5000,
+   "box3": 60000,
+   "box4": 3720,
+   "box5": 60000,
+   "box6": 870,
+   "box15_state": "NJ",
+   "box16_state_wages": 60000,
+   "box17_state_tax": 1900
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Bank",
+   "box1_interest": 1500,
+   "box3_treasury_interest": 500
+  }
+ ],
+ "dependents": [
+  {
+   "first_name": "Mia",
+   "last_name": "Kim",
+   "relationship": "daughter",
+   "date_of_birth": "2022-04-04",
+   "months_lived_with_you": 12
+  }
+ ],
+ "new_jersey": {
+  "county_municipality_code": "0905",
+  "use_tax": 0,
+  "full_year_health_coverage": true,
+  "property": {
+   "rent_paid": 36000
+  }
+ },
+ "new_york": {
+  "residency": "nonresident",
+  "living_quarters_in_ny": false,
+  "wage_allocation": [
+   {
+    "person": "taxpayer",
+    "employer": "NYC Bank",
+    "wages": 130000,
+    "nonworking_days": {
+     "weekends": 104,
+     "holidays": 10,
+     "sick": 5,
+     "vacation": 15
+    },
+    "days_worked_outside_ny": 40,
+    "days_worked_at_home": 30
+   }
+  ]
+ }
+}

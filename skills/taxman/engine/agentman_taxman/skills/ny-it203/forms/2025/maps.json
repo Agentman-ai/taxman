@@ -1,0 +1,430 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "it203_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it203_2025_fill_in.pdf",
+    "sha256": "a3ded3e726ef2565aa1d63c31527b37b7729723a58b255ca3e3fc5518e77bda9"
+   },
+   "it203b_2025.pdf": {
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it203b_2025_fill_in.pdf",
+    "sha256": "87a053d7d807b9ae1202be31f197e073a34f25bea777b616c8c1f37b81c237ea"
+   }
+  }
+ },
+ "forms": {
+  "it203": {
+   "pdf": "it203_2025.pdf",
+   "header": {
+    "tp_first": "Your first name",
+    "tp_last": "Your last name",
+    "tp_dob": "Your DOB",
+    "tp_ssn": "Your SSN",
+    "sp_first": "Spouse's first name",
+    "sp_last": "Spouse's last name",
+    "sp_dob": "Spouse DOB",
+    "sp_ssn": "Spouse's SSN",
+    "street": "Mailing address",
+    "apt": "Apartment number 1",
+    "city": "City, village or post office 1",
+    "state": "State 1",
+    "zip": "ZIP code 1",
+    "country": "Country",
+    "home_street": "permanent home address",
+    "home_apt": "apartment number 2",
+    "home_city": "city, village or post office 2",
+    "home_state": "State 2",
+    "home_zip": "zip code 2",
+    "home_country": "Country 2",
+    "county": "NY State county of residence",
+    "sd_name": "nys school district name",
+    "sd_code": "school district code number",
+    "nyc_months_tp": "E2.0",
+    "nyc_months_sp": "E2.1",
+    "yonkers_months_tp": "D2_amount",
+    "yonkers_months_sp": "D2_amount_spouse",
+    "special_1": "F1",
+    "special_2": "F2",
+    "move_date": "G date",
+    "page_name": "Name as shown on page 1",
+    "identify_16": "16 identify",
+    "identify_18": "18 identify",
+    "percent": "percent"
+   },
+   "dependents": [
+    [
+     "first and middle I.0",
+     "last name chart.0",
+     "relationship.0",
+     "dependent ssn.0",
+     "dependent dob.0"
+    ],
+    [
+     "first and middle I.1",
+     "last name chart.1",
+     "relationship.1",
+     "dependent ssn.1",
+     "dependent dob.1"
+    ],
+    [
+     "first and middle I.2",
+     "last name chart.2",
+     "relationship.2",
+     "dependent ssn.2",
+     "dependent dob.2"
+    ],
+    [
+     "first and middle I.3",
+     "last name chart.3",
+     "relationship.3",
+     "dependent ssn.3",
+     "dependent dob.3"
+    ],
+    [
+     "first and middle I.4",
+     "last name chart.4",
+     "relationship.4",
+     "dependent ssn.4",
+     "dependent dob.4"
+    ],
+    [
+     "first and middle I.5",
+     "last name chart.5",
+     "relationship.5",
+     "dependent ssn.5",
+     "dependent dob.5"
+    ]
+   ],
+   "more_dependents": [
+    0,
+    "more than 9",
+    "/yes"
+   ],
+   "checkboxes": {
+    "status_single": [
+     0,
+     "Filing Status",
+     "/1 Single"
+    ],
+    "status_mfj": [
+     0,
+     "Filing Status",
+     "/2 Married Filing Joint Return (enter spouse恠 social security number above)"
+    ],
+    "status_mfs": [
+     0,
+     "Filing Status",
+     "/3 Married Filing Seperate Return (enter spouse恠 social security number above)"
+    ],
+    "status_hoh": [
+     0,
+     "Filing Status",
+     "/Head of Household (with qualifying person)"
+    ],
+    "status_qss": [
+     0,
+     "Filing Status",
+     "/Qualifying widow(er) with dependent child"
+    ],
+    "b_yes": [
+     0,
+     "BoxB",
+     "/yes"
+    ],
+    "b_no": [
+     0,
+     "BoxB",
+     "/no"
+    ],
+    "c_yes": [
+     0,
+     "BoxC",
+     "/yes"
+    ],
+    "c_no": [
+     0,
+     "BoxC",
+     "/no"
+    ],
+    "d1_yes": [
+     0,
+     "BoxD1",
+     "/yes"
+    ],
+    "d1_no": [
+     0,
+     "BoxD1",
+     "/no"
+    ],
+    "d2_1_yes": [
+     0,
+     "BoxD2",
+     "/yes"
+    ],
+    "d2_1_no": [
+     0,
+     "BoxD2",
+     "/no"
+    ],
+    "d2_4_yes": [
+     0,
+     "BoxD4",
+     "/yes"
+    ],
+    "d2_4_no": [
+     0,
+     "BoxD4",
+     "/no"
+    ],
+    "g_1": [
+     0,
+     "lived in",
+     "/1"
+    ],
+    "g_2": [
+     0,
+     "lived in",
+     "/2"
+    ],
+    "g_3": [
+     0,
+     "lived in",
+     "/3"
+    ],
+    "h_yes": [
+     0,
+     "In NYC",
+     "/yes"
+    ],
+    "h_no": [
+     0,
+     "In NYC",
+     "/no"
+    ],
+    "33_standard": [
+     2,
+     "deduction",
+     "/Standard"
+    ],
+    "33_itemized": [
+     2,
+     "deduction",
+     "/Itemized"
+    ]
+   },
+   "lines": {
+    "1_ny": "nys 1 dollars",
+    "1": "federal 1 dollars",
+    "2_ny": "nys 2 dollars",
+    "2": "federal 2 dollars",
+    "3_ny": "nys 3 dollars",
+    "3": "federal 3 dollars",
+    "4_ny": "nys 4 dollars",
+    "4": "federal 4 dollars",
+    "5_ny": "nys 5 dollars",
+    "5": "federal 5 dollars",
+    "6_ny": "nys 6 dollars",
+    "6": "federal 6 dollars",
+    "7_ny": "nys 7 dollars",
+    "7": "federal 7 dollars",
+    "8_ny": "nys 8 dollars",
+    "8": "federal 8 dollars",
+    "9_ny": "nys 9 dollars",
+    "9": "federal 9 dollars",
+    "10_ny": "nys 10 dollars",
+    "10": "federal 10 dollars",
+    "11_ny": "nys 11 dollars",
+    "11": "federal 11 dollars",
+    "12": "federal 12 dollars",
+    "13_ny": "nys 13 dollars",
+    "13": "federal 13 dollars",
+    "14_ny": "nys 14 dollars",
+    "14": "federal 14 dollars",
+    "15_ny": "nys 15 dollars",
+    "15": "federal 15 dollars",
+    "16_ny": "nys 16 dollars",
+    "16": "federal 16 dollars",
+    "17_ny": "nys 17 dollars",
+    "17": "federal 17 dollars",
+    "18_ny": "nys 18 dollars",
+    "18": "federal 18 dollars",
+    "19_ny": "nys 19 dollars",
+    "19": "federal 19 dollars",
+    "20_ny": "nys 20 dollars",
+    "20": "federal 20 dollars",
+    "21_ny": "nys 21 dollars",
+    "21": "federal 21 dollars",
+    "22_ny": "nys 22 dollars",
+    "22": "federal 22 dollars",
+    "23_ny": "nys 23 dollars",
+    "23": "federal 23 dollars",
+    "24_ny": "nys 24 dollars",
+    "24": "federal 24 dollars",
+    "25_ny": "nys 25 dollars",
+    "25": "federal 25 dollars",
+    "26_ny": "nys 26 dollars",
+    "26": "federal 26 dollars",
+    "27_ny": "nys 27 dollars",
+    "27": "federal 27 dollars",
+    "28_ny": "nys 28 dollars",
+    "28": "federal 28 dollars",
+    "29_ny": "nys 29 dollars",
+    "29": "federal 29 dollars",
+    "30_ny": "nys 30 dollars",
+    "30": "federal 30 dollars",
+    "31_ny": "nys 31 dollars",
+    "31": "federal 31 dollars",
+    "32": "32 dollars",
+    "33": "33 dollars",
+    "34": "34 dollars",
+    "35": "35 dollars",
+    "36": "36 dollars",
+    "37": "37 dollars",
+    "38": "38 dollars",
+    "39": "39 dollars",
+    "40": "40 dollars",
+    "41": "41 dollars",
+    "42": "42 dollars",
+    "43": "43 dollars",
+    "44": "44 dollars",
+    "46": "46 dollars",
+    "47": "47 dollars",
+    "48": "48 dollars",
+    "49": "49 dollars",
+    "50": "50 dollars",
+    "51": "51 dollars",
+    "52": "52 dollars",
+    "52a": "52a dollars",
+    "52b": "52b dollars",
+    "52c": "52c dollars",
+    "53": "53 dollars",
+    "54": "54 dollars",
+    "55": "55 dollars",
+    "56": "56 dollars",
+    "57": "57 dollars",
+    "58": "58 dollars",
+    "59": "59 dollars",
+    "60": "60 dollars",
+    "60b": "60b dollars",
+    "61": "61 dollars",
+    "62": "62 dollars",
+    "63": "63 dollars",
+    "64": "64 dollars",
+    "65": "65 dollars",
+    "66": "66 dollars",
+    "67": "67 dollars",
+    "68": "68 dollars",
+    "68a": "68a dollars",
+    "68b": "68b dollars",
+    "69": "69 dollars",
+    "70": "70 dollars",
+    "71": "71 dollars",
+    "72": "72 dollars",
+    "52d": "53d dollars",
+    "52e": "53e dollars",
+    "52f": "53f dollars",
+    "45_ny": "45nys dollars",
+    "45_fed": "45 federal dollars"
+   },
+   "zero_shown": [
+    "31",
+    "31_ny",
+    "56"
+   ]
+  },
+  "it203b": {
+   "pdf": "it203b_2025.pdf",
+   "header": {
+    "name": "name(s)",
+    "occupation": "occupation",
+    "ssn": "your ssn",
+    "days": "days"
+   },
+   "schedule_a": [
+    {
+     "a": "aA",
+     "b": "bA",
+     "c": "cA",
+     "d": "DA",
+     "e": "eA",
+     "f": "fA",
+     "g": "gA",
+     "h": "hA",
+     "i": "iA",
+     "j": "jA",
+     "k": "kA",
+     "l": "lA",
+     "m": "mA",
+     "n": "1n2A",
+     "o": "o dollarsA",
+     "p": "p dollarsA"
+    },
+    {
+     "a": "2a",
+     "b": "2b",
+     "c": "2c",
+     "d": "2d",
+     "e": "2e",
+     "f": "2f",
+     "g": "2g",
+     "h": "2h",
+     "i": "2i",
+     "j": "2j",
+     "k": "2k",
+     "l": "2l",
+     "m": "2m",
+     "n": "2m2",
+     "o": "2n dollars",
+     "p": "2o dollars"
+    },
+    {
+     "a": "3a",
+     "b": "3b",
+     "c": "3c",
+     "d": "3d",
+     "e": "3e",
+     "f": "3f",
+     "g": "3g",
+     "h": "3h",
+     "i": "3i",
+     "j": "3j",
+     "k": "3k",
+     "l": "3l",
+     "m": "3m",
+     "n": "3m2",
+     "o": "3n dollars",
+     "p": "3o dollars"
+    }
+   ],
+   "quarters": [
+    {
+     "street": "Col A1 - address",
+     "city": "Col B1 - City",
+     "zip": "ZIP1"
+    },
+    {
+     "street": "Col A2 - address",
+     "city": "Col B2 - City",
+     "zip": "ZIP2"
+    },
+    {
+     "street": "Col A3 - address",
+     "city": "Col B3 - City",
+     "zip": "ZIP3"
+    },
+    {
+     "street": "Col A4 - address",
+     "city": "Col B4 - City",
+     "zip": "ZIP4"
+    }
+   ],
+   "checkboxes": {
+    "quarters_all_year": [
+     0,
+     "quarters maintained",
+     "/Yes"
+    ]
+   }
+  }
+ }
+}

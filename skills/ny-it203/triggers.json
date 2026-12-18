@@ -1,0 +1,1 @@
+{"run_when_any":[{"fact":"new_york.residency","equals":"nonresident"},{"fact":"new_york.residency","equals":"part_year"}]}

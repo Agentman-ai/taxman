@@ -83,11 +83,13 @@ def wants_california(facts):
     return any(s["state"] == "CA" for s in state_returns(facts))
 
 
-def state_return(s, facts, result, out_dir, pdf=True, tax_year=2025):
-    """One state's return, from the original facts (W-2 state boxes kept) and the federal result."""
+def state_return(s, facts, result, out_dir, pdf=True, tax_year=2025, done=None):
+    """One state's return, from the original facts (W-2 state boxes kept) and the federal result. `done` collects the
+    returns already prepared, by state, for a state that credits tax paid to another (New Jersey and New York)."""
     SC = state_common()
-    mod = SC.load_module(s["skill"], s["module"])
-    res = mod.run(facts, result, tax_year)
+    res = SC.run_state(s, facts, result, tax_year, done)
+    if done is not None:
+        done[s["state"]] = res
     _, snapshot = _harness()
     path = os.path.join(out_dir, f"result-{s['stem']}.json")
     with open(path, "w") as f:
@@ -177,8 +179,9 @@ def prepare(path, out_dir="taxman-out", pdf=True):
             summary["keep_with_records"] = o["records"]   # filled, but not filed: kept outside the packet
         with open(os.path.join(out_dir, "skipped.json"), "w") as f:
             json.dump(o["skipped"], f, indent=1)
+    done = {}
     for st in state_returns(facts.get("facts", facts)):
-        summary[st["facts_key"]] = state_return(st, facts.get("facts", facts), r, out_dir, pdf)
+        summary[st["facts_key"]] = state_return(st, facts.get("facts", facts), r, out_dir, pdf, done=done)
     summary["next"] = "Run `taxman review` on the same facts file and output folder before giving the packet to the person."
     return summary
 
@@ -355,9 +358,10 @@ def review_return(path, out_dir="taxman-out", today=None):
     skipped = json.load(open(sk)) if os.path.exists(sk) else []
     rv = review(facts, res, out_dir if os.path.isdir(out_dir) else None, today=today, skipped=skipped)
     ff = facts.get("facts", facts)
+    done = {}
     for st in state_returns(ff):
         mod = state_common().load_module(st["skill"], st["module"])
-        sr = mod.run(ff, r, 2025)
+        sr = done[st["state"]] = state_common().run_state(st, ff, r, 2025, done)
         rv[st["facts_key"]] = {
             "ready_to_file": not sr["open_items"] and not sr["out_of_scope"], "summary": sr["summary"],
             "ask": [x["question"] for x in sr["open_items"]], "not_covered": sr["out_of_scope"], "notes": sr["notes"],

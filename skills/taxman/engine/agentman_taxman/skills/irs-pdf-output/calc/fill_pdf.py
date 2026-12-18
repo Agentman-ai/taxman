@@ -106,6 +106,8 @@ class Form:
                 a = a.get_object()
                 par = a.get("/Parent")
                 names.add(str(a.get("/T") or (par.get_object().get("/T") if par else "")))
+                if par and a.get("/T") is not None and par.get_object().get("/T") is not None:
+                    names.add(f'{par.get_object()["/T"]}.{a["/T"]}')     # a widget named under a parent field (NY IT-203 item I)
             vals = {k: v for k, v in self.text.items() if k in names}
             if vals:
                 w.update_page_form_field_values(page, vals, auto_regenerate=False, flatten=False)

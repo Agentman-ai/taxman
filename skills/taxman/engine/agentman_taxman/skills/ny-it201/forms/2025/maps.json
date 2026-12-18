@@ -525,7 +525,16 @@
     "B2": "Worksheet B 2 dollars15",
     "B3": "Worksheet B 3 dollars15",
     "B4": "Worksheet B 4 dollars15",
-    "B5": "Worksheet B 5 dollars15"
+    "B5": "Worksheet B 5 dollars15",
+    "18": "18 dollars15",
+    "19": "19 dollars15",
+    "20": "20 dollars15",
+    "21": "21 dollars15",
+    "22": "22 dollars15",
+    "23": "23 dollars15",
+    "24": "24 dollars15",
+    "26": "26 dollars15",
+    "25": "25 first number15"
    },
    "children": [
     {
@@ -588,7 +597,15 @@
     "14": "14 dollars16",
     "24": "24 dollars16",
     "25": "25 dollars16",
-    "23": "23 dollars16"
+    "23": "23 dollars16",
+    "15": "15 dollars16",
+    "16": "16 dollars16",
+    "17": "17 dollars16",
+    "18": "18 dollars16",
+    "19": "19 dollars16",
+    "20": "20 dollars16",
+    "22": "22 dollars16",
+    "21": "21 first number16"
    },
    "providers": [
     {

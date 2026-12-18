@@ -40,11 +40,29 @@ def residence_state(facts):
     return str((facts.get("address") or {}).get("state") or "").upper()
 
 
+def residency(facts, s):
+    """full_year, part_year or nonresident for a registered state: the state block's residency if given; otherwise
+    full_year when the address is in that state and nonresident when it isn't."""
+    blk = facts.get(s["facts_key"]) or {}
+    return blk.get("residency") or ("full_year" if residence_state(facts) == s["state"] else "nonresident")
+
+
 def states_for(facts):
     """The registered states whose return goes with the federal one: the person's state block is present, or the
-    address is in that state."""
+    address is in that state. A state with more than one form (New York IT-201 and IT-203) picks by residency."""
     st = residence_state(facts)
-    return [s for s in registry() if facts.get(s["facts_key"]) is not None or st == s["state"]]
+    return [s for s in registry() if (facts.get(s["facts_key"]) is not None or st == s["state"])
+            and residency(facts, s) in s.get("residency", ["full_year"])]
+
+
+def run_state(s, facts, fed, tax_year, done=None):
+    """Run one state's module. A module whose run() takes `others` gets the returns already prepared, by state
+    (New Jersey reads the New York nonresident tax for its credit)."""
+    import inspect
+    mod = load_module(s["skill"], s["module"])
+    if "others" in inspect.signature(mod.run).parameters:
+        return mod.run(facts, fed, tax_year, others=done or {})
+    return mod.run(facts, fed, tax_year)
 
 
 def fact_paths():

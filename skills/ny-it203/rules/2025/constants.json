@@ -1,0 +1,11 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "New York State, Form IT-203 (nonresident and part-year resident)",
+ "source": "2025 Form IT-203-I, Instructions for Form IT-203 (www.tax.ny.gov/pdf/2025/inc/it203i_2025.pdf). The tax tables, rate schedules, recapture worksheets, standard deduction, dependent exemption, household credit and the IT-196, IT-215 and IT-216 rules are the same as Form IT-201's and are read from skills/ny-it201/rules/2025 (IT-203-I, Lines 33-43 point to the same tables).",
+ "statutory_resident_days": {"value": 184, "source": "IT-203-I (2025), Definitions, Resident: a permanent place of abode in New York State for substantially all of the year and 184 days or more in New York State (any part of a day counts) makes a resident, whatever the domicile."},
+ "income_percentage_places": {"value": 4, "source": "IT-203-I (2025), Line 45: divide line 31 New York State amount by line 31 Federal amount, round to the fourth decimal place; enter 0 if either is zero or less; may exceed 1."},
+ "wage_allocation_places": {"value": 4, "source": "Form IT-203-B (2025), Schedule A line 1n: divide line 1l by line 1m, round to the fourth decimal place."},
+ "part_year_ratio_cap": {"value": 1, "source": "Form IT-215-I (2025), Line 25 (and Form IT-216, line 21): resident-period federal AGI over federal AGI, rounded to four places, not more than 100%."},
+ "mailing": {"value": {"payment": "STATE PROCESSING CENTER, PO BOX 15555, ALBANY NY 12212-5555", "no_payment": "STATE PROCESSING CENTER, PO BOX 61000, ALBANY NY 12261-0001"}, "source": "IT-203-I (2025), Where to file."}
+}

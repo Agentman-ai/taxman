@@ -136,7 +136,7 @@ def pensions(facts, fed, nj, Y, open_items, oos):
 
 
 # ---------------------------------------------------------------- the return
-def run(facts, fed, tax_year=2025):
+def run(facts, fed, tax_year=2025, others=None):
     Y = tax_year
     c = load_rules(Y)
     nj = facts.get("new_jersey") or {}
@@ -200,6 +200,10 @@ def run(facts, fed, tax_year=2025):
                                                            for p, _ in people)
     pt = property_tax(nj, c, status, L["29"], thr, open_items, senior_or_blind)
     coj_in = nj.get("other_jurisdictions") or []
+    ny203 = ((others or {}).get("NY") or {}).get("ny_tax_for_other_states")
+    if not coj_in and ny203 and ny203["tax"]:
+        coj_in = [{"jurisdiction": "NY", **ny203}]
+        notes.append(f"Schedule NJ-COJ uses your New York nonresident return (Form IT-203): ${ny203['income']:,} of income New York taxed and ${ny203['tax']:,} of New York tax (line 50). Check the income against New Jersey's categories; Social Security and unemployment are left out.")
     for st in SC.other_state_w2s(facts, "NJ"):
         if st != "PA" and not coj_in:
             open_items.append({"gap_id": "nj_coj", "question": f"Your W-2 shows {st} wages. What income did {st} tax, and what was your {st} tax after its credits (from your {st} return)? New Jersey credits it (Schedule NJ-COJ)."})
