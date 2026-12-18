@@ -6,7 +6,7 @@ a minus sign before it, as the form asks. Nothing here computes tax.
 
 fill(r, facts, tax_year, out_dir, stem) -> {"packet": path, "files": [paths]}
 """
-import importlib.util, io, json, os
+import importlib.util, json, os
 from datetime import date
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,22 +68,26 @@ class Overlay:
         self.marks.setdefault(b["page"], []).append((b["x"] + b["size"] / 2, b["top"] + b["size"] - 1.2, "X"))
 
     def write(self, pages, path):
-        from pypdf import PdfReader, PdfWriter
-        from reportlab.pdfgen import canvas
-        src = PdfReader(os.path.join(_FORMS, str(self.year), self.map["pdf"]))
-        w = PdfWriter()
-        for pg in pages:
-            page = w.add_page(src.pages[pg])
-            pw, ph = float(page.mediabox.width), float(page.mediabox.height)
-            buf = io.BytesIO()
-            cv = canvas.Canvas(buf, pagesize=(pw, ph))
-            cv.setFont("Courier-Bold", self.map.get("font_size", 10))
-            for x, top, ch in self.marks.get(pg, []):
-                cv.drawCentredString(x, ph - top, ch)
-            cv.save()
-            page.merge_page(PdfReader(io.BytesIO(buf.getvalue())).pages[0])
-        with open(path, "wb") as fh:
-            w.write(fh)
+        """Draw the characters in Courier-Bold (a standard PDF font: monospaced, 0.6 em wide) onto the kept pages."""
+        import pikepdf
+        size = self.map.get("font_size", 10)
+        src = pikepdf.Pdf.open(os.path.join(_FORMS, str(self.year), self.map["pdf"]))
+        font = src.make_indirect(pikepdf.Dictionary(Type=pikepdf.Name.Font, Subtype=pikepdf.Name.Type1, BaseFont=pikepdf.Name("/Courier-Bold"),
+                                                    Encoding=pikepdf.Name.WinAnsiEncoding))
+        with pikepdf.Pdf.new() as out:
+            for pg in pages:
+                page = src.pages[pg]
+                h = float(page.mediabox[3])
+                ops = ["q", "BT", f"/TxCoB {size} Tf"]
+                for x, top, ch in self.marks.get(pg, []):
+                    esc = ch.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+                    ops.append(f"1 0 0 1 {x - 0.3 * size:.2f} {h - top:.2f} Tm ({esc}) Tj")
+                ops += ["ET", "Q"]
+                page.contents_coalesce()
+                page.contents_add(src.make_stream(("\n".join(ops)).encode("latin-1")), prepend=False)
+                page.add_resource(font, pikepdf.Name.Font, pikepdf.Name("/TxCoB"), replace_existing=True)
+                out.pages.append(page)
+            out.save(path)
         return path
 
 

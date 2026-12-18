@@ -85,7 +85,7 @@ def run(facts, fed, tax_year=2025, others=None):
     c = load_rules(Y)
     ga = facts.get("georgia") or {}
     status = facts.get("filing_status", "single")
-    F = fed["lines"]; FM = fed.get("forms") or {}; s1 = FM.get("schedule_1") or {}
+    F = fed["lines"]; FM = fed.get("forms") or {}
     open_items, oos, notes = [], [], []
     if ga.get("residency", "full_year") != "full_year":
         oos.append({"item": "ga_schedule_3", "why": "Part-year residents and nonresidents (Form 500 Schedule 3). Not built."})

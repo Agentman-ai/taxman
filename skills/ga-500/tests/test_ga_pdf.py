@@ -27,7 +27,6 @@ class PDF(unittest.TestCase):
         f = {**f, "ssns": {"taxpayer": "123456789", "spouse": "987654321"}}
         with tempfile.TemporaryDirectory() as d:
             o = fill_ga.fill(r, f, 2025, d)
-            p = o["files"][0]
             self.assertEqual(len(pdfplumber.open(o["packet"]).pages), 6)      # Form 500 pages 1-5 and Schedule 1
             # the file holds only the pages kept; map page numbers to it
             for key, want in (("ssn", "123456789"), ("L5", "B"), ("L7c", "2")):
