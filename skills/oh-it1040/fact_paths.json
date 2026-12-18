@@ -44,7 +44,20 @@
   "military_retirement",
   "military_pay_outside_ohio",
   "lump_sum_distribution",
-  "business_credits"
+  "business_credits",
+  "school_districts",
+  "school_districts[]",
+  "school_districts[].number",
+  "school_districts[].from",
+  "school_districts[].to",
+  "school_districts[].who",
+  "school_districts[].magi_less_exemptions",
+  "school_districts[].wages",
+  "school_districts[].self_employment",
+  "school_districts[].magi",
+  "school_district_estimated_payments",
+  "school_district_withholding_other",
+  "sd_apply_to_next_year"
  ],
  "open_keys": []
 }

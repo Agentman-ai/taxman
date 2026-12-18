@@ -1,0 +1,2170 @@
+{
+"tax_year":2025,
+"source":"2025 Ohio IT 1040 / SD 100 instructions, Ohio School District Numbers (pages 49-56; 2025_All_School_Districts.pdf, tax.ohio.gov): school district number, tax rate as a decimal, and tax base (T traditional, E earned income). Districts without a rate have no income tax for 2025.",
+"districts":{
+"0101":{},
+"0102":{},
+"0201":{
+"name":"Allen East LSD"
+},
+"0202":{
+"name":"Bath LSD"
+},
+"0203":{
+"name":"Bluffton EVSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"0204":{
+"name":"Delphos CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"0205":{
+"name":"Elida LSD"
+},
+"0206":{
+"name":"Lima CSD"
+},
+"0207":{},
+"0208":{
+"name":"Shawnee LSD"
+},
+"0209":{
+"name":"Spencerville LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"0301":{
+"name":"Ashland CSD"
+},
+"0302":{
+"name":"Hillsdale LSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"0303":{
+"name":"Loudonville-Perrysville EVSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"0304":{
+"name":"L                         Mapleton LSD"
+},
+"0401":{
+"name":"Ashtabula Area CSD"
+},
+"0402":{},
+"0403":{
+"name":"Conneaut Area CSD"
+},
+"0404":{
+"name":"Geneva Area CSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"0405":{
+"name":"Grand Valley LSD"
+},
+"0406":{
+"name":"Jefferson Area LSD"
+},
+"0407":{
+"name":"Pymatuning Valley LSD"
+},
+"0501":{
+"name":"Alexander LSD"
+},
+"0502":{
+"name":"Athens CSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"0503":{
+"name":"Federal Hocking LSD"
+},
+"0504":{
+"name":"Nelsonville-York CSD"
+},
+"0505":{
+"name":"Trimble LSD"
+},
+"0601":{
+"name":"Minster LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"0602":{
+"name":"New Bremen LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"0603":{
+"name":"New Knoxville LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"0604":{
+"name":"St. Marys CSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"0605":{
+"name":"Wapakoneta CSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"0606":{
+"name":"Waynesfield-Goshen LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"0701":{
+"name":"Barnesville EVSD"
+},
+"0702":{
+"name":"Bellaire LSD"
+},
+"0703":{
+"name":"Bridgeport EVSD"
+},
+"0704":{
+"name":"T    Martins Ferry CSD"
+},
+"0705":{
+"name":"Shadyside LSD"
+},
+"0706":{
+"name":"St. Clairsville-Richland CSD"
+},
+"0707":{
+"name":"Union LSD"
+},
+"0801":{},
+"0802":{
+"name":"Fayetteville-Perry LSD"
+},
+"0803":{
+"name":"Georgetown EVSD"
+},
+"0804":{
+"name":"Huntington LSD"
+},
+"0805":{
+"name":"Western Brown LSD"
+},
+"0901":{
+"name":"Edgewood CSD"
+},
+"0902":{
+"name":"Fairfield CSD"
+},
+"0903":{
+"name":"Hamilton CSD"
+},
+"0904":{},
+"0905":{
+"rate":"0.0050",
+"base":"traditional"
+},
+"0906":{
+"name":"Middletown CSD"
+},
+"0907":{
+"name":"New Miami LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"0908":{
+"name":"Ross LSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"0909":{
+"name":"Talawanda CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"0910":{
+"name":"Monroe LSD"
+},
+"1001":{
+"name":"Brown LSD"
+},
+"1002":{
+"name":"Carrollton EVSD"
+},
+"1101":{
+"name":"Graham LSD"
+},
+"1102":{
+"name":"Mechanicsburg EVSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"1103":{
+"name":"Triad LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"1104":{
+"name":"Urbana CSD"
+},
+"1105":{
+"name":"West Liberty-Salem LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"1201":{
+"name":"Greenon LSD"
+},
+"1202":{
+"name":"Tecumseh LSD"
+},
+"1203":{
+"rate":"0.0100",
+"base":"earned_income"
+},
+"1204":{
+"rate":"0.0100",
+"base":"earned_income"
+},
+"1205":{
+"rate":"0.0100",
+"base":"traditional"
+},
+"1206":{
+"name":"Springfield CSD"
+},
+"1207":{
+"name":"Clark-Shawnee LSD"
+},
+"1301":{
+"name":"Batavia LSD"
+},
+"1302":{
+"name":"Bethel-Tate LSD"
+},
+"1303":{
+"name":"Clermont-Northeastern LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"1304":{
+"name":"Felicity-Franklin LSD"
+},
+"1305":{
+"name":"Goshen LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"1306":{
+"name":"Milford EVSD"
+},
+"1307":{
+"name":"New Richmond EVSD"
+},
+"1308":{
+"name":"West Clermont LSD"
+},
+"1309":{
+"name":"Williamsburg LSD"
+},
+"1401":{
+"name":"Blanchester LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"1402":{
+"name":"Clinton-Massie LSD"
+},
+"1403":{
+"name":"East Clinton LSD"
+},
+"1404":{
+"name":"Wilmington CSD"
+},
+"1501":{
+"name":"Beaver LSD"
+},
+"1502":{
+"name":"Columbiana EVSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"1503":{
+"rate":"0.0100",
+"base":"traditional"
+},
+"1504":{
+"name":"Cleveland Hts.-University                          East Liverpool CSD"
+},
+"1505":{
+"name":"East Palestine CSD",
+"rate":"0.0050",
+"base":"earned_income"
+},
+"1506":{
+"name":"Leetonia EVSD"
+},
+"1507":{
+"name":"Lisbon EVSD"
+},
+"1508":{
+"name":"Salem CSD"
+},
+"1509":{},
+"1510":{
+"name":"United LSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"1511":{
+"name":"Wellsville LSD"
+},
+"1601":{
+"name":"Coshocton CSD"
+},
+"1602":{
+"name":"Ridgewood LSD"
+},
+"1603":{
+"name":"River View LSD"
+},
+"1701":{
+"name":"Buckeye Central LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"1702":{
+"name":"Bucyrus CSD"
+},
+"1703":{
+"name":"Colonel Crawford LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"1704":{
+"name":"Crestline EVSD",
+"rate":"0.0025",
+"base":"earned_income"
+},
+"1705":{
+"name":"Galion CSD"
+},
+"1706":{
+"name":"Wynford LSD"
+},
+"1801":{
+"name":"Bay Village CSD"
+},
+"1802":{
+"name":"Beachwood CSD"
+},
+"1803":{
+"name":"Bedford CSD"
+},
+"1804":{
+"name":"Berea CSD"
+},
+"1806":{
+"name":"Heights CSD"
+},
+"1807":{
+"name":"Brooklyn CSD"
+},
+"1808":{
+"name":"Chagrin Falls EVSD"
+},
+"1809":{
+"name":"Cleveland MSD"
+},
+"1810":{
+"name":"Hts. CSD"
+},
+"1811":{
+"name":"Cuyahoga Heights LSD"
+},
+"1812":{
+"name":"East Cleveland CSD"
+},
+"1813":{
+"name":"Euclid CSD"
+},
+"1814":{
+"name":"Fairview Park CSD"
+},
+"1815":{
+"name":"Garfield Heights CSD"
+},
+"1816":{
+"name":"Independence LSD"
+},
+"1817":{
+"name":"Lakewood CSD"
+},
+"1818":{
+"name":"Maple Heights CSD"
+},
+"1819":{
+"name":"Mayfield CSD"
+},
+"1820":{
+"name":"North Olmsted CSD"
+},
+"1821":{
+"name":"North Royalton CSD"
+},
+"1822":{
+"name":"Olmsted Falls CSD"
+},
+"1823":{
+"name":"Orange CSD"
+},
+"1824":{
+"name":"Parma CSD"
+},
+"1825":{
+"name":"Richmond Heights LSD"
+},
+"1826":{
+"name":"Rocky River CSD"
+},
+"1827":{
+"name":"Shaker Heights CSD"
+},
+"1828":{
+"name":"Solon CSD"
+},
+"1829":{
+"name":"South Euclid-Lyndhurst CSD"
+},
+"1830":{
+"name":"Strongsville CSD"
+},
+"1831":{
+"name":"Warrensville Heights CSD"
+},
+"1832":{
+"name":"Westlake CSD"
+},
+"1901":{
+"name":"Ansonia LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"1902":{
+"name":"Arcanum-Butler LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"1903":{
+"name":"Franklin Monroe LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"1904":{
+"name":"Greenville CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"1905":{
+"name":"Mississinawa Valley LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"1906":{
+"name":"Tri-Village LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"1907":{
+"name":"Versailles EVSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2001":{
+"name":"Ayersville LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2002":{
+"name":"Central LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"2003":{
+"name":"Defiance CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"2004":{
+"name":"Hicksville EVSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"2005":{},
+"2101":{
+"name":"Big Walnut LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"2102":{
+"name":"Buckeye Valley LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2103":{
+"name":"Delaware CSD"
+},
+"2104":{
+"name":"Olentangy LSD"
+},
+"2201":{},
+"2202":{
+"name":"Huron CSD"
+},
+"2203":{
+"name":"Kelleys Island LSD"
+},
+"2204":{
+"name":"Margaretta LSD"
+},
+"2205":{
+"name":"Perkins LSD"
+},
+"2206":{
+"name":"Sandusky CSD"
+},
+"2207":{
+"name":"Vermilion LSD"
+},
+"2301":{
+"name":"Amanda-Clearcreek LSD",
+"rate":"0.0200",
+"base":"earned_income"
+},
+"2302":{
+"name":"Berne Union LSD",
+"rate":"0.0200",
+"base":"earned_income"
+},
+"2303":{
+"name":"Bloom-Carroll LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"2304":{
+"name":"Fairfield Union LSD",
+"rate":"0.0200",
+"base":"traditional"
+},
+"2305":{
+"name":"Lancaster CSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"2306":{
+"name":"Liberty Union-Thurston LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"2307":{
+"name":"Pickerington LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2308":{
+"name":"Walnut Township LSD",
+"rate":"0.0175",
+"base":"earned_income"
+},
+"2401":{
+"name":"Miami Trace LSD"
+},
+"2402":{
+"name":"T                        Washington Court House CSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"2501":{
+"name":"Bexley CSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"2502":{
+"name":"Canal Winchester LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"2503":{
+"name":"Columbus CSD"
+},
+"2504":{
+"name":"Grandview Heights CSD"
+},
+"2505":{
+"name":"Hamilton LSD"
+},
+"2506":{
+"name":"Gahanna-Jefferson CSD"
+},
+"2507":{
+"name":"Groveport Madison LSD"
+},
+"2508":{
+"name":"New Albany-Plain LSD"
+},
+"2509":{
+"name":"Reynoldsburg CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"2510":{
+"name":"Hilliard CSD"
+},
+"2511":{
+"name":"South-Western CSD"
+},
+"2512":{
+"name":"Upper Arlington CSD"
+},
+"2513":{
+"name":"Dublin CSD"
+},
+"2514":{
+"name":"Westerville CSD"
+},
+"2515":{
+"name":"V                        Whitehall CSD"
+},
+"2516":{
+"name":"Worthington CSD"
+},
+"2601":{
+"name":"Archbold Area LSD"
+},
+"2602":{
+"name":"Evergreen LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"2603":{
+"name":"Fayette LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2604":{
+"name":"Pettisville LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2605":{
+"name":"Pike-Delta-York LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2606":{
+"name":"Swanton LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"2607":{
+"name":"Wauseon EVSD",
+"rate":"0.0175",
+"base":"earned_income"
+},
+"2701":{
+"name":"Gallia County LSD"
+},
+"2702":{
+"name":"Gallipolis CSD"
+},
+"2801":{
+"name":"Berkshire LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"2802":{
+"name":"Cardinal LSD"
+},
+"2803":{
+"name":"Chardon LSD"
+},
+"2804":{
+"name":"Kenston LSD"
+},
+"2807":{
+"name":"West Geauga LSD"
+},
+"2901":{
+"name":"Adams County/Ohio Valley                                     Beavercreek CSD"
+},
+"2902":{
+"name":"Cedar Cliff LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"2903":{
+"name":"Fairborn CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"2904":{
+"name":"Greeneview LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"2905":{
+"name":"Bellbrook-Sugarcreek LSD"
+},
+"2906":{
+"name":"Xenia Community CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"2907":{
+"name":"Yellow Springs EVSD",
+"rate":"0.0200",
+"base":"traditional"
+},
+"3001":{
+"name":"Cambridge CSD"
+},
+"3002":{
+"name":"East Guernsey LSD"
+},
+"3003":{
+"name":"Rolling Hills LSD"
+},
+"3101":{
+"name":"Cincinnati PSD"
+},
+"3102":{
+"name":"Deer Park Community CSD"
+},
+"3103":{
+"name":"Finneytown LSD"
+},
+"3104":{
+"name":"Forest Hills LSD"
+},
+"3105":{
+"name":"Winton Woods CSD"
+},
+"3106":{
+"name":"Indian Hill EVSD"
+},
+"3107":{
+"name":"J                         Lockland CSD"
+},
+"3108":{
+"name":"Loveland CSD"
+},
+"3109":{
+"name":"Madeira CSD"
+},
+"3110":{
+"name":"Mariemont CSD"
+},
+"3111":{
+"name":"Mount Healthy CSD"
+},
+"3112":{
+"name":"North College Hill CSD"
+},
+"3113":{},
+"3114":{
+"name":"Norwood CSD"
+},
+"3115":{
+"name":"Oak Hills LSD"
+},
+"3116":{
+"name":"Princeton CSD"
+},
+"3117":{
+"name":"Reading Community CSD"
+},
+"3118":{
+"name":"Southwest LSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"3119":{
+"name":"Elmwood Place CSD"
+},
+"3120":{
+"name":"Sycamore Community CSD"
+},
+"3121":{
+"name":"Three Rivers LSD"
+},
+"3122":{
+"name":"Wyoming CSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"3201":{
+"name":"Arcadia LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3202":{
+"name":"Arlington LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"3203":{
+"name":"Cory-Rawson LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"3204":{
+"name":"Findlay CSD"
+},
+"3205":{
+"name":"I                         Liberty-Benton LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"3206":{
+"name":"McComb LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"3207":{
+"name":"Van Buren LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3208":{
+"name":"Vanlue LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3301":{
+"name":"Ada EVSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"3302":{
+"name":"Hardin Northern LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"3303":{
+"name":"Kenton CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3304":{
+"name":"Ridgemont LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"3305":{
+"name":"Riverdale LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3306":{
+"name":"Upper Scioto Valley LSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"3401":{
+"name":"Conotton Valley Union LSD"
+},
+"3402":{
+"name":"Harrison Hills CSD"
+},
+"3501":{
+"name":"Holgate LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"3502":{
+"name":"Liberty Center LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"3503":{
+"name":"Napoleon Area CSD"
+},
+"3504":{
+"name":"Patrick Henry LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"3601":{
+"name":"Bright LSD"
+},
+"3602":{
+"name":"Fairfield LSD"
+},
+"3603":{
+"name":"Greenfield EVSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"3604":{
+"name":"Hillsboro CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3605":{
+"name":"Lynchburg-Clay LSD"
+},
+"3701":{
+"name":"Logan-Hocking LSD"
+},
+"3801":{
+"name":"East Holmes LSD"
+},
+"3802":{
+"name":"West Holmes LSD"
+},
+"3901":{
+"name":"Bellevue CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"3902":{
+"name":"Monroeville LSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"3903":{
+"name":"New London LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"3904":{
+"name":"Norwalk CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"3905":{
+"name":"South Central LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"3906":{
+"rate":"0.0125",
+"base":"traditional"
+},
+"3907":{
+"name":"Willard CSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"4001":{
+"name":"Jackson CSD"
+},
+"4002":{
+"name":"Oak Hill Union LSD"
+},
+"4003":{
+"name":"Wellston CSD"
+},
+"4101":{},
+"4102":{},
+"4103":{
+"name":"Indian Creek LSD"
+},
+"4104":{
+"name":"E    Steubenville CSD"
+},
+"4105":{
+"name":"Toronto CSD"
+},
+"4201":{
+"name":"Centerburg LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"4202":{
+"name":"Danville LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"4203":{
+"name":"East Knox LSD"
+},
+"4204":{
+"name":"Fredericktown LSD"
+},
+"4205":{
+"name":"Mount Vernon CSD"
+},
+"4301":{
+"name":"Fairport Harbor EVSD"
+},
+"4302":{
+"name":"Kirtland LSD"
+},
+"4303":{},
+"4304":{
+"name":"Mentor EVSD"
+},
+"4305":{
+"name":"Painesville City LSD"
+},
+"4306":{},
+"4307":{},
+"4308":{
+"name":"Wickliffe CSD"
+},
+"4309":{
+"name":"Willoughby-Eastlake CSD"
+},
+"4401":{
+"name":"Chesapeake Union EVSD"
+},
+"4402":{
+"name":"Dawson-Bryant LSD"
+},
+"4403":{
+"name":"Fairland LSD"
+},
+"4404":{
+"name":"Ironton CSD"
+},
+"4405":{
+"name":"Rock Hill LSD"
+},
+"4406":{
+"name":"South Point LSD"
+},
+"4407":{
+"name":"Symmes Valley LSD"
+},
+"4501":{
+"name":"F                       Granville EVSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"4502":{
+"name":"Heath CSD"
+},
+"4503":{
+"name":"Johnstown-Monroe LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"4504":{
+"name":"Lakewood LSD"
+},
+"4505":{
+"name":"Licking Heights LSD"
+},
+"4506":{
+"name":"Licking Valley LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"4507":{
+"name":"Newark CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"4508":{
+"name":"North Fork LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"4509":{
+"rate":"0.0050",
+"base":"earned_income"
+},
+"4510":{
+"name":"Southwest Licking LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"4601":{
+"name":"Bellefontaine CSD"
+},
+"4602":{
+"name":"Benjamin Logan LSD"
+},
+"4603":{
+"name":"Indian Lake LSD"
+},
+"4604":{
+"rate":"0.0150",
+"base":"earned_income"
+},
+"4701":{
+"name":"Amherst EVSD"
+},
+"4702":{
+"name":"Avon Lake CSD"
+},
+"4703":{
+"name":"Avon LSD"
+},
+"4704":{
+"name":"Clearview LSD"
+},
+"4705":{
+"name":"Columbia LSD"
+},
+"4706":{
+"name":"Elyria CSD"
+},
+"4707":{
+"name":"Firelands LSD"
+},
+"4708":{
+"name":"Keystone LSD"
+},
+"4709":{
+"name":"Lorain CSD"
+},
+"4710":{
+"name":"Midview LSD"
+},
+"4711":{
+"name":"North Ridgeville CSD"
+},
+"4712":{
+"name":"Oberlin CSD",
+"rate":"0.0200",
+"base":"traditional"
+},
+"4713":{
+"name":"Sheffield-Sheffield Lake CSD"
+},
+"4715":{
+"name":"Wellington EVSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"4801":{
+"name":"Anthony Wayne LSD"
+},
+"4802":{
+"name":"Maumee CSD"
+},
+"4803":{
+"name":"Oregon CSD"
+},
+"4804":{
+"name":"Ottawa Hills LSD"
+},
+"4805":{},
+"4806":{},
+"4807":{
+"name":"Toledo CSD"
+},
+"4808":{
+"name":"Washington LSD"
+},
+"4901":{
+"name":"Jefferson LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"4902":{
+"name":"Jonathan Alder LSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"4903":{
+"name":"London CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"4904":{
+"name":"Madison-Plains LSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"5001":{
+"name":"Austintown LSD"
+},
+"5002":{
+"name":"Boardman LSD"
+},
+"5003":{
+"name":"Campbell CSD"
+},
+"5004":{
+"name":"Canfield LSD"
+},
+"5005":{
+"name":"Jackson-Milton LSD"
+},
+"5006":{
+"name":"Lowellville LSD"
+},
+"5007":{
+"name":"Poland LSD"
+},
+"5008":{
+"name":"Sebring LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"5009":{
+"name":"South Range LSD"
+},
+"5010":{
+"rate":"0.0100",
+"base":"traditional"
+},
+"5011":{
+"name":"Struthers CSD"
+},
+"5012":{
+"name":"West Branch LSD"
+},
+"5013":{},
+"5014":{
+"name":"Youngstown CSD"
+},
+"5101":{
+"name":"Elgin LSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"5102":{
+"name":"Marion CSD"
+},
+"5103":{
+"name":"Pleasant LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"5104":{
+"name":"Ridgedale LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"5105":{
+"name":"River Valley LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"5201":{
+"name":"Black River LSD"
+},
+"5202":{
+"name":"Brunswick CSD"
+},
+"5203":{},
+"5204":{
+"name":"Cloverleaf LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"5205":{},
+"5206":{
+"name":"Medina CSD"
+},
+"5207":{
+"name":"Wadsworth CSD"
+},
+"5301":{},
+"5302":{
+"name":"Meigs LSD"
+},
+"5303":{},
+"5401":{
+"name":"Celina CSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"5402":{
+"name":"Coldwater EVSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"5403":{
+"name":"Marion LSD",
+"rate":"0.0050",
+"base":"earned_income"
+},
+"5405":{
+"name":"Parkway LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"5406":{
+"name":"Fort Recovery LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"5407":{
+"name":"St. Henry Consolidated LSD"
+},
+"5501":{
+"name":"Bethel LSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"5502":{
+"name":"B                                     Bradford EVSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"5503":{
+"name":"Covington EVSD",
+"rate":"0.0200",
+"base":"traditional"
+},
+"5504":{
+"name":"Miami East LSD",
+"rate":"0.0175",
+"base":"earned_income"
+},
+"5505":{
+"name":"Milton-Union EVSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"5506":{
+"name":"Newton LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"5507":{
+"name":"Piqua CSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"5508":{
+"name":"Tipp City EVSD"
+},
+"5509":{
+"name":"Troy CSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"5601":{
+"name":"Switzerland of Ohio LSD"
+},
+"5701":{
+"name":"Brookville LSD"
+},
+"5702":{
+"name":"Centerville CSD"
+},
+"5703":{
+"name":"Dayton CSD"
+},
+"5704":{
+"name":"Jefferson Township LSD"
+},
+"5705":{
+"name":"Kettering CSD"
+},
+"5706":{
+"name":"K                         Mad River LSD"
+},
+"5707":{
+"name":"Miamisburg CSD"
+},
+"5708":{
+"name":"New Lebanon LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"5709":{
+"name":"Northmont CSD"
+},
+"5710":{},
+"5711":{
+"name":"Oakwood CSD"
+},
+"5712":{
+"name":"Trotwood-Madison CSD"
+},
+"5713":{
+"name":"Valley View LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"5714":{
+"name":"Vandalia-Butler CSD"
+},
+"5715":{
+"name":"Huber Heights CSD"
+},
+"5716":{
+"name":"West Carrollton CSD"
+},
+"5801":{
+"name":"Morgan LSD"
+},
+"5901":{
+"name":"Cardington-Lincoln LSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"5902":{
+"rate":"0.0050",
+"base":"traditional"
+},
+"5903":{
+"name":"Mount Gilead EVSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"5904":{
+"name":"Northmor LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"6001":{
+"name":"East Muskingum LSD"
+},
+"6002":{
+"name":"Franklin LSD"
+},
+"6003":{
+"name":"Maysville LSD"
+},
+"6004":{
+"name":"Tri-Valley LSD"
+},
+"6005":{
+"name":"West Muskingum LSD"
+},
+"6006":{
+"name":"Zanesville CSD"
+},
+"6101":{
+"name":"Caldwell EVSD"
+},
+"6102":{
+"name":"Noble LSD"
+},
+"6201":{
+"name":"Benton-Carroll-Salem LSD"
+},
+"6202":{
+"name":"Danbury LSD"
+},
+"6203":{
+"name":"Genoa Area LSD"
+},
+"6204":{
+"name":"Middle Bass LSD"
+},
+"6205":{
+"name":"North Bass LSD"
+},
+"6206":{
+"name":"Port Clinton CSD"
+},
+"6207":{
+"name":"Put-In-Bay LSD"
+},
+"6301":{
+"name":"Antwerp LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"6302":{
+"name":"Paulding EVSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"6303":{
+"name":"Wayne Trace LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"6401":{
+"name":"Crooksville EVSD"
+},
+"6402":{
+"name":"New Lexington CSD"
+},
+"6403":{
+"name":"Northern LSD"
+},
+"6404":{},
+"6501":{
+"name":"Circleville CSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"6502":{
+"name":"Logan Elm LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"6503":{
+"name":"Teays Valley LSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"6504":{
+"name":"Westfall LSD"
+},
+"6601":{},
+"6602":{
+"name":"Scioto Valley LSD"
+},
+"6603":{
+"name":"Waverly CSD"
+},
+"6604":{
+"name":"U                        Western LSD"
+},
+"6701":{
+"name":"Aurora CSD"
+},
+"6702":{
+"name":"Crestwood LSD"
+},
+"6703":{
+"name":"Field LSD"
+},
+"6704":{
+"name":"James A. Garfield LSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"6705":{
+"name":"Kent CSD"
+},
+"6706":{
+"name":"Ravenna CSD"
+},
+"6707":{
+"name":"P                          Rootstown LSD"
+},
+"6708":{},
+"6709":{
+"name":"Streetsboro CSD"
+},
+"6710":{
+"name":"Waterloo LSD"
+},
+"6711":{
+"name":"Windham EVSD"
+},
+"6801":{
+"name":"College Corner LSD"
+},
+"6802":{
+"name":"National Trail LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"6803":{
+"name":"Eaton CSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"6804":{
+"name":"Preble Shawnee LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"6805":{
+"name":"Twin Valley Community LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"6806":{
+"name":"Tri-County North LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"6901":{
+"name":"Columbus Grove LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"6902":{
+"name":"C                        Continental LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"6903":{
+"name":"Jennings LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"6904":{
+"name":"Kalida LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"6905":{
+"name":"Leipsic LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"6906":{
+"name":"New Cleveland LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"6907":{
+"name":"Ottawa-Glandorf LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"6908":{
+"name":"Ottoville LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"6909":{
+"name":"Pandora-Gilboa LSD",
+"rate":"0.0175",
+"base":"traditional"
+},
+"7001":{
+"name":"Clear Fork Valley LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"7002":{},
+"7003":{
+"name":"Lexington LSD"
+},
+"7004":{
+"name":"Lucas LSD"
+},
+"7005":{},
+"7006":{
+"name":"Mansfield CSD"
+},
+"7007":{
+"name":"Plymouth-Shiloh LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"7008":{
+"name":"Shelby CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"7009":{
+"name":"Ontario LSD"
+},
+"7101":{
+"name":"Adena LSD"
+},
+"7102":{
+"name":"Chillicothe CSD"
+},
+"7103":{
+"name":"Huntington LSD"
+},
+"7104":{
+"name":"Paint Valley LSD"
+},
+"7105":{},
+"7106":{
+"name":"Union-Scioto LSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"7107":{
+"name":"Zane Trace LSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"7201":{
+"name":"Clyde-Green Springs EVSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"7202":{
+"name":"Fremont CSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"7203":{
+"name":"Gibsonburg EVSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"7204":{
+"rate":"0.0150",
+"base":"traditional"
+},
+"7205":{
+"name":"Woodmore LSD"
+},
+"7301":{
+"name":"Bloom-Vernon LSD"
+},
+"7302":{
+"name":"Clay LSD"
+},
+"7303":{},
+"7304":{
+"name":"Minford LSD"
+},
+"7305":{
+"name":"New Boston LSD"
+},
+"7306":{},
+"7307":{
+"name":"Portsmouth CSD"
+},
+"7308":{
+"name":"Valley LSD"
+},
+"7309":{
+"name":"Washington-Nile LSD"
+},
+"7310":{
+"name":"Wheelersburg LSD"
+},
+"7402":{
+"name":"Fostoria CSD"
+},
+"7403":{
+"name":"Hopewell-Loudon LSD",
+"rate":"0.0050",
+"base":"earned_income"
+},
+"7404":{
+"name":"New Riegel LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"7405":{
+"name":"Old Fort LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"7406":{
+"name":"Seneca East LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"7407":{
+"name":"Tiffin CSD"
+},
+"7501":{
+"name":"Anna LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"7502":{
+"name":"Botkins LSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"7503":{
+"name":"Fairlawn LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"7504":{
+"name":"Fort Loramie LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"7505":{
+"name":"Hardin-Houston LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"7506":{
+"name":"Jackson Center LSD",
+"rate":"0.0150",
+"base":"earned_income"
+},
+"7507":{
+"name":"Russia LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"7508":{
+"name":"Sidney CSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"7601":{
+"name":"Alliance CSD"
+},
+"7602":{
+"name":"Canton CSD"
+},
+"7603":{
+"name":"Canton LSD"
+},
+"7604":{
+"name":"Fairless LSD"
+},
+"7605":{
+"name":"Jackson LSD"
+},
+"7606":{},
+"7607":{
+"name":"Louisville CSD"
+},
+"7608":{
+"name":"Marlington LSD"
+},
+"7609":{
+"name":"Massillon CSD"
+},
+"7610":{
+"name":"Minerva LSD"
+},
+"7611":{
+"name":"North Canton CSD"
+},
+"7612":{
+"rate":"0.0100",
+"base":"earned_income"
+},
+"7613":{
+"name":"Osnaburg LSD"
+},
+"7614":{},
+"7615":{
+"name":"Plain LSD"
+},
+"7616":{
+"name":"Sandy Valley LSD"
+},
+"7617":{
+"name":"Tuslaw LSD"
+},
+"7701":{
+"name":"Akron CSD"
+},
+"7702":{
+"name":"Barberton CSD"
+},
+"7703":{
+"name":"Copley-Fairlawn CSD"
+},
+"7704":{
+"name":"Coventry LSD"
+},
+"7705":{
+"name":"Cuyahoga Falls CSD"
+},
+"7706":{},
+"7707":{},
+"7708":{
+"name":"Hudson CSD"
+},
+"7709":{
+"name":"Mogadore LSD"
+},
+"7710":{
+"name":"Nordonia Hills CSD"
+},
+"7711":{
+"name":"Norton CSD",
+"rate":"0.0050",
+"base":"earned_income"
+},
+"7712":{
+"name":"Revere LSD"
+},
+"7713":{},
+"7714":{
+"name":"Stow-Munroe Falls CSD"
+},
+"7715":{
+"name":"Tallmadge CSD"
+},
+"7716":{
+"name":"Twinsburg CSD"
+},
+"7717":{
+"name":"Woodridge LSD"
+},
+"7801":{
+"name":"Bloomfield-Mespo LSD"
+},
+"7802":{
+"name":"Bristol LSD"
+},
+"7803":{
+"name":"Brookfield LSD"
+},
+"7804":{
+"name":"Champion LSD"
+},
+"7806":{
+"name":"Mathews LSD"
+},
+"7807":{
+"name":"Girard CSD"
+},
+"7808":{
+"name":"Howland LSD"
+},
+"7809":{
+"name":"Hubbard EVSD"
+},
+"7810":{
+"name":"Joseph Badger LSD"
+},
+"7811":{
+"name":"LaBrae LSD"
+},
+"7812":{
+"name":"Lakeview LSD"
+},
+"7813":{
+"name":"Liberty LSD"
+},
+"7814":{
+"name":"Lordstown LSD"
+},
+"7815":{
+"name":"Maplewood LSD"
+},
+"7816":{
+"name":"McDonald LSD"
+},
+"7817":{
+"name":"Newton Falls EVSD"
+},
+"7818":{
+"name":"Niles CSD"
+},
+"7819":{
+"name":"Southington LSD"
+},
+"7820":{
+"name":"Warren CSD"
+},
+"7821":{
+"name":"Weathersfield LSD"
+},
+"7901":{
+"name":"Claymont CSD"
+},
+"7902":{
+"name":"Dover CSD"
+},
+"7903":{
+"name":"Garaway LSD"
+},
+"7904":{
+"name":"Indian Valley LSD"
+},
+"7905":{
+"name":"Newcomerstown EVSD"
+},
+"7906":{
+"name":"New Philadelphia CSD"
+},
+"7907":{
+"name":"Strasburg-Franklin LSD"
+},
+"7908":{
+"name":"Tuscarawas Valley LSD"
+},
+"8001":{
+"name":"Fairbanks LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8002":{
+"name":"Marysville EVSD"
+},
+"8003":{
+"name":"Miller City-                                     North Union LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8101":{
+"rate":"0.0100",
+"base":"traditional"
+},
+"8102":{
+"name":"Lincolnview LSD"
+},
+"8104":{
+"name":"Van Wert CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8201":{
+"name":"Vinton County LSD"
+},
+"8301":{
+"name":"Carlisle LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8302":{
+"name":"Springboro Community CSD"
+},
+"8303":{
+"name":"Kings LSD"
+},
+"8304":{
+"name":"Franklin CSD"
+},
+"8305":{
+"name":"Lebanon CSD"
+},
+"8306":{
+"name":"Little Miami LSD"
+},
+"8307":{
+"name":"Mason CSD"
+},
+"8308":{
+"name":"Wayne LSD"
+},
+"8401":{
+"name":"Belpre CSD"
+},
+"8402":{
+"name":"Fort Frye LSD"
+},
+"8403":{
+"name":"Frontier LSD"
+},
+"8404":{
+"name":"Marietta CSD"
+},
+"8405":{
+"name":"Warren LSD"
+},
+"8406":{
+"name":"Wolf Creek LSD"
+},
+"8501":{
+"name":"Chippewa LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"8502":{
+"name":"Dalton LSD",
+"rate":"0.0075",
+"base":"traditional"
+},
+"8503":{
+"rate":"0.0050",
+"base":"earned_income"
+},
+"8504":{
+"name":"N                        Norwayne LSD",
+"rate":"0.0075",
+"base":"earned_income"
+},
+"8505":{
+"rate":"0.0125",
+"base":"traditional"
+},
+"8506":{
+"name":"Orrville CSD"
+},
+"8507":{
+"name":"Rittman EVSD"
+},
+"8508":{
+"name":"Waynedale LSD"
+},
+"8509":{
+"name":"Triway LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"8510":{
+"name":"Wooster CSD"
+},
+"8601":{
+"name":"Bryan CSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8602":{
+"name":"Edgerton LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8603":{
+"name":"Edon-Northwest LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"8604":{
+"name":"Millcreek-West Unity LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8605":{
+"name":"Montpelier EVSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"8606":{
+"name":"North Central LSD"
+},
+"8607":{
+"name":"Stryker LSD",
+"rate":"0.0150",
+"base":"traditional"
+},
+"8701":{
+"name":"Bowling Green CSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"8702":{
+"name":"Eastwood LSD",
+"rate":"0.0100",
+"base":"earned_income"
+},
+"8703":{
+"name":"Elmwood LSD",
+"rate":"0.0125",
+"base":"traditional"
+},
+"8704":{},
+"8705":{
+"name":"North Baltimore LSD",
+"rate":"0.0125",
+"base":"earned_income"
+},
+"8706":{
+"name":"Northwood LSD",
+"rate":"0.0025",
+"base":"earned_income"
+},
+"8707":{
+"name":"Otsego LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8708":{
+"name":"Perrysburg EVSD",
+"rate":"0.0050",
+"base":"traditional"
+},
+"8709":{
+"name":"Rossford EVSD"
+},
+"8801":{
+"name":"Carey EVSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8802":{
+"name":"Mohawk LSD",
+"rate":"0.0100",
+"base":"traditional"
+},
+"8803":{
+"name":"Upper Sandusky EVSD",
+"rate":"0.0125",
+"base":"traditional"
+}
+}
+}

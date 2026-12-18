@@ -9,6 +9,10 @@
    "oh_itrc_2025.pdf": {
     "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/itrc-fi.pdf",
     "sha256": "ebd9960d6a8004d6803f0f22238f989043db794e9ebc9aa9fcb3d5588112cb48"
+   },
+   "oh_sd100_2025.pdf": {
+    "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/school_district_income/2025/sd100bundle-fi.pdf",
+    "sha256": "4b065c66f85d9f732e52bc45c78f5ba2d9439c10a9ee1da5dbb95a35bea38a5e"
    }
   }
  },
@@ -674,6 +678,127 @@
     "6": "LINE_6",
     "7": "LINE_7"
    }
+  },
+  "sd100": {
+   "pdf": "oh_sd100_2025.pdf",
+   "pages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "header": {
+    "ssn": "TP_SSN",
+    "sp_ssn": "SP_SSN",
+    "first": "TP_FN",
+    "last": "TP_LN",
+    "sp_first": "SP_FN",
+    "sp_last": "SP_LN",
+    "street": "ADDRESS1",
+    "street2": "ADDRESS2",
+    "city": "CITY",
+    "state": "STATE",
+    "zip": "ZIP",
+    "county": "COUNTY",
+    "mfs_ssn": "SP_SSN_SEP",
+    "ssn_p": "TP_SSN1"
+   },
+   "checkboxes": {
+    "status_1": [
+     0,
+     "CHK_FILING_STATUS",
+     "/1"
+    ],
+    "status_2": [
+     0,
+     "CHK_FILING_STATUS",
+     "/2"
+    ],
+    "status_3": [
+     0,
+     "CHK_FILING_STATUS",
+     "/3"
+    ]
+   },
+   "residency_rows": 6,
+   "lines": {
+    "1": "L1",
+    "2": "L2",
+    "3": "L3",
+    "4": "L4",
+    "5": "L5",
+    "6": "L6",
+    "7": "L7",
+    "8": "L8",
+    "9": "L9",
+    "10": "L10",
+    "11": "L11",
+    "12": "L12",
+    "13": "L14",
+    "14": "L15",
+    "15": "L16",
+    "16": "L17",
+    "17": "L18",
+    "18": "L19",
+    "19": "L20",
+    "20": "L21",
+    "21": "L22"
+   },
+   "neg": {
+    "1": "L1_NEG",
+    "15": "L16_NEG"
+   },
+   "traditional": [
+    {
+     "sd": "COLASD",
+     "22": "COLA23",
+     "23": "COLA24",
+     "24": "COLA25",
+     "25": "COLA26",
+     "26": "COLA27",
+     "27": "COLA28"
+    },
+    {
+     "sd": "COLBSD",
+     "22": "COLB23",
+     "23": "COLB24",
+     "24": "COLB25",
+     "25": "COLB26",
+     "26": "COLB27",
+     "27": "COLB28"
+    }
+   ],
+   "traditional_total": "LINE29",
+   "earned": [
+    {
+     "sd": "COLASD2",
+     "29": "COLA30",
+     "30": "COLA31",
+     "30_neg": "L31A_NEG",
+     "31": "COLA32",
+     "32": "COLA35",
+     "33": "COLA36",
+     "34": "COLA37",
+     "35": "COLA38",
+     "36": "COLA39",
+     "37": "COLA40"
+    },
+    {
+     "sd": "COLBSD2",
+     "29": "COLB30",
+     "30": "COLB31",
+     "30_neg": "L31B_NEG",
+     "31": "COLB32",
+     "32": "COLB35",
+     "33": "COLB36",
+     "34": "COLB37",
+     "35": "COLB38",
+     "36": "COLB39",
+     "37": "COLB40"
+    }
+   ],
+   "earned_total": "LINE41",
+   "withholding_total": "TotalWithholding"
   }
  }
 }

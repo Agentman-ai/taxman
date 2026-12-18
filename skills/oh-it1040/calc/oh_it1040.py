@@ -25,6 +25,16 @@ def _common():
 
 
 SC = _common()
+
+
+def _sd100():
+    spec = importlib.util.spec_from_file_location("oh_sd100", os.path.join(_HERE, "oh_sd100.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+SD = _sd100()
 D, dollars = SC.D, SC.dollars
 SKILL = "oh-it1040"
 
@@ -73,10 +83,9 @@ def run(facts, fed, tax_year=2025, others=None):
             oos.append({"item": f"oh_{k}", "why": why + " Not built."})
     if any(SC.walk(facts, "assets_2025")):
         oos.append({"item": "oh_bonus_depreciation", "why": "Assets placed in service in 2025: Ohio adds back 5/6 of federal 168(k) and 179 depreciation (Schedule of Adjustments Line 9). Not built."})
-    if oh.get("school_district_income_tax"):
-        oos.append({"item": "oh_sd100", "why": "School district income tax return (SD 100) for a district with an income tax. Not built: file it separately."})
-    elif oh.get("school_district_income_tax") is None:
-        notes.append("If your school district has an income tax (tax.ohio.gov/SDlookup), you also file an SD 100; Taxman doesn't prepare it. City income tax is filed with your municipality.")
+    if not oh.get("school_district_number") and not oh.get("school_districts"):
+        open_items.append({"gap_id": "oh_school_district", "question": "What is your four-digit Ohio school district number (tax.ohio.gov/Finder)? If you moved during 2025, each district with your dates there (MM-DD)."})
+    notes.append("City income tax is filed with your municipality; Taxman doesn't prepare it.")
 
     L, A, B, CR = {}, {}, {}, {}
     L["1"] = dollars(F.get("11b", F.get("11a")))
@@ -201,12 +210,19 @@ def run(facts, fed, tax_year=2025, others=None):
     if L["8b"]:
         notes.append(f"Business income: ${B['13']:,} deducted (Schedule of Business Income); ${B['15']:,} taxed at 3%.")
 
-    return {"skill": SKILL, "tax_year": Y, "rules_status": c["status"], "lines": L, "magi": magi, "magi_less_exemptions": magi_less,
+    r = {"skill": SKILL, "tax_year": Y, "rules_status": c["status"], "lines": L, "magi": magi, "magi_less_exemptions": magi_less,
             "exemption_each": per, "schedule_adjustments": A if (A["12"] or A["47"]) else None, "medical_worksheet": W if W["9"] else None,
             "schedule_business": B if B["10"] else None, "schedule_credits": CR if CR["40"] else None, "it_rc": RC,
             "schedule_dependents": deps, "oh_withholding": wit, "open_items": open_items, "out_of_scope": oos, "notes": notes,
             "summary": {"ohio_agi": L["3"], "exemptions": L["4"], "tax": L["8c"], "credits": L["9"], "use_tax": L["12"],
                         "total_tax": L["13"], "payments": L["17"], "refund": L["26"], "amount_owed": L["22"]}}
+    sd = SD.run(facts, fed, r, Y)
+    r["sd100"] = sd
+    if sd:
+        r["open_items"] += sd["open_items"]; r["notes"] += sd["notes"]
+        r["summary"].update({"school_district_tax": sd["summary"]["tax"], "school_district_refund": sd["summary"]["refund"],
+                             "school_district_amount_owed": sd["summary"]["amount_owed"]})
+    return r
 
 
 def qualifying_income(facts):
@@ -260,4 +276,9 @@ def review_checklist(r, facts):
         att.append("the Unreimbursed Medical Care Expenses Worksheet")
     out = ["Sign page 2 (both spouses on a joint return).", "Include: " + (", ".join(att) if att else "nothing else") + "."]
     out.append("Mail to " + (m["payment"] + f" with the Ohio Universal Payment Coupon and your payment of ${L['22']:,} (or pay at tax.ohio.gov/pay)" if L["22"] else m["no_payment"]) + ".")
+    sd = r.get("sd100")
+    if sd:
+        sm = load_rules(r["tax_year"])["sd_mailing"]["value"]; S = sd["lines"]
+        out.append("SD 100 (school district return): sign page 2" + (", include the Schedule of School District Withholding and the W-2s showing it" if S["11"] else "") +
+                   ", and mail it separately to " + (sm["payment"] + f" with the SD Ohio Universal Payment Coupon and ${S['18']:,} payable to School District Income Tax" if S["18"] else sm["no_payment"]) + ".")
     return out

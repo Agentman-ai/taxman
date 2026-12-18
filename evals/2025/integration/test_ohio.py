@@ -40,6 +40,19 @@ class Ohio(unittest.TestCase):
         oh = s["ohio"]["form_it1040"]
         self.assertEqual((oh["ohio_agi"], oh["tax"], oh["credits"], oh["refund"]), (35847, 545, 250, 305))
 
+    def test_school_district_return(self):
+        f, s, rv = run("sugar_grove_earned.json")
+        self.assertEqual(cli.check(f), [])
+        oh = s["ohio"]["form_it1040"]
+        # SD 100 worked by hand in skills/oh-it1040/tests/test_oh_sd100.py
+        self.assertEqual((oh["school_district_tax"], oh["school_district_amount_owed"]), (1822, 522))
+        self.assertTrue(any("SD 100" in line for line in rv["ohio"]["checklist"]))
+
+    def test_school_district_mover(self):
+        f, s, rv = run("lancaster_mover.json")
+        self.assertEqual(cli.check(f), [])
+        self.assertEqual(s["ohio"]["form_it1040"]["school_district_tax"], 736)
+
 
 if __name__ == "__main__":
     unittest.main()

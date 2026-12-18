@@ -49,6 +49,13 @@ class Form(_StateForm):
             self.put(neg, "-")
 
 
+def majority_district(facts):
+    """The IT 1040 asks for the school district lived in for most of the year."""
+    rows = (facts.get("ohio") or {}).get("school_districts") or []
+    span = lambda x: date.fromisoformat(f"2001-{x.get('to', '12-31')}") - date.fromisoformat(f"2001-{x.get('from', '01-01')}")
+    return str(max(rows, key=span).get("number")) if rows else ""
+
+
 def it1040(r, facts, Y):
     f = Form("it1040", Y)
     h = f.map["header"]
@@ -56,7 +63,7 @@ def it1040(r, facts, Y):
     addr = facts.get("address") or {}
     oh = facts.get("ohio") or {}
     status = facts.get("filing_status", "single")
-    for k, v in (("ssn", digits(ssn)), ("ssn_p2", digits(ssn)), ("sd", digits(oh.get("school_district_number"))), ("first", first.upper()), ("last", last.upper()),
+    for k, v in (("ssn", digits(ssn)), ("ssn_p2", digits(ssn)), ("sd", digits(oh.get("school_district_number") or majority_district(facts))), ("first", first.upper()), ("last", last.upper()),
                  ("street", (addr.get("street") or "").upper()), ("street2", (addr.get("apt") or "").upper()), ("city", (addr.get("city") or "").upper()),
                  ("state", (addr.get("state") or "").upper()), ("zip", digits(addr.get("zip"))[:5]), ("county", (oh.get("county") or "")[:4].upper())):
         f.put(h[k], v)
@@ -133,13 +140,69 @@ def itrc(r, facts, Y):
     return f
 
 
+def sd100(r, facts, Y):
+    """Ohio SD 100: residency schedule, lines 1-21, the traditional and earned income base schedules (two columns
+    each) and the Schedule of School District Withholding (five W-2s)."""
+    SDR = r.get("sd100")
+    if not SDR:
+        return None
+    f = Form("sd100", Y)
+    mp = f.map; h = mp["header"]
+    first, last, sfirst, slast, full, ssn, sssn = SC.names(facts)
+    addr = facts.get("address") or {}
+    oh = facts.get("ohio") or {}
+    status = facts.get("filing_status", "single")
+    for k, v in (("ssn", digits(ssn)), ("ssn_p", digits(ssn)), ("first", first.upper()), ("last", last.upper()),
+                 ("street", (addr.get("street") or "").upper()), ("street2", (addr.get("apt") or "").upper()), ("city", (addr.get("city") or "").upper()),
+                 ("state", (addr.get("state") or "").upper()), ("zip", digits(addr.get("zip"))[:5]), ("county", (oh.get("county") or "")[:4].upper())):
+        f.put(h[k], v)
+    if status == "mfj":
+        f.put(h["sp_ssn"], digits(sssn)); f.put(h["sp_first"], sfirst.upper()); f.put(h["sp_last"], (slast or last).upper())
+    if status == "mfs":
+        f.put(h["mfs_ssn"], digits(sssn))
+    f.box("status_2" if status == "mfj" else "status_3" if status == "mfs" else "status_1")
+    for i, row in enumerate(SDR["residency"][:mp["residency_rows"]]):
+        f.put(f"SD_NUM{i if i != 1 else '1A'}", row["number"])
+        if i:
+            f.put(f"RES_START{i}", row["from"])
+        f.put(f"RES_END{i}", row["to"]); f.put(f"day{i}", str(row["days"])); f.put(f"res_factor{i}", f"{row['factor']:.4f}")
+        if row["who"] in ("both", "taxpayer"):
+            f.check_raw(0, f"PRIMARY_CHK{i}", "/1")
+        if status == "mfj" and row["who"] in ("both", "spouse"):
+            f.check_raw(0, f"SPOUSE_CHK{i}", "/1")
+    S = SDR["lines"]
+    for k, fld in mp["lines"].items():
+        f.amount(fld, S.get(k), blank_zero=k not in ("1", "3", "4", "5", "10", "13", "15"), neg=mp["neg"].get(k))
+    for col, fm in zip(SDR["traditional"], mp["traditional"]):
+        f.put(fm["sd"], col["sd"]); f.put(fm["24"], col["24"][2:])
+        for k in ("22", "23", "25", "26", "27"):
+            f.amount(fm[k], col[k], blank_zero=k == "26")
+    if SDR["traditional"]:
+        f.amount(mp["traditional_total"], S["28"], blank_zero=False)
+    for col, fm in zip(SDR["earned"], mp["earned"]):
+        f.put(fm["sd"], col["sd"]); f.put(fm["34"], col["34"][2:])
+        f.amount(fm["30"], col["30"], neg=fm["30_neg"])
+        for k in ("29", "31", "32", "33", "35", "36", "37"):
+            f.amount(fm[k], col[k], blank_zero=k in ("29", "36"))
+    if SDR["earned"]:
+        f.amount(mp["earned_total"], S["38"], blank_zero=False)
+    if S["11"]:
+        f.amount(mp["withholding_total"], S["11"])
+        for i, w in enumerate(SDR["withholding"][:5], 1):
+            b = f"SchedW_B_L{i}_"
+            f.put(b + "PS", w["ps"]); f.put(b + "SD", w["sd"]); f.put(b + "EIN", digits(w["ein"])); f.put(b + "OHID", digits(w["ohid"])[:8])
+            f.amount(b + "WAGE", w["wages"]); f.amount(b + "FITW", w["fitw"]); f.amount(b + "OHWAGE", w["sd_wages"]); f.amount(b + "OHIT", w["sd_tax"])
+    f.pages = mp["pages"] if S["11"] else mp["pages"][:3]
+    return f
+
+
 def fill(r, facts, tax_year, out_dir, stem="return-oh"):
     problems = check_forms(tax_year)
     if problems:
         raise FileNotFoundError("Ohio forms not ready: " + "; ".join(problems))
     os.makedirs(out_dir, exist_ok=True)
     files = []
-    for key, form in (("it1040", it1040(r, facts, tax_year)), ("itrc", itrc(r, facts, tax_year))):
+    for key, form in (("it1040", it1040(r, facts, tax_year)), ("itrc", itrc(r, facts, tax_year)), ("sd100", sd100(r, facts, tax_year))):
         if form is not None:
             files.append((form.write(os.path.join(out_dir, f"{stem}-{key}.pdf")), form.pages))
     packet = SC.packet(files, os.path.join(out_dir, f"{stem}-packet.pdf"))

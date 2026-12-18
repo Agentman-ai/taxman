@@ -23,5 +23,8 @@
  "eic_rate": {"value": "0.30", "source": "Schedule of Credits Instructions (2025), Line 13: 30% of the federal EIC, nonrefundable."},
  "reciprocal_states": {"value": ["IN", "KY", "MI", "PA", "WV"], "source": "IT RC Instructions (2025): don't enter wages earned in Indiana, Kentucky, Michigan, Pennsylvania or West Virginia while an Ohio resident (reciprocal agreements)."},
  "mailing": {"value": {"payment": "OHIO DEPARTMENT OF TAXATION, P.O. BOX 2057, COLUMBUS OH 43270-2057", "no_payment": "OHIO DEPARTMENT OF TAXATION, P.O. BOX 2679, COLUMBUS OH 43270-2679"},
-   "source": "IT 1040 (2025), page 2, Mail to."}
+   "source": "IT 1040 (2025), page 2, Mail to."},
+ "sd_senior_credit": {"value": 50, "source": "2025 SD 100 instructions, Lines 26 and 36: $50 per district for a taxpayer 65 or older at the end of the tax year (R.C. 5748.06)."},
+ "sd_mailing": {"value": {"payment": "OHIO DEPARTMENT OF TAXATION, P.O. BOX 182389, COLUMBUS OH 43218-2389", "no_payment": "OHIO DEPARTMENT OF TAXATION, P.O. BOX 182197, COLUMBUS OH 43218-2197"},
+   "source": "SD 100 (2025), page 2, Mail to."}
 }
