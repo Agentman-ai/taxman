@@ -1,0 +1,8 @@
+{
+ "note": "Every path under facts.north_carolina that skills/nc-d400 reads. taxman check accepts these; open_keys take any key beneath them.",
+ "paths": ["residency", "county", "tax_exempt_interest_from_nc", "us_obligation_fund_dividends", "bailey_retirement", "uniformed_services_retirement",
+  "veteran", "veteran.taxpayer", "veteran.spouse", "federal_extension", "mortgage_interest", "claim_of_right_repayment", "itemize", "spouse_itemizes",
+  "other_states", "other_states[]", "other_states[].state", "other_states[].income", "other_states[].tax", "tc_total_income",
+  "use_tax", "withholding", "withholding_1099", "estimated_payments", "apply_to_next_year", "partnerships", "business_credits", "net_operating_loss"],
+ "open_keys": []
+}

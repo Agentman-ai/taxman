@@ -1,0 +1,20 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "North Carolina Individual Income Tax, Form D-400 (full-year resident)",
+ "source": "2025 D-401 Individual Income Tax Instructions and the 2025 D-400, D-400 Schedule S, Schedule A and D-400TC, ncdor.gov.",
+ "tax_rate": {"value": "0.0425", "source": "D-401 (2025), What is the Tax Rate?: for tax year 2025 the rate is 4.25%; Line 15 multiplies Line 14 by 0.0425."},
+ "standard_deduction": {"value": {"single": 12750, "mfj": 25500, "mfs": 12750, "hoh": 19125, "qss": 25500}, "source": "D-401 (2025), Line 11: single $12,750; married filing jointly $25,500; married filing separately $12,750 (if the spouse doesn't itemize); head of household $19,125; qualifying widow(er)/surviving spouse $25,500."},
+ "child_deduction": {"value": {
+    "mfj": [[40000, 3000], [60000, 2500], [80000, 2000], [100000, 1500], [120000, 1000], [140000, 500], [null, 0]],
+    "hoh": [[30000, 3000], [45000, 2500], [60000, 2000], [75000, 1500], [90000, 1000], [105000, 500], [null, 0]],
+    "single": [[20000, 3000], [30000, 2500], [40000, 2000], [50000, 1500], [60000, 1000], [70000, 500], [null, 0]]},
+   "source": "D-401 (2025), Line 10, Child Deduction Table: per qualifying child (federal child tax credit) by federal AGI; married filing jointly and qualifying widow(er) use the first table, head of household the second, single and married filing separately the third."},
+ "mortgage_property_tax_limit": {"value": 20000, "source": "D-400 Schedule A (2025), Line 4 and instructions: home mortgage interest and real estate property taxes together at most $20,000 (both spouses combined)."},
+ "medical_agi_floor": {"value": "0.075", "source": "D-400 Schedule A (2025), Line 7c: federal AGI times 7.5%."},
+ "use_tax_table": {"value": {"rows": [[2200, 1], [3700, 2], [5200, 3], [6700, 4], [8100, 5], [9600, 6], [11100, 7], [12600, 8], [14100, 9], [15600, 10], [17000, 11], [18500, 12], [20000, 13], [21500, 14], [23000, 15], [24400, 16], [25900, 17], [27400, 18], [28900, 19], [30400, 20], [31900, 21], [33300, 22], [34800, 23], [36300, 24], [37800, 25], [39300, 26], [40700, 27], [42200, 28], [43700, 29], [45200, 30]], "over_rate": "0.000675"},
+   "source": "D-401 (2025), Consumer Use Tax table for taxpayers without complete records, by D-400 Line 14 (at least / but less than); $45,200 and over, Line 14 x .000675."},
+ "ratio_places": {"value": 4, "source": "D-400TC (2025), Line 3: divide Line 2 by Line 1, round to four decimal places."},
+ "mailing": {"value": {"refund": "NC DEPARTMENT OF REVENUE, PO BOX R, RALEIGH NC 27634-0001", "no_refund": "NC DEPARTMENT OF REVENUE, PO BOX 25000, RALEIGH NC 27640-0640"},
+   "source": "D-401 (2025), Where Do I File?"}
+}

@@ -1,0 +1,12 @@
+{"tax_year": 2025, "filing_status": "mfj", "digital_assets": false,
+ "names": {"taxpayer_first": "James", "taxpayer_last": "Carter", "spouse_first": "Amy", "spouse_last": "Carter"}, "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "410 Oberlin Rd", "city": "Raleigh", "state": "NC", "zip": "27605"},
+ "taxpayer_date_of_birth": "1983-05-05", "spouse_date_of_birth": "1985-11-11",
+ "w2s": [{"person": "taxpayer", "employer": "Research Triangle Labs", "box1": 72000, "box2": 6000, "box3": 72000, "box4": 4464, "box5": 72000, "box6": 1044,
+          "box15_state": "NC", "box16_state_wages": 72000, "box17_state_tax": 2900},
+         {"person": "spouse", "employer": "Wake County Schools", "box1": 38000, "box2": 2000, "box3": 38000, "box4": 2356, "box5": 38000, "box6": 551,
+          "box15_state": "NC", "box16_state_wages": 38000, "box17_state_tax": 1400}],
+ "interest": [{"payer": "First Citizens", "box1_interest": 600, "box3_treasury_interest": 400}],
+ "dependents": [{"first_name": "Owen", "last_name": "Carter", "relationship": "son", "date_of_birth": "2016-03-03", "months_lived_with_you": 12, "ssn": ""},
+                {"first_name": "Lily", "last_name": "Carter", "relationship": "daughter", "date_of_birth": "2019-07-07", "months_lived_with_you": 12, "ssn": ""}],
+ "north_carolina": {"county": "WAKE", "use_tax": "table"}}

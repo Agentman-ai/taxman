@@ -1,0 +1,276 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "d400_2025.pdf": {
+    "url": "https://www.ncdor.gov/2025-d-400-web-filled-version/open",
+    "sha256": "2bf6e0b44e628a05cc401d22f7cf6f8c7b39db529d345f4bcf7d93ccfe170d63"
+   },
+   "d400_schedule_s_2025.pdf": {
+    "url": "https://www.ncdor.gov/2025-d-400-schedule-s-web-fill-version/open",
+    "sha256": "69f5c9f6f4b84a875855a5136d68dbed7face370c26df533c0938210df79bc01"
+   },
+   "d400_schedule_a_2025.pdf": {
+    "url": "https://www.ncdor.gov/2025-d-400-schedule-web-fill-version/open",
+    "sha256": "f8b7869a40f8f3ca717bf57ba830e708fa58a8ed1972ae6e11fdfd8b3cd9929f"
+   },
+   "d400tc_2025.pdf": {
+    "url": "https://www.ncdor.gov/2025-d-400tc-web-fill-version/open",
+    "sha256": "ad5e5572836392707b47afc0d279ef1826f2fe63f60643b48b1c9305df4d10aa"
+   }
+  }
+ },
+ "forms": {
+  "d400": {
+   "pdf": "d400_2025.pdf",
+   "header": {
+    "ssn": "y_d400wf_ssn1",
+    "sp_ssn": "y_d400wf_ssn2",
+    "first": "y_d400wf_fname1",
+    "mi": "y_d400wf_mi1",
+    "last": "y_d400wf_lname1",
+    "sp_first": "y_d400wf_fname2",
+    "sp_mi": "y_d400wf_mi2",
+    "sp_last": "y_d400wf_lname2",
+    "street": "y_d400wf_add",
+    "apt": "y_d400wf_apartment number",
+    "city": "y_d400wf_city",
+    "state": "y_d400wf_state",
+    "zip": "y_d400wf_zip",
+    "county": "y_d400wf_county",
+    "last10": "y_d400wf_lname2_PG2",
+    "mfs_name": "y_d400wf_sname2",
+    "mfs_ssn": "y_d400wf_sssn2"
+   },
+   "checkboxes": {
+    "status_single": [
+     1,
+     "y_d400wf_fstat1",
+     "/Yes"
+    ],
+    "status_mfj": [
+     1,
+     "y_d400wf_fstat2",
+     "/Yes"
+    ],
+    "status_mfs": [
+     1,
+     "y_d400wf_fstat3",
+     "/Yes"
+    ],
+    "status_hoh": [
+     1,
+     "y_d400wf_fstat4",
+     "/Yes"
+    ],
+    "status_qss": [
+     1,
+     "y_d400wf_fstat5",
+     "/Yes"
+    ],
+    "res_tp_yes": [
+     1,
+     "y_d400wf_rs1yes",
+     "/Yes"
+    ],
+    "res_sp_yes": [
+     1,
+     "y_d400wf_rs2yes",
+     "/Yes"
+    ],
+    "vet_tp_yes": [
+     1,
+     "y_d400wf_v1yes",
+     "/Yes"
+    ],
+    "vet_tp_no": [
+     1,
+     "y_d400wf_v2no",
+     "/Yes"
+    ],
+    "vet_sp_yes": [
+     1,
+     "y_d400wf_sv1yes",
+     "/Yes"
+    ],
+    "vet_sp_no": [
+     1,
+     "y_d400wf_sv1no",
+     "/Yes"
+    ],
+    "fedext_no": [
+     1,
+     "y_d400wf_fedex1no",
+     "/Yes"
+    ],
+    "std": [
+     1,
+     "y_d400wf_ncstandarddeduction",
+     "/Yes"
+    ],
+    "itemized": [
+     1,
+     "y_d400wf_ncitemizeddeduction",
+     "/Yes"
+    ],
+    "no_use_tax": [
+     2,
+     "y_d400wf_Consumer Use Tax",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "6": "y_d400wf_li6_good",
+    "7": "y_d400wf_li7_good",
+    "8": "y_d400wf_li8_good",
+    "9": "y_d400wf_li9_good",
+    "10a": "y_d400wf_li10a_good",
+    "10b": "y_d400wf_li10b_good",
+    "11": "y_d400wf_li11_page1_good",
+    "12a": "y_d400wf_li12a_pg1_good",
+    "12b": "y_d400wf_li12b_pg1_good",
+    "13": "y_d400wf_li13_page1_good",
+    "14": "y_d400wf_li14_pg1_good",
+    "15": "y_d400wf_li15_pg1_good",
+    "16": "y_d400wf_li16_pg2_good",
+    "17": "y_d400wf_li17_pg2_good",
+    "18": "y_d400wf_li18_pg2_good",
+    "19": "y_d400wf_li19_pg2_good",
+    "20a": "y_d400wf_li20a_pg2_good",
+    "20b": "y_d400wf_li20b_pg2_good",
+    "21a": "y_d400wf_li21a_pg2_good",
+    "21b": "y_d400wf_li21b_pg2_good",
+    "21c": "y_d400wf_li21c_pg2_good",
+    "21d": "y_d400wf_li21d_pg2_good",
+    "22": "y_d400wf_li22_pg2_good",
+    "23": "y_d400wf_li23_pg2_good",
+    "24": "y_d400wf_li24_pg2_good",
+    "25": "y_d400wf_li25_pg2_good",
+    "26a": "y_d400wf_li26a_pg2_good",
+    "26b": "y_d400wf_li26b_pg2_good",
+    "26c": "y_d400wf_li26c_pg2_good",
+    "26d": "y_d400wf_li26d_pg2_good",
+    "26e": "y_d400wf_li26e_pg2_good",
+    "27": "y_d400wf_li27_pg2_good",
+    "28": "y_d400wf_li28_pg2_good",
+    "29": "y_d400wf_li29_pg2_good",
+    "30": "y_d400wf_li30_pg2_good",
+    "31": "y_d400wf_li31_pg2_good",
+    "32": "y_d400wf_li32_pg2_good",
+    "33": "y_d400wf_li33_pg2_good",
+    "34": "y_d400wf_li34_pg2_good"
+   }
+  },
+  "schs": {
+   "pdf": "d400_schedule_s_2025.pdf",
+   "header": {
+    "last10": "y_d400wf_lname2_PG2",
+    "ssn": "y_d400schswf_ssn"
+   },
+   "checkboxes": {},
+   "lines": {
+    "1": "y_d400schswf_li1_good",
+    "2": "y_d400schswf_li2_good",
+    "3": "y_d400schswf_li3_good",
+    "4": "y_d400schswf_li4_good",
+    "5": "y_d400schswf_li5_good",
+    "6": "y_d400schswf_li6_good",
+    "7": "y_d400schswf_li7_good",
+    "8": "y_d400schswf_li8_good",
+    "9": "y_d400schswf_li9_good",
+    "10": "y_d400schswf_li10_good",
+    "11": "y_d400schswf_li11_good",
+    "12": "y_d400schswf_li12_good",
+    "13": "y_d400schswf_li13_good",
+    "14": "y_d400schswf_li14_good",
+    "15": "y_d400schswf_li15_good",
+    "16": "y_d400schswf_li16_good",
+    "17": "y_d400schswf_li17_good",
+    "18": "y_d400schswf_li18_good",
+    "19": "y_d400schswf_li19_good",
+    "20": "y_d400schswf_li20_good",
+    "21": "y_d400schswf_li21_good",
+    "22": "y_d400schswf_li22_good",
+    "25": "y_d400schswf_li25_good",
+    "26": "y_d400schswf_li26_good",
+    "27": "y_d400schswf_li27_good",
+    "28": "y_d400schswf_li28_good",
+    "29": "y_d400schswf_li29_good",
+    "30": "y_d400schswf_li30_good",
+    "31": "y_d400schswf_li31_good",
+    "32": "y_d400schswf_li32_good",
+    "33": "y_d400schswf_li33_good",
+    "34": "y_d400schswf_li34_good",
+    "35": "y_d400schswf_li35_good",
+    "36": "y_d400schswf_li36_good",
+    "37": "y_d400schswf_li37_good",
+    "39": "y_d400schswf_li39_good",
+    "40": "y_d400schswf_li40_good",
+    "41": "y_d400schswf_li41_good",
+    "23a": "y_d400schswf_li23a_good",
+    "23b": "y_d400schswf_li23b_good",
+    "23c": "y_d400schswf_li23c_good",
+    "23d": "y_d400schswf_li23d_good",
+    "23e": "y_d400schswf_li23e_good",
+    "23f": "y_d400schswf_li23f_good",
+    "24a": "y_d400schswf_li24a_good",
+    "24b": "y_d400schswf_li24b_good",
+    "24c": "y_d400schswf_li24c_good",
+    "24d": "y_d400schswf_li24d_good",
+    "24e": "y_d400schswf_li24e_good",
+    "24f": "y_d400schswf_li24f_good",
+    "38a": "y_d400schswf_li38a_good",
+    "38b": "y_d400schswf_li38b_good",
+    "38c": "y_d400schswf_li38c_good"
+   }
+  },
+  "scha": {
+   "pdf": "d400_schedule_a_2025.pdf",
+   "header": {
+    "last10": "y_d400_sch_a_wf_lname",
+    "ssn": "y_d400_sch_a_wf_ssn"
+   },
+   "checkboxes": {},
+   "lines": {
+    "1": "y_d400_sch_a_wf_li1",
+    "2": "y_d400_sch_a_wf_li2",
+    "3": "y_d400_sch_a_wf_li3",
+    "4": "y_d400_sch_a_wf_li4",
+    "5": "y_d400_sch_a_wf_li5",
+    "6": "y_d400_sch_a_wf_li6",
+    "7a": "y_d400_sch_a_wf_li7a",
+    "7b": "y_d400_sch_a_wf_li7b",
+    "7c": "y_d400_sch_a_wf_li7c",
+    "7d": "y_d400_sch_a_wf_li7d",
+    "8": "y_d400_sch_a_wf_li8",
+    "9": "y_d400_sch_a_wf_li9",
+    "10": "y_d400_sch_a_wf_li10"
+   }
+  },
+  "tc": {
+   "pdf": "d400tc_2025.pdf",
+   "header": {
+    "last10": "y_d400wf_lname2_PG2",
+    "ssn": "y_d400tcwf_ssn"
+   },
+   "checkboxes": {},
+   "lines": {
+    "1": "y_d400tcwf_li1_good",
+    "2": "y_d400tcwf_li2_good",
+    "3": "y_d400tcwf_li3_good",
+    "4": "y_d400tcwf_li4_good",
+    "5": "y_d400tcwf_li5_good",
+    "6": "y_d400tcwf_li6_good",
+    "7a": "y_d400tcwf_li7a_good",
+    "7b": "y_d400tcwf_li7b_good",
+    "14": "y_d400tcwf_li14_good",
+    "15": "y_d400tcwf_li15_good",
+    "16": "y_d400tcwf_li16_good",
+    "17": "y_d400tcwf_li17_good",
+    "18": "y_d400tcwf_li18_good",
+    "19": "y_d400tcwf_li19_good",
+    "20": "y_d400tcwf_li20_good"
+   }
+  }
+ }
+}

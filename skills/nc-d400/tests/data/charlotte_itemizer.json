@@ -1,0 +1,8 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Maria", "taxpayer_last": "Lopez"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "2200 South Blvd", "city": "Charlotte", "state": "NC", "zip": "28203"},
+ "taxpayer_date_of_birth": "1980-01-30",
+ "w2s": [{"person": "taxpayer", "employer": "Queen City Bank", "box1": 95000, "box2": 11000, "box3": 95000, "box4": 5890, "box5": 95000, "box6": 1378,
+          "box15_state": "NC", "box16_state_wages": 95000, "box17_state_tax": 3600}],
+ "itemized_facts": {"mortgage_interest_1098": 18000, "real_estate_tax": 5000, "state_income_or_sales_tax": 3600, "charitable_cash": 4000},
+ "north_carolina": {"county": "MECKL", "use_tax": 0}}
