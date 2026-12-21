@@ -1,0 +1,79 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "names": {
+  "taxpayer_first": "Test",
+  "taxpayer_last": "Investor"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "1 Test Rd",
+  "city": "Trenton",
+  "state": "NJ",
+  "zip": "08601"
+ },
+ "digital_assets": false,
+ "main_home_in_us": true,
+ "taxpayer_date_of_birth": "1970-06-01",
+ "taxpayer_blind": false,
+ "interest": [
+  {
+   "payer": "Bank",
+   "box1_interest": 20000
+  },
+  {
+   "payer": "Treasury",
+   "box1_interest": 0,
+   "box3_treasury_interest": 10000
+  }
+ ],
+ "dividends": [
+  {
+   "payer": "Fund",
+   "box1a_ordinary": 80000,
+   "box1b_qualified": 60000,
+   "box7_foreign_tax": 250,
+   "foreign_source_income": 15000,
+   "foreign_qualified_dividends_and_cgd": 15000
+  }
+ ],
+ "sales": [
+  {
+   "description": "LT lot",
+   "date_acquired": "2015-01-02",
+   "date_sold": "2025-06-02",
+   "proceeds": 300000,
+   "basis": 100000,
+   "basis_reported": true,
+   "reported_on": "1099-B"
+  },
+  {
+   "description": "ST lot",
+   "date_acquired": "2025-01-02",
+   "date_sold": "2025-06-02",
+   "proceeds": 120000,
+   "basis": 100000,
+   "basis_reported": true,
+   "reported_on": "1099-B"
+  }
+ ],
+ "long_term_carryover": 50000,
+ "itemized_facts": {
+  "state_income_or_sales_tax": 40000,
+  "real_estate_tax": 25000,
+  "mortgage_interest_1098": 10000,
+  "charitable_cash": 10000
+ },
+ "estimated_payments": 60000,
+ "new_jersey": {
+  "property": {
+   "property_taxes_paid": 25000
+  },
+  "use_tax": 0,
+  "full_year_health_coverage": true,
+  "estimated_payments": 20000,
+  "county_municipality_code": "1111"
+ }
+}

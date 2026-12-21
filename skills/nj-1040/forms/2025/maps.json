@@ -13,6 +13,10 @@
    "njcoj_2025.pdf": {
     "url": "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/schedulenjcoj.pdf",
     "sha256": "33da250759b41423063093fa18f563f9438b67ce6c8dc074cb8a7a9aa525f0f5"
+   },
+   "njdop_2025.pdf": {
+    "url": "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/schedulenjdop-wcc.pdf",
+    "sha256": "3e4dc9b1adcf8d61e65fba58eee073dbdf069a8ed21e019793521648548c73bd"
    }
   },
   "note": "NJ-1040 digit boxes located by position: each line's row of one-character boxes next to the printed line number, read left to right; the last two boxes are cents"
@@ -1356,6 +1360,84 @@
     "9a": "9a",
     "9A": "9",
     "9B": " 0 9"
+   }
+  },
+  "njdop": {
+   "pdf": "njdop_2025.pdf",
+   "header": {
+    "name": "Names as shown on Form NJ1040",
+    "ssn": "Social Security Number"
+   },
+   "checkboxes": {},
+   "rows": [
+    {
+     "description": "Kind of property and description1",
+     "acquired": "Date acquired mmddyyyy1",
+     "sold": "Date sold mmddyyyy1",
+     "proceeds": "Gross sales price1",
+     "basis": "Cost or other basis as adjusted see instructions and expense of sale1",
+     "gain": "f1",
+     "cents": "f1a"
+    },
+    {
+     "description": "Kind of property and description1_2",
+     "acquired": "Date acquired mmddyyyy1_2",
+     "sold": "Date sold mmddyyyy1_2",
+     "proceeds": "Gross sales price1_2",
+     "basis": "Cost or other basis as adjusted see instructions and expense of sale1_2",
+     "gain": "f2",
+     "cents": "f2a"
+    },
+    {
+     "description": "Kind of property and description1_3",
+     "acquired": "Date acquired mmddyyyy1_3",
+     "sold": "Date sold mmddyyyy1_3",
+     "proceeds": "Gross sales price1_3",
+     "basis": "Cost or other basis as adjusted see instructions and expense of sale1_3",
+     "gain": "f3",
+     "cents": "f3a"
+    },
+    {
+     "description": "Kind of property and description1_4",
+     "acquired": "Date acquired mmddyyyy1_4",
+     "sold": "Date sold mmddyyyy1_4",
+     "proceeds": "Gross sales price1_4",
+     "basis": "Cost or other basis as adjusted see instructions and expense of sale1_4",
+     "gain": "f4",
+     "cents": "f4a"
+    },
+    {
+     "description": "Kind of property and description1_5",
+     "acquired": "Date acquired mmddyyyy1_5",
+     "sold": "Date sold mmddyyyy1_5",
+     "proceeds": "Gross sales price1_5",
+     "basis": "Cost or other basis as adjusted see instructions and expense of sale1_5",
+     "gain": "f5",
+     "cents": "f5a"
+    },
+    {
+     "description": "Kind of property and description1_6",
+     "acquired": "Date acquired mmddyyyy1_6",
+     "sold": "Date sold mmddyyyy1_6",
+     "proceeds": "Gross sales price1_6",
+     "basis": "Cost or other basis as adjusted see instructions and expense of sale1_6",
+     "gain": "f6",
+     "cents": "f6a"
+    }
+   ],
+   "lines": {
+    "2": [
+     "Capital Gains Distributions_2",
+     "f7a"
+    ],
+    "3": [
+     "Other Net Gains_2",
+     "f8a"
+    ],
+    "4": [
+     "Net Gains Add lines 1 2 and 3 Enter here and on line 19 If loss enter ZERO here and make no entry on line 19",
+     "f9a"
+    ]
    }
   }
  }

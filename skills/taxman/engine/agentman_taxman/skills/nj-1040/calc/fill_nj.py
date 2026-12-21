@@ -1,4 +1,4 @@
-"""Fill the Division of Taxation's fillable 2025 PDFs (NJ-1040, Schedule NJ-HCC, Schedule NJ-COJ) from nj_1040.run().
+"""Fill the Division of Taxation's fillable 2025 PDFs (NJ-1040, Schedules NJ-DOP, NJ-HCC and NJ-COJ) from nj_1040.run().
 
 fill(nj, facts, tax_year, out_dir, stem) -> {"packet": path, "files": [paths]}
 The NJ-1040 has one box per digit: each amount goes right-aligned into its row of boxes, the last two being cents (.00).
@@ -146,7 +146,35 @@ def njcoj(nj, facts, Y):
     return f
 
 
-ORDER = (("nj1040", nj1040), ("njcoj", njcoj), ("njhcc", njhcc))
+def njdop(nj, facts, Y):
+    """Schedule NJ-DOP. More sales than the six printed rows: one total row pointing to the enclosed list."""
+    d = nj.get("dop")
+    if not d:
+        return None
+    f = Form("njdop", Y)
+    mp = f.map
+    f.put(mp["header"]["name"], _nj_name(facts)); f.put(mp["header"]["ssn"], (facts.get("ssns") or {}).get("taxpayer"))
+
+    def amt(pair, v):
+        f.put(pair[0], money(v, blank_zero=False)); f.put(pair[1], "00")
+    day = lambda x: f"{x[5:7]}/{x[8:10]}/{x[:4]}" if x and len(x) == 10 and x[4] == "-" else (x or "")
+    rows = d["rows"]
+    if len(rows) > len(mp["rows"]):
+        rows = [{"description": f"{len(rows)} sales: list enclosed", "date_acquired": "Various", "date_sold": "Various",
+                 **{k: sum(r[k] for r in rows) for k in ("proceeds", "basis", "gain")}}]
+    for r, m in zip(rows, mp["rows"]):
+        f.put(m["description"], r["description"]); f.put(m["acquired"], day(r["date_acquired"])); f.put(m["sold"], day(r["date_sold"]))
+        f.put(m["proceeds"], money(r["proceeds"], blank_zero=False)); f.put(m["basis"], money(r["basis"], blank_zero=False))
+        amt((m["gain"], m["cents"]), r["gain"])
+    for k in ("2", "3"):
+        if d[k]:
+            amt(mp["lines"][k], d[k])
+    amt(mp["lines"]["4"], d["4"])
+    f.pages = [0]
+    return f
+
+
+ORDER = (("nj1040", nj1040), ("njdop", njdop), ("njcoj", njcoj), ("njhcc", njhcc))
 
 
 def fill(nj, facts, tax_year, out_dir, stem="return-nj"):

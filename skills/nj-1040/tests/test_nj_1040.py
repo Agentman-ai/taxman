@@ -102,5 +102,70 @@ class Asks(unittest.TestCase):
         self.assertTrue({"nj_use_tax", "nj_county_code", "nj_property", "nj_health_coverage", "nj_coj"} <= ids)
 
 
+class LossesDontCarryOver(unittest.TestCase):
+    """2025 NJ-1040 instructions, page 12: losses can't be carried back or forward (Schedule NJ-DOP)."""
+    def run_with(self, **k):
+        f = {**json.load(open(os.path.join(HERE, "data", "trenton_carryover.json"))), **k}
+        f = {a: b for a, b in f.items() if b is not None}
+        return f, m.run(f, fed(f), 2025)
+
+    def test_capital_loss_carryover(self):
+        # Gains 200,000 + 20,000 = 220,000 whatever the federal carryover. Gross income: bank interest 20,000 (Treasury
+        # 10,000 exempt) + dividends 80,000 + 220,000 = 320,000; less 1,000 exemption and 15,000 property tax = 304,000;
+        # x 6.37% - 2,126.25 = 17,238.55 -> 17,239 (Table A, $75,000-$500,000)
+        for carry in (50000, None):
+            f, r = self.run_with(long_term_carryover=carry)
+            L = r["lines"]
+            self.assertEqual((L["19"], L["29"], L["42"], L["43"]), (220000, 320000, 304000, 17239), carry)
+            self.assertEqual(any("carryover ($50,000)" in n for n in r["notes"]), bool(carry))
+        f, r = self.run_with(short_term_carryover=30000)
+        self.assertEqual(r["lines"]["19"], 220000)
+
+    def test_carryover_bigger_than_the_gain(self):
+        # Federal line 7a is a 3,000 loss (220,000 - 400,000); New Jersey still taxes the 220,000
+        f, r = self.run_with(long_term_carryover=400000)
+        self.assertEqual(r["lines"]["19"], 220000)
+
+    def test_current_year_loss_makes_no_entry(self):
+        f = json.load(open(os.path.join(HERE, "data", "trenton_carryover.json")))
+        sales = [{**f["sales"][0], "proceeds": 50000}]                    # a 50,000 loss
+        f, r = self.run_with(sales=sales, long_term_carryover=None)
+        self.assertEqual((r["lines"]["19"], r["dop"]["rows"][0]["gain"], r["dop"]["4"]), (0, -50000, 0))
+
+    def test_no_dispositions(self):
+        f, r = self.run_with(sales=None, long_term_carryover=None)
+        self.assertIsNone(r["dop"])
+        self.assertNotIn("NJ-DOP", " ".join(m.review_checklist(r, f)))
+
+    def test_distributions_without_schedule_d(self):
+        f = json.load(open(os.path.join(HERE, "data", "trenton_carryover.json")))
+        div = [{**f["dividends"][0], "box2a_cap_gain_dist": 4000}]
+        f, r = self.run_with(sales=None, long_term_carryover=None, dividends=div)
+        self.assertEqual((r["lines"]["19"], r["dop"]["2"], r["dop"]["rows"]), (4000, 4000, []))
+
+    def test_prior_year_passive_loss(self):
+        # Rent 30,000 - repairs 10,000 = 20,000 with or without 8,000 of passive loss carried in on Form 8582
+        for prior in (0, 8000):
+            p = [{"name": "Duplex", "type": 1, "address": "5 Oak St, Trenton, NJ 08601", "fair_rental_days": 365, "personal_use_days": 0,
+                  "active_participation": True, "rents": 30000, "expenses": {"16": 10000}, "prior_unallowed": prior}]
+            f, r = self.run_with(sales=None, long_term_carryover=None, properties=p)
+            self.assertEqual(r["lines"]["23"], 20000, prior)
+
+    def test_schedule_nj_dop_pdf(self):
+        import tempfile, fill_nj
+        from pypdf import PdfReader
+        f, r = self.run_with()
+        with tempfile.TemporaryDirectory() as d:
+            o = fill_nj.fill(r, f, 2025, d)
+            path = [p for p in o["files"] if p.endswith("njdop.pdf")][0]
+            v = {k: x.get("/V") for k, x in PdfReader(path).get_fields().items()}
+            self.assertEqual((v["f1"].replace(",", ""), v["f2"].replace(",", ""), v["Date sold mmddyyyy1"]), ("200000", "20000", "06/02/2025"))
+            self.assertEqual([x for k, x in v.items() if k.startswith("Net Gains Add")][0].replace(",", ""), "220000")
+            many = {**r, "dop": {**r["dop"], "rows": r["dop"]["rows"] * 4}}
+            fill_nj.fill(many, f, 2025, d)
+            v = {k: x.get("/V") for k, x in PdfReader(path).get_fields().items()}
+            self.assertEqual((v["Kind of property and description1"], v["f1"].replace(",", "")), ("8 sales: list enclosed", "880000"))
+
+
 if __name__ == "__main__":
     unittest.main()

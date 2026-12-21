@@ -24,6 +24,7 @@ def _common():
 SC = _common()
 D, dollars = SC.D, SC.dollars
 SKILL = "nj-1040"
+DOP_ROWS = 6                      # transaction rows printed on Schedule NJ-DOP line 1
 CHILD = {"son", "daughter", "child", "stepchild", "stepson", "stepdaughter", "foster child", "adopted child", "brother", "sister",
          "half brother", "half sister", "stepbrother", "stepsister", "sibling", "grandchild", "grandson", "granddaughter", "niece", "nephew"}
 TABLE = {"single": "single", "mfs": "single", "mfj": "mfj", "hoh": "mfj", "qss": "mfj", "qw": "mfj"}
@@ -68,6 +69,51 @@ def _lookup(rows, x, default=None):
 
 
 # ---------------------------------------------------------------- income (lines 15-29)
+def schedule_dop(fed, oos, notes):
+    """Schedule NJ-DOP: this year's dispositions only. New Jersey allows no carryback or carryover of losses, so federal
+    Schedule D lines 6 and 14 are left out, and the category nets before the federal $3,000 loss limit. Line 1 lists the
+    transactions, line 2 the capital gain distributions, line 3 the other gains (Schedule D lines 4, 5, 11 and 12, and the
+    ordinary gain or loss on Schedule 1 line 4). None when there is nothing to report."""
+    FM = fed.get("forms") or {}
+    other = dollars((FM.get("schedule_1") or {}).get("4"))
+    d = FM.get("schedule_d") or {}
+    v = d.get("values") or {}
+    rows = []
+    if d.get("required"):
+        for r in list(d.get("totals_only_sales") or []) + list(d.get("form_8949") or []):
+            rows.append({"description": r["description"], "date_acquired": r.get("date_acquired"), "date_sold": r.get("date_sold"),
+                         "proceeds": dollars(r["proceeds"]), "basis": dollars(r["proceeds"]) - dollars(r["gain"]), "gain": dollars(r["gain"])})
+        dist = dollars(v.get("l13"))
+        k1 = dollars(v.get("l5")) + dollars(v.get("l12"))
+        other += dollars(v.get("l4")) + dollars(v.get("l11")) + k1
+        if k1:
+            oos.append({"item": "nj_k1_gains", "why": "Capital gains from a Schedule K-1: New Jersey reports a partnership's or S corporation's gains on Schedule NJ-BUS-1 and an estate's or trust's on line 26. They are left on line 19 here. Not built."})
+        if v.get("l6") or v.get("l14"):
+            notes.append(f"New Jersey: your federal capital loss carryover (${-(dollars(v.get('l6')) + dollars(v.get('l14'))):,}) isn't allowed, so line 19 is this year's net gain without it.")
+        net = sum(dollars(v.get(k)) for k in ("l1a", "l1b", "l2", "l3", "l8a", "l8b", "l9", "l10")) + dist + other
+        if net < 0:
+            notes.append("New Jersey: this year's net capital loss can't be used against other income or carried to 2026.")
+    else:
+        dist = dollars(v.get("capital_gain_distributions")) if d else dollars(fed["lines"].get("7a", fed["lines"].get("7")))
+        net = dist + other
+    if not (rows or dist or other):
+        return None
+    return {"rows": rows, "2": dist, "3": other, "4": max(0, net)}
+
+
+def current_year_rents(fed, schedule_e_total, notes):
+    """Line 23: this year's net rents. New Jersey has no passive loss limit and no carryforward, so the prior-year
+    unallowed losses in the federal figure come out and each property counts at Schedule E line 21."""
+    e = (fed.get("forms") or {}).get("schedule_e") or {}
+    props = [p for p in e.get("part_i") or [] if "21" in p and not p.get("excluded")]
+    if not props:
+        return schedule_e_total
+    prior = sum(dollars((p.get("activity") or {}).get("prior_unallowed")) for p in props)
+    if prior:
+        notes.append(f"New Jersey: prior years' passive rental losses (${prior:,} carried into 2025 on the federal return) aren't allowed, so line 23 is this year's net rent without them.")
+    return schedule_e_total - dollars((e.get("lines") or {}).get("26")) + sum(dollars(p["21"]) for p in props)
+
+
 def income(facts, fed, nj, c, Y, open_items, oos, notes):
     L = {}
     F = fed["lines"]; s1 = (fed.get("forms") or {}).get("schedule_1") or {}
@@ -97,10 +143,9 @@ def income(facts, fed, nj, c, Y, open_items, oos, notes):
     if g("3") and (any(SC.walk(facts, "assets_2025")) or nj.get("business_differs")):
         oos.append({"item": "nj_business", "why": "Business income with assets placed in service in 2025: New Jersey doesn't follow federal bonus depreciation and limits Section 179 (Schedule NJ-BUS-1, GIT-DEPR). Not built."})
     L["18"] = max(0, g("3") + g("6"))
-    gains = dollars(F.get("7a", F.get("7"))) + g("4")
-    if dollars(F.get("7a", F.get("7"))) < 0 or (fed.get("forms") or {}).get("schedule_d_carryover"):
-        notes.append("New Jersey: capital losses can't be carried over or used against other income; Schedule NJ-DOP starts again each year.")
-    L["19"] = max(0, gains)
+    dop = schedule_dop(fed, oos, notes)
+    L["19"] = dop["4"] if dop else 0
+    L["_dop"] = dop
     # line 20a/20b: pensions and IRAs
     L["20a"], L["20b"] = pensions(facts, fed, nj, Y, open_items, oos)
     # lines 21-26
@@ -108,7 +153,7 @@ def income(facts, fed, nj, c, Y, open_items, oos, notes):
         if nj.get("rental_only") is False or any(SC.walk(facts, "k1s")) or any(SC.walk(facts, "partnerships")) or any(SC.walk(facts, "s_corporations")):
             oos.append({"item": "nj_pass_through", "why": "Partnership or S corporation income: New Jersey reports it on Schedule NJ-BUS-1 from Schedule NJK-1 / NJ-K-1. Not built."})
     L["21"] = 0; L["22"] = 0
-    L["23"] = max(0, g("5"))
+    L["23"] = max(0, current_year_rents(fed, g("5"), notes))
     gamble = g("8b")
     L["24"] = max(0, gamble - dollars(nj.get("gambling_losses")))
     L["25"] = g("2a")
@@ -150,6 +195,7 @@ def run(facts, fed, tax_year=2025, others=None):
         oos.append({"item": "nj_filing_status", "why": "A New Jersey filing status different from federal (civil union partners, a nonresident spouse). Not built."})
 
     L = income(facts, fed, nj, c, Y, open_items, oos, notes)
+    dop = L.pop("_dop")
     # ---- exemptions (lines 6-13)
     ex = c["exemptions"]["value"]
     dependent = bool(facts.get("taxpayer_claimed_as_dependent") or facts.get("claimed_as_dependent"))
@@ -307,7 +353,7 @@ def run(facts, fed, tax_year=2025, others=None):
         open_items.append({"gap_id": "nj_county_code", "question": "What is your four-digit New Jersey county/municipality code (the table in the NJ-1040 instructions, page 52, or nj.gov/treasury/taxation)?"})
 
     return {"skill": SKILL, "tax_year": Y, "rules_status": c["status"], "lines": L, "exemptions": E, "tax_method": method,
-            "property_tax": pt, "coj": coj, "dependents": deps, "children_5_or_younger": young,
+            "property_tax": pt, "coj": coj, "dop": dop, "dependents": deps, "children_5_or_younger": young,
             "dependents_listed": [{"name": ", ".join(x for x in (d.get("last_name"), d.get("first_name")) if x) or d.get("name"),
                                    "ssn": d.get("ssn"), "date_of_birth": d.get("date_of_birth")} for d in (facts.get("dependents") or [])[:4]],
             "nj_hcc_required": L["29"] > thr,
@@ -392,6 +438,7 @@ def review_checklist(nj, facts):
             "Fill in the four-digit county/municipality code on page 1 if it's blank; write in the SSNs; sign and date page 4" +
             (" (both spouses)" if facts.get("filing_status") == "mfj" else "") + ".",
             "Enclose your W-2s and any 1099s showing New Jersey tax withheld, Schedule NJ-HCC" + (", Schedule NJ-COJ and a copy of the other state's return" if nj.get("coj") else "") +
+            (", Schedule NJ-DOP" + (" with a list of your sales (federal Form 8949 and Schedule D)" if len(nj["dop"]["rows"]) > DOP_ROWS else "") if nj.get("dop") else "") +
             (", and federal Form 2441" if nj["lines"].get("64") else "") + ".",
             ("Mail to State of New Jersey, Division of Taxation, Revenue Processing Center - Payments, PO Box 111, Trenton, NJ 08645-0111, with Form NJ-1040-V and your payment of $" + f"{owe:,}" + " (check payable to State of New Jersey - TGI).") if owe else
             "Mail to State of New Jersey, Division of Taxation, Revenue Processing Center - Refunds, PO Box 555, Trenton, NJ 08647-0555.",

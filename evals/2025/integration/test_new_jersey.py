@@ -26,6 +26,15 @@ class NewJersey(unittest.TestCase):
             self.assertTrue(rv["new_jersey"]["ready_to_file"])
             self.assertIn("PO Box 111", rv["new_jersey"]["checklist"][3])
 
+    def test_capital_loss_carryover_not_allowed(self):
+        # A user's report: New Jersey allows no carryover, so tax is 17,239 with it, not 14,054 (worked in test_nj_1040.py)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(os.path.dirname(HERE), "..", "..", "skills", "nj-1040", "tests", "data", "trenton_carryover.json")
+            s = cli.prepare(p, os.path.join(d, "out"))
+            self.assertEqual(s["new_jersey"]["form_nj1040"]["total_tax"], 17239)
+            rv = cli.review_return(p, os.path.join(d, "out"))
+            self.assertTrue(any("Schedule NJ-DOP" in line for line in rv["new_jersey"]["checklist"]))
+
 
 if __name__ == "__main__":
     unittest.main()
