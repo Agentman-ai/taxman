@@ -1,0 +1,13 @@
+{"tax_year": 2025, "filing_status": "mfj", "digital_assets": false,
+ "names": {"taxpayer_first": "Jordan", "taxpayer_last": "Lee", "spouse_first": "Casey"}, "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "100 Atlantic Ave", "apt": "4B", "city": "Brooklyn", "state": "NY", "zip": "11201"},
+ "taxpayer_date_of_birth": "1986-04-02", "spouse_date_of_birth": "1988-09-15",
+ "w2s": [{"person": "taxpayer", "employer": "Example Co", "box1": 120000, "box2": 12000, "box3": 120000, "box4": 7440, "box5": 120000, "box6": 1740,
+          "box15_state": "NY", "box16_state_wages": 120000, "box17_state_tax": 6500, "box18_local_wages": 120000, "box19_local_tax": 3900, "box20_locality": "NYC"},
+         {"person": "spouse", "employer": "Other Co", "box1": 45000, "box2": 3000, "box3": 45000, "box4": 2790, "box5": 45000, "box6": 653,
+          "box15_state": "NY", "box16_state_wages": 45000, "box17_state_tax": 2100, "box18_local_wages": 45000, "box19_local_tax": 1500, "box20_locality": "NYC"}],
+ "interest": [{"payer": "Bank", "box1_interest": 600, "box3_treasury_interest": 400}],
+ "itemized_facts": {"state_income_or_sales_tax": 14100, "real_estate_tax": 9000, "mortgage_interest_1098": 18000, "charitable_cash": 2500},
+ "dependents": [{"first_name": "Ava", "last_name": "Lee", "relationship": "daughter", "date_of_birth": "2023-02-10", "months_lived_with_you": 12},
+                {"first_name": "Leo", "last_name": "Lee", "relationship": "son", "date_of_birth": "2017-06-20", "months_lived_with_you": 12}],
+ "new_york": {"county": "Kings", "school_district": "New York City", "school_district_code": "362", "nyc_resident": true, "use_tax": "chart", "estimated_payments": 0}}

@@ -1,0 +1,9 @@
+{"tax_year": 2025, "filing_status": "mfj", "digital_assets": false,
+ "names": {"taxpayer_first": "Frank", "taxpayer_last": "Hughes", "spouse_first": "Carol", "spouse_last": "Hughes"}, "ssns": {"taxpayer": "", "spouse": ""},
+ "address": {"street": "9 Merrimon Ave", "city": "Asheville", "state": "NC", "zip": "28801"},
+ "taxpayer_date_of_birth": "1954-02-14", "spouse_date_of_birth": "1957-08-08",
+ "forms_1099r": [{"owner": "taxpayer", "payer": "NC Teachers' and State Employees' Retirement System", "box1_gross": 42000, "box2a_taxable": 42000, "box7_codes": "7"},
+                 {"owner": "spouse", "payer": "Vanguard IRA", "box1_gross": 20000, "box2a_taxable": 20000, "box7_codes": "7", "ira_sep_simple": true}],
+ "social_security_benefits": [30000, 12000],
+ "interest": [{"payer": "HomeTrust", "box1_interest": 2500}],
+ "north_carolina": {"bailey_retirement": 42000, "use_tax": 0, "withholding": 1500}}

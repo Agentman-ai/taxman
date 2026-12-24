@@ -1,0 +1,54 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Carl",
+  "taxpayer_last": "Dixon"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "310 Court St",
+  "city": "Flint",
+  "state": "MI",
+  "zip": "48503"
+ },
+ "taxpayer_date_of_birth": "1970-10-10",
+ "forms_1099r": [
+  {
+   "owner": "taxpayer",
+   "payer": "City of Flint Police Pension",
+   "payer_ein": "38-0000005",
+   "box1_gross": 62000,
+   "box2a_taxable": 62000,
+   "box7_codes": "2"
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Genesee Security",
+   "box1": 30000,
+   "box2": 2400,
+   "box3": 30000,
+   "box4": 1860.0,
+   "box5": 30000,
+   "box6": 435.0,
+   "box15_state": "MI",
+   "box16_state_wages": 30000,
+   "box17_state_tax": 1200
+  }
+ ],
+ "michigan": {
+  "school_district": "Flint",
+  "use_tax": 0,
+  "pension_types": {
+   "City of Flint Police Pension": "police_fire"
+  },
+  "ssa_exempt_pension": {
+   "taxpayer": true
+  }
+ }
+}

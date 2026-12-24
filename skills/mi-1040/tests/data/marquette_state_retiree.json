@@ -1,0 +1,56 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Joan",
+  "taxpayer_last": "Maki"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "9 Ridge St",
+  "city": "Marquette",
+  "state": "MI",
+  "zip": "49855"
+ },
+ "taxpayer_date_of_birth": "1961-02-02",
+ "forms_1099r": [
+  {
+   "owner": "taxpayer",
+   "payer": "State of Michigan ORS",
+   "payer_ein": "38-0000003",
+   "box1_gross": 48000,
+   "box2a_taxable": 48000,
+   "box7_codes": "7"
+  },
+  {
+   "owner": "taxpayer",
+   "payer": "Vanguard IRA",
+   "payer_ein": "23-0000004",
+   "box1_gross": 10000,
+   "box2a_taxable": 10000,
+   "box7_codes": "7",
+   "ira_sep_simple": true
+  }
+ ],
+ "michigan": {
+  "school_district_code": "52170",
+  "use_tax": 0,
+  "pension_types": {
+   "State of Michigan ORS": "public"
+  },
+  "homestead": {
+   "taxable_value": 70000,
+   "property_taxes": 3600
+  },
+  "household": {
+   "health_insurance_premiums": 2400,
+   "none": true
+  },
+  "ssa_exempt_pension": {
+   "taxpayer": false
+  }
+ }
+}

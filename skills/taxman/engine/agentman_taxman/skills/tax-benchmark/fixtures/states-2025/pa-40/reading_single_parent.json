@@ -1,0 +1,10 @@
+{"tax_year": 2025, "filing_status": "hoh", "digital_assets": false,
+ "names": {"taxpayer_first": "Ana", "taxpayer_last": "Reyes"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "14 Penn St", "city": "Reading", "state": "PA", "zip": "19601"},
+ "taxpayer_date_of_birth": "1994-11-20",
+ "w2s": [{"person": "taxpayer", "employer": "Berks Care", "box1": 22000, "box2": 0, "box3": 22000, "box4": 1364, "box5": 22000, "box6": 319,
+          "box15_state": "PA", "box16_state_wages": 22000, "box17_state_tax": 675}],
+ "dependents": [{"first_name": "Mia", "last_name": "Reyes", "relationship": "daughter", "date_of_birth": "2019-03-03", "months_lived_with_you": 12, "ssn": ""},
+                {"first_name": "Noah", "last_name": "Reyes", "relationship": "son", "date_of_birth": "2021-07-07", "months_lived_with_you": 12, "ssn": ""}],
+ "child_care": {"expenses_paid": 2000, "providers": [{"name": "Bright Start", "tin": "12-3456781"}]},
+ "pennsylvania": {"school_district": "Reading", "school_code": "06330", "use_tax": 0, "eligibility_income": {"gifts_awards_prizes": 0}}}

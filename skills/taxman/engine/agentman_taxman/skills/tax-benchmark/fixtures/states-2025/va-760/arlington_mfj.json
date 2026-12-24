@@ -1,0 +1,77 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Daniel",
+  "taxpayer_last": "Reyes",
+  "spouse_first": "Priya",
+  "spouse_last": "Reyes"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "1200 N Courthouse Rd",
+  "city": "Arlington",
+  "state": "VA",
+  "zip": "22201"
+ },
+ "taxpayer_date_of_birth": "1984-02-02",
+ "spouse_date_of_birth": "1986-06-06",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Clarendon Analytics",
+   "box1": 95000,
+   "box2": 9000,
+   "box3": 95000,
+   "box4": 5890,
+   "box5": 95000,
+   "box6": 1378,
+   "box15_state": "VA",
+   "box16_state_wages": 95000,
+   "box17_state_tax": 4300
+  },
+  {
+   "person": "spouse",
+   "employer": "Arlington Public Schools",
+   "box1": 62000,
+   "box2": 4000,
+   "box3": 62000,
+   "box4": 3844,
+   "box5": 62000,
+   "box6": 899,
+   "box15_state": "VA",
+   "box16_state_wages": 62000,
+   "box17_state_tax": 2700
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Navy Federal",
+   "box1_interest": 800,
+   "box3_treasury_interest": 500
+  }
+ ],
+ "dependents": [
+  {
+   "first_name": "Mia",
+   "last_name": "Reyes",
+   "relationship": "daughter",
+   "date_of_birth": "2015-04-04",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "virginia": {
+  "locality": "Arlington County",
+  "use_tax": 0,
+  "commonwealth_savers": [
+   {
+    "amount": 5000
+   }
+  ]
+ }
+}

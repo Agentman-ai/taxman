@@ -1,0 +1,30 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "taxpayer_date_of_birth": "1955-05-05",
+ "spouse_date_of_birth": "1958-05-05",
+ "social_security_benefits": [
+  30000,
+  18000
+ ],
+ "forms_1099r": [
+  {
+   "payer": "State Pension",
+   "box1_gross": 25000,
+   "box2a_taxable": 25000,
+   "box7_codes": "7",
+   "box4_withheld": 2500
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Bank",
+   "box1_interest": 1000,
+   "box3_treasury_interest": 2000,
+   "box8_tax_exempt": 3000
+  }
+ ],
+ "address": {
+  "state": "CA"
+ }
+}

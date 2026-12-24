@@ -28,8 +28,8 @@
       Form 1040 line with the IRS test return, explaining every documented difference. With --out, also
       writes the filled packet.
   taxman verify
-      Reruns the 133 benchmark returns (IRS ATS scenarios and test households) and checks each
-      result against the hashes frozen with this release. Exit code 0 means this install
+      Reruns the 133 benchmark returns (IRS ATS scenarios and test households) and every state
+      skill's test households, and checks each result against the hashes frozen with this release. Exit code 0 means this install
       computes exactly what was benchmarked.
 """
 import hashlib, json, os, re, sys
@@ -58,9 +58,9 @@ IDENTITY_PATHS = {"names", "names.taxpayer_first", "names.taxpayer_last", "names
                   "_test_scenario"}
 W2_PATHS = {"w2s", "w2s[]", "w2s[].person", "w2s[].employer", "w2s[].box1", "w2s[].box2", "w2s[].box3", "w2s[].box4",
             "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount", "w2s[].box14b",
-            "w2s[].box15_state", "w2s[].box16_state_wages", "w2s[].box17_state_tax"}
+            "w2s[].box15_state", "w2s[].box16_state_wages", "w2s[].box17_state_tax", "w2s[].ein"}
 # State returns (skills/state-returns registry: ca-540, ny-it201): read only by the state skills, never by the federal engine.
-W2_PATHS |= {"w2s[].box18_local_wages", "w2s[].box19_local_tax", "w2s[].box20_locality"}
+W2_PATHS |= {"forms_1099r[].payer_ein", "w2s[].box18_local_wages", "w2s[].box19_local_tax", "w2s[].box20_locality"}
 _SC = None
 
 
@@ -383,9 +383,14 @@ def verify(quiet=False):
         key = os.path.relpath(snapshot.expected_path(p), snapshot.FIX)
         if not hashlib.sha256(s.encode()).hexdigest().startswith(want.get(key, "-")):
             bad.append(key)
+    import states
+    got = states.compute(from_w2s, state_common())
+    sbad = states.changed(got)
     if not quiet:
+        # The connector's start_tax_return quotes the first line: keep its wording.
         print(f"{len(snapshot.fixtures())} benchmark returns, {len(bad)} differ" + ("" if not bad else ": " + ", ".join(bad)))
-    return not bad
+        print(f"{len(got)} state returns, {len(sbad)} differ" + ("" if not sbad else ": " + ", ".join(sbad)))
+    return not bad and not sbad
 
 
 def main(argv=None):

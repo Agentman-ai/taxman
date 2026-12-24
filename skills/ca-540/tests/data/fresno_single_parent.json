@@ -1,0 +1,43 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "taxpayer_date_of_birth": "1993-02-02",
+ "w2s": [
+  {
+   "employer": "Cafe",
+   "box1": 22000,
+   "box2": 0,
+   "box3": 22000,
+   "box4": 1364,
+   "box5": 22000,
+   "box6": 319,
+   "box15_state": "CA",
+   "box16_state_wages": 22000,
+   "box17_state_tax": 0
+  }
+ ],
+ "dependents": [
+  {
+   "name": "A Kid",
+   "relationship": "daughter",
+   "date_of_birth": "2020-04-04",
+   "months_lived_with_you": 12
+  },
+  {
+   "name": "B Kid",
+   "relationship": "son",
+   "date_of_birth": "2016-08-08",
+   "months_lived_with_you": 12
+  }
+ ],
+ "california": {
+  "use_tax": 0,
+  "full_year_health_coverage": true,
+  "renter": {
+   "paid_rent_half_year": true
+  }
+ },
+ "address": {
+  "state": "CA"
+ }
+}

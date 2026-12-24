@@ -2,7 +2,7 @@
 
 **Free, open-source Agent Skills that prepare a 2025 U.S. federal tax return, and a draft 2026 estimate.** Taxman interviews you, computes Form 1040 with its schedules and supporting forms, and fills the official IRS PDFs, ready to print, sign and mail.
 
-- **Tax years:** 2025, to file (benchmark results unchanged since `2025.1.9`; expat forms added in `2026.0.6`-`2026.0.15`, California in `2026.0.16`, New York in `2026.0.17`, New Jersey in `2026.0.19`, New York nonresidents and part-year residents in `2026.0.20`, Pennsylvania in `2026.0.21`, Illinois, Ohio and Georgia in `2026.0.22`, North Carolina, Virginia and the Ohio SD 100 in `2026.0.23`), and 2026 as a **draft estimate** for planning (this release: `2026.0.23`, pre-release; see [evals/2026](evals/2026/README.md))
+- **Tax years:** 2025, to file (benchmark results unchanged since `2025.1.9`; expat forms added in `2026.0.6`-`2026.0.15`, California in `2026.0.16`, New York in `2026.0.17`, New Jersey in `2026.0.19`, New York nonresidents and part-year residents in `2026.0.20`, Pennsylvania in `2026.0.21`, Illinois, Ohio and Georgia in `2026.0.22`, North Carolina, Virginia and the Ohio SD 100 in `2026.0.23`, Michigan in `2026.0.24`), and 2026 as a **draft estimate** for planning (this release: `2026.0.24`, pre-release; see [evals/2026](evals/2026/README.md))
 - **Benchmarked:** against IRS test returns, PolicyEngine-US and TurboTax 2025 ([results](evals/2025/results/scorecard-2025.md))
 - **Private:** runs entirely inside your agent session; nothing you enter is sent to Agentman
 - **Status:** beta, and not tax advice ([DISCLAIMER](DISCLAIMER.md), [SCOPE](SCOPE.md))
@@ -31,7 +31,7 @@ The connector always serves the current release, so you get fixes without reinst
 | **Claude, without the connector** | Download `taxman.zip` from [Releases](https://github.com/agentman-ai/taxman/releases) and upload it under Customize → Skills |
 | **Agentman** | [agentman.ai/agentskills/plugin/agentman-taxman](https://agentman.ai/agentskills/plugin/agentman-taxman): attach to an agent, or use it through the Agentman skills connector |
 | **Any agent that reads skills** | `npx skills add agentman-ai/taxman`, or clone this repo and copy `skills/*` into your agent's skills folder |
-| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2026.0.23"` |
+| **Engine only (Python)** | `pip install "git+https://github.com/agentman-ai/taxman@2026.0.24"` |
 
 Taxman runs Python, so the agent must be able to run code: Claude with code execution on, Claude Code, or any agent with a code sandbox. A chat with no code execution (including incognito chats) can read the skills but can't prepare a return; turn on code execution, with network access to github.com, in a regular chat.
 
@@ -39,7 +39,7 @@ Taxman runs Python, so the agent must be able to run code: Claude with code exec
 
 Ask your agent: *"Help me do my 2025 taxes"* or *"Estimate my 2026 taxes."* The `taxman` skill takes it from there:
 
-1. **Install and check the engine:** `taxman verify` reruns all 133 benchmark returns and must report `0 differ`.
+1. **Install and check the engine:** `taxman verify` reruns all 133 benchmark returns and 65 state returns and must report `0 differ` for both.
 2. **Interview:** you share W-2s, 1099s and other documents; it asks only what they don't show.
 3. **Compute:** every figure comes from the engine. The agent never does the tax math itself.
 4. **Review:** before you get the packet, it checks the return: form boxes still unanswered, each total traced back to your documents, every Form 1040 line read back from the filled PDF, the estimated-tax penalty question and the filing deadline. It asks what's missing in one batch.
@@ -71,7 +71,7 @@ taxman examples dividends             # how a fact is filled in
 
 Each form skill says what it does, cites its IRS sources in `provenance.md`, holds its 2025 amounts in `rules/2025/`, and ships hand-worked tests.
 
-**State:** California Form 540, New York Form IT-201 (with New York City and Yonkers), New Jersey Form NJ-1040, Pennsylvania Form PA-40, Illinois Form IL-1040, Ohio Form IT 1040 (with the school district SD 100), Georgia Form 500, North Carolina Form D-400 and Virginia Form 760 for full-year residents, and New York Form IT-203 for nonresidents and part-year residents (2025). **Not covered:** other state returns, part-year and nonresident returns for these states other than New York's, e-file, amended returns, other tax years, business entity returns. See [SCOPE.md](SCOPE.md).
+**State:** California Form 540, New York Form IT-201 (with New York City and Yonkers), New Jersey Form NJ-1040, Pennsylvania Form PA-40, Illinois Form IL-1040, Ohio Form IT 1040 (with the school district SD 100), Georgia Form 500, North Carolina Form D-400, Virginia Form 760 and Michigan Form MI-1040 (with the homestead property tax credit) for full-year residents, and New York Form IT-203 for nonresidents and part-year residents (2025). **Not covered:** other state returns, part-year and nonresident returns for these states other than New York's, e-file, amended returns, other tax years, business entity returns. See [SCOPE.md](SCOPE.md).
 
 ## Accuracy
 
@@ -79,6 +79,7 @@ Each form skill says what it does, cites its IRS sources in `provenance.md`, hol
 |---|---|
 | IRS Assurance Testing System scenarios 8, 12, 13 | 38 of 52 lines equal the IRS test returns. The other 14 differ on purpose, each documented: a draft using pre-2025 law, and skipped QBI reductions that the 2025 instructions require |
 | Benchmark returns | 133 made-up households, frozen by hash; `taxman verify` reruns them |
+| State returns | 65 returns for made-up households across the 10 states, frozen by hash; `taxman verify` reruns them too |
 | PolicyEngine-US | Compared on 130 of the 133 benchmark returns; differences and their reasons are in the scorecard |
 | TurboTax 2025 Desktop | Four households compared line by line |
 | Unit tests | 746, every one hand-worked from the rule it tests |
@@ -88,7 +89,7 @@ Everything is in [`evals/2025`](evals/2025): fixtures, expected results, the har
 ## Repository
 
 ```
-skills/            89 skills: taxman (self-contained, with the engine; per-year pages in years/), taxman-intake, taxman-review, taxman-cross-check, 72 form and helper skills, state-returns (the state registry and shared code), ca-540 (California Form 540, with the FTB PDFs), ny-it201 (New York Form IT-201, with the DTF PDFs), nj-1040 (New Jersey Form NJ-1040, with the Division PDFs), ny-it203 (New York Form IT-203, with the DTF PDFs), pa-40 (Pennsylvania Form PA-40, with the Department of Revenue PDFs), il-1040 (Illinois Form IL-1040, with the Department of Revenue PDFs), oh-it1040 (Ohio Form IT 1040, with the Department of Taxation PDFs), ga-500 (Georgia Form 500, written into the Department of Revenue's printed form), nc-d400 (North Carolina Form D-400, with the Department of Revenue PDFs), va-760 (Virginia Form 760, with Virginia Tax's PDFs), irs-forms, irs-pdf-output
+skills/            90 skills: taxman (self-contained, with the engine; per-year pages in years/), taxman-intake, taxman-review, taxman-cross-check, 72 form and helper skills, state-returns (the state registry and shared code), ca-540 (California Form 540, with the FTB PDFs), ny-it201 (New York Form IT-201, with the DTF PDFs), nj-1040 (New Jersey Form NJ-1040, with the Division PDFs), ny-it203 (New York Form IT-203, with the DTF PDFs), pa-40 (Pennsylvania Form PA-40, with the Department of Revenue PDFs), il-1040 (Illinois Form IL-1040, with the Department of Revenue PDFs), oh-it1040 (Ohio Form IT 1040, with the Department of Taxation PDFs), ga-500 (Georgia Form 500, written into the Department of Revenue's printed form), nc-d400 (North Carolina Form D-400, with the Department of Revenue PDFs), va-760 (Virginia Form 760, with Virginia Tax's PDFs), mi-1040 (Michigan Form MI-1040, with the Department of Treasury PDFs), irs-forms, irs-pdf-output
 evals/2025/        benchmark: fixtures, frozen results and hashes, harness, scorecard
 evals/2026/        2026 draft checks: IRS ATS 2026 scenarios, reference returns, law-change tests
 scripts/           build_engine.py (copies the form skills into the taxman engine), validate-skills.sh

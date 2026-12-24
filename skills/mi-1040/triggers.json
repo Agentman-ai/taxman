@@ -1,0 +1,1 @@
+{"run_when_any": [{"fact": "michigan"}, {"fact": "address.state", "equals": "MI"}]}

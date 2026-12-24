@@ -1,0 +1,50 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Robert",
+  "taxpayer_last": "Hale",
+  "spouse_first": "June",
+  "spouse_last": "Hale"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "15 Crystal Spring Ave",
+  "city": "Roanoke",
+  "state": "VA",
+  "zip": "24014"
+ },
+ "taxpayer_date_of_birth": "1957-04-04",
+ "spouse_date_of_birth": "1959-10-10",
+ "spouse_blind": true,
+ "forms_1099r": [
+  {
+   "payer": "Norfolk Southern Pension",
+   "box1_gross": 52000,
+   "box2a_taxable": 52000,
+   "box7_codes": "7",
+   "owner": "taxpayer"
+  },
+  {
+   "payer": "Fidelity IRA",
+   "box1_gross": 30000,
+   "box2a_taxable": 30000,
+   "box7_codes": "7",
+   "owner": "spouse",
+   "ira_sep_simple": true
+  }
+ ],
+ "social_security_benefits": [
+  28000,
+  14000
+ ],
+ "virginia": {
+  "locality": "Roanoke City",
+  "use_tax": 0,
+  "withholding_1099": 3000
+ }
+}

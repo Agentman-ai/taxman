@@ -1,0 +1,12 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Marcus", "taxpayer_last": "Bell"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "900 Spruce St", "city": "Philadelphia", "state": "PA", "zip": "19107"},
+ "taxpayer_date_of_birth": "1980-06-30",
+ "w2s": [{"person": "taxpayer", "employer": "Liberty Health", "box1": 57000, "box2": 6000, "box3": 60000, "box4": 3720, "box5": 60000, "box6": 870,
+          "box15_state": "PA", "box16_state_wages": 60000, "box17_state_tax": 1842}],
+ "forms_1099r": [{"payer": "Fidelity IRA", "box1_gross": 5000, "box2a_taxable": 5000, "box7_codes": "1", "ira_sep_simple": true, "owner": "taxpayer"}],
+ "w2gs": [{"payer": "Rivers Casino", "box1": 2000, "box4": 0, "owner": "taxpayer"}],
+ "properties": [{"name": "412 Fitzwater St, Philadelphia PA", "type": "1", "fair_rental_days": 365, "personal_use_days": 0, "rents": 18000,
+                 "expenses": {"9": 1200, "12": 9000, "14": 3000, "16": 4000, "18": 4000}, "active_participation": true, "owner": "taxpayer"}],
+ "pennsylvania": {"school_district": "Philadelphia City", "school_code": "51500", "locality": "philadelphia", "use_tax": "chart",
+                  "retirement_contributions": {"Fidelity IRA": 3000}, "gambling_costs": {"taxpayer": 500}}}

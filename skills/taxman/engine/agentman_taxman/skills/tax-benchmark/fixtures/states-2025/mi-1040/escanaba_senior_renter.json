@@ -1,0 +1,46 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Louise",
+  "taxpayer_last": "Hakala"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "400 Ludington St",
+  "city": "Escanaba",
+  "state": "MI",
+  "zip": "49829"
+ },
+ "taxpayer_date_of_birth": "1949-09-09",
+ "social_security_benefits": [
+  19200
+ ],
+ "interest": [
+  {
+   "payer": "Embers CU",
+   "box1_interest": 300
+  }
+ ],
+ "michigan": {
+  "school_district": "Escanaba",
+  "use_tax": 0,
+  "homestead": {
+   "rentals": [
+    {
+     "address": "400 Ludington St, Escanaba 49829",
+     "landlord": "Delta Homes, PO Box 1, Escanaba",
+     "months": 12,
+     "monthly_rent": 780
+    }
+   ]
+  },
+  "household": {
+   "medicare_premiums_withheld": 2220,
+   "none": true
+  }
+ }
+}

@@ -33,8 +33,9 @@ python scripts/build_engine.py         # refresh the taxman engine copy
 ./scripts/validate-skills.sh
 python -m pytest skills/*/tests evals/2025/harness evals/2025/integration
 python evals/2025/harness/snapshot.py  # must print "0 changed", or explain each change
+python evals/2025/harness/states.py    # the same for state returns
 ```
-A change to any computed result needs the expected values updated (`snapshot.py --update`) and the reason in the PR, with its source.
+A change to any computed result needs the expected values updated (`snapshot.py --update`, `states.py --update`) and the reason in the PR, with its source.
 
 ## Privacy
 No real taxpayer data, ever. Fixtures use the IRS's fictitious taxpayers or made-up households.

@@ -30,8 +30,11 @@ def build(dest):
     if os.path.exists(dest):
         shutil.rmtree(dest)
     os.makedirs(dest)
-    for name, src in sources():
+    for name, src in sorted(sources(), key=lambda x: x[0] != "tax-benchmark"):
         shutil.copytree(src, os.path.join(dest, name), ignore=IGNORE)
+        data = os.path.join(src, "tests", "data")
+        if os.path.isdir(data):                        # state skills' test households, which `verify` reruns too
+            shutil.copytree(data, os.path.join(dest, "tax-benchmark", "fixtures", "states-2025", name), ignore=shutil.ignore_patterns("tax_table_*"))
 
 
 def same(a, b):

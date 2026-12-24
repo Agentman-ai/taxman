@@ -1,0 +1,53 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Priya",
+  "taxpayer_last": "Nair"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "500 Packard St",
+  "city": "Ann Arbor",
+  "state": "MI",
+  "zip": "48104"
+ },
+ "taxpayer_date_of_birth": "1984-08-30",
+ "businesses": [
+  {
+   "name": "Nair Research",
+   "owner": "taxpayer",
+   "principal_business": "Market research",
+   "gross_receipts": 96000,
+   "expenses": {
+    "22": 6000
+   },
+   "materially_participates": true
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Treasury Direct",
+   "box3_treasury_interest": 900
+  },
+  {
+   "payer": "Ohio GO fund",
+   "box1_interest": 0,
+   "box8_tax_exempt": 1500
+  }
+ ],
+ "estimated_payments": [],
+ "michigan": {
+  "school_district": "Ann Arbor",
+  "use_tax": "table",
+  "tax_exempt_interest_from_michigan": 400,
+  "mesp_contributions": 7000,
+  "estimated_payments": 3000,
+  "homestead": {
+   "claim": false
+  }
+ }
+}

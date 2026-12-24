@@ -1,0 +1,56 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Tanya",
+  "taxpayer_last": "Brooks"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "800 Granby St",
+  "city": "Norfolk",
+  "state": "VA",
+  "zip": "23510"
+ },
+ "taxpayer_date_of_birth": "1992-08-08",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Harbor Logistics",
+   "box1": 21000,
+   "box2": 0,
+   "box3": 21000,
+   "box4": 1302,
+   "box5": 21000,
+   "box6": 304,
+   "box15_state": "VA",
+   "box16_state_wages": 21000,
+   "box17_state_tax": 150
+  }
+ ],
+ "dependents": [
+  {
+   "first_name": "Jalen",
+   "last_name": "Brooks",
+   "relationship": "son",
+   "date_of_birth": "2017-01-01",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Ava",
+   "last_name": "Brooks",
+   "relationship": "daughter",
+   "date_of_birth": "2020-01-01",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "virginia": {
+  "locality": "810",
+  "use_tax": 0
+ }
+}

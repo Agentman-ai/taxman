@@ -1,0 +1,27 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "taxpayer_date_of_birth": "1985-01-01",
+ "wages_w2": 80000,
+ "hsa": {
+  "taxpayer": {
+   "coverage": "self",
+   "months_eligible": 12,
+   "contributions": 4000,
+   "employer_contributions": 300
+  }
+ },
+ "educators": {
+  "taxpayer": {
+   "expenses": 300
+  }
+ },
+ "california": {
+  "use_tax": 0,
+  "full_year_health_coverage": true,
+  "withholding": 3000
+ },
+ "address": {
+  "state": "CA"
+ }
+}

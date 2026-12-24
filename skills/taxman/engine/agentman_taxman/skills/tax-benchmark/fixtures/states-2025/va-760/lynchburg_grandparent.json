@@ -1,0 +1,48 @@
+{
+ "tax_year": 2025,
+ "digital_assets": false,
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "1 Main St",
+  "city": "Lynchburg",
+  "state": "VA",
+  "zip": "24504"
+ },
+ "virginia": {
+  "locality": "Lynchburg City",
+  "use_tax": 0
+ },
+ "filing_status": "hoh",
+ "names": {
+  "taxpayer_first": "Ruth",
+  "taxpayer_last": "Mason"
+ },
+ "taxpayer_date_of_birth": "1958-05-05",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Hill City Diner",
+   "box1": 18000,
+   "box2": 0,
+   "box3": 18000,
+   "box4": 1116,
+   "box5": 18000,
+   "box6": 261,
+   "box15_state": "VA",
+   "box16_state_wages": 18000,
+   "box17_state_tax": 300
+  }
+ ],
+ "dependents": [
+  {
+   "first_name": "Leo",
+   "last_name": "Mason",
+   "relationship": "grandchild",
+   "date_of_birth": "2014-02-02",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ]
+}

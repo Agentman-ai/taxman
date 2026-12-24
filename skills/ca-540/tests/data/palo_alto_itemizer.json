@@ -1,0 +1,42 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "taxpayer_date_of_birth": "1970-03-01",
+ "spouse_date_of_birth": "1972-03-01",
+ "w2s": [
+  {
+   "employer": "Big Co",
+   "box1": 1200000,
+   "box2": 300000,
+   "box3": 176100,
+   "box4": 10918,
+   "box5": 1200000,
+   "box6": 26400,
+   "box15_state": "CA",
+   "box16_state_wages": 1200000,
+   "box17_state_tax": 110000
+  }
+ ],
+ "itemized_facts": {
+  "state_income_or_sales_tax": 110000,
+  "real_estate_tax": 25000,
+  "mortgage_interest_1098": 30000,
+  "charitable_cash": 20000
+ },
+ "dependents": [
+  {
+   "name": "Kid One",
+   "relationship": "son",
+   "date_of_birth": "2012-01-01",
+   "months_lived_with_you": 12
+  }
+ ],
+ "california": {
+  "use_tax": 0,
+  "full_year_health_coverage": true,
+  "estimated_payments": 5000
+ },
+ "address": {
+  "state": "CA"
+ }
+}

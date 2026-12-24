@@ -1,0 +1,63 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Mark",
+  "taxpayer_last": "Snyder",
+  "spouse_first": "Erin",
+  "spouse_last": "Snyder"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "55 Elm St",
+  "city": "Sugar Grove",
+  "state": "OH",
+  "zip": "43155"
+ },
+ "taxpayer_date_of_birth": "1985-01-01",
+ "spouse_date_of_birth": "1987-02-02",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Lancaster Glass",
+   "box1": 68000,
+   "box2": 5000,
+   "box3": 68000,
+   "box4": 4216,
+   "box5": 68000,
+   "box6": 986,
+   "box15_state": "OH",
+   "box16_state_wages": 68000,
+   "box17_state_tax": 1400,
+   "box18_local_wages": 68000,
+   "box19_local_tax": 1300,
+   "box20_locality": "2302"
+  }
+ ],
+ "businesses": [
+  {
+   "name": "Erin Snyder Design",
+   "owner": "spouse",
+   "materially_participates": true,
+   "gross_receipts": 30000,
+   "expenses": {
+    "18": 5000
+   }
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Park National",
+   "box1_interest": 1200
+  }
+ ],
+ "ohio": {
+  "school_district_number": "2302",
+  "county": "FAIR",
+  "use_tax": 0
+ }
+}

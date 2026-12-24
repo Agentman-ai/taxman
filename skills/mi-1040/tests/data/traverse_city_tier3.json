@@ -1,0 +1,67 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Robert",
+  "taxpayer_last": "Olsen",
+  "spouse_first": "Helen",
+  "spouse_last": "Olsen"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "77 Bay View Dr",
+  "city": "Traverse City",
+  "state": "MI",
+  "zip": "49684"
+ },
+ "taxpayer_date_of_birth": "1955-04-10",
+ "spouse_date_of_birth": "1958-06-01",
+ "forms_1099r": [
+  {
+   "owner": "taxpayer",
+   "payer": "Dow Pension Trust",
+   "payer_ein": "38-0000001",
+   "box1_gross": 30000,
+   "box2a_taxable": 30000,
+   "box7_codes": "7"
+  },
+  {
+   "owner": "spouse",
+   "payer": "Fidelity IRA",
+   "payer_ein": "04-0000002",
+   "box1_gross": 18000,
+   "box2a_taxable": 18000,
+   "box7_codes": "7",
+   "ira_sep_simple": true
+  }
+ ],
+ "social_security_benefits": [
+  30000,
+  12000
+ ],
+ "interest": [
+  {
+   "payer": "Huntington",
+   "box1_interest": 1500
+  }
+ ],
+ "michigan": {
+  "school_district": "Traverse City",
+  "use_tax": 0,
+  "pension_types": {
+   "Dow Pension Trust": "private"
+  },
+  "withholding_1099": [
+   {
+    "payer": "Dow Pension Trust",
+    "ein": "38-0000001",
+    "taxable": 30000,
+    "withheld": 600
+   }
+  ]
+ }
+}

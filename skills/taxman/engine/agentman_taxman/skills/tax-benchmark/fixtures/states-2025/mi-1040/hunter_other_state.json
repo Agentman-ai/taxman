@@ -1,0 +1,45 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Hunter",
+  "taxpayer_last": "Gray"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "2 Maple Rd",
+  "city": "Troy",
+  "state": "MI",
+  "zip": "48084"
+ },
+ "taxpayer_date_of_birth": "1990-01-01",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Magna",
+   "box1": 53000,
+   "box2": 4500,
+   "box3": 53000,
+   "box4": 3286.0,
+   "box5": 53000,
+   "box6": 768.5,
+   "box15_state": "MI",
+   "box16_state_wages": 53000,
+   "box17_state_tax": 1700
+  }
+ ],
+ "michigan": {
+  "school_district": "Troy",
+  "use_tax": 0,
+  "other_states": [
+   {
+    "state": "MO",
+    "income": 10000,
+    "tax": 400
+   }
+  ]
+ }
+}

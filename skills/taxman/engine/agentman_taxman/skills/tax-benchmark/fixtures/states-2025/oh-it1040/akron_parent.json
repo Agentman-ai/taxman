@@ -1,0 +1,10 @@
+{"tax_year": 2025, "filing_status": "hoh", "digital_assets": false,
+ "names": {"taxpayer_first": "Rosa", "taxpayer_last": "Diaz"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "40 Exchange St", "city": "Akron", "state": "OH", "zip": "44308"},
+ "taxpayer_date_of_birth": "1991-03-12",
+ "w2s": [{"person": "taxpayer", "employer": "Summa Health", "box1": 31000, "box2": 300, "box3": 31000, "box4": 1922, "box5": 31000, "box6": 450,
+          "box15_state": "OH", "box16_state_wages": 31000, "box17_state_tax": 250}],
+ "dependents": [{"first_name": "Lucia", "last_name": "Diaz", "relationship": "daughter", "date_of_birth": "2017-11-01", "months_lived_with_you": 12, "ssn": ""},
+                {"first_name": "Mateo", "last_name": "Diaz", "relationship": "son", "date_of_birth": "2020-04-04", "months_lived_with_you": 12, "ssn": ""}],
+ "child_care": {"expenses_paid": 3000, "providers": [{"name": "Little Steps", "tin": "34-1234567"}]},
+ "ohio": {"school_district_number": "7701", "school_district_income_tax": false, "use_tax": 0}}

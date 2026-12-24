@@ -1,0 +1,61 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Tanya",
+  "taxpayer_last": "Reed"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "88 Holmes Rd Apt 4",
+  "city": "Lansing",
+  "state": "MI",
+  "zip": "48910"
+ },
+ "taxpayer_date_of_birth": "1992-01-12",
+ "dependents": [
+  {
+   "first_name": "Jay",
+   "last_name": "Reed",
+   "relationship": "son",
+   "date_of_birth": "2017-09-01",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Sparrow Care",
+   "box1": 28000,
+   "box2": 500,
+   "box3": 28000,
+   "box4": 1736.0,
+   "box5": 28000,
+   "box6": 406.0,
+   "box15_state": "MI",
+   "box16_state_wages": 28000,
+   "box17_state_tax": 900
+  }
+ ],
+ "michigan": {
+  "school_district_code": "33020",
+  "use_tax": 0,
+  "homestead": {
+   "rentals": [
+    {
+     "address": "88 Holmes Rd Apt 4, Lansing 48910",
+     "landlord": "Holmes Flats LLC, 12 Main St, Lansing",
+     "months": 12,
+     "monthly_rent": 950
+    }
+   ]
+  },
+  "household": {
+   "child_support_and_foster_care": 3600
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "questions": [
+  {
+   "id": "w2_state",
+   "ask": "From each W-2, what are boxes 15-17 (state, state wages, state tax withheld)?",
+   "fact": "w2s[].box15_state, w2s[].box16_state_wages, w2s[].box17_state_tax",
+   "why": "Schedule W lists the Michigan tax withheld by each employer."
+  },
+  {
+   "id": "school_district",
+   "ask": "Which Michigan public school district did you live in on December 31, 2025 (its name or five-digit code)?",
+   "fact": "michigan.school_district or michigan.school_district_code",
+   "why": "MI-1040 line 4. The list of codes is in rules/2025/school_districts.json."
+  },
+  {
+   "id": "pension_types",
+   "ask": "For each pension or retirement payment, what kind of plan is it: public (State of Michigan, a Michigan local government or school, federal civil service), police_fire (Michigan police, fire or county corrections), private, military, railroad, or not_qualified (a 457 plan, the Thrift Savings Plan, your own unmatched 401(k) contributions)?",
+   "fact": "michigan.pension_types (payer name to type)",
+   "why": "Form 4884: who can subtract what depends on the plan and your birth year."
+  },
+  {
+   "id": "ssa_exempt",
+   "ask": "Is a government pension from a job that didn't pay into Social Security? Had you retired from it by January 1, 2013?",
+   "fact": "michigan.ssa_exempt_pension, michigan.retired_by_2013",
+   "why": "Schedule 1 boxes 24C, 24D, 24G and 24H can add $15,000 per person to the deduction."
+  },
+  {
+   "id": "homestead",
+   "ask": "Did you own or rent your Michigan home? Owners: the 2025 taxable value and the property taxes levied for 2025. Renters: each address, the landlord's name and address, the months and the monthly rent.",
+   "fact": "michigan.homestead",
+   "why": "MI-1040CR: the homestead property tax credit, up to $1,900, for household resources of $71,500 or less."
+  },
+  {
+   "id": "household",
+   "ask": "In 2025 did your household receive money that isn't taxed: child support, gifts or bills paid for you, workers' compensation or VA disability, SSI, state assistance? How much did you pay for health insurance yourselves, and for Medicare premiums?",
+   "fact": "michigan.household (none: true if there was nothing)",
+   "why": "The property tax credit counts total household resources, not only taxable income."
+  },
+  {
+   "id": "exempt_interest",
+   "ask": "Of your tax-exempt interest, how much came from Michigan state or local bonds? Any fund dividends from U.S. government obligations?",
+   "fact": "michigan.tax_exempt_interest_from_michigan, michigan.us_obligation_fund_dividends",
+   "why": "Schedule 1 lines 1 and 10."
+  },
+  {
+   "id": "college_savings",
+   "ask": "Did you put money into the Michigan Education Savings Program, the MI 529 Advisor Plan, MiABLE or the Michigan Education Trust in 2025 (less any rollovers and withdrawals)?",
+   "fact": "michigan.mesp_contributions, michigan.miable_contributions, michigan.met_contract_payments",
+   "why": "Schedule 1 lines 17 and 18."
+  },
+  {
+   "id": "other_state",
+   "ask": "Did another state, or a city outside Michigan, tax income of yours that Michigan also taxes? Which one, the income it taxed, and the tax on its return?",
+   "fact": "michigan.other_states",
+   "why": "MI-1040 line 18. Wages earned in Illinois, Indiana, Kentucky, Minnesota, Ohio or Wisconsin are taxed only by Michigan."
+  },
+  {
+   "id": "use_tax",
+   "ask": "Did you buy anything online, by mail or out of state in 2025 without paying Michigan's 6% sales tax? Totals for items under $1,000 and for items of $1,000 or more; or 'table' for Michigan's estimate; or 0.",
+   "fact": "michigan.untaxed_purchases or michigan.use_tax",
+   "why": "MI-1040 line 24."
+  },
+  {
+   "id": "disabled",
+   "ask": "Is anyone on the return deaf, blind, or totally and permanently disabled, or a disabled veteran?",
+   "fact": "taxpayer_blind, michigan.disabled, michigan.disabled_dependents, michigan.disabled_veterans",
+   "why": "MI-1040 lines 9b and 9c, and a larger property tax credit."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Nina",
+  "taxpayer_last": "Patel"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "9 Park Ave",
+  "city": "Lancaster",
+  "state": "OH",
+  "zip": "43130"
+ },
+ "taxpayer_date_of_birth": "1990-04-04",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Fairfield Medical",
+   "box1": 73000,
+   "box2": 7000,
+   "box3": 73000,
+   "box4": 4526,
+   "box5": 73000,
+   "box6": 1058,
+   "box15_state": "OH",
+   "box16_state_wages": 73000,
+   "box17_state_tax": 1500
+  }
+ ],
+ "ohio": {
+  "school_districts": [
+   {
+    "number": "2503",
+    "from": "01-01",
+    "to": "06-30"
+   },
+   {
+    "number": "2301",
+    "from": "07-01",
+    "to": "12-31"
+   }
+  ],
+  "county": "FAIR",
+  "use_tax": 0
+ }
+}

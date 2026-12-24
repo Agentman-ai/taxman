@@ -1,0 +1,66 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Sam",
+  "taxpayer_last": "Hale"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "9 Shore Rd",
+  "city": "Stamford",
+  "state": "CT",
+  "zip": "06902"
+ },
+ "taxpayer_date_of_birth": "1980-01-20",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Midtown Partners",
+   "box1": 250000,
+   "box2": 48000,
+   "box3": 176100,
+   "box4": 10918.2,
+   "box5": 250000,
+   "box6": 3625,
+   "box15_state": "NY",
+   "box16_state_wages": 250000,
+   "box17_state_tax": 15500
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Bank",
+   "box1_interest": 5000
+  }
+ ],
+ "new_york": {
+  "residency": "nonresident",
+  "living_quarters_in_ny": false,
+  "all_work_in_ny": true,
+  "ny_source_income": {
+   "11": 12000
+  },
+  "rental_real_estate_in_line_11": 12000
+ },
+ "properties": [
+  {
+   "name": "88 Bank St, New York NY",
+   "type": "1",
+   "fair_rental_days": 365,
+   "personal_use_days": 0,
+   "rents": 30000,
+   "expenses": {
+    "9": 1000,
+    "12": 9000,
+    "14": 2000,
+    "16": 6000,
+    "18": 0
+   },
+   "active_participation": true
+  }
+ ]
+}

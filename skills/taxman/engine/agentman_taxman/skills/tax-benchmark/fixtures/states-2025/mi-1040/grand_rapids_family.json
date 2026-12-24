@@ -1,0 +1,89 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Marcus",
+  "taxpayer_last": "Bell",
+  "spouse_first": "Dana",
+  "spouse_last": "Bell"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "1420 Franklin St SE",
+  "city": "Grand Rapids",
+  "state": "MI",
+  "zip": "49506"
+ },
+ "taxpayer_date_of_birth": "1988-05-02",
+ "spouse_date_of_birth": "1989-11-20",
+ "dependents": [
+  {
+   "first_name": "Ella",
+   "last_name": "Bell",
+   "relationship": "daughter",
+   "date_of_birth": "2016-03-08",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Noah",
+   "last_name": "Bell",
+   "relationship": "son",
+   "date_of_birth": "2019-07-15",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Steelworks Interiors",
+   "box1": 38000,
+   "box2": 1500,
+   "box3": 38000,
+   "box4": 2356.0,
+   "box5": 38000,
+   "box6": 551.0,
+   "box15_state": "MI",
+   "box16_state_wages": 38000,
+   "box17_state_tax": 1300
+  },
+  {
+   "person": "spouse",
+   "employer": "Kent County Schools",
+   "box1": 22000,
+   "box2": 600,
+   "box3": 22000,
+   "box4": 1364.0,
+   "box5": 22000,
+   "box6": 319.0,
+   "box15_state": "MI",
+   "box16_state_wages": 22000,
+   "box17_state_tax": 700
+  }
+ ],
+ "interest": [
+  {
+   "payer": "Lake Michigan CU",
+   "box1_interest": 400
+  }
+ ],
+ "michigan": {
+  "school_district": "Grand Rapids",
+  "homestead": {
+   "taxable_value": 82000,
+   "property_taxes": 3400
+  },
+  "household": {
+   "none": true
+  },
+  "untaxed_purchases": {
+   "small": 300,
+   "large": 0
+  }
+ }
+}

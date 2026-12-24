@@ -8,5 +8,6 @@
  {"state": "OH", "name": "Ohio", "skill": "oh-it1040", "module": "oh_it1040", "filler": "fill_oh", "facts_key": "ohio", "stem": "oh", "form": "Form IT 1040", "tax_years": [2025], "summary_key": "form_it1040"},
  {"state": "GA", "name": "Georgia", "skill": "ga-500", "module": "ga_500", "filler": "fill_ga", "facts_key": "georgia", "stem": "ga", "form": "Form 500", "tax_years": [2025], "summary_key": "form_500"},
  {"state": "NC", "name": "North Carolina", "skill": "nc-d400", "module": "nc_d400", "filler": "fill_nc", "facts_key": "north_carolina", "stem": "nc", "form": "Form D-400", "tax_years": [2025], "summary_key": "form_d400"},
- {"state": "VA", "name": "Virginia", "skill": "va-760", "module": "va_760", "filler": "fill_va", "facts_key": "virginia", "stem": "va", "form": "Form 760", "tax_years": [2025], "summary_key": "form_760"}
+ {"state": "VA", "name": "Virginia", "skill": "va-760", "module": "va_760", "filler": "fill_va", "facts_key": "virginia", "stem": "va", "form": "Form 760", "tax_years": [2025], "summary_key": "form_760"},
+ {"state": "MI", "name": "Michigan", "skill": "mi-1040", "module": "mi_1040", "filler": "fill_mi", "facts_key": "michigan", "stem": "mi", "form": "Form MI-1040", "tax_years": [2025], "summary_key": "form_mi1040"}
 ]}

@@ -1,0 +1,59 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Edwin",
+  "taxpayer_last": "Kowal",
+  "spouse_first": "Rose",
+  "spouse_last": "Kowal"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "15 State St",
+  "city": "Saginaw",
+  "state": "MI",
+  "zip": "48602"
+ },
+ "taxpayer_date_of_birth": "1944-03-03",
+ "spouse_date_of_birth": "1950-07-07",
+ "forms_1099r": [
+  {
+   "owner": "taxpayer",
+   "payer": "GM Hourly Pension",
+   "payer_ein": "38-0000006",
+   "box1_gross": 24000,
+   "box2a_taxable": 24000,
+   "box7_codes": "7"
+  },
+  {
+   "owner": "taxpayer",
+   "payer": "DFAS Army Retired Pay",
+   "payer_ein": "34-0000007",
+   "box1_gross": 15000,
+   "box2a_taxable": 15000,
+   "box7_codes": "7"
+  }
+ ],
+ "social_security_benefits": [
+  24000,
+  10000
+ ],
+ "interest": [
+  {
+   "payer": "Wildfire CU",
+   "box1_interest": 6000
+  }
+ ],
+ "michigan": {
+  "school_district_code": "73010",
+  "use_tax": 0,
+  "pension_types": {
+   "GM Hourly Pension": "private",
+   "DFAS Army Retired Pay": "military"
+  }
+ }
+}

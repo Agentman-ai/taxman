@@ -1,0 +1,73 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Maria",
+  "taxpayer_last": "Santos"
+ },
+ "ssns": {
+  "taxpayer": ""
+ },
+ "address": {
+  "street": "55 Grand Concourse",
+  "city": "Bronx",
+  "state": "NY",
+  "zip": "10451"
+ },
+ "taxpayer_date_of_birth": "1992-01-15",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Clinic",
+   "box1": 24000,
+   "box2": 0,
+   "box3": 24000,
+   "box4": 1488,
+   "box5": 24000,
+   "box6": 348,
+   "box15_state": "NY",
+   "box16_state_wages": 24000,
+   "box17_state_tax": 300,
+   "box18_local_wages": 24000,
+   "box19_local_tax": 150,
+   "box20_locality": "NYC"
+  }
+ ],
+ "dependents": [
+  {
+   "first_name": "Lucas",
+   "last_name": "Santos",
+   "relationship": "son",
+   "date_of_birth": "2022-08-01",
+   "months_lived_with_you": 12
+  },
+  {
+   "first_name": "Sofia",
+   "last_name": "Santos",
+   "relationship": "daughter",
+   "date_of_birth": "2016-03-01",
+   "months_lived_with_you": 12
+  }
+ ],
+ "child_care": {
+  "expenses_paid": 4000,
+  "providers": [
+   {
+    "name": "Little Stars Daycare",
+    "tin": "12-3456789"
+   }
+  ]
+ },
+ "new_york": {
+  "county": "Bronx",
+  "school_district": "New York City",
+  "school_district_code": "362",
+  "use_tax": 0,
+  "child_care_expenses_under_4": 2500,
+  "child_care_expenses_by_child": {
+   "Lucas": 2500,
+   "Sofia": 1500
+  }
+ }
+}

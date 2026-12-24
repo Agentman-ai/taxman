@@ -1,0 +1,680 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "mi1040_2025.pdf": {
+    "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040.pdf?rev=a59edc63d259482ba74b48e195115c18",
+    "sha256": "98e6d52b88e412a5d51529bc3144bd137eb24554e30c918f63fdcf82cf9cd01c"
+   },
+   "mi_schedule1_2025.pdf": {
+    "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-1.pdf?rev=d7fb522e36784490b390ffb5806d956e",
+    "sha256": "6f3879625d686cd56feb20068a587cd13be0914cffca01a9ad8bada81850cc8c"
+   },
+   "mi_schedulew_2025.pdf": {
+    "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-W.pdf?rev=05884379a0a84d459c1f6d8d42810025",
+    "sha256": "4166fb180ec8baae5cf4d83bbb2c3f5a3845727eb22f23b38836add49a46ca8c"
+   },
+   "mi4884_2025.pdf": {
+    "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/4884.pdf?rev=4479e7c868ff400f941bd12fe22d2a42",
+    "sha256": "3cb88697f42032c8dbb710724e7ad58aff70dd51414a7667626345075a535054"
+   },
+   "mi1040cr_2025.pdf": {
+    "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR.pdf?rev=1ed53451395f429fa8c3d1bcf8adfe60",
+    "sha256": "15b3532db1a4f1eb0dd459afaf8a4629b179831a5ec7a3758c78d1aad66ecfc4"
+   }
+  }
+ },
+ "forms": {
+  "mi1040": {
+   "pdf": "mi1040_2025.pdf",
+   "header": {
+    "first": "Filer's First Name",
+    "last": "Filer's Last Name",
+    "ssn": [
+     "FSSN1",
+     "FSSN2",
+     "FSSN3"
+    ],
+    "sp_first": "Spouse's First Name",
+    "sp_last": "Spouse's Last Name",
+    "sp_ssn": [
+     "SpSSN1",
+     "SpSSN2",
+     "SpSSN3"
+    ],
+    "street": "Home address",
+    "city": "City or town",
+    "state": "State",
+    "zip": "Zip Code",
+    "school": "School District Code",
+    "mfs_name": "Line 7c Spouse Name"
+   },
+   "checkboxes": {
+    "single": [
+     0,
+     "Line 7a Single Checkbox",
+     "/Single"
+    ],
+    "mfj": [
+     0,
+     "Line 7b Checkbox",
+     "/Married Filing Jointly"
+    ],
+    "mfs": [
+     0,
+     "Line 7c Checkbox",
+     "/Married Filing separately"
+    ],
+    "resident": [
+     0,
+     "Line 8a Resident Chceckbox",
+     "/Resident"
+    ],
+    "dependent": [
+     0,
+     "Line 9e Checkbox",
+     "/Yes"
+    ],
+    "digital": [
+     2,
+     "Line 40 Checkbox",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "9a": "Line 9a",
+    "9b": "Line 9b",
+    "9c": "Line 9c",
+    "9d": "Line 9d",
+    "9e": "Line 9e",
+    "9f": "Line 9f",
+    "10": "Line 10",
+    "11": "Line 11",
+    "12": "Line 12",
+    "13": "Line 13",
+    "14": "Line 14",
+    "15": "Line 15",
+    "16": "Line 16",
+    "17": "Line 17",
+    "18a": "Line 18a",
+    "18b": "Line 18b",
+    "19a": "Line 19a",
+    "19b": "Line 19b",
+    "20a": "Line 20a",
+    "20b": "Line 20b",
+    "21": "Line 21",
+    "22": "Line 22",
+    "23": "Line 23",
+    "24": "Line 24",
+    "25": "Line 25",
+    "26": "Line 26",
+    "27": "Line 27",
+    "28a": "Line 28a",
+    "28b": "Line 28b",
+    "29": "Line 29",
+    "30": "Line 30",
+    "31": "Line 31",
+    "32": "Line 32",
+    "34": "Line 34",
+    "36": "Line 36",
+    "37": "Line 37",
+    "38": "Line 38",
+    "39": "Line 39",
+    "9a_n": "Line 9a Number",
+    "9b_n": "Line 9b Numbers",
+    "9c_n": "Line 9c Number",
+    "9d_n": "Line 9d Number"
+   }
+  },
+  "sch1": {
+   "pdf": "mi_schedule1_2025.pdf",
+   "header": {
+    "first": "Filer's First Name",
+    "last": "Filer's Last Name",
+    "ssn": [
+     "FSSN1",
+     "FSSN2",
+     "FSSN3"
+    ]
+   },
+   "checkboxes": {
+    "C": [
+     1,
+     "Line 24C Checkbox",
+     "/Yes"
+    ],
+    "D": [
+     1,
+     "Line 24D Checkbox",
+     "/Yes"
+    ],
+    "G": [
+     1,
+     "Line 24G Checkbox",
+     "/Yes"
+    ],
+    "H": [
+     1,
+     "Line 24H Checkbox",
+     "/Yes"
+    ]
+   },
+   "lines": {
+    "1": "Line 1",
+    "2": "Line 2",
+    "3": "Line 3",
+    "4": "Line 4",
+    "5": "Line 5",
+    "6": "Line 6",
+    "7": "Line 7",
+    "8": "Line 8",
+    "9": "Line 9",
+    "10": "Line 10",
+    "11": "Line 11",
+    "12": "Line 12",
+    "13": "Line 13",
+    "14": "Line 14",
+    "15": "Line 15",
+    "16": "Line 16",
+    "17": "Line 17",
+    "18": "Line 18",
+    "19": "Line 19",
+    "20": "Line 20",
+    "21": "Line 21",
+    "22": "Line 22",
+    "23": "Line 23",
+    "25": "Line 25",
+    "26": "Line 26",
+    "27": "Line 27",
+    "28": "Line 28",
+    "29": "Line 29",
+    "30": "Line 30",
+    "31": "Line 31",
+    "24A": "Line 24A",
+    "24B": "Line 24B",
+    "24E": "Line 24E",
+    "24F": "Line 24F",
+    "13_desc": "Line 13 Explain",
+    "8_desc": "Line 8 Describe",
+    "23_desc": "Line 23 Describe"
+   }
+  },
+  "schw": {
+   "pdf": "mi_schedulew_2025.pdf",
+   "header": {
+    "first": "Filers name",
+    "last": "Filers last name",
+    "ssn": [
+     "FSSN1",
+     "FSSN2",
+     "FSSN3"
+    ],
+    "sp_first": "Sp name",
+    "sp_last": "Sp last name",
+    "sp_ssn": [
+     "SpSSN1",
+     "SpSSN2",
+     "SpSSN3"
+    ]
+   },
+   "checkboxes": {
+    "t1_1_taxpayer": [
+     0,
+     "Table 1 F or S 1",
+     "/Filer"
+    ],
+    "t1_1_spouse": [
+     0,
+     "Table 1 F or S 1",
+     "/Spouse"
+    ],
+    "t1_2_taxpayer": [
+     0,
+     "Table 1 F or S 2",
+     "/Filer"
+    ],
+    "t1_2_spouse": [
+     0,
+     "Table 1 F or S 2",
+     "/Spouse"
+    ],
+    "t1_3_taxpayer": [
+     0,
+     "Table 1 F or S 3",
+     "/Filer"
+    ],
+    "t1_3_spouse": [
+     0,
+     "Table 1 F or S 3",
+     "/Spouse"
+    ],
+    "t1_4_taxpayer": [
+     0,
+     "Table 1 F or S 4",
+     "/Filer"
+    ],
+    "t1_4_spouse": [
+     0,
+     "Table 1 F or S 4",
+     "/Spouse"
+    ],
+    "t1_5_taxpayer": [
+     0,
+     "Table 1 F or S 5",
+     "/Filer"
+    ],
+    "t1_5_spouse": [
+     0,
+     "Table 1 F or S 5",
+     "/Spouse"
+    ],
+    "t2_1_taxpayer": [
+     0,
+     "Table 2 F or S 1",
+     "/Filer"
+    ],
+    "t2_1_spouse": [
+     0,
+     "Table 2 F or S 1",
+     "/Spouse"
+    ],
+    "t2_2_taxpayer": [
+     0,
+     "Table 2 F or S 2",
+     "/Filer"
+    ],
+    "t2_2_spouse": [
+     0,
+     "Table 2 F or S 2",
+     "/Spouse"
+    ],
+    "t2_3_taxpayer": [
+     0,
+     "Table 2 F or S 3",
+     "/Filer"
+    ],
+    "t2_3_spouse": [
+     0,
+     "Table 2 F or S 3",
+     "/Spouse"
+    ],
+    "t2_4_taxpayer": [
+     0,
+     "Table 2 F or S 4",
+     "/Filer"
+    ],
+    "t2_4_spouse": [
+     0,
+     "Table 2 F or S 4",
+     "/Spouse"
+    ],
+    "t2_5_taxpayer": [
+     0,
+     "Table 2 F or S 5",
+     "/Filer"
+    ],
+    "t2_5_spouse": [
+     0,
+     "Table 2 F or S 5",
+     "/Spouse"
+    ]
+   },
+   "t1": [
+    {
+     "ein": "B EIN 1",
+     "name": "C Employers Name 1",
+     "amount": "D Wages 1",
+     "tax": "E Tax Withheld 1"
+    },
+    {
+     "ein": "B EIN 2",
+     "name": "C Employers Name 2",
+     "amount": "D Wages 2",
+     "tax": "E Tax Withheld 2"
+    },
+    {
+     "ein": "B EIN 3",
+     "name": "C Employers Name 3",
+     "amount": "D Wages 3",
+     "tax": "E Tax Withheld 3"
+    },
+    {
+     "ein": "B EIN 4",
+     "name": "C Employers Name 4",
+     "amount": "D Wages 4",
+     "tax": "E Tax Withheld 4"
+    },
+    {
+     "ein": "B EIN 5",
+     "name": "C Employers Name 5",
+     "amount": "D Wages 5",
+     "tax": "E Tax Withheld 5"
+    }
+   ],
+   "t2": [
+    {
+     "ein": "T2 B FEIN 1",
+     "name": "C payers name 1",
+     "amount": "D taxable pension 1",
+     "tax": "T2 tax withheld 1"
+    },
+    {
+     "ein": "T2 B FEIN 2",
+     "name": "C payers name 2",
+     "amount": "D taxable pension 2",
+     "tax": "T2 tax withheld 2"
+    },
+    {
+     "ein": "T2 B FEIN 3",
+     "name": "C payers name 3",
+     "amount": "D taxable pension 3",
+     "tax": "T2 tax withheld 3"
+    },
+    {
+     "ein": "T2 B FEIN 4",
+     "name": "C payers name 4",
+     "amount": "D taxable pension 4",
+     "tax": "T2 tax withheld 4"
+    },
+    {
+     "ein": "T2 B FEIN 5",
+     "name": "C payers name 5",
+     "amount": "D taxable pension 5",
+     "tax": "T2 tax withheld 5"
+    }
+   ],
+   "lines": {
+    "4": "Subtotal Tax Withheld",
+    "5": "T2 tax withheld 6",
+    "6": "line 6 total. add lines 4 and 5. Enter here and carry to MI-1040",
+    "t1_more": "E Tax Withheld 6",
+    "t2_more": "enter table 2 subtotal"
+   }
+  },
+  "4884": {
+   "pdf": "mi4884_2025.pdf",
+   "header": {
+    "first": "Filer's First name",
+    "last": "Filer's Last name",
+    "ssn": [
+     "FSSN1",
+     "FSSN2",
+     "FSSN3"
+    ],
+    "sp_first": "Spouse's First name",
+    "sp_last": "Spouse's Last name",
+    "sp_ssn": [
+     "SpSSN1",
+     "SpSSN2",
+     "SpSSN3"
+    ],
+    "born": "Line 4",
+    "sp_born": "Line 5"
+   },
+   "checkboxes": {
+    "6a": [
+     0,
+     "Line 6a Checkbox",
+     "/Yes"
+    ],
+    "6b": [
+     0,
+     "Line 6b Checkbox",
+     "/Yes"
+    ],
+    "private_1": [
+     0,
+     "Line 8a Private Row 1",
+     "/private"
+    ],
+    "public_1": [
+     0,
+     "Line 8a Public Row 1",
+     "/public"
+    ],
+    "private_2": [
+     0,
+     "Line 8a Private Row 2",
+     "/private"
+    ],
+    "public_2": [
+     0,
+     "Line 8a Public Row 2",
+     "/public"
+    ],
+    "private_3": [
+     0,
+     "Line 8a Private Row 3",
+     "/private"
+    ],
+    "public_3": [
+     0,
+     "Line 8a Public Row 3",
+     "/public"
+    ],
+    "private_4": [
+     0,
+     "Line 8a Private Row 4",
+     "/private"
+    ],
+    "public_4": [
+     0,
+     "Line 8a Public Row 4",
+     "/public"
+    ],
+    "private_5": [
+     0,
+     "Line 8a Private Row 5",
+     "/private"
+    ],
+    "public_5": [
+     0,
+     "Line 8a Public Row 5",
+     "/public"
+    ],
+    "private_6": [
+     0,
+     "Line 8a Private Row 6",
+     "/private"
+    ],
+    "public_6": [
+     0,
+     "Line 8a Pulic Row 6",
+     "/public"
+    ],
+    "private_7": [
+     0,
+     "Line 8a Private Row 7",
+     "/private"
+    ],
+    "public_7": [
+     0,
+     "Line 8a Public Row 7",
+     "/public"
+    ],
+    "private_8": [
+     0,
+     "Line 8a Private Row 8",
+     "/private"
+    ],
+    "public_8": [
+     0,
+     "Line 8a Public Row 8",
+     "/public"
+    ]
+   },
+   "rows": [
+    {
+     "ein": "Line 8c Row 1",
+     "code": "Line 8d Row 1",
+     "payer": "Line 8e Row 1",
+     "amount": "Line 8f Row 1"
+    },
+    {
+     "ein": "Line 8c Row 2",
+     "code": "Line 8d Row 2",
+     "payer": "Line 8e Row 2",
+     "amount": "Line 8f Row 2"
+    },
+    {
+     "ein": "Line 8c Row 3",
+     "code": "Line 8d Row 3",
+     "payer": "Line 8e Row 3",
+     "amount": "Line 8f Row 3"
+    },
+    {
+     "ein": "Line 8c Row 4",
+     "code": "Line 8d Row 4",
+     "payer": "Line 8e Row 4",
+     "amount": "Line 8f Row 4"
+    },
+    {
+     "ein": "Line 8c Row 5",
+     "code": "Line 8d Row 5",
+     "payer": "Line 8e Row 5",
+     "amount": "Line 8f Row 5"
+    },
+    {
+     "ein": "Line 8c Row 6",
+     "code": "Line 8d Row 6",
+     "payer": "Line 8e Row 6",
+     "amount": "Line 8f Row 6"
+    },
+    {
+     "ein": "Line 8c Row 7",
+     "code": "Line 8d Row 7",
+     "payer": "Line 8e Row 7",
+     "amount": "Line 8f Row 7"
+    },
+    {
+     "ein": "Line 8c Row 8",
+     "code": "Line 8d Row 8",
+     "payer": "Line 8e Row 8",
+     "amount": "Line 8f Row 8"
+    }
+   ],
+   "lines": {
+    "9": "Line 9",
+    "10": "Line 10",
+    "11": "Line 11",
+    "12": "Line 12",
+    "13": "Line 13",
+    "14": "Line 14",
+    "15": "Line 15",
+    "16": "Line 16",
+    "18": "Line 18",
+    "19": "Line 19",
+    "17": "Line  17"
+   }
+  },
+  "cr": {
+   "pdf": "mi1040cr_2025.pdf",
+   "header": {
+    "first": "Filers First Name",
+    "last": "Filer's Last Name",
+    "ssn": [
+     "FilerSSN 1",
+     "FilerSSN2",
+     "FilerSSN4"
+    ],
+    "sp_first": "Spouse's First Name",
+    "sp_last": "Spouse Last Name",
+    "sp_ssn": [
+     "SpouseSSN 1",
+     "SpouseSSN2",
+     "SpouseSSN3"
+    ],
+    "street": "Home Address",
+    "city": "City or Town",
+    "state": "State",
+    "zip": "ZIP Code",
+    "school": "School District Code"
+   },
+   "checkboxes": {
+    "5a": [
+     0,
+     "Line 5a Checkbox",
+     "/Age 65 or older"
+    ],
+    "5b": [
+     0,
+     "Line 5b Checkbox",
+     "/deaf, blind, hemiplegic, quadraplegic, or totally and permanently disabled"
+    ],
+    "single": [
+     0,
+     "Line 6a Single Checkbox",
+     "/Single"
+    ],
+    "mfj": [
+     0,
+     "Line 6b Married Filing Jointly Checkbox",
+     "/married filing jointly"
+    ],
+    "resident": [
+     0,
+     "Line 7a Resident Checkbox",
+     "/Resident"
+    ]
+   },
+   "rentals": [
+    {
+     "address": "52A1",
+     "landlord": "52B1",
+     "months": "52C1",
+     "rent": "52D1",
+     "total": "52E1"
+    },
+    {
+     "address": "52A2",
+     "landlord": "52B2",
+     "months": "52C2",
+     "rent": "52D2",
+     "total": "52E2"
+    }
+   ],
+   "lines": {
+    "9": "Line 9",
+    "10": "Line 10",
+    "11": "Line 11",
+    "12": "Line 12",
+    "13": "Line 13",
+    "14": "Line 14",
+    "15": "Line 15",
+    "16": "Line 16",
+    "17": "Line 17",
+    "18": "Line 18",
+    "19": "Line 19",
+    "20": "Line 20",
+    "21": "Line 21",
+    "22": "Line 22",
+    "23": "Line 23",
+    "24": "Line 24",
+    "25": "Line 25",
+    "26": "Line 26",
+    "27": "Line 27",
+    "28": "Line 28",
+    "29": "Line 29",
+    "30": "Line 30",
+    "31": "Line 31",
+    "32": "Line 32",
+    "33": "Line 33",
+    "34": "Line 34",
+    "35": "Line 35",
+    "36": "Line 36",
+    "37": "Line 37",
+    "38": "Line 38",
+    "39": "Line 39",
+    "40": "Line 40",
+    "41": "Line 41",
+    "42": "Line 42",
+    "43": "Line 43",
+    "44": "Line 44",
+    "53": "line 53",
+    "25_desc": "Line 25 Describe",
+    "30_desc": "Line 30 Describe",
+    "20_desc": "Line 20 Describe"
+   }
+  }
+ }
+}

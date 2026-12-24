@@ -1,0 +1,9 @@
+{"tax_year": 2025, "filing_status": "single", "digital_assets": false,
+ "names": {"taxpayer_first": "Helen", "taxpayer_last": "Ward"}, "ssns": {"taxpayer": ""},
+ "address": {"street": "12 Oak Ln", "city": "Dayton", "state": "OH", "zip": "45402"},
+ "taxpayer_date_of_birth": "1955-06-30",
+ "forms_1099r": [{"owner": "taxpayer", "payer": "STRS Ohio", "box1_gross": 36000, "box2a_taxable": 36000, "box7_codes": "7"}],
+ "social_security_benefits": [18000],
+ "interest": [{"payer": "Fifth Third", "box1_interest": 1500}],
+ "ohio": {"school_district_number": "5704", "school_district_income_tax": false, "use_tax": 0, "withholding": 600,
+          "medical": {"premiums_eligible": 2400, "medical_care": 3200}}}
