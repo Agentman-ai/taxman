@@ -250,6 +250,12 @@ def run(fx):
                                                       "form_8814": [r["gives_lines"]["schedule_1.line_8z"] for r in r8814s],
                                                       "foreign_earned_income_exclusion": [r["lines"]["45"] for r in r2555.values()],
                                                       "housing_deduction": [r["lines"]["50"] for r in r2555.values()]}
+    jobless = f.get("unemployment") or []   # Form 1099-G: box 1 to Schedule 1 line 7, box 4 to Form 1040 line 25b (2025 instructions for both)
+    if jobless:
+        s1_facts["unemployment"] = sum(main.dollars(x.get("box1_compensation")) for x in jobless)
+    paid_1099 = sum(main.dollars(x.get("box4_withheld")) for x in jobless) + main.dollars(f.get("social_security_withheld"))   # and Form SSA-1099 box 6
+    if paid_1099:
+        inv["withholding_1099"] = inv.get("withholding_1099", 0) + paid_1099
     farms, amt_2l = [], 0
     for fm in f.get("farms") or []:   # Schedule F: Schedule 1 line 6, Schedule SE line 1a
         r = sfm.run(fm, Y)
@@ -266,7 +272,7 @@ def run(fx):
         s1 = s1m.run(s1_facts, Y); trace.append("schedule-1")
         h = {**h, "schedule_1_additional_income": s1["gives_lines"]["form_1040.schedule_1_additional_income"],
              "schedule_1_adjustments": s1["gives_lines"]["form_1040.schedule_1_adjustments"]}
-    if (f.get("schedule_1_other_lines") or f.get("gambling_winnings") or any(s1_facts["form_8814"]) or r2555 or farms) and "schedule-1" not in trace:   # lines no other skill hands over (8r, 8z from Form 8814, or referred out)
+    if (f.get("schedule_1_other_lines") or f.get("gambling_winnings") or any(s1_facts["form_8814"]) or r2555 or farms or jobless) and "schedule-1" not in trace:   # lines no other skill hands over (8r, 8z from Form 8814, or referred out)
         s1 = s1m.run(s1_facts, Y); refer += s1["out_of_scope"]; trace.append("schedule-1")
         h = {**h, "schedule_1_additional_income": s1["gives_lines"]["form_1040.schedule_1_additional_income"],
              "schedule_1_adjustments": s1["gives_lines"]["form_1040.schedule_1_adjustments"]}

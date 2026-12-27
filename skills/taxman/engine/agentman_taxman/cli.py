@@ -1,4 +1,12 @@
-"""taxman prepare | estimate | review | compare | convert | check | try-irs | questions | examples | verify | version
+"""taxman workbook | prepare | estimate | review | compare | convert | check | try-irs | questions | examples | verify | version
+
+  taxman workbook new [facts.json] [--sources sources.json] [--year 2025|2026] [--out DIR]
+      The tax workbook: a private page that keeps the person's answers and lets them add documents and fix figures.
+      Writes DIR/index.html (the page), DIR/entries.json (what to load into its database) and DIR/facts.json.
+  taxman workbook fields [--year 2025|2026]     the page's sections and fields, for adding an entry yourself
+  taxman workbook update entries.json [--facts facts.json] [--year 2025|2026] [--pdf] [--out DIR]
+      Reads the page's entries back, writes DIR/facts.json, prepares the return (2025) or the estimate (2026), and prints
+      the result to save on the page. Stops first if a form is unconfirmed or an answer is missing.
 
   taxman estimate facts.json [--out DIR]
       Tax year 2026 DRAFT: an estimate for planning, not a return. Uses the 2026 tax rules (Rev. Proc. 2025-32,
@@ -59,6 +67,11 @@ IDENTITY_PATHS = {"names", "names.taxpayer_first", "names.taxpayer_last", "names
 W2_PATHS = {"w2s", "w2s[]", "w2s[].person", "w2s[].employer", "w2s[].box1", "w2s[].box2", "w2s[].box3", "w2s[].box4",
             "w2s[].box5", "w2s[].box6", "w2s[].box12", "w2s[].box12[]", "w2s[].box12[].code", "w2s[].box12[].amount", "w2s[].box14b",
             "w2s[].box15_state", "w2s[].box16_state_wages", "w2s[].box17_state_tax", "w2s[].ein"}
+# Facts the tax workbook asks for (workbook/questions.json) that no benchmark return happens to use.
+W2_PATHS |= {"unemployment", "unemployment[]", *(f"unemployment[].{k}" for k in ("payer", "owner", "box1_compensation", "box4_withheld")), "social_security_withheld",
+             "dependents[].id_type", "car_loan_interest", "qualified_tips", "qualified_overtime", "tips_occupation_listed", "prior_year_overpayment_applied",
+             "interest[].box4_withheld", "dividends[].box4_withheld", "dividends[].box5_section_199a", "sales[].digital_asset",
+             "ira.spouse.covered_by_workplace_plan", "ira.spouse.roth_contributions"}
 # State returns (skills/state-returns registry: ca-540, ny-it201): read only by the state skills, never by the federal engine.
 W2_PATHS |= {"forms_1099r[].payer_ein", "w2s[].box18_local_wages", "w2s[].box19_local_tax", "w2s[].box20_locality"}
 _SC = None
@@ -402,6 +415,23 @@ def main(argv=None):
     if a[0] == "review":
         out = a[a.index("--out") + 1] if "--out" in a else "taxman-out"
         rv = review_return(a[1], out); print(json.dumps(rv, indent=1)); return 0 if rv["ready_to_file"] else 1
+    if a[0] == "workbook":
+        from . import workbook as wb
+        opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+        read = lambda p: json.load(open(p)) if p else None
+        out, year = opt("--out", "taxman-workbook"), int(opt("--year", 0)) or None
+        file = a[2] if len(a) > 2 and not a[2].startswith("--") else None
+        if a[1:2] == ["new"]:
+            print(json.dumps(wb.new(read(file or opt("--facts")) or {}, out, read(opt("--sources")), year), indent=1)); return 0
+        if a[1:2] == ["update"] and file:
+            r = wb.update(wb.rows(open(file, encoding="utf-8").read()), out, read(opt("--facts")), year, "--pdf" in a)
+            print(json.dumps(r, indent=1)); return 0 if "status" in r else 1
+        if a[1:2] == ["fields"]:
+            q = wb.schema(year or 2025)
+            print("\n".join(f"{s['id']} ({'one entry per ' + s['one'] if s.get('repeat') else 'one entry'}; gate {s.get('gate', 'none')}): "
+                            + "; ".join(f"{x['id']}={x['label']} [{'|'.join(o[0] for o in x['options']) if x.get('options') and len(x['options']) < 20 else x['type']}]" for x in s["fields"])
+                            for s in q["sections"])); return 0
+        print(__doc__); return 2
     if a[0] == "verify":
         return 0 if verify() else 1
     if a[0] == "convert":

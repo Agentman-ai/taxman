@@ -1,0 +1,187 @@
+{
+ "tabs": [["overview", "Overview"], ["household", "Household"], ["income", "Income"], ["deductions", "Deductions"], ["payments", "Payments"], ["california", "California"]],
+ "gates": [
+  ["w2s", "A job (W-2)", "income"],
+  ["interest", "Bank interest", "income"],
+  ["dividends", "Dividends", "income"],
+  ["sales", "Sold stock, funds or crypto", "income"],
+  ["retirement", "Pension, IRA or 401(k) money", "income"],
+  ["social", "Social Security", "income"],
+  ["unemployment", "Unemployment", "income"],
+  ["itemized", "A mortgage, property tax, giving or big medical bills", "deductions"],
+  ["childcare", "Child care", "deductions"],
+  ["loans", "Student loan interest", "deductions"],
+  ["college", "College or training", "deductions"],
+  ["hsa", "A health savings account", "deductions"],
+  ["ira", "IRA contributions", "deductions"],
+  ["marketplace", "Health insurance from the Marketplace", "deductions"],
+  ["tips", "Tips, overtime or a new car loan", "deductions"],
+  ["estimated", "Paid estimated tax", "payments"],
+  ["other_paid", "Applied last year's refund or filed an extension", "payments"]
+ ],
+ "sections": [
+  {"id": "household", "title": "Your household", "tab": "household", "fields": [
+   {"id": "filing_status", "label": "How are you filing?", "type": "choice", "required": true, "fact": "filing_status", "options": [["single", "Single"], ["mfj", "Married, filing together"], ["mfs", "Married, filing separately"], ["hoh", "Head of household"], ["qss", "Qualifying surviving spouse"]], "help": "Your status on December 31, {{TAX_YEAR}}. Head of household means you were unmarried and paid more than half the cost of a home for a child or relative."},
+   {"id": "street", "label": "Street address", "type": "text", "required": true, "fact": "address.street", "wide": true},
+   {"id": "city", "label": "City", "type": "text", "required": true, "fact": "address.city"},
+   {"id": "state", "label": "State", "type": "state", "required": true, "fact": "address.state"},
+   {"id": "zip", "label": "ZIP code", "type": "text", "required": true, "fact": "address.zip"},
+   {"id": "main_home_in_us", "label": "Was your main home in the U.S. for more than half of {{TAX_YEAR}}?", "type": "yesno", "required": true, "fact": "main_home_in_us"},
+   {"id": "digital_assets", "label": "Did you receive, sell or trade any crypto or other digital asset in {{TAX_YEAR}}?", "type": "yesno", "required": true, "fact": "digital_assets", "help": "Buying with dollars and only holding doesn't count."}
+  ]},
+  {"id": "taxpayer", "title": "You", "tab": "household", "fields": [
+   {"id": "first", "label": "First name", "type": "text", "required": true, "fact": "names.taxpayer_first"},
+   {"id": "last", "label": "Last name", "type": "text", "required": true, "fact": "names.taxpayer_last"},
+   {"id": "born", "label": "Date of birth", "type": "date", "required": true, "fact": "taxpayer_date_of_birth"},
+   {"id": "blind", "label": "Are you legally blind?", "type": "yesno", "fact": "taxpayer_blind"},
+   {"id": "claimed", "label": "Can someone else claim you as a dependent?", "type": "yesno", "fact": "taxpayer_claimed_as_dependent"}
+  ]},
+  {"id": "spouse", "title": "Your spouse", "when": {"household.filing_status": ["mfj"]}, "tab": "household", "fields": [
+   {"id": "first", "label": "First name", "type": "text", "required": true, "fact": "names.spouse_first"},
+   {"id": "last", "label": "Last name", "type": "text", "required": true, "fact": "names.spouse_last"},
+   {"id": "born", "label": "Date of birth", "type": "date", "required": true, "fact": "spouse_date_of_birth"},
+   {"id": "blind", "label": "Legally blind?", "type": "yesno", "fact": "spouse_blind"}
+  ]},
+  {"id": "dependents", "title": "Children and other dependents", "repeat": true, "one": "dependent", "name": ["first", "last"], "fact": "dependents", "empty": "No dependents. Add a child or relative you support.", "tab": "household", "key": ["relationship", "born"], "fields": [
+   {"id": "first", "label": "First name", "type": "text", "required": true, "fact": "first_name"},
+   {"id": "last", "label": "Last name", "type": "text", "required": true, "fact": "last_name"},
+   {"id": "born", "label": "Date of birth", "type": "date", "required": true, "fact": "date_of_birth"},
+   {"id": "relationship", "label": "Relationship to you", "type": "select", "required": true, "fact": "relationship", "options": [["daughter", "Daughter"], ["son", "Son"], ["stepchild", "Stepchild"], ["foster child", "Foster child"], ["grandchild", "Grandchild"], ["brother", "Brother"], ["sister", "Sister"], ["niece", "Niece"], ["nephew", "Nephew"], ["parent", "Parent"], ["other", "Other"]]},
+   {"id": "months", "label": "Months they lived with you in {{TAX_YEAR}}", "type": "number", "required": true, "fact": "months_lived_with_you", "min": 0, "max": 12, "help": "Count a newborn's whole year as 12."},
+   {"id": "ssn_type", "label": "What kind of tax ID do they have?", "type": "select", "fact": "id_type", "options": [["ssn_valid_for_work", "A Social Security number"], ["ssn_not_valid_for_work", "A Social Security number not valid for work"], ["itin", "An ITIN"], ["none", "None yet"]], "help": "Only the kind, never the number. The child tax credit needs a Social Security number valid for work."},
+   {"id": "student", "label": "Full-time student in {{TAX_YEAR}}?", "type": "yesno", "fact": "full_time_student"}
+  ]},
+  {"id": "w2s", "title": "W-2 jobs", "repeat": true, "one": "W-2", "name": ["employer"], "fact": "w2s", "empty": "Upload your W-2s and Claude fills in every box.", "tab": "income", "gate": "w2s", "doc": "W-2", "key": ["box1", "box2"], "fields": [
+   {"id": "employer", "label": "Employer (box c)", "type": "text", "required": true, "fact": "employer", "wide": true},
+   {"id": "person", "label": "Whose W-2 is it?", "type": "choice", "required": true, "fact": "person", "when": {"household.filing_status": ["mfj"]}, "options": [["taxpayer", "{taxpayer}"], ["spouse", "{spouse}"]]},
+   {"id": "box1", "label": "Box 1: Wages", "type": "money", "required": true, "fact": "box1"},
+   {"id": "box2", "label": "Box 2: Federal tax withheld", "type": "money", "required": true, "fact": "box2"},
+   {"id": "box3", "label": "Box 3: Social Security wages", "type": "money", "required": true, "fact": "box3"},
+   {"id": "box4", "label": "Box 4: Social Security tax", "type": "money", "required": true, "fact": "box4"},
+   {"id": "box5", "label": "Box 5: Medicare wages", "type": "money", "required": true, "fact": "box5"},
+   {"id": "box6", "label": "Box 6: Medicare tax", "type": "money", "required": true, "fact": "box6"},
+   {"id": "box12", "label": "Box 12: codes and amounts", "type": "codes", "fact": "box12", "help": "Such as D 7000, DD 9200. Leave blank if box 12 is empty."},
+   {"id": "state", "label": "Box 15: State", "type": "state", "fact": "box15_state"},
+   {"id": "box16", "label": "Box 16: State wages", "type": "money", "fact": "box16_state_wages"},
+   {"id": "box17", "label": "Box 17: State tax withheld", "type": "money", "fact": "box17_state_tax"}
+  ]},
+  {"id": "interest", "tab": "income", "gate": "interest", "title": "Bank interest", "repeat": true, "one": "1099-INT", "name": ["payer"], "key": ["box1"], "fact": "interest", "doc": "1099-INT", "empty": "Upload each 1099-INT, or a bank's combined 1099.", "fields": [
+   {"id": "payer", "label": "Bank or payer", "type": "text", "fact": "payer", "required": true, "wide": true},
+   {"id": "box1", "label": "Box 1: Interest", "type": "money", "fact": "box1_interest"},
+   {"id": "box3", "label": "Box 3: U.S. bonds and Treasury interest", "type": "money", "fact": "box3_treasury_interest"},
+   {"id": "box8", "label": "Box 8: Tax-exempt interest", "type": "money", "fact": "box8_tax_exempt"},
+   {"id": "box4", "label": "Box 4: Federal tax withheld", "type": "money", "fact": "box4_withheld"}
+  ]},
+  {"id": "dividends", "tab": "income", "gate": "dividends", "title": "Dividends", "repeat": true, "one": "1099-DIV", "name": ["payer"], "key": ["box1a"], "fact": "dividends", "doc": "1099-DIV", "empty": "Upload each 1099-DIV, or your broker's combined 1099.", "fields": [
+   {"id": "payer", "label": "Fund or broker", "type": "text", "fact": "payer", "required": true, "wide": true},
+   {"id": "box1a", "label": "Box 1a: Ordinary dividends", "type": "money", "fact": "box1a_ordinary", "required": true},
+   {"id": "box1b", "label": "Box 1b: Qualified dividends", "type": "money", "fact": "box1b_qualified"},
+   {"id": "box2a", "label": "Box 2a: Capital gain distributions", "type": "money", "fact": "box2a_cap_gain_dist"},
+   {"id": "box5", "label": "Box 5: Section 199A dividends", "type": "money", "fact": "box5_section_199a"},
+   {"id": "box7", "label": "Box 7: Foreign tax paid", "type": "money", "fact": "box7_foreign_tax"},
+   {"id": "box4", "label": "Box 4: Federal tax withheld", "type": "money", "fact": "box4_withheld"}
+  ]},
+  {"id": "sales", "tab": "income", "gate": "sales", "title": "Stock, fund and crypto sales", "repeat": true, "one": "sale", "name": ["what"], "key": ["proceeds", "basis"], "fact": "sales", "doc": "1099-B or 1099-DA", "empty": "Upload your broker's 1099-B or crypto 1099-DA. Hundreds of trades? Drop the file in the chat so Claude can total them.", "fields": [
+   {"id": "what", "label": "What was sold", "type": "text", "fact": "description", "required": true, "wide": true, "help": "Such as 100 shares of Example Fund."},
+   {"id": "bought", "label": "Date bought", "type": "date", "fact": "date_acquired", "required": true},
+   {"id": "sold", "label": "Date sold", "type": "date", "fact": "date_sold", "required": true},
+   {"id": "proceeds", "label": "Proceeds", "type": "money", "fact": "proceeds", "required": true},
+   {"id": "basis", "label": "Cost (basis)", "type": "money", "fact": "basis", "required": true},
+   {"id": "reported", "label": "Was the cost reported to the IRS?", "type": "yesno", "fact": "basis_reported", "required": true, "help": "The 1099 says covered or basis reported."},
+   {"id": "form", "label": "Which form shows it?", "type": "select", "fact": "reported_on", "required": true, "options": [["1099-B", "1099-B"], ["1099-DA", "1099-DA (crypto)"], ["none", "No form"]]},
+   {"id": "crypto", "label": "Is it crypto or another digital asset?", "type": "yesno", "fact": "digital_asset"}
+  ]},
+  {"id": "retirement", "tab": "income", "gate": "retirement", "title": "Pensions, IRA and 401(k) withdrawals", "repeat": true, "one": "1099-R", "name": ["payer"], "key": ["box1", "box2a"], "fact": "forms_1099r", "doc": "1099-R", "empty": "Upload each 1099-R.", "fields": [
+   {"id": "payer", "label": "Payer", "type": "text", "fact": "payer", "required": true, "wide": true},
+   {"id": "owner", "label": "Whose is it?", "type": "choice", "fact": "owner", "required": true, "when": {"household.filing_status": ["mfj"]}, "options": [["taxpayer", "{taxpayer}"], ["spouse", "{spouse}"]]},
+   {"id": "box1", "label": "Box 1: Gross distribution", "type": "money", "fact": "box1_gross", "required": true},
+   {"id": "box2a", "label": "Box 2a: Taxable amount", "type": "money", "fact": "box2a_taxable"},
+   {"id": "box4", "label": "Box 4: Federal tax withheld", "type": "money", "fact": "box4_withheld"},
+   {"id": "box7", "label": "Box 7: Code", "type": "text", "fact": "box7_codes", "required": true, "help": "The number or letter in box 7."},
+   {"id": "ira", "label": "Is the IRA/SEP/SIMPLE box checked?", "type": "yesno", "fact": "ira_sep_simple"},
+   {"id": "rolled", "label": "Amount you moved into another retirement account", "type": "money", "fact": "rolled_over"}
+  ]},
+  {"id": "social", "tab": "income", "gate": "social", "title": "Social Security", "doc": "SSA-1099", "roots": ["social_security_benefits", "social_security_withheld"], "fields": [
+   {"id": "you", "label": "Your net benefits (box 5)", "type": "money", "fact": "social_security_benefits[0]", "required": true},
+   {"id": "spouse", "label": "Your spouse's net benefits (box 5)", "type": "money", "fact": "social_security_benefits[1]", "when": {"household.filing_status": ["mfj"]}},
+   {"id": "withheld", "label": "Federal tax withheld (box 6), both of you", "type": "money", "fact": "social_security_withheld"}
+  ]},
+  {"id": "unemployment", "tab": "income", "gate": "unemployment", "title": "Unemployment", "repeat": true, "one": "1099-G", "name": ["payer"], "key": ["box1"], "fact": "unemployment", "doc": "1099-G", "empty": "Upload your 1099-G from the state.", "fields": [
+   {"id": "payer", "label": "State agency", "type": "text", "fact": "payer", "required": true, "wide": true},
+   {"id": "owner", "label": "Whose is it?", "type": "choice", "fact": "owner", "required": true, "when": {"household.filing_status": ["mfj"]}, "options": [["taxpayer", "{taxpayer}"], ["spouse", "{spouse}"]]},
+   {"id": "box1", "label": "Box 1: Unemployment compensation", "type": "money", "fact": "box1_compensation", "required": true},
+   {"id": "box4", "label": "Box 4: Federal tax withheld", "type": "money", "fact": "box4_withheld"}
+  ]},
+  {"id": "itemized", "tab": "deductions", "gate": "itemized", "title": "Home, taxes, giving and medical", "doc": "1098 or receipts", "roots": ["itemized_facts"], "intro": "Taxman compares these with the standard deduction and uses whichever saves more.", "fields": [
+   {"id": "mortgage", "label": "Mortgage interest (Form 1098, box 1)", "type": "money", "fact": "itemized_facts.mortgage_interest_1098"},
+   {"id": "property", "label": "Property tax you paid", "type": "money", "fact": "itemized_facts.real_estate_tax"},
+   {"id": "state_tax", "label": "State income tax paid, or sales tax", "type": "money", "fact": "itemized_facts.state_income_or_sales_tax", "help": "Include the state tax withheld on your W-2s."},
+   {"id": "cash", "label": "Gifts to charity: cash, check or card", "type": "money", "fact": "itemized_facts.charitable_cash"},
+   {"id": "goods", "label": "Gifts to charity: clothes and goods", "type": "money", "fact": "itemized_facts.charitable_noncash"},
+   {"id": "medical", "label": "Medical and dental costs you paid", "type": "money", "fact": "itemized_facts.medical_expense", "help": "Only what insurance didn't cover."}
+  ]},
+  {"id": "childcare", "tab": "deductions", "gate": "childcare", "title": "Child care", "doc": "daycare statement", "roots": ["child_care"], "fields": [
+   {"id": "paid", "label": "What you paid in {{TAX_YEAR}}", "type": "money", "fact": "child_care.expenses_paid", "required": true},
+   {"id": "provider", "label": "Provider's name", "type": "text", "fact": "child_care.providers[0].name", "required": true, "help": "You write their tax ID on the printed form."}
+  ]},
+  {"id": "loans", "tab": "deductions", "gate": "loans", "title": "Student loan interest", "doc": "1098-E", "roots": ["student_loan_interest"], "fields": [
+   {"id": "paid", "label": "Interest paid (Form 1098-E, box 1)", "type": "money", "fact": "student_loan_interest", "required": true}
+  ]},
+  {"id": "college", "tab": "deductions", "gate": "college", "title": "College and training", "repeat": true, "one": "student", "name": ["name"], "key": ["tuition"], "fact": "students", "doc": "1098-T", "empty": "Upload each student's 1098-T.", "fields": [
+   {"id": "name", "label": "Student's name", "type": "text", "fact": "name", "required": true},
+   {"id": "rel", "label": "Who is the student?", "type": "select", "fact": "relationship", "required": true, "options": [["self", "{taxpayer}"], ["spouse", "{spouse}"], ["dependent", "A dependent"]]},
+   {"id": "school", "label": "School", "type": "text", "fact": "institution.name", "required": true},
+   {"id": "tuition", "label": "Tuition and fees paid", "type": "money", "fact": "tuition_and_fees_paid", "required": true},
+   {"id": "books", "label": "Books and course materials", "type": "money", "fact": "course_materials_paid"},
+   {"id": "aid", "label": "Scholarships and grants (box 5)", "type": "money", "fact": "tax_free_assistance"},
+   {"id": "half", "label": "At least half-time toward a degree?", "type": "yesno", "fact": "half_time_in_degree_program", "required": true},
+   {"id": "done4", "label": "Had they finished four years of college before {{TAX_YEAR}}?", "type": "yesno", "fact": "completed_first_4_years"},
+   {"id": "got", "label": "Did the school send a 1098-T?", "type": "yesno", "fact": "received_1098t", "required": true}
+  ]},
+  {"id": "hsa", "tab": "deductions", "gate": "hsa", "title": "Health savings account (HSA)", "doc": "5498-SA or 1099-SA", "roots": ["hsa"], "fields": [
+   {"id": "cover", "label": "Your health plan covered", "type": "choice", "fact": "hsa.taxpayer.coverage", "required": true, "options": [["self", "Only me"], ["family", "My family"]]},
+   {"id": "months", "label": "Months you had that plan in {{TAX_YEAR}}", "type": "number", "fact": "hsa.taxpayer.months_eligible", "required": true, "min": 0, "max": 12},
+   {"id": "mine", "label": "What you put in yourself", "type": "money", "fact": "hsa.taxpayer.contributions", "help": "Not through payroll."},
+   {"id": "employer", "label": "What went in through work", "type": "money", "fact": "hsa.taxpayer.employer_contributions", "help": "W-2 box 12, code W."},
+   {"id": "out", "label": "What you took out (Form 1099-SA)", "type": "money", "fact": "hsa.taxpayer.distributions"},
+   {"id": "medical", "label": "How much of that went to medical costs", "type": "money", "fact": "hsa.taxpayer.qualified_medical"}
+  ]},
+  {"id": "ira", "tab": "deductions", "gate": "ira", "title": "IRA contributions", "doc": "5498", "roots": ["ira"], "fields": [
+   {"id": "trad", "label": "You put in a traditional IRA for {{TAX_YEAR}}", "type": "money", "fact": "ira.taxpayer.traditional_contributions"},
+   {"id": "roth", "label": "You put in a Roth IRA for {{TAX_YEAR}}", "type": "money", "fact": "ira.taxpayer.roth_contributions"},
+   {"id": "plan", "label": "Did you have a retirement plan at work?", "type": "yesno", "fact": "ira.taxpayer.covered_by_workplace_plan", "required": true, "help": "W-2 box 13 says so."},
+   {"id": "strad", "label": "Your spouse put in a traditional IRA", "type": "money", "fact": "ira.spouse.traditional_contributions", "when": {"household.filing_status": ["mfj"]}},
+   {"id": "sroth", "label": "Your spouse put in a Roth IRA", "type": "money", "fact": "ira.spouse.roth_contributions", "when": {"household.filing_status": ["mfj"]}},
+   {"id": "splan", "label": "Did your spouse have a plan at work?", "type": "yesno", "fact": "ira.spouse.covered_by_workplace_plan", "when": {"household.filing_status": ["mfj"]}}
+  ]},
+  {"id": "marketplace", "tab": "deductions", "gate": "marketplace", "title": "Marketplace health insurance", "doc": "1095-A", "roots": ["marketplace"], "intro": "Yearly totals are on line 33 of Form 1095-A. If you joined or left partway through the year, drop the form in the chat instead.", "fields": [
+   {"id": "state", "label": "State", "type": "state", "fact": "marketplace.state", "required": true},
+   {"id": "premium", "label": "Line 33A: Premiums", "type": "money", "fact": "marketplace.policies[0].annual.premium", "required": true},
+   {"id": "slcsp", "label": "Line 33B: Benchmark plan (SLCSP)", "type": "money", "fact": "marketplace.policies[0].annual.slcsp", "required": true},
+   {"id": "aptc", "label": "Line 33C: Paid in advance to your insurer", "type": "money", "fact": "marketplace.policies[0].annual.aptc", "required": true}
+  ]},
+  {"id": "tips", "tab": "deductions", "gate": "tips", "title": "Tips, overtime and car loan interest", "doc": "pay stub or lender statement", "roots": ["qualified_tips", "tips_occupation_listed", "qualified_overtime", "car_loan_interest"], "intro": "Deductions for 2025 through 2028.", "fields": [
+   {"id": "tips", "label": "Tips reported on your W-2", "type": "money", "fact": "qualified_tips"},
+   {"id": "listed", "label": "Is it a job where tips are customary, such as server, driver or stylist?", "type": "yesno", "fact": "tips_occupation_listed"},
+   {"id": "overtime", "label": "Overtime: the extra half of time-and-a-half only", "type": "money", "fact": "qualified_overtime"},
+   {"id": "car", "label": "Interest on a loan for a new, U.S.-assembled car", "type": "money", "fact": "car_loan_interest", "help": "Personal use, loan started after 2024."}
+  ]},
+  {"id": "estimated", "tab": "payments", "gate": "estimated", "title": "Federal estimated payments", "repeat": true, "one": "payment", "name": ["date"], "key": ["amount"], "fact": "estimated_tax_payments", "doc": "IRS payment record", "empty": "Upload your IRS account page or bank record, or add each payment.", "fields": [
+   {"id": "date", "label": "Date paid", "type": "date", "fact": "date", "required": true},
+   {"id": "amount", "label": "Amount", "type": "money", "fact": "amount", "required": true}
+  ]},
+  {"id": "other_paid", "tab": "payments", "gate": "other_paid", "title": "Other federal payments", "roots": ["extension_payment", "prior_year_overpayment_applied"], "fields": [
+   {"id": "applied", "label": "{{PRIOR_YEAR}} refund you applied to {{TAX_YEAR}}", "type": "money", "fact": "prior_year_overpayment_applied"},
+   {"id": "extension", "label": "Paid with an extension request", "type": "money", "fact": "extension_payment"}
+  ]},
+  {"id": "ca", "tab": "california", "title": "California", "when": {"household.state": ["CA"]}, "years": [2025], "roots": ["california"], "fields": [
+   {"id": "county", "label": "County you live in", "type": "select", "fact": "california.county", "required": true, "options": [["Alameda", "Alameda"], ["Alpine", "Alpine"], ["Amador", "Amador"], ["Butte", "Butte"], ["Calaveras", "Calaveras"], ["Colusa", "Colusa"], ["Contra Costa", "Contra Costa"], ["Del Norte", "Del Norte"], ["El Dorado", "El Dorado"], ["Fresno", "Fresno"], ["Glenn", "Glenn"], ["Humboldt", "Humboldt"], ["Imperial", "Imperial"], ["Inyo", "Inyo"], ["Kern", "Kern"], ["Kings", "Kings"], ["Lake", "Lake"], ["Lassen", "Lassen"], ["Los Angeles", "Los Angeles"], ["Madera", "Madera"], ["Marin", "Marin"], ["Mariposa", "Mariposa"], ["Mendocino", "Mendocino"], ["Merced", "Merced"], ["Modoc", "Modoc"], ["Mono", "Mono"], ["Monterey", "Monterey"], ["Napa", "Napa"], ["Nevada", "Nevada"], ["Orange", "Orange"], ["Placer", "Placer"], ["Plumas", "Plumas"], ["Riverside", "Riverside"], ["Sacramento", "Sacramento"], ["San Benito", "San Benito"], ["San Bernardino", "San Bernardino"], ["San Diego", "San Diego"], ["San Francisco", "San Francisco"], ["San Joaquin", "San Joaquin"], ["San Luis Obispo", "San Luis Obispo"], ["San Mateo", "San Mateo"], ["Santa Barbara", "Santa Barbara"], ["Santa Clara", "Santa Clara"], ["Santa Cruz", "Santa Cruz"], ["Shasta", "Shasta"], ["Sierra", "Sierra"], ["Siskiyou", "Siskiyou"], ["Solano", "Solano"], ["Sonoma", "Sonoma"], ["Stanislaus", "Stanislaus"], ["Sutter", "Sutter"], ["Tehama", "Tehama"], ["Trinity", "Trinity"], ["Tulare", "Tulare"], ["Tuolumne", "Tuolumne"], ["Ventura", "Ventura"], ["Yolo", "Yolo"], ["Yuba", "Yuba"]]},
+   {"id": "renter", "label": "Did you rent your main home in California for at least half the year?", "type": "yesno", "fact": "california.renter.paid_rent_half_year", "required": true},
+   {"id": "health", "label": "Did everyone on your return have health coverage all year?", "type": "yesno", "fact": "california.full_year_health_coverage", "required": true},
+   {"id": "use_tax", "label": "Use tax: sales tax you owe on online or out-of-state purchases", "type": "money", "fact": "california.use_tax", "required": true, "help": "Enter 0 if every seller charged California tax."},
+   {"id": "estimated", "label": "California estimated payments for {{TAX_YEAR}}", "type": "money", "fact": "california.estimated_payments"},
+   {"id": "withheld", "label": "California tax withheld on your 1099s", "type": "money", "fact": "california.withholding_1099"},
+   {"id": "bonds", "label": "Tax-exempt interest that came from California bonds", "type": "money", "fact": "california.tax_exempt_interest_from_california", "when": {"applies.interest": [true]}}
+  ]}
+ ]
+}

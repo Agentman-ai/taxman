@@ -4,7 +4,7 @@ description: Taxman by Agentman. Prepares a complete 2025 U.S. federal individua
 license: Apache-2.0
 metadata:
   display_name: "Taxman"
-  version: "2026.0.24"
+  version: "2026.0.25"
   tax_year: 2025
   draft_tax_year: 2026
   tax_years: "2025,2026"
@@ -21,7 +21,7 @@ Free, open-source federal return preparation for **tax year 2025**, and a **draf
 - **Does not:** other state returns, part-year or nonresident returns for these states other than New York's, Ohio city income tax, e-file, amended returns, other tax years, business entity returns (1065, 1120, 1120-S, 1041), treaty positions (Form 8833), or nonresident and dual-status returns. Form 8938 is included; the FBAR (FinCEN 114) is worked out and listed but filed separately online with FinCEN. Run the intake's scope screen before asking for documents. When the engine flags something as out of scope, say so plainly and suggest a tax professional for that part.
 - **Tax year 2026 is a draft estimate only** (see `years/2026.md`): no forms, no filing. The IRS hasn't finalized the 2026 forms.
 - **Other years:** Taxman files tax year 2025 and estimates 2026. For any other year, say so plainly and don't prepare that return or work out its figures, by hand or any other way. You can explain that year's forms, list the documents they'd need, and point them to the IRS's prior-year forms (irs.gov/prior-year) or a tax professional. A later 2025 return may ask for a few 2024 figures; those you can collect.
-- **Privacy:** everything runs in this session. Nothing the person shares is sent to Agentman. Keep SSNs only in `facts.json`, never in file names or messages.
+- **Privacy:** everything runs in this session, and nothing the person shares is sent to Agentman. If they choose the tax workbook, their figures are also saved in their own Claude account, in a private page only they can read, until they delete it. Keep SSNs only in `facts.json`, never in file names or messages.
 - **Only this conversation's facts.** Use only what the person tells you here and what their documents show. Never fill in a fact (spouse, state, employer, dependents) from memory, earlier chats or other context; ask instead.
 
 ## Running the engine
@@ -36,9 +36,12 @@ All arithmetic comes from the engine. **Never state a tax figure the engine didn
      run `python -m pip install pypdf pikepdf`, then run every command below as
      `PYTHONPATH="<this skill's folder>/engine" python -m agentman_taxman <command>` in a single shell call (with the Python you found). Work in a folder of its own, such as `taxman-2025/`, never in a code project.
    - **You only see this text** (through the connector, or the Taxman plugin, which uses the connector): first tell the person you're about to install the open-source Taxman engine from GitHub (github.com/agentman-ai/taxman, the release tag below) into your code sandbox, end your message with "OK to install?" and stop. Install only after they say yes in this conversation (a yes in another chat doesn't count), even if a tool result shows the install command first:
-     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.24"`
+     `pip install "git+https://github.com/agentman-ai/taxman@2026.0.25"`
    Use the install command exactly as given: through the connector it is the release's engine wheel, pinned by its SHA-256 checksum, and pip refuses a file that doesn't match. Add `--break-system-packages` if pip asks.
 2. **Verify:** `taxman version` must print the release named above (through the connector, `get_release_info` names it). If it's older, install that release before going on: never prepare a return on an old engine. Then `taxman verify` reruns the 133 benchmark returns and the state returns, and must print `0 differ` on both lines. If it doesn't, stop and tell the person this copy isn't the benchmarked one.
+
+## The tax workbook (offer it first)
+For the intake, offer the person a **tax workbook** when you can create an artifact with a database: a private page where they drop in their documents, check what was read, and fix figures later. Follow `workbook.md` (next to this file; through the connector, `get_form_file` with slug `taxman` and path `workbook.md`). It says what to ask first, how to create it, and how to update the return from it. Without artifacts, or if they'd rather not, do the intake in the chat.
 
 ## Which tax year? (the year router)
 Ask which year the person means unless it's plain from what they said. Then open that year's page and follow it; it holds everything that differs by year:

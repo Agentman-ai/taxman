@@ -1,4 +1,4 @@
-# Scope: release 2026.0.24 (tax year 2025, with California Form 540, New York Form IT-201, New Jersey Form NJ-1040, Pennsylvania Form PA-40, Illinois Form IL-1040, Ohio Form IT 1040 (with the school district SD 100), Georgia Form 500, North Carolina Form D-400, Virginia Form 760 and Michigan Form MI-1040 for full-year residents, and New York Form IT-203 for nonresidents and part-year residents; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
+# Scope: release 2026.0.25 (tax year 2025, with California Form 540, New York Form IT-201, New Jersey Form NJ-1040, Pennsylvania Form PA-40, Illinois Form IL-1040, Ohio Form IT 1040 (with the school district SD 100), Georgia Form 500, North Carolina Form D-400, Virginia Form 760 and Michigan Form MI-1040 for full-year residents, and New York Form IT-203 for nonresidents and part-year residents; tax year 2026 as a draft estimate, see evals/2026/RULES-2026.md)
 
 ## Supported
 - **Form 1040** for 2025: all filing statuses, dependents, standard or itemized deductions, Schedule 1-A deductions.
