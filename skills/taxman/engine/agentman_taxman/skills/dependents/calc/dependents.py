@@ -18,6 +18,18 @@ def age_at(dob, on):
 def lived_over_half(p):
     return bool(p.get("born_or_died_in_year")) or (p.get("months_lived_with_you") or 0) > 6 or bool(p.get("temporary_absence_only"))
 
+SAME = {"grandson": "grandchild", "granddaughter": "grandchild", "great_grandchild": "descendant_of_above", "stepson": "stepchild", "stepdaughter": "stepchild",
+        "step_son": "stepchild", "step_daughter": "stepchild", "step_child": "stepchild", "step_brother": "stepbrother", "step_sister": "stepsister",
+        "foster_son": "foster_child", "foster_daughter": "foster_child", "adopted_son": "adopted_child", "adopted_daughter": "adopted_child",
+        "child": "son", "grandmother": "grandparent", "grandfather": "grandparent", "parent": "mother"}
+
+
+def relation(s):
+    """The rules' word for a relationship however it was typed: "Foster child", "grandson" and "step-daughter" all count."""
+    k = "_".join(str(s or "other").strip().lower().replace("-", " ").split())
+    return SAME.get(k, k)
+
+
 def one(p, hh, c, i):
     """p: name, relationship, date_of_birth, months_lived_with_you, born_or_died_in_year, lived_in_us_over_half_year,
     full_time_student, permanently_disabled, provided_over_half_own_support, you_provided_over_half_support,
@@ -28,7 +40,7 @@ def one(p, hh, c, i):
     gaps, oos = [], []
     ye = c["year_end"]
     age = age_at(p["date_of_birth"], ye)
-    rel = p.get("relationship", "other")
+    rel = relation(p.get("relationship"))
     younger = all(age < age_at(d, ye) for d in hh.get("filer_dobs", []) if d) or p.get("permanently_disabled")
     qc_age = p.get("permanently_disabled") or (younger and (age < c["qc_age_limit"]["value"] or (p.get("full_time_student") and age < c["qc_age_limit"]["student"])))
     joint_ok = not p.get("files_joint_return") or p.get("joint_return_only_for_refund")

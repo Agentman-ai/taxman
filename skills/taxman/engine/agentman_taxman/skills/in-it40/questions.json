@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "id": "county",
+   "ask": "Which Indiana county did you live in on January 1, 2025, and which was your main job in? The same for your spouse.",
+   "fact": "indiana.county, indiana.county_worked, indiana.spouse_county, indiana.spouse_county_worked",
+   "why": "The county tax goes by where you lived that day. Rates are in rules/2025/counties.json."
+  },
+  {
+   "id": "w2_state",
+   "ask": "From each W-2, what are boxes 15-20 (state and county wages, state and county tax withheld, county name)?",
+   "fact": "w2s[].box15_state through w2s[].box20_locality",
+   "why": "Schedule IN-W lists the state and county tax withheld."
+  },
+  {
+   "id": "home",
+   "ask": "Did you rent or own your main home? Renters: address, landlord's name and address, months and rent paid. Owners: the Indiana property tax paid in 2025.",
+   "fact": "indiana.rentals, indiana.homeowner",
+   "why": "Schedule 2 lines 1 and 2: up to $3,000 of rent or $2,500 of property tax."
+  },
+  {
+   "id": "pension_types",
+   "ask": "For each pension, is it a federal civil service annuity (civil_service), military retirement (military), railroad retirement (railroad), or anything else (other)?",
+   "fact": "indiana.pension_types (payer name to type)",
+   "why": "Schedule 2 lines 6 and 11."
+  },
+  {
+   "id": "first_year_children",
+   "ask": "Is 2025 the first year any of your children could be claimed for Indiana's $1,500 child exemption? Did you adopt a child, or claim a foster child or ward?",
+   "fact": "indiana.first_year_children, indiana.adopted_children, indiana.wards_and_foster_children",
+   "why": "Schedules IN-DEP and IN-DEP-A: $3,000 the first year, $3,000 more for an adopted child."
+  },
+  {
+   "id": "schools_and_529",
+   "ask": "How many of your children were in an Indiana private school or homeschooled? What did you put into Indiana529 accounts or give to Indiana colleges?",
+   "fact": "indiana.private_or_homeschooled_children, indiana.indiana529_contributions, indiana.college_gifts",
+   "why": "Schedule 2 line 8; Schedules IN-529 and CC-40."
+  },
+  {
+   "id": "exempt_interest",
+   "ask": "Of your tax-exempt interest, how much came from Indiana bonds, or other states' bonds bought before 2012? Any fund dividends from U.S. government obligations?",
+   "fact": "indiana.tax_exempt_interest_from_indiana, indiana.other_state_bonds_before_2012, indiana.us_obligation_fund_dividends",
+   "why": "Schedule 1 line 3; Schedule 2 line 4."
+  },
+  {
+   "id": "untaxed_purchases",
+   "ask": "What did you buy online, by mail or out of state in 2025 without paying sales tax (total price, or 0)?",
+   "fact": "indiana.untaxed_purchases",
+   "why": "Schedule 4 line 1: 7% use tax."
+  },
+  {
+   "id": "other_states",
+   "ask": "Did another state tax income Indiana also taxes? Give the state, the income and the tax. Did a city or county outside Indiana?",
+   "fact": "indiana.other_states, indiana.local_tax_outside_indiana",
+   "why": "Schedule 6 lines 1 and 5."
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Carl",
+  "taxpayer_last": "Boyd",
+  "spouse_first": "June",
+  "spouse_last": "Boyd"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "3300 Broadway",
+  "city": "Fort Wayne",
+  "state": "IN",
+  "zip": "46807"
+ },
+ "taxpayer_date_of_birth": "1950-02-02",
+ "spouse_date_of_birth": "1953-03-03",
+ "forms_1099r": [
+  {
+   "payer": "OPM",
+   "owner": "taxpayer",
+   "box1_gross": 22000,
+   "box2a_taxable": 22000,
+   "box7_codes": "7"
+  },
+  {
+   "payer": "DFAS",
+   "owner": "spouse",
+   "box1_gross": 9000,
+   "box2a_taxable": 9000,
+   "box7_codes": "7"
+  }
+ ],
+ "social_security_benefits": [
+  6300,
+  12000
+ ],
+ "interest": [
+  {
+   "payer": "Treasury Direct",
+   "box3_treasury_interest": 800
+  }
+ ],
+ "indiana": {
+  "county": "Allen",
+  "pension_types": {
+   "OPM": "civil_service",
+   "DFAS": "military"
+  },
+  "homeowner": {
+   "property_taxes": 1400,
+   "months": 12
+  },
+  "untaxed_purchases": 0,
+  "withholding_1099": [
+   {
+    "payer": "OPM",
+    "form": "1099-R",
+    "income": 22000,
+    "state_tax": 300
+   }
+  ]
+ }
+}

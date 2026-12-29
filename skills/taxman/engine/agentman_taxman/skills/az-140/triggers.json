@@ -1,0 +1,11 @@
+{
+ "run_when_any": [
+  {
+   "fact": "arizona"
+  },
+  {
+   "fact": "address.state",
+   "equals": "AZ"
+  }
+ ]
+}

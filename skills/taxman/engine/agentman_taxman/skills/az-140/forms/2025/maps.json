@@ -1,0 +1,1368 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "az140_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140_f.pdf",
+    "sha256": "2acdda2a07ab46d7f6bd701618e63d1af8d45ac7921c38572a740940437edf84"
+   },
+   "az140_schedule_a_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140SCHA_f.pdf",
+    "sha256": "4ecef553756cd1f29ce378be10f1d0be565a67628095d67ebeb1fea0f092f450"
+   },
+   "az140ptc_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140PTC_f.pdf",
+    "sha256": "ec14501adc6acf8c4c253eb730121a78dff8b5b760c9cb67d7fb469c8c6e315e"
+   },
+   "az301_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_301_f.pdf",
+    "sha256": "0c36f5fc6efceed4b2f0d52fbd8d8ff5317dc962134e7eb6d29205bea9e4d464"
+   },
+   "az309_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_309_f.pdf",
+    "sha256": "874ba67938184c4d5f22779b675f433dd9a8af4dfd25da72df4beb81fabea4c0"
+   },
+   "az321_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_321_f.pdf",
+    "sha256": "6152d8a65765063c2d355875addf12ec061662abf3f423112a6fab557e5ddcea"
+   },
+   "az322_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_322_f.pdf",
+    "sha256": "0491cd5039f4c0cfa30abe221cd5244c8a8782514fc625533ba6585c9e3fdeff"
+   },
+   "az323_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_323_f.pdf",
+    "sha256": "86f3a15e0aee2b3c568d38337620d1792267a63fa69da7c5fc84ec04aea36a9b"
+   },
+   "az352_2025.pdf": {
+    "url": "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_352_f.pdf",
+    "sha256": "b8827c69a365a23802d0223ed947928124f65f4d0f9bb55c4396b876f4e876ec"
+   }
+  }
+ },
+ "forms": {
+  "140": {
+   "pdf": "az140_2025.pdf",
+   "header": {
+    "first": "Your First Name and Middle Initial",
+    "last": "Your Last Name",
+    "ssn": "Your SSN",
+    "sp_first": "Spouse's First Name and Middle Initial",
+    "sp_last": "Spouse's Last Name",
+    "sp_ssn": "Spouse's SSN",
+    "hoh_name": "Head of Household",
+    "street": "Current Home Address - number and street, rural route",
+    "apt": "Apartment Number",
+    "city": "City, Town, Post Office",
+    "state": "State",
+    "zip": "ZIP Code"
+   },
+   "pages": {
+    "name": [
+     "1b",
+     "1b"
+    ],
+    "ssn": [
+     "1c",
+     "1c"
+    ]
+   },
+   "lines": {
+    "12": "Federal adjusted gross income (from your federal return)",
+    "13": "Small Bussiness Income",
+    "14": "Modified federal adjusted gross income",
+    "15": "Non-Arizona municipal interest",
+    "18": "Other Additions to Income:  Complete Other Additions to Arizona Gross Income schedule on page 5",
+    "19": "Subtotal:  Add lines 14 through 18 and enter the total",
+    "20": "Total net capital gain or (loss)",
+    "21": "Total net short-term capital gain or (loss)",
+    "22": "Total net long-term capital gain or (loss)",
+    "23": "Net long-term capital gain from assets acquired after December 31, 2011",
+    "24": "Multiply line 23 by 25% (.25) and enter the result",
+    "28": "Interest on U.S. obligations such as U.S. savings bonds and treasury bills",
+    "29a": "Exclusion for federal, Arizona state or local government pensions (up to $2,500 per taxpayer)",
+    "29b": "Exclusion for benefits, annuities and pensions for retired/retainer pay of the uniformed services",
+    "30": "U.S. Social Security or Railroad Retirement Act benefits included as income on your federal return (taxable amount)",
+    "31": "Certain wages of American Indians",
+    "32": "Pay received for active service as a member of the reserves, national guard or the U.S. armed forces",
+    "34a": "34a",
+    "34b": "34b",
+    "34c": "34c",
+    "35": "Subtract lines 24 through 34c from line 19",
+    "36": "Other Subtractions from Income.  Complete Other Subtraction from Arizona Gross Income schedule on page 6",
+    "37": "Subtract line 36 from line 35.  Enter the difference",
+    "38": "Age 65 or over:  Multiply the number in box 8 by $2,100",
+    "39": "Blind:  Multiply the number in box 9 by $1,500",
+    "40E": "40E",
+    "40": "Other Exemptions",
+    "41": "Qualifying parents and grandparents:  Multiply the number in box 11a by $10,000",
+    "42": "Arizona adjusted gross income:  Subtract lines 38 through 41 from line 37.  If less than zero, enter \u201c0\u201d",
+    "43": "Deductions:  Check box and enter amount",
+    "44": "If you checked box 43S and claim charitable contributions, check 44C. Complete page 3",
+    "45": "Arizona taxable income:  Subtract lines 43 and 44 from line 42.  If less than zero, enter \u201c0\u201d",
+    "46": "Tax:  Multiply line 45 by 2.5% (.025).  Enter the result",
+    "48": "Subtotal of tax:  Add lines 46 and 47.  Enter the total",
+    "49": "Dependent Tax Credit.  See instructions",
+    "50": "Family income tax credit (from the worksheet - see instructions)",
+    "51": "Nonrefundable Credits from Arizona Form 301, Part 2, line 60",
+    "52": "Balance of tax:  Subtract lines 49, 50 and 51 from line 48.  If the sum of lines 49, 50 and 51 is greater than line 48, enter \u201c0\u201d",
+    "53": "2025 AZ income tax withheld",
+    "54a": "54a",
+    "54c": "54c Add 54a and 54b",
+    "55": "2025 AZ extension payment (Form 204)",
+    "56": "Increased Excise Tax Credit (from the worksheet - see instructions)",
+    "57": "Property Tax Credit from Arizona Form 140PTC",
+    "59": "Total payments and refundable credits:  Add lines 53 through 58",
+    "60": "TAX DUE:  If line 52 is larger than line 59, subtract line 59 from line 52.  Enter amount of tax due. Skip lines 61, 62 and 63",
+    "61": "OVERPAYMENT:  If line 59 is larger than line 52, subtract line 52 from line 59.  Enter amount of overpayment",
+    "62": "Amount of line 61 to be applied to 2026 estimated tax",
+    "63": "Balance of overpayment:  Subtract line 62 from line 61.  Enter the difference",
+    "79": "REFUND: Subtract line 78 from line 63",
+    "80": "AMOUNT OWED:  Add lines 60 and 78. Make check payable to Arizona Department of Revenue; write your SSN on payment; and include with your return",
+    "8": "Age 65 or over",
+    "9": "Blind",
+    "10a": "Dependents Under age of 17",
+    "10b": "Dependents Age 17 and over",
+    "11a": "Qualifying parents and grandparents",
+    "1C": "2025 Gifts by cash or check",
+    "2C": "2025 Other than by cash or check",
+    "3C": "Carryover from prior year",
+    "4C": "Add lines 1C through 3C and enter the total",
+    "5C": "Total charitable contributions made in 2025 for which you are claiming a credit under Arizona law for the current (2025) or prior (2024) tax year",
+    "6C": "Subtract line 5c from line 4c and enter the difference. If less than zero, enter 0",
+    "7C": "Multiply line 6C by 34% (.34) and enter the result",
+    "add_other": "Other Adjustments",
+    "add_529": "Nonqualified Withdrawals from 529 College Savings Plans",
+    "add_total": "Total Other Additions:  Add all amounts and enter the total here and on page 1, line 18",
+    "C": "Federally Taxable Arizona Municipal Interest as Evidenced by Bonds",
+    "D": "Adoption Expense",
+    "M": "Long-Term Care Insurance Premiums",
+    "V": "Other Adjustments .See instructions and MCTCP worksheet",
+    "sub_total": "Total Other Subtractions:  Add all amounts and enter the total here and on page 2, line 36"
+   },
+   "dependents": [
+    {
+     "first": "10c First",
+     "last": "10c Last",
+     "ssn": "10c SSN",
+     "relationship": "10c Relationship",
+     "months": "10c Mo in Home",
+     "a": [
+      0,
+      "10c_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      0,
+      "10c_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10d First",
+     "last": "10d Last",
+     "ssn": "10d SSN",
+     "relationship": "10d Relationship",
+     "months": "10d Mo in Home",
+     "a": [
+      0,
+      "10d_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      0,
+      "10d_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10e First",
+     "last": "10e Last",
+     "ssn": "10e SSN",
+     "relationship": "10e Relationship",
+     "months": "10e Mo in Home",
+     "a": [
+      0,
+      "10e_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      0,
+      "10e_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10f First",
+     "last": "10f Last",
+     "ssn": "10f SSN",
+     "relationship": "10f Relationship",
+     "months": "10f Mo in Home",
+     "a": [
+      3,
+      "10f_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10f_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10g First",
+     "last": "10g Last",
+     "ssn": "10g SSN",
+     "relationship": "10g Relationship",
+     "months": "10g Mo in Home",
+     "a": [
+      3,
+      "10g_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10g_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10h First",
+     "last": "10h Last",
+     "ssn": "10h SSN",
+     "relationship": "10h Relationship",
+     "months": "10h Mo in Home",
+     "a": [
+      3,
+      "10h_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10h_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10i First",
+     "last": "10i Last",
+     "ssn": "10i SSN",
+     "relationship": "10i Relationship",
+     "months": "10i Mo in Home",
+     "a": [
+      3,
+      "10i_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10i_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10j First",
+     "last": "10j Last",
+     "ssn": "10j SSN",
+     "relationship": "10j Relationship",
+     "months": "10j Mo in Home",
+     "a": [
+      3,
+      "10j_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10j_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10k First",
+     "last": "10k Last",
+     "ssn": "10k SSN",
+     "relationship": "10k Relationship",
+     "months": "10k Mo in Home",
+     "a": [
+      3,
+      "10k_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10k_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10l First",
+     "last": "10l Last",
+     "ssn": "10l SSN",
+     "relationship": "10l Relationship",
+     "months": "10l Mo in Home",
+     "a": [
+      3,
+      "10l_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10l_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10m First",
+     "last": "10m Last",
+     "ssn": "10m SSN",
+     "relationship": "10m Relationship",
+     "months": "10m Mo in Home",
+     "a": [
+      3,
+      "10m_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10m_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10n First",
+     "last": "10n Last",
+     "ssn": "10n SSN",
+     "relationship": "10n Relationship",
+     "months": "10n Mo in Home",
+     "a": [
+      3,
+      "10n_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10n_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10o First",
+     "last": "10o Last",
+     "ssn": "10o SSN",
+     "relationship": "10o Relationship",
+     "months": "10o Mo in Home",
+     "a": [
+      3,
+      "10o_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10o_10b check box",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "10p First",
+     "last": "10p Last",
+     "ssn": "10p SSN",
+     "relationship": "10p Relationship",
+     "months": "10p Mo in Home",
+     "a": [
+      3,
+      "10p_10a check box",
+      "/Yes"
+     ],
+     "b": [
+      3,
+      "10p_10b check box",
+      "/Yes"
+     ]
+    }
+   ],
+   "parents": [
+    {
+     "first": "11b First",
+     "last": "11b Last",
+     "ssn": "11b SSN",
+     "relationship": "11b Relationship",
+     "months": "11b Mo in Home",
+     "over": [
+      0,
+      "11b over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11c First",
+     "last": "11c Last",
+     "ssn": "11c SSN",
+     "relationship": "11c Relationship",
+     "months": "11c Mo in Home",
+     "over": [
+      0,
+      "11c over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11d First",
+     "last": "11d Last",
+     "ssn": "11d SSN",
+     "relationship": "11d Relationship",
+     "months": "11d Mo in Home",
+     "over": [
+      3,
+      "11d over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11e First",
+     "last": "11e Last",
+     "ssn": "11e SSN",
+     "relationship": "11e Relationship",
+     "months": "11e Mo in Home",
+     "over": [
+      3,
+      "11e over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11f First",
+     "last": "11f Last",
+     "ssn": "11f SSN",
+     "relationship": "11f Relationship",
+     "months": "11f Mo in Home",
+     "over": [
+      3,
+      "11f over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11g First",
+     "last": "11g Last",
+     "ssn": "11g SSN",
+     "relationship": "11g Relationship",
+     "months": "11g Mo in Home",
+     "over": [
+      3,
+      "11g over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11h First",
+     "last": "11h Last",
+     "ssn": "11h SSN",
+     "relationship": "11h Relationship",
+     "months": "11h Mo in Home",
+     "over": [
+      3,
+      "11h over 65",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "11i First",
+     "last": "11i Last",
+     "ssn": "11i SSN",
+     "relationship": "11i Relationship",
+     "months": "11i Mo in Home",
+     "over": [
+      3,
+      "11i over 65",
+      "/Yes"
+     ]
+    }
+   ],
+   "others": [
+    {
+     "first": "3_1 First",
+     "last": "3_1 Last",
+     "c1": [
+      3,
+      "c1_1",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_1",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "1 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_2 First",
+     "last": "3_2 Last",
+     "c1": [
+      3,
+      "c1_2",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_2",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "2 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_3 First",
+     "last": "3_3 Last",
+     "c1": [
+      3,
+      "c1_3",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_3",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "3 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_4 First",
+     "last": "3_4 Last",
+     "c1": [
+      3,
+      "c1_4",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_4",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "4 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_5 First",
+     "last": "3_5 Last",
+     "c1": [
+      3,
+      "c1_5",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_5",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "5 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_6 First",
+     "last": "3_6 Last",
+     "c1": [
+      3,
+      "c1_6",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_6",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "6 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_7 First",
+     "last": "3_7 Last",
+     "c1": [
+      3,
+      "c1_7",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_7",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "7 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_8 First",
+     "last": "3_8 Last",
+     "c1": [
+      3,
+      "c1_8",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_8",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "8 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_9 First",
+     "last": "3_9 Last",
+     "c1": [
+      3,
+      "c1_9",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_9",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "9 child",
+      "/Yes"
+     ]
+    },
+    {
+     "first": "3_10 First",
+     "last": "3_10 Last",
+     "c1": [
+      3,
+      "c1_10",
+      "/Yes"
+     ],
+     "c2": [
+      3,
+      "c2_10",
+      "/Yes"
+     ],
+     "stillborn": [
+      3,
+      "10 child",
+      "/Yes"
+     ]
+    }
+   ],
+   "checkboxes": {
+    "mfj": [
+     0,
+     "Filing Status",
+     "/Married Filing Joint Return"
+    ],
+    "hoh": [
+     0,
+     "Filing Status",
+     "/Head of Household"
+    ],
+    "mfs": [
+     0,
+     "Filing Status",
+     "/Married Filing Separate Return"
+    ],
+    "single": [
+     0,
+     "Filing Status",
+     "/Single"
+    ],
+    "more_deps": [
+     0,
+     "10a 10b check box",
+     "/Yes"
+    ],
+    "more_parents": [
+     0,
+     "11a check box",
+     "/Yes"
+    ],
+    "itemized": [
+     1,
+     "Itemized/Standard",
+     "/Itemized"
+    ],
+    "standard": [
+     1,
+     "Itemized/Standard",
+     "/Standard"
+    ],
+    "44C": [
+     1,
+     "44C checkbox",
+     "/Yes"
+    ]
+   }
+  },
+  "scha": {
+   "pdf": "az140_schedule_a_2025.pdf",
+   "header": {
+    "name": "Name_TP.1",
+    "ssn": "EIN_TP.1",
+    "sp_name": "Name2",
+    "sp_ssn": "SSN2"
+   },
+   "lines": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "14": "14",
+    "15": "15"
+   },
+   "checkboxes": {}
+  },
+  "301": {
+   "pdf": "az301_2025.pdf",
+   "header": {
+    "name": "Your Name",
+    "ssn": "Your SSN",
+    "sp_name": "Spouse's Name",
+    "sp_ssn": "Spouse's SSN",
+    "name2": "Tp_Name",
+    "ssn2": "Tp_SSN"
+   },
+   "available": {
+    "309": {
+     "a": "2a",
+     "c": "2c"
+    },
+    "321": {
+     "a": "6a",
+     "b": "6b",
+     "c": "6c"
+    },
+    "322": {
+     "a": "7a",
+     "b": "7b",
+     "c": "7c"
+    },
+    "323": {
+     "a": "8a",
+     "b": "8b",
+     "c": "8c"
+    },
+    "352": {
+     "a": "20a",
+     "b": "20b",
+     "c": "20c"
+    }
+   },
+   "used": {
+    "309": "Credit for Taxes Paid to Another State or Country",
+    "321": "Credit for Contributions to Qualifying Charitable Organizations",
+    "322": "Credit for Contributions Made or Fees Paid to Public Schools",
+    "323": "Credit for Contributions to Private School Tuition Organizations",
+    "352": "Credit for Contributions to Qualifying Foster Care Charitable Organizations"
+   },
+   "lines": {
+    "25": "Total available nonrefundable tax credits",
+    "26": "Tax from Form 140, line 46; or Form 140PY, line 56; or Form 140NR, line 56; or Form 140X, line 37",
+    "30": "Recapture Total:  Add lines 27, 28 and 29. Enter here and on Form 140NR, line 57; or Form 140X, line 38",
+    "31": "Subtotal: Add lines 26 and 30",
+    "32": "Family Income Tax Credit from Form 140, line 50; or Form 140PY, line 60; or Form 140X, box 40a; plus Dependent Tax Credit from Form 140, line 49; or Form 140PY, line 59; or Form 140NR, line 59; or Form 140X, box 40b",
+    "33": "Subtract line 32 from line 31",
+    "58": "Tax credits used from Form 301: Add lines 34 through 56",
+    "60": "Total Tax Credits Used: Add line 58 and 59. Enter this amount on Form 140, line 51; or Form 140PY, line 61; or Form 140NR, line 60; or Form 140X, line 41. Total credits used cannot be more than line 33"
+   },
+   "checkboxes": {}
+  },
+  "309": {
+   "pdf": "az309_2025.pdf",
+   "header": {
+    "name": "Your Name",
+    "ssn": "Your SSN",
+    "sp_name": "Spouse's Name",
+    "sp_ssn": "Spouse's SSN"
+   },
+   "state": "Other State Name",
+   "state2": "12a",
+   "lines": {
+    "1": "1a",
+    "2": "2a",
+    "3": "3a",
+    "4": "4a",
+    "5": "5a",
+    "6": "Total income subject to tax in both Arizona and the other state or country.  Add line 5, columns (a), (b), and (c).  Include total from additional schedules.  If less than zero, enter \u201c0\u201d.  See instructions",
+    "7": "Arizona tax liability less any credits (except other state tax credit)",
+    "8": "Amount from Part 1, line 6",
+    "9": "Entire income upon which Arizona tax is imposed",
+    "11": "Multiply the amount on line 7 by the decimal on line 10",
+    "12": "12b",
+    "13": "Amount from Part 1, line 6",
+    "14": "Entire income upon which other state or country\u2019s income tax is imposed",
+    "16": "Multiply the amount on line 12 by the decimal on line 15",
+    "17": "Allowable credit for taxes paid to the above named other state or country:  If claiming a credit from more than one state or country, see instructions.  Enter the smaller of line 11 or line 16 on line 17. Also, enter this amount on Arizona Form 301, Part 1, line 2, column (a)"
+   },
+   "decimals": {
+    "10": [
+     "10. Whole Number",
+     "10. Decimals"
+    ],
+    "15": [
+     "15. Whole Number",
+     "15. Decimals"
+    ]
+   },
+   "checkboxes": {}
+  },
+  "321": {
+   "pdf": "az321_2025.pdf",
+   "header": {
+    "name": "Your Name",
+    "ssn": "Your SSN",
+    "sp_name": "Spouse's Name",
+    "sp_ssn": "Spouse's SSN",
+    "name2": "TP_Name",
+    "ssn2": "TP_SSN"
+   },
+   "rows_2025": [
+    {
+     "date": "1a",
+     "code": "1b",
+     "name": "1c",
+     "amount": "1d"
+    },
+    {
+     "date": "2a",
+     "code": "2b",
+     "name": "2c",
+     "amount": "2d"
+    },
+    {
+     "date": "3a",
+     "code": "3b",
+     "name": "3c",
+     "amount": "3d"
+    }
+   ],
+   "rows_2026": [
+    {
+     "date": "6a",
+     "code": "6b",
+     "name": "6c",
+     "amount": "6d"
+    },
+    {
+     "date": "7a",
+     "code": "7b",
+     "name": "7c",
+     "amount": "7d"
+    },
+    {
+     "date": "8a",
+     "code": "8b",
+     "name": "8c",
+     "amount": "8d"
+    }
+   ],
+   "lines": {
+    "4": "4",
+    "5": "5",
+    "9": "9",
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "19": "19",
+    "20": "Current year's credit",
+    "21": "Available credit carryover from Part 2, line 6, column b",
+    "22": "Total available credit"
+   },
+   "carry": {
+    "2020": {
+     "b": "14b",
+     "c": "14c",
+     "d": "14d"
+    },
+    "2021": {
+     "b": "15b",
+     "c": "15c",
+     "d": "15d"
+    },
+    "2022": {
+     "b": "16a",
+     "c": "16c",
+     "d": "16d"
+    },
+    "2023": {
+     "b": "17b",
+     "c": "17c",
+     "d": "17d"
+    },
+    "2024": {
+     "b": "18b",
+     "c": "18c",
+     "d": "18d"
+    }
+   },
+   "checkboxes": {}
+  },
+  "322": {
+   "pdf": "az322_2025.pdf",
+   "header": {
+    "name": "Taxpayer Name",
+    "ssn": "Taxpayer Social Security Number",
+    "sp_name": "Spouse's Name",
+    "sp_ssn": "Spouse's Social Security Number",
+    "name2": "Taxpayer Name",
+    "ssn2": "Taxpayer Social Security Number"
+   },
+   "rows_2025": [
+    {
+     "date": "1a",
+     "code": "1b",
+     "name": "1c",
+     "district": "1d",
+     "amount": "1e"
+    },
+    {
+     "date": "2a",
+     "code": "2b",
+     "name": "2c",
+     "district": "2d",
+     "amount": "2e"
+    },
+    {
+     "date": "3a",
+     "code": "3b",
+     "name": "3c",
+     "district": "3d",
+     "amount": "3e"
+    }
+   ],
+   "rows_2026": [
+    {
+     "date": "6a",
+     "code": "6b",
+     "name": "6c",
+     "district": "6d",
+     "amount": "6e"
+    },
+    {
+     "date": "7a",
+     "code": "7b",
+     "name": "7c",
+     "district": "7d",
+     "amount": "7e"
+    },
+    {
+     "date": "8a",
+     "code": "8b",
+     "name": "8c",
+     "district": "8d",
+     "amount": "8e"
+    }
+   ],
+   "lines": {
+    "4": "4",
+    "5": "5",
+    "9": "9",
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "19": "19",
+    "20": "20",
+    "21": "21",
+    "22": "22"
+   },
+   "carry": {
+    "2020": {
+     "b": "14b",
+     "c": "14c",
+     "d": "14d"
+    },
+    "2021": {
+     "b": "15b",
+     "c": "15c",
+     "d": "15d"
+    },
+    "2022": {
+     "b": "16b",
+     "c": "16c",
+     "d": "16d"
+    },
+    "2023": {
+     "b": "17b",
+     "c": "17c",
+     "d": "17d"
+    },
+    "2024": {
+     "b": "18b",
+     "c": "18c",
+     "d": "18d"
+    }
+   },
+   "checkboxes": {}
+  },
+  "323": {
+   "pdf": "az323_2025.pdf",
+   "header": {
+    "name": "Your Name",
+    "ssn": "Your SSN",
+    "sp_name": "Spouse's Name",
+    "sp_ssn": "Spouse's SSN",
+    "name2": "TP_Name",
+    "ssn2": "TP_SSN"
+   },
+   "rows_2025": [
+    {
+     "date": "1a",
+     "name": "1b",
+     "street": "1c",
+     "city": "1d",
+     "amount": "1e"
+    },
+    {
+     "date": "2a",
+     "name": "2b",
+     "street": "2c",
+     "city": "2d",
+     "amount": "2e"
+    },
+    {
+     "date": "3a",
+     "name": "3b",
+     "street": "3c",
+     "city": "3d",
+     "amount": "3e"
+    }
+   ],
+   "rows_2026": [
+    {
+     "date": "6a",
+     "name": "6b",
+     "street": "6c",
+     "city": "6d",
+     "amount": "6e"
+    },
+    {
+     "date": "7a",
+     "name": "7b",
+     "street": "7c",
+     "city": "7d",
+     "amount": "7e"
+    },
+    {
+     "date": "8a",
+     "name": "8b",
+     "street": "8c",
+     "city": "8d",
+     "amount": "8e"
+    }
+   ],
+   "lines": {
+    "4": "If you made contributions to more than three private school tuition organizations, enter the amount from line 4h of the Continuation Sheet, otherwise enter 0",
+    "5": "Total contributions made to private school tuition organizations during 2025:  Add lines 1 through 4, column (e)",
+    "9": "If you made contributions to more than three private school tuition organizations, enter the amount from line 9h of the Continuation Sheet, otherwise enter 0",
+    "10": "Total contributions made to private school tuition organizations January 1, 2026 through April 15, 2026 for which you are claiming a credit on the 2025 tax return. Add lines 6 through 9, column (e)",
+    "11": "Add lines 5 and 10",
+    "12": "Single taxpayers or heads of household, enter $769.  Married taxpayers, enter $1,535",
+    "13": "Total current year\u2019s credit:  Enter the smaller of line 11 or 12.  In most cases, if you are married filing a separate return, enter one-half of the smaller of line 11 or 12",
+    "19": "Total Available Carryover:  Add lines 14 through 18, column (d)",
+    "20": "Current year\u2019s credit:  Enter the amount from Part 1, line 13",
+    "21": "Available credit carryover from Part 2, line 19, column (d)",
+    "22": "Total Available Credit: Add line 20 and line 21",
+    "23": "Total contributions made during the taxable year:",
+    "24": "Maximum credit allowed on Form 323:",
+    "25": "Excess contributions:  Subtract line 24 from line 23 and enter the difference"
+   },
+   "carry": {
+    "2020": {
+     "b": "14b",
+     "c": "14c",
+     "d": "14d"
+    },
+    "2021": {
+     "b": "15b",
+     "c": "15c",
+     "d": "15d"
+    },
+    "2022": {
+     "b": "16b",
+     "c": "16c",
+     "d": "16d"
+    },
+    "2023": {
+     "b": "17b",
+     "c": "17c",
+     "d": "17d"
+    },
+    "2024": {
+     "b": "18b",
+     "c": "18c",
+     "d": "18d"
+    }
+   },
+   "checkboxes": {}
+  },
+  "352": {
+   "pdf": "az352_2025.pdf",
+   "header": {
+    "name": "Tp_Name",
+    "ssn": "Tp_SSN",
+    "sp_name": "Spouse_Name",
+    "sp_ssn": "Spouse_SSN",
+    "name2": "Tp_Name",
+    "ssn2": "Tp_SSN"
+   },
+   "rows_2025": [
+    {
+     "date": "1a",
+     "code": "1b",
+     "name": "1c",
+     "amount": "1d"
+    },
+    {
+     "date": "2a",
+     "code": "2b",
+     "name": "2c",
+     "amount": "2d"
+    },
+    {
+     "date": "3a",
+     "code": "3b",
+     "name": "3c",
+     "amount": "3d"
+    }
+   ],
+   "rows_2026": [
+    {
+     "date": "6a",
+     "code": "6b",
+     "name": "6c",
+     "amount": "6d"
+    },
+    {
+     "date": "7a",
+     "code": "7b",
+     "name": "7c",
+     "amount": "7d"
+    },
+    {
+     "date": "8a",
+     "code": "8b",
+     "name": "8c",
+     "amount": "8d"
+    }
+   ],
+   "lines": {
+    "4": "4",
+    "5": "5",
+    "9": "9",
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "19": "19",
+    "20": "20",
+    "21": "21",
+    "22": "22"
+   },
+   "carry": {
+    "2020": {
+     "b": "14b",
+     "c": "14c",
+     "d": "14d"
+    },
+    "2021": {
+     "b": "15b",
+     "c": "15c",
+     "d": "15d"
+    },
+    "2022": {
+     "b": "16b",
+     "c": "16c",
+     "d": "16d"
+    },
+    "2023": {
+     "b": "17b",
+     "c": "17c",
+     "d": "17d"
+    },
+    "2024": {
+     "b": "18b",
+     "c": "18c",
+     "d": "18d"
+    }
+   },
+   "checkboxes": {}
+  },
+  "ptc": {
+   "pdf": "az140ptc_2025.pdf",
+   "header": {
+    "first": "FirstNameTP",
+    "last": "LastNameTP",
+    "ssn": "SSN_TP.1",
+    "sp_first": "FirstNameSpouse",
+    "sp_last": "LastNameSpouse",
+    "sp_ssn": "SSN_Spouse",
+    "street": "Home Address",
+    "apt": "Apt",
+    "city": "City",
+    "state": "State",
+    "zip": "Zip",
+    "dob": "DOB",
+    "name2": "NameTP",
+    "ssn2": "SSN_TP.2"
+   },
+   "lines": {
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "14": "14",
+    "15": "15",
+    "19": "19",
+    "J": "j4 - Total"
+   },
+   "income": {
+    "a": [
+     "a1 - You",
+     "a2 - Your Spouse",
+     "a3 - Other Persons",
+     "a4 - Total"
+    ],
+    "b": [
+     "b1 - You",
+     "b2 - Your Spouse",
+     "b3 - Other Persons",
+     "b4 - Total"
+    ],
+    "c": [
+     "c1 - You",
+     "c2 - Your Spouse",
+     "c3 - Other Persons",
+     "c4 - Total"
+    ],
+    "d": [
+     "d1 - You",
+     "d2 - Your Spouse",
+     "d3 - Other Persons",
+     "d4 - Total"
+    ],
+    "e": [
+     "e1 - You",
+     "e2 - Your Spouse",
+     "e3 - Other Persons",
+     "e4 - Total"
+    ],
+    "f": [
+     "f1 - You",
+     "f2 - Your Spouse",
+     "f3 - Other Persons",
+     "f4 - Total"
+    ],
+    "g": [
+     "g1 - You",
+     "g2 - Your Spouse",
+     "g3 - Other Persons",
+     "g4 - Total"
+    ],
+    "h": [
+     "h1 - You",
+     "h2 - Your Spouse",
+     "h3 - Other Persons",
+     "h4 - Total"
+    ],
+    "i": [
+     "i1 - You",
+     "i2 - Your Spouse",
+     "i3 - Other Persons",
+     "i4 - Total"
+    ]
+   },
+   "checkboxes": {
+    "rent": [
+     0,
+     "rdo4",
+     "/Rent"
+    ],
+    "own": [
+     0,
+     "rdo4",
+     "/Own"
+    ],
+    "5_yes": [
+     0,
+     "rdo5",
+     "/Yes"
+    ],
+    "6_yes": [
+     0,
+     "rdo6",
+     "/Yes"
+    ],
+    "7_yes": [
+     0,
+     "rdo7",
+     "/Yes"
+    ],
+    "8_yes": [
+     0,
+     "rdo8",
+     "/Yes"
+    ],
+    "8_no": [
+     0,
+     "rdo8",
+     "/No"
+    ],
+    "9_yes": [
+     0,
+     "rdo9",
+     "/Yes"
+    ],
+    "9_no": [
+     0,
+     "rdo9",
+     "/No"
+    ],
+    "alone": [
+     0,
+     "chk.11a",
+     "/Yes"
+    ],
+    "with_others": [
+     0,
+     "chk.11b",
+     "/Yes"
+    ]
+   }
+  }
+ }
+}

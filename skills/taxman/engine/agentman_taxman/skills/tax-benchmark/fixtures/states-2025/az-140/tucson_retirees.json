@@ -1,0 +1,90 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Robert",
+  "taxpayer_last": "Lang",
+  "spouse_first": "Elaine",
+  "spouse_last": "Lang"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "8801 E Speedway Blvd",
+  "city": "Tucson",
+  "state": "AZ",
+  "zip": "85710"
+ },
+ "taxpayer_date_of_birth": "1952-03-03",
+ "spouse_date_of_birth": "1955-08-20",
+ "forms_1099r": [
+  {
+   "payer": "OPM",
+   "owner": "taxpayer",
+   "box1_gross": 30000,
+   "box2a_taxable": 30000,
+   "box7_codes": "7"
+  },
+  {
+   "payer": "DFAS",
+   "owner": "taxpayer",
+   "box1_gross": 18000,
+   "box2a_taxable": 18000,
+   "box7_codes": "7"
+  },
+  {
+   "payer": "Raytheon",
+   "owner": "spouse",
+   "box1_gross": 12000,
+   "box2a_taxable": 12000,
+   "box7_codes": "7"
+  }
+ ],
+ "social_security_benefits": [
+  24000,
+  16000
+ ],
+ "interest": [
+  {
+   "payer": "Treasury Direct",
+   "box3_treasury_interest": 1500
+  },
+  {
+   "payer": "Vantage West CU",
+   "box1_interest": 700
+  }
+ ],
+ "sales": [
+  {
+   "description": "200 sh Apple",
+   "date_acquired": "2015-06-01",
+   "date_sold": "2025-05-01",
+   "proceeds": 14000,
+   "basis": 4000,
+   "basis_reported": true,
+   "reported_on": "1099-B"
+  },
+  {
+   "description": "100 sh IBM",
+   "date_acquired": "2008-06-01",
+   "date_sold": "2025-05-01",
+   "proceeds": 9000,
+   "basis": 5000,
+   "basis_reported": true,
+   "reported_on": "1099-B"
+  }
+ ],
+ "arizona": {
+  "pension_types": {
+   "OPM": "government",
+   "DFAS": "military",
+   "Raytheon": "other"
+  },
+  "charitable_cash": 2000,
+  "charitable_noncash": 0,
+  "withholding_1099": 600
+ }
+}

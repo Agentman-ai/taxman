@@ -1,0 +1,39 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Helen",
+  "taxpayer_last": "Moore"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "77 Gurley St",
+  "city": "Prescott",
+  "state": "AZ",
+  "zip": "86301"
+ },
+ "taxpayer_date_of_birth": "1948-12-01",
+ "social_security_benefits": [
+  16000,
+  0
+ ],
+ "interest": [
+  {
+   "payer": "National Bank",
+   "box1_interest": 2400
+  }
+ ],
+ "arizona": {
+  "charitable_cash": 0,
+  "charitable_noncash": 0,
+  "property_tax_credit": {
+   "own_or_rent": "own",
+   "lived_alone": true,
+   "property_taxes": 900
+  }
+ }
+}

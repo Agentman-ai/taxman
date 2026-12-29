@@ -1,0 +1,60 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Grace",
+  "taxpayer_last": "Kim"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "3900 N Scottsdale Rd",
+  "city": "Scottsdale",
+  "state": "AZ",
+  "zip": "85251"
+ },
+ "taxpayer_date_of_birth": "1979-07-07",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Banner Health",
+   "box1": 150000,
+   "box2": 24000,
+   "box3": 150000,
+   "box4": 9300.0,
+   "box5": 150000,
+   "box6": 2175.0,
+   "box15_state": "AZ",
+   "box16_state_wages": 150000,
+   "box17_state_tax": 3000
+  }
+ ],
+ "itemized_facts": {
+  "medical_expense": 14000,
+  "real_estate_tax": 4200,
+  "mortgage_interest_1098": 16000,
+  "charitable_cash": 5000
+ },
+ "arizona": {
+  "private_school_tuition": [
+   {
+    "date": "2025-12-05",
+    "name": "Arizona STO",
+    "street": "1 Main St",
+    "city": "Phoenix, AZ",
+    "amount": 1000
+   }
+  ],
+  "other_states": [
+   {
+    "state": "NM",
+    "income": 10000,
+    "tax": 300,
+    "description": "RENTAL INCOME"
+   }
+  ]
+ }
+}

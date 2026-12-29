@@ -1,0 +1,68 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Ryan",
+  "taxpayer_last": "Katz"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "12 Calumet Ave",
+  "city": "Hammond",
+  "state": "IN",
+  "zip": "46320"
+ },
+ "taxpayer_date_of_birth": "1988-04-04",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Region Steel",
+   "box1": 28000,
+   "box2": 1500,
+   "box3": 28000,
+   "box4": 1736.0,
+   "box5": 28000,
+   "box6": 406.0,
+   "box15_state": "IN",
+   "box16_state_wages": 28000,
+   "box17_state_tax": 700,
+   "box18_local_wages": 28000,
+   "box19_local_tax": 350,
+   "box20_locality": "LAKE"
+  },
+  {
+   "person": "taxpayer",
+   "employer": "Loop Catering",
+   "box1": 10000,
+   "box2": 300,
+   "box3": 10000,
+   "box4": 620.0,
+   "box5": 10000,
+   "box6": 145.0,
+   "box15_state": "IL",
+   "box16_state_wages": 10000,
+   "box17_state_tax": 300,
+   "box18_local_wages": 10000,
+   "box19_local_tax": 0,
+   "box20_locality": ""
+  }
+ ],
+ "indiana": {
+  "county": "Lake",
+  "county_worked": "Lake",
+  "rentals": [],
+  "homeowner": {},
+  "untaxed_purchases": 0,
+  "other_states": [
+   {
+    "state": "IL",
+    "income": 10000,
+    "tax": 300
+   }
+  ]
+ }
+}

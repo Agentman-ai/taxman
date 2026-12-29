@@ -1,0 +1,57 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Rosa",
+  "taxpayer_last": "Diaz"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "220 S 4th Ave",
+  "city": "Yuma",
+  "state": "AZ",
+  "zip": "85364"
+ },
+ "taxpayer_date_of_birth": "1990-10-10",
+ "dependents": [
+  {
+   "first_name": "Ana",
+   "last_name": "Diaz",
+   "relationship": "daughter",
+   "date_of_birth": "2017-01-05",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Leo",
+   "last_name": "Diaz",
+   "relationship": "son",
+   "date_of_birth": "2020-05-05",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Yuma Citrus",
+   "box1": 21000,
+   "box2": 0,
+   "box3": 21000,
+   "box4": 1302.0,
+   "box5": 21000,
+   "box6": 304.5,
+   "box15_state": "AZ",
+   "box16_state_wages": 21000,
+   "box17_state_tax": 150
+  }
+ ],
+ "arizona": {
+  "charitable_cash": 0,
+  "charitable_noncash": 0
+ }
+}

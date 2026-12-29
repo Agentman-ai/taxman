@@ -1,0 +1,36 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Opal",
+  "taxpayer_last": "Finch"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "18 Elm St",
+  "city": "Muncie",
+  "state": "IN",
+  "zip": "47303"
+ },
+ "taxpayer_date_of_birth": "1940-06-06",
+ "social_security_benefits": [
+  15000,
+  0
+ ],
+ "interest": [
+  {
+   "payer": "First Merchants",
+   "box1_interest": 2500
+  }
+ ],
+ "indiana": {
+  "county": "Delaware",
+  "rentals": [],
+  "homeowner": {},
+  "untaxed_purchases": 0
+ }
+}

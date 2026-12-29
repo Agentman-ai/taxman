@@ -1,0 +1,75 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Tasha",
+  "taxpayer_last": "Green"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "910 S Walnut St",
+  "city": "Bloomington",
+  "state": "IN",
+  "zip": "47401"
+ },
+ "taxpayer_date_of_birth": "1993-08-08",
+ "dependents": [
+  {
+   "first_name": "Zoe",
+   "last_name": "Green",
+   "relationship": "daughter",
+   "date_of_birth": "2018-09-09",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Kai",
+   "last_name": "Green",
+   "relationship": "son",
+   "date_of_birth": "2016-10-10",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Monroe Bakery",
+   "box1": 24000,
+   "box2": 0,
+   "box3": 24000,
+   "box4": 1488.0,
+   "box5": 24000,
+   "box6": 348.0,
+   "box15_state": "IN",
+   "box16_state_wages": 24000,
+   "box17_state_tax": 600,
+   "box18_local_wages": 24000,
+   "box19_local_tax": 400,
+   "box20_locality": "MONROE"
+  }
+ ],
+ "unemployment": [
+  {
+   "box1_compensation": 5000,
+   "box4_withheld": 0
+  }
+ ],
+ "indiana": {
+  "county": "53",
+  "county_worked": "53",
+  "rentals": [
+   {
+    "address": "910 S Walnut St",
+    "landlord": "Walnut Rentals LLC, 1 Main St, Bloomington IN",
+    "months": 12,
+    "rent_paid": 9600
+   }
+  ],
+  "untaxed_purchases": 0
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "run_when_any": [
+  {
+   "fact": "indiana"
+  },
+  {
+   "fact": "address.state",
+   "equals": "IN"
+  }
+ ]
+}

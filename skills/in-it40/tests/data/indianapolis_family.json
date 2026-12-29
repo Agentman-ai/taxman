@@ -1,0 +1,105 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Aaron",
+  "taxpayer_last": "Reed",
+  "spouse_first": "Nina",
+  "spouse_last": "Reed"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "5420 N College Ave",
+  "city": "Indianapolis",
+  "state": "IN",
+  "zip": "46220"
+ },
+ "taxpayer_date_of_birth": "1986-05-05",
+ "spouse_date_of_birth": "1987-11-11",
+ "dependents": [
+  {
+   "first_name": "Miles",
+   "last_name": "Reed",
+   "relationship": "son",
+   "date_of_birth": "2014-03-03",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Ivy",
+   "last_name": "Reed",
+   "relationship": "daughter",
+   "date_of_birth": "2025-02-14",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Lilly Supply",
+   "box1": 58000,
+   "box2": 3000,
+   "box3": 58000,
+   "box4": 3596.0,
+   "box5": 58000,
+   "box6": 841.0,
+   "box15_state": "IN",
+   "box16_state_wages": 58000,
+   "box17_state_tax": 1700,
+   "box18_local_wages": 58000,
+   "box19_local_tax": 1150,
+   "box20_locality": "MARION"
+  },
+  {
+   "person": "spouse",
+   "employer": "IPS Schools",
+   "box1": 36000,
+   "box2": 1500,
+   "box3": 36000,
+   "box4": 2232.0,
+   "box5": 36000,
+   "box6": 522.0,
+   "box15_state": "IN",
+   "box16_state_wages": 36000,
+   "box17_state_tax": 1000,
+   "box18_local_wages": 36000,
+   "box19_local_tax": 700,
+   "box20_locality": "MARION"
+  }
+ ],
+ "interest": [
+  {
+   "payer": "First Indiana",
+   "box1_interest": 300
+  }
+ ],
+ "indiana": {
+  "county": "Marion",
+  "county_worked": "Marion",
+  "spouse_county_worked": "Marion",
+  "homeowner": {
+   "property_taxes": 2900,
+   "months": 12
+  },
+  "untaxed_purchases": 400,
+  "private_or_homeschooled_children": 1,
+  "indiana529_contributions": [
+   {
+    "higher_education": 3000
+   }
+  ],
+  "college_gifts": [
+   {
+    "name": "Butler University",
+    "code": "4900",
+    "date": "2025-12-01",
+    "amount": 300
+   }
+  ]
+ }
+}

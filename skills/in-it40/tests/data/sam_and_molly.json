@@ -1,0 +1,79 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Sam",
+  "taxpayer_last": "Hale",
+  "spouse_first": "Molly",
+  "spouse_last": "Hale"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "77 Walnut St",
+  "city": "Greencastle",
+  "state": "IN",
+  "zip": "46135"
+ },
+ "taxpayer_date_of_birth": "1990-01-01",
+ "spouse_date_of_birth": "1991-01-01",
+ "dependents": [
+  {
+   "first_name": "Sebastian",
+   "last_name": "Hale",
+   "relationship": "son",
+   "date_of_birth": "2022-06-01",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Lakeside Boats",
+   "box1": 49000,
+   "box2": 3000,
+   "box3": 49000,
+   "box4": 3038.0,
+   "box5": 49000,
+   "box6": 710.5,
+   "box15_state": "IN",
+   "box16_state_wages": 49000,
+   "box17_state_tax": 1400,
+   "box18_local_wages": 49000,
+   "box19_local_tax": 400,
+   "box20_locality": "NEWTON"
+  },
+  {
+   "person": "spouse",
+   "employer": "Putnam Clinic",
+   "box1": 45000,
+   "box2": 2500,
+   "box3": 45000,
+   "box4": 2790.0,
+   "box5": 45000,
+   "box6": 652.5,
+   "box15_state": "IN",
+   "box16_state_wages": 45000,
+   "box17_state_tax": 1300,
+   "box18_local_wages": 45000,
+   "box19_local_tax": 1000,
+   "box20_locality": "BLACKFORD"
+  }
+ ],
+ "indiana": {
+  "county": "Newton",
+  "spouse_county": "Blackford",
+  "county_worked": "Newton",
+  "spouse_county_worked": "Blackford",
+  "homeowner": {
+   "property_taxes": 2500,
+   "months": 12
+  },
+  "untaxed_purchases": 0,
+  "first_year_children": []
+ }
+}

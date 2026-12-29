@@ -1,0 +1,41 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Dana",
+  "taxpayer_last": "Cole"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "5110 N 7th St",
+  "city": "Phoenix",
+  "state": "AZ",
+  "zip": "85014"
+ },
+ "taxpayer_date_of_birth": "1996-01-20",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Camelback Grill",
+   "box1": 38000,
+   "box2": 2000,
+   "box3": 38000,
+   "box4": 2356.0,
+   "box5": 38000,
+   "box6": 551.0,
+   "box15_state": "AZ",
+   "box16_state_wages": 38000,
+   "box17_state_tax": 500
+  }
+ ],
+ "qualified_tips": 9000,
+ "tips_occupation_listed": true,
+ "arizona": {
+  "charitable_cash": 0,
+  "charitable_noncash": 0
+ }
+}

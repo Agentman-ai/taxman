@@ -1,0 +1,106 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Luis",
+  "taxpayer_last": "Ortega",
+  "spouse_first": "Carmen",
+  "spouse_last": "Ortega"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "412 W 2nd St",
+  "city": "Mesa",
+  "state": "AZ",
+  "zip": "85201"
+ },
+ "taxpayer_date_of_birth": "1987-04-02",
+ "spouse_date_of_birth": "1988-09-12",
+ "dependents": [
+  {
+   "first_name": "Sofia",
+   "last_name": "Ortega",
+   "relationship": "daughter",
+   "date_of_birth": "2015-02-11",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Mateo",
+   "last_name": "Ortega",
+   "relationship": "son",
+   "date_of_birth": "2007-06-30",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Desert HVAC",
+   "box1": 62000,
+   "box2": 3200,
+   "box3": 62000,
+   "box4": 3844.0,
+   "box5": 62000,
+   "box6": 899.0,
+   "box15_state": "AZ",
+   "box16_state_wages": 62000,
+   "box17_state_tax": 1100
+  },
+  {
+   "person": "spouse",
+   "employer": "Mesa Public Schools",
+   "box1": 41000,
+   "box2": 1800,
+   "box3": 41000,
+   "box4": 2542.0,
+   "box5": 41000,
+   "box6": 594.5,
+   "box15_state": "AZ",
+   "box16_state_wages": 41000,
+   "box17_state_tax": 700
+  }
+ ],
+ "arizona": {
+  "charitable_cash": 1500,
+  "charitable_noncash": 300,
+  "public_schools": [
+   {
+    "date": "2025-10-01",
+    "name": "Lincoln Elementary",
+    "code": "070204101",
+    "district": "Mesa Unified",
+    "amount": 400
+   }
+  ],
+  "charitable_organizations": [
+   {
+    "date": "2025-11-15",
+    "name": "St Mary's Food Bank",
+    "code": "20368",
+    "amount": 600
+   },
+   {
+    "date": "2026-02-10",
+    "name": "House of Refuge",
+    "code": "20101",
+    "amount": 500
+   }
+  ],
+  "contributions_529": [
+   {
+    "beneficiary": "Sofia",
+    "amount": 5000
+   },
+   {
+    "beneficiary": "Mateo",
+    "amount": 1200
+   }
+  ]
+ }
+}

@@ -1,3 +1,9 @@
+1269d4a8b7a9c1e9  az-140/mesa_family AZ
+37ca43d5d16ef364  az-140/phoenix_server AZ
+24b9eb7231668ae1  az-140/prescott_property_tax_credit AZ
+9bcec979c183e0f3  az-140/scottsdale_itemizer AZ
+e74aa743392ecda2  az-140/tucson_retirees AZ
+4dee1898ce81ffc2  az-140/yuma_low_income AZ
 8a069267f203dcc0  ca-540/fresno_single_parent CA
 eb046774e8d76232  ca-540/oakland_hsa_teacher CA
 45640d3286495053  ca-540/palo_alto_itemizer CA
@@ -14,6 +20,13 @@ a4c3e8a27b9cb095  ga-500/macon_low_income GA
 01f6958a764e70bc  il-1040/naperville_mfj IL
 e058faba10097b88  il-1040/peoria_single_parent IL
 fb528bf5681a2df8  il-1040/springfield_retirees IL
+ba99eeea6eed4924  in-it40/bloomington_renter_eic IN
+285c049ed929505b  in-it40/fort_wayne_retirees IN
+65047e5cdf95057d  in-it40/gary_lake_county_credit IN
+f6c509cef93c43e6  in-it40/hammond_illinois_worker IN
+9b05215edebeb207  in-it40/indianapolis_family IN
+08df33c5093f964e  in-it40/muncie_elderly_credit IN
+d8fd8ce8329fffc0  in-it40/sam_and_molly IN
 86d369dccf3faf56  mi-1040/ann_arbor_consultant MI
 68aaa574a338f123  mi-1040/escanaba_senior_renter MI
 b1c8ac31b0df0f35  mi-1040/flint_police_retiree MI

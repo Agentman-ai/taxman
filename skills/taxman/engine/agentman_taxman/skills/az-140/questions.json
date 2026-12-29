@@ -1,0 +1,64 @@
+{
+ "questions": [
+  {
+   "id": "w2_state",
+   "ask": "From each W-2, what are boxes 15-17 (state, state wages, state tax withheld)?",
+   "fact": "w2s[].box15_state, w2s[].box16_state_wages, w2s[].box17_state_tax",
+   "why": "Arizona withholding is Form 140 line 53."
+  },
+  {
+   "id": "pension_types",
+   "ask": "For each pension, is it from the U.S. government or an Arizona state or local government (government), military retirement (military), railroad retirement (railroad), or anything else (other)?",
+   "fact": "arizona.pension_types (payer name to type)",
+   "why": "Lines 29a, 29b and 30: military and railroad retirement aren't taxed; up to $2,500 per person of government pensions isn't."
+  },
+  {
+   "id": "charity",
+   "ask": "How much did you give to charity in 2025, in cash and in goods? Include gifts you list for an Arizona credit.",
+   "fact": "arizona.charitable_cash, arizona.charitable_noncash (or the federal itemized amounts)",
+   "why": "Page 3: with the standard deduction Arizona still deducts 34% of gifts."
+  },
+  {
+   "id": "gift_credits",
+   "ask": "Did you give to a qualifying charity, a public school, a private school tuition organization or a foster care charity in Arizona, from January 1, 2025 through April 15, 2026? For each: date, name, code, amount. Any unused credit from 2020-2024?",
+   "fact": "arizona.charitable_organizations, arizona.public_schools, arizona.private_school_tuition, arizona.foster_care_organizations, arizona.credit_carryovers",
+   "why": "Forms 321, 322, 323 and 352: a dollar-for-dollar credit up to each form's limit. Leave out gifts credited on your 2024 return."
+  },
+  {
+   "id": "gain_dates",
+   "ask": "Of your long-term gains, which were on assets bought after December 31, 2011?",
+   "fact": "sales[].date_acquired, or arizona.long_term_gain_after_2011",
+   "why": "Lines 23-24: Arizona leaves out 25% of that gain."
+  },
+  {
+   "id": "exempt_interest",
+   "ask": "Of your tax-exempt interest, how much came from Arizona bonds? Any fund dividends from U.S. government obligations?",
+   "fact": "arizona.tax_exempt_interest_from_arizona, arizona.us_obligation_fund_dividends",
+   "why": "Line 15 adds other states' bond interest; line 28 subtracts U.S. interest."
+  },
+  {
+   "id": "education_529",
+   "ask": "What did you put into 529 or ABLE accounts in 2025, by beneficiary?",
+   "fact": "arizona.contributions_529, arizona.contributions_529a",
+   "why": "Lines 34a and 34b: up to $2,000 per beneficiary ($4,000 joint), any state's plan."
+  },
+  {
+   "id": "parents",
+   "ask": "Does a parent or grandparent aged 65 or older live with you, with you paying more than half of their support? Do you pay for the care of anyone else 65 or older?",
+   "fact": "arizona.qualifying_parents, arizona.other_exemptions",
+   "why": "Lines 40 and 41: $10,000 and $2,300 exemptions."
+  },
+  {
+   "id": "property_tax_credit",
+   "ask": "If you're 65 or older or receive SSI and your household has little income besides Social Security: do you own or rent, live alone, and how much property tax did you pay (renters: from Form 201)?",
+   "fact": "arizona.property_tax_credit",
+   "why": "Form 140PTC: up to $502."
+  },
+  {
+   "id": "other_states",
+   "ask": "Did another state tax income Arizona also taxes? Give the state, the income and the tax on its return.",
+   "fact": "arizona.other_states",
+   "why": "Form 309."
+  }
+ ]
+}

@@ -48,6 +48,14 @@ class T(unittest.TestCase):
         self.assertFalse(r["people"][0]["dependent"])
         r = d.run({**H, "dependents": [{"name": "Mom", "relationship": "mother", "date_of_birth": "1950-01-01"}]}, 2025)
         self.assertEqual(len(r["open_items"]), 2)
+    def test_relationship_wording(self):
+        for word in ("foster child", "Foster_Child", "grandson", "step-daughter", "half brother"):      # the workbook sends "foster child"
+            self.assertTrue(d.run({**H, "dependents": [kid(relationship=word)]}, 2025)["people"][0]["child_tax_credit"], word)
+        self.assertFalse(d.run({**H, "dependents": [kid(relationship="cousin")]}, 2025)["people"][0]["child_tax_credit"])
+        p = d.run({**H, "dependents": [{"name": "Mom", "relationship": "parent", "date_of_birth": "1950-01-01", "months_lived_with_you": 0,
+                                        "gross_income": 4000, "you_provided_over_half_support": True}]}, 2025)["people"][0]
+        self.assertTrue(p["dependent"] and p["hoh_qualifying_person"])
+
     def test_noncustodial(self):
         p = d.run({**H, "dependents": [kid(months_lived_with_you=2, released_to_you_8332=True)]}, 2025)["people"][0]
         self.assertEqual((p["child_tax_credit"], p["eic_qualifying_child"], p["child_care_qualifying_person"], p["hoh_qualifying_person"]), (True, False, False, False))

@@ -1,0 +1,44 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Ada",
+  "taxpayer_last": "Price"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "400 Broadway",
+  "city": "Gary",
+  "state": "IN",
+  "zip": "46402"
+ },
+ "taxpayer_date_of_birth": "1946-06-06",
+ "forms_1099r": [
+  {
+   "payer": "US Steel",
+   "owner": "taxpayer",
+   "box1_gross": 19000,
+   "box2a_taxable": 19000,
+   "box7_codes": "7"
+  }
+ ],
+ "social_security_benefits": [
+  9000,
+  0
+ ],
+ "indiana": {
+  "county": "Lake",
+  "pension_types": {
+   "US Steel": "other"
+  },
+  "homeowner": {
+   "property_taxes": 800,
+   "months": 12
+  },
+  "untaxed_purchases": 0
+ }
+}
