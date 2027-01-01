@@ -1,0 +1,103 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Daniel",
+  "taxpayer_last": "Okafor",
+  "spouse_first": "Ruth",
+  "spouse_last": "Okafor"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "18 Maple Ave",
+  "city": "Rockville",
+  "state": "MD",
+  "zip": "20850"
+ },
+ "taxpayer_date_of_birth": "1986-03-14",
+ "spouse_date_of_birth": "1988-07-02",
+ "dependents": [
+  {
+   "first_name": "Nia",
+   "last_name": "Okafor",
+   "relationship": "daughter",
+   "date_of_birth": "2021-05-20",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Eli",
+   "last_name": "Okafor",
+   "relationship": "son",
+   "date_of_birth": "2016-01-09",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Montgomery College",
+   "box1": 72000,
+   "box2": 5760,
+   "box3": 72000,
+   "box4": 4464.0,
+   "box5": 72000,
+   "box6": 1044.0,
+   "box15_state": "MD",
+   "box16_state_wages": 72000,
+   "box17_state_tax": 4700
+  },
+  {
+   "person": "spouse",
+   "employer": "Giant Food",
+   "box1": 58000,
+   "box2": 4640,
+   "box3": 58000,
+   "box4": 3596.0,
+   "box5": 58000,
+   "box6": 841.0,
+   "box15_state": "MD",
+   "box16_state_wages": 58000,
+   "box17_state_tax": 3700
+  }
+ ],
+ "child_care": {
+  "expenses_paid": 8000,
+  "providers": [
+   {
+    "name": "Kinder Place",
+    "tin": "52-3333333"
+   }
+  ]
+ },
+ "maryland": {
+  "county": "Montgomery County",
+  "town": "City of Rockville",
+  "state_retirement_pickup": {
+   "taxpayer": 5040
+  },
+  "college_investment_plan": [
+   {
+    "contributor": "taxpayer",
+    "beneficiary": "Nia",
+    "amount": 4000
+   },
+   {
+    "contributor": "spouse",
+    "beneficiary": "Nia",
+    "amount": 1500
+   },
+   {
+    "contributor": "taxpayer",
+    "beneficiary": "Eli",
+    "amount": 1000
+   }
+  ],
+  "union_dues": 900
+ }
+}

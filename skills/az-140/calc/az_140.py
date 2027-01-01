@@ -42,7 +42,7 @@ def pensions(facts, fed, az, open_items):
     left = dollars(fed["lines"].get("5b"))
     out, ask = [], []
     for r in facts.get("forms_1099r") or []:
-        if r.get("ira") or r.get("box7_ira_sep_simple"):
+        if SC.is_ira(r):
             continue
         amt = min(dollars(r.get("box2a_taxable", r.get("box1_gross"))), left)
         if amt <= 0:

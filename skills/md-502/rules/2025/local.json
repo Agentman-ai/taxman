@@ -1,0 +1,423 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "source": "2025 Maryland resident booklet (marylandcomptroller.gov), Instruction 6 (list of incorporated cities, towns and taxing areas with 4-digit codes) and Instruction 19 (2025 Local Tax Rate Chart). Anne Arundel County taxes by brackets; Frederick County applies one rate, set by taxable net income, to the whole amount.",
+ "counties": [
+  {
+   "code": "0100",
+   "name": "Allegany County",
+   "towns": {
+    "0101": "Town of Barton",
+    "0112": "Bel Air",
+    "0115": "Bowling Green",
+    "0108": "Cresaptown",
+    "0102": "City of Cumberland",
+    "0113": "Ellerslie",
+    "0103": "City of Frostburg",
+    "0110": "LaVale",
+    "0104": "Town of Lonaconing",
+    "0105": "Town of Luke",
+    "0114": "McCoole",
+    "0106": "Town of Midland",
+    "0111": "Mt. Savage",
+    "0109": "Potomac Park",
+    "0107": "Town of Westernport"
+   },
+   "rate": "0.0303"
+  },
+  {
+   "code": "0200",
+   "name": "Anne Arundel County",
+   "towns": {
+    "0201": "City of Annapolis",
+    "0203": "Town of Highland Beach"
+   },
+   "rate": "0.0270",
+   "brackets": {
+    "single": [
+     [
+      0,
+      50000,
+      0,
+      "0.0270"
+     ],
+     [
+      50000,
+      400000,
+      1350,
+      "0.0294"
+     ],
+     [
+      400000,
+      null,
+      11640,
+      "0.0320"
+     ]
+    ],
+    "joint": [
+     [
+      0,
+      75000,
+      0,
+      "0.0270"
+     ],
+     [
+      75000,
+      480000,
+      2025,
+      "0.0294"
+     ],
+     [
+      480000,
+      null,
+      13932,
+      "0.0320"
+     ]
+    ]
+   }
+  },
+  {
+   "code": "0300",
+   "name": "Baltimore County",
+   "towns": {},
+   "rate": "0.0320"
+  },
+  {
+   "code": "0400",
+   "name": "Baltimore City",
+   "towns": {},
+   "rate": "0.0320"
+  },
+  {
+   "code": "0500",
+   "name": "Calvert County",
+   "towns": {
+    "0501": "Town of Chesapeake Beach",
+    "0502": "Town of North Beach"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "0600",
+   "name": "Caroline County",
+   "towns": {
+    "0602": "Town of Denton",
+    "0603": "Town of Federalsburg",
+    "0604": "Town of Goldsboro",
+    "0605": "Town of Greensboro",
+    "0611": "Town of Henderson",
+    "0606": "Town of Hillsboro",
+    "0607": "Town of Marydel",
+    "0608": "Town of Preston",
+    "0609": "Town of Ridgely",
+    "0610": "Town of Templeville"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "0700",
+   "name": "Carroll County",
+   "towns": {
+    "0702": "Town of Manchester",
+    "0703": "Town of Mt. Airy",
+    "0704": "Town of New Windsor",
+    "0705": "Town of Sykesville",
+    "0706": "City of Taneytown",
+    "0707": "Town of Union Bridge",
+    "0709": "City of Westminster",
+    "0701": "Town of Hampstead"
+   },
+   "rate": "0.0303"
+  },
+  {
+   "code": "0800",
+   "name": "Cecil County",
+   "towns": {
+    "0801": "Town of Cecilton",
+    "0802": "Town of Charlestown",
+    "0803": "Town of Chesapeake City",
+    "0804": "Town of Elkton",
+    "0805": "Town of North East",
+    "0806": "Town of Perryville",
+    "0807": "Town of Port Deposit",
+    "0808": "Town of Rising Sun"
+   },
+   "rate": "0.0274"
+  },
+  {
+   "code": "0900",
+   "name": "Charles County",
+   "towns": {
+    "0901": "Town of Indian Head",
+    "0902": "Town of La Plata",
+    "0903": "Port Tobacco Village"
+   },
+   "rate": "0.0303"
+  },
+  {
+   "code": "1000",
+   "name": "Dorchester County",
+   "towns": {
+    "1008": "Town of Brookview",
+    "1001": "City of Cambridge",
+    "1002": "Town of Church Creek",
+    "1003": "Town of East New Market",
+    "1007": "Town of Eldorado",
+    "1009": "Town of Galestown",
+    "1004": "Town of Hurlock",
+    "1005": "Town of Secretary",
+    "1006": "Town of Vienna"
+   },
+   "rate": "0.0330"
+  },
+  {
+   "code": "1100",
+   "name": "Frederick County",
+   "towns": {
+    "1101": "City of Brunswick",
+    "1102": "Town of Burkittsville",
+    "1103": "Town of Emmitsburg",
+    "1104": "City of Frederick",
+    "1106": "Town of Middletown",
+    "1114": "Town of Mt. Airy",
+    "1107": "Town of Myersville",
+    "1108": "Town of New Market",
+    "1113": "Village of Rosemont",
+    "1110": "Town of Thurmont",
+    "1111": "Town of Walkersville",
+    "1112": "Town of Woodsboro"
+   },
+   "rate": null,
+   "whole_amount_rates": {
+    "single": [
+     [
+      25000,
+      "0.0225"
+     ],
+     [
+      50000,
+      "0.0275"
+     ],
+     [
+      150000,
+      "0.0296"
+     ],
+     [
+      null,
+      "0.0320"
+     ]
+    ],
+    "joint": [
+     [
+      25000,
+      "0.0225"
+     ],
+     [
+      100000,
+      "0.0275"
+     ],
+     [
+      250000,
+      "0.0296"
+     ],
+     [
+      null,
+      "0.0320"
+     ]
+    ]
+   }
+  },
+  {
+   "code": "1200",
+   "name": "Garrett County",
+   "towns": {
+    "1201": "Town of Accident",
+    "1203": "Town of Deer Park",
+    "1204": "Town of Friendsville",
+    "1205": "Town of Grantsville",
+    "1206": "Town of Kitzmiller",
+    "1207": "Town of Loch Lynn Heights",
+    "1208": "Town of Mountain Lake Park",
+    "1209": "Town of Oakland"
+   },
+   "rate": "0.0265"
+  },
+  {
+   "code": "1300",
+   "name": "Harford County",
+   "towns": {
+    "1301": "City of Aberdeen",
+    "1302": "Town of Bel Air",
+    "1303": "City of Havre de Grace"
+   },
+   "rate": "0.0306"
+  },
+  {
+   "code": "1400",
+   "name": "Howard County",
+   "towns": {},
+   "rate": "0.0320"
+  },
+  {
+   "code": "1500",
+   "name": "Kent County",
+   "towns": {
+    "1501": "Town of Betterton",
+    "1502": "Town of Chestertown",
+    "1503": "Town of Galena",
+    "1504": "Town of Millington",
+    "1505": "Town of Rock Hall"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "1600",
+   "name": "Montgomery County",
+   "towns": {
+    "1619": "Town of Oakmont",
+    "1608": "Town of Poolesville",
+    "1609": "City of Rockville",
+    "1610": "Town of Somerset",
+    "1611": "City of Takoma Park",
+    "1612": "Town of Washington Grove",
+    "1601": "Town of Barnesville",
+    "1602": "Town of Brookeville",
+    "1615": "Town of Chevy Chase",
+    "1614": "Village of Chevy Chase",
+    "1616": "Village of Chevy Chase",
+    "1617": "Town of Chevy Chase View",
+    "1613": "Chevy Chase Village",
+    "1623": "Village of Drummond",
+    "1621": "Village of Friendship Heights",
+    "1603": "City of Gaithersburg",
+    "1604": "Town of Garrett Park",
+    "1605": "Town of Glen Echo",
+    "1606": "Town of Kensington",
+    "1607": "Town of Laytonsville",
+    "1622": "Village of Martin's Additions",
+    "1618": "Village of North Chevy Chase"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "1700",
+   "name": "Prince George's County",
+   "towns": {
+    "1701": "Town of Berwyn Heights",
+    "1702": "Town of Bladensburg",
+    "1704": "City of Bowie",
+    "1705": "Town of Brentwood",
+    "1706": "Town of Capitol Heights",
+    "1707": "Town of Cheverly",
+    "1725": "City of College Park",
+    "1708": "Town of Colmar Manor",
+    "1709": "Town of Cottage City",
+    "1710": "City of District Heights",
+    "1711": "Town of Eagle Harbor",
+    "1712": "Town of Edmonston",
+    "1713": "Town of Fairmount Heights",
+    "1728": "Town of Forest Heights",
+    "1730": "City of Glenarden",
+    "1714": "City of Greenbelt",
+    "1715": "City of Hyattsville",
+    "1726": "Town of Landover Hills",
+    "1716": "City of Laurel",
+    "1727": "Town of Morningside",
+    "1717": "City of Mt. Rainier",
+    "1729": "City of New Carrollton",
+    "1718": "Town of North Brentwood",
+    "1720": "Town of Riverdale Park",
+    "1721": "City of Seat Pleasant",
+    "1723": "Town of University Park",
+    "1724": "Town of Upper Marlboro"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "1800",
+   "name": "Queen Anne's County",
+   "towns": {
+    "1805": "Town of Barclay",
+    "1801": "Town of Centreville",
+    "1802": "Town of Church Hill",
+    "1808": "Town of Millington",
+    "1807": "Town of Queen Anne",
+    "1803": "Town of Queenstown",
+    "1804": "Town of Sudlersville",
+    "1806": "Town of Templeville"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "1900",
+   "name": "St. Mary's County",
+   "towns": {
+    "1902": "Town of Leonardtown"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "2000",
+   "name": "Somerset County",
+   "towns": {
+    "2001": "City of Crisfield",
+    "2002": "Town of Princess Anne"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "2100",
+   "name": "Talbot County",
+   "towns": {
+    "2101": "Town of Easton",
+    "2102": "Town of Oxford",
+    "2105": "Town of Queen Anne",
+    "2103": "Town of St. Michaels",
+    "2104": "Town of Trappe"
+   },
+   "rate": "0.0240"
+  },
+  {
+   "code": "2200",
+   "name": "Washington County",
+   "towns": {
+    "2201": "Town of Boonsboro",
+    "2202": "Town of Clearspring",
+    "2203": "Town of Funkstown",
+    "2204": "City of Hagerstown",
+    "2205": "Town of Hancock",
+    "2206": "Town of Keedysville",
+    "2207": "Town of Sharpsburg",
+    "2208": "Town of Smithsburg",
+    "2209": "Town of Williamsport"
+   },
+   "rate": "0.0295"
+  },
+  {
+   "code": "2300",
+   "name": "Wicomico County",
+   "towns": {
+    "2301": "Town of Delmar",
+    "2308": "City of Fruitland",
+    "2302": "Town of Hebron",
+    "2303": "Town of Mardela Springs",
+    "2307": "Town of Pittsville",
+    "2304": "City of Salisbury",
+    "2305": "Town of Sharptown",
+    "2306": "Town of Willards"
+   },
+   "rate": "0.0320"
+  },
+  {
+   "code": "2400",
+   "name": "Worcester County",
+   "towns": {
+    "2401": "Town of Berlin",
+    "2402": "Town of Ocean City",
+    "2403": "Pocomoke City",
+    "2404": "Town of Snow Hill"
+   },
+   "rate": "0.0225"
+  }
+ ]
+}

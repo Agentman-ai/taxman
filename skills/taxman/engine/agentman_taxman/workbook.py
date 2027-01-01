@@ -21,7 +21,7 @@ IN_CHAT = {"businesses": "self-employment", "properties": "rental property", "fa
            "w2gs": "gambling winnings", "gambling_winnings": "gambling winnings", "casualties": "casualty losses", "educators": "educator expenses",
            "new_york": "New York return", "new_jersey": "New Jersey return", "pennsylvania": "Pennsylvania return", "illinois": "Illinois return",
            "ohio": "Ohio return", "georgia": "Georgia return", "north_carolina": "North Carolina return", "virginia": "Virginia return",
-           "michigan": "Michigan return", "arizona": "Arizona return", "indiana": "Indiana return"}
+           "michigan": "Michigan return", "arizona": "Arizona return", "indiana": "Indiana return", "maryland": "Maryland return"}
 
 
 def schema(tax_year=2025):

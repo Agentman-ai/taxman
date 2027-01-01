@@ -1,0 +1,59 @@
+{
+ "tax_year": 2025,
+ "filing_status": "hoh",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Tanya",
+  "taxpayer_last": "Brooks"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "900 N Eutaw St",
+  "city": "Baltimore",
+  "state": "MD",
+  "zip": "21201"
+ },
+ "taxpayer_date_of_birth": "1994-10-10",
+ "dependents": [
+  {
+   "first_name": "Zoe",
+   "last_name": "Brooks",
+   "relationship": "daughter",
+   "date_of_birth": "2022-04-04",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  },
+  {
+   "first_name": "Jay",
+   "last_name": "Brooks",
+   "relationship": "son",
+   "date_of_birth": "2017-09-09",
+   "months_lived_with_you": 12,
+   "ssn": ""
+  }
+ ],
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Sinai Hospital",
+   "box1": 18600,
+   "box2": 0,
+   "box3": 18600,
+   "box4": 1153.2,
+   "box5": 18600,
+   "box6": 269.7,
+   "box15_state": "MD",
+   "box16_state_wages": 18600,
+   "box17_state_tax": 420
+  }
+ ],
+ "maryland": {
+  "county": "Baltimore City",
+  "children_with_disability": [
+   "Jay"
+  ]
+ }
+}

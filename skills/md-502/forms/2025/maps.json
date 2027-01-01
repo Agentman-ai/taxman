@@ -1,0 +1,921 @@
+{
+ "tax_year": 2025,
+ "sources": {
+  "forms": {
+   "md502_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502.pdf",
+    "sha256": "4f4d604f27cf6995cbab58b7650fd812c0e4ccc9f8d899f04261ded5a04a24cf"
+   },
+   "md502b_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502b.pdf",
+    "sha256": "b7f06debb9713ed3cbe879ac752fd5cb04a720e25785b68285b22f1b04dfdadc"
+   },
+   "md502cr_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cr.pdf",
+    "sha256": "7facc0ab593ac252fa1fe8b289e9da34844b2e682c263eb5c6ab15cb5ee9d842"
+   },
+   "md502r_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502r.pdf",
+    "sha256": "7205c4ec7b65460bfd6e1bab8dbd269d8dad308d537bc3980e1224a78d8be029"
+   },
+   "md502su_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502su.pdf",
+    "sha256": "c00958675a96bed7317d77785459958294bd84f7e193fc7e0b28f18cb1d99fe0"
+   },
+   "md502cg_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cg.pdf",
+    "sha256": "8e0a3f2928d010aef85a28ac5480414875dc6778b4a2f57d3ae099bcddd6055f"
+   },
+   "mdpv_2025.pdf": {
+    "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/PV.pdf",
+    "sha256": "f3e0e4addf569925640af009e80a7c05fdadf46cb162e995cdf411d44f756bd3"
+   }
+  }
+ },
+ "forms": {
+  "502": {
+   "pdf": "md502_2025.pdf",
+   "header": {
+    "ssn": "Enter social security number",
+    "sp_ssn": "Enter spouse's social security number",
+    "first": "Enter your first name",
+    "mi": "Enter your middle initial",
+    "last": "Enter your last name",
+    "sp_first": "Enter Spouse's First Name",
+    "sp_mi": "Enter Spouse's middle initial",
+    "sp_last": "Enter Spouse's last name",
+    "street": "Enter Current Mailing Address Line 1 (Street No. and Street Name or PO Box)",
+    "street2": "Enter Current Mailing Address Line 2 (Street No. and Street Name or PO Box)",
+    "city": "Enter city or town",
+    "state": "Enter state",
+    "zip": "Enter zip code + 4",
+    "code": "Enter 4 Digit Political Subdivision Code (See Instruction 6)",
+    "subdivision": "Enter Maryland Political Subdivision (See Instruction 6)",
+    "p_street": "Enter Maryland Physical Address Line 1 (Street No. and Street Name) (No PO Box)",
+    "p_street2": "Enter Maryland Physical Address Line 2 No. and Street Name) (No PO Box)",
+    "p_city": "Enter city",
+    "p_zip": "Physical Zip Code",
+    "p_county": "Physical Maryland County",
+    "mfs_ssn": "Enter spouse's social security number if filing married separately",
+    "last2": "Enter your last name",
+    "ssn2": "Enter social security number",
+    "last3": "Enter your last name",
+    "ssn3": "Enter social security number",
+    "last4": "Enter your last name",
+    "ssn4": "Enter social security number",
+    "nA": "Text Field 15",
+    "nB": "B. Enter number exemptions checked B",
+    "nC": "Text Field 16",
+    "nD": "Text Field 17",
+    "dob": "Enter DOB if you have no healthcare",
+    "sp_dob": "Enter DOB if your spouse has no healthcare",
+    "email": "Enter email addressEnter DOB if your spouse has no healthcare 2",
+    "y": "Enter Y of income more than $11,000",
+    "rate": "Enter local tax rate",
+    "phone": "Text Box 96"
+   },
+   "lines": {
+    "1": "Enter 1",
+    "1a": "Enter 1a",
+    "1b": "Enter 1b",
+    "1c": "Enter 1c",
+    "1d": "Enter 1dEnter 1d",
+    "2": "Enter 2",
+    "3": "Enter 3",
+    "4": "Enter 4",
+    "5": "Enter 5",
+    "6": "Enter 6",
+    "7": "Enter 7",
+    "8": "Enter 8",
+    "9": "Enter 9",
+    "10a": "Enter 10a",
+    "10b": "Enter 10b",
+    "11": "Enter 11",
+    "12": "Enter 12",
+    "13": "Enter 13",
+    "14": "Enter 14",
+    "15": "Enter 15",
+    "16": "Enter 16",
+    "17a": "Enter 17a ",
+    "17b": "Enter 17a  2",
+    "17c": "Enter 17a  3",
+    "17": "Enter 17",
+    "18": "Enter 18",
+    "19": "Enter 19 ",
+    "20": "Enter 20",
+    "20a": "Enter 19",
+    "A": "Enter A $",
+    "B": "Enter B $ ",
+    "C": "Enter C $ ",
+    "D": "D. Enter Dollar Amount Total Exemptions (Add A, B and C.) ",
+    "21": "Text Box 30",
+    "21a": "Text Box 32",
+    "21b": "Enter 17a  6",
+    "22": "Text Box 34",
+    "23": "Text Box 36",
+    "24": "Text Box 38",
+    "26": "Text Box 40",
+    "27": "Text Box 42",
+    "28": "Text Box 44",
+    "29": "Text Box 46",
+    "30": "Text Box 48",
+    "31": "Text Box 50",
+    "32": "Text Box 52",
+    "33": "Text Box 54",
+    "34": "Text Box 56",
+    "40": "Text Box 66",
+    "35": "Text Box 58",
+    "36": "Text Box 60",
+    "37": "Text Box 62",
+    "38": "Text Box 64",
+    "39": "Text Box 90"
+   },
+   "cents": {
+    "41": [
+     "Text Box 68",
+     "Text Box 69"
+    ],
+    "42": [
+     "Text Box 114",
+     "Text Box 77"
+    ],
+    "43": [
+     "Text Box 70",
+     "Text Box 71"
+    ],
+    "44": [
+     "Text Box 72",
+     "Text Box 73"
+    ],
+    "45": [
+     "Text Box 74",
+     "Text Box 75"
+    ],
+    "46": [
+     "Text Box 76",
+     "Text Box 93"
+    ],
+    "47": [
+     "Text Box 78",
+     "Text Box 79"
+    ],
+    "48": [
+     "Text Box 80",
+     "Text Box 81"
+    ],
+    "49": [
+     "Text Box 82",
+     "Text Box 83"
+    ],
+    "50": [
+     "Text Box 84",
+     "Text Box 85"
+    ],
+    "52": [
+     "Text Box 91",
+     "Text Box 92"
+    ]
+   },
+   "codes5": [
+    "Text Field 5",
+    "Text Field 6",
+    "Text Field 7",
+    "Text Field 8"
+   ],
+   "codes13": [
+    "Text Field 9",
+    "Text Field 10",
+    "Text Field 11",
+    "Text Field 12"
+   ],
+   "checkboxes": {
+    "single": [
+     0,
+     "Check Box - 1",
+     "/Single"
+    ],
+    "mfj": [
+     0,
+     "Check Box - 1",
+     "/Married filing joint return or spouse had no income"
+    ],
+    "mfs": [
+     0,
+     "Check Box - 1",
+     "/Married filing separately"
+    ],
+    "hoh": [
+     0,
+     "Check Box - 1",
+     "/Head of household"
+    ],
+    "qss": [
+     0,
+     "Check Box - 1",
+     "/Surviving Spouse with dependent child"
+    ],
+    "dependent": [
+     0,
+     "Check Box - 1",
+     "/Dependent taxpayer"
+    ],
+    "self": [
+     1,
+     "Check Box 15",
+     "/Yes"
+    ],
+    "spouse": [
+     1,
+     "Check Box 18",
+     "/Yes"
+    ],
+    "you_65": [
+     1,
+     "Check Box 20",
+     "/Yes"
+    ],
+    "sp_65": [
+     1,
+     "Check Box 21",
+     "/Yes"
+    ],
+    "you_blind": [
+     1,
+     "B. Check this box if you are blind",
+     "/Yes"
+    ],
+    "sp_blind": [
+     1,
+     "B. Check this box if your spouse is blind",
+     "/Yes"
+    ],
+    "you_uninsured": [
+     1,
+     "Check Box 27",
+     "/Yes"
+    ],
+    "sp_uninsured": [
+     1,
+     "Check Box 28",
+     "/Yes"
+    ],
+    "share": [
+     1,
+     "Check Box 29",
+     "/Yes"
+    ],
+    "10a_you": [
+     1,
+     "Check Box 30",
+     "/Yes"
+    ],
+    "10a_sp": [
+     1,
+     "Check Box 31",
+     "/Yes"
+    ],
+    "standard": [
+     1,
+     "Check Box 34",
+     "/Standard"
+    ],
+    "itemized": [
+     1,
+     "Check Box 34",
+     "/Itemized"
+    ],
+    "eic_not_federal": [
+     2,
+     "Check Box 43",
+     "/Yes"
+    ],
+    "eic_child": [
+     2,
+     "Check Box 37",
+     "/Yes"
+    ]
+   }
+  },
+  "502b": {
+   "pdf": "md502b_2025.pdf",
+   "header": {
+    "ssn": "Text Field 4",
+    "sp_ssn": "Text Field 5",
+    "first": "Text Field 6",
+    "mi": "Text Field 7",
+    "last": "Text Field 8",
+    "sp_first": "Text Field 9",
+    "sp_mi": "Text Field 10",
+    "sp_last": "Text Field 11",
+    "last2": "Text Field 8",
+    "ssn2": "Text Field 4"
+   },
+   "lines": {
+    "1": "Text Field 12",
+    "2": "Text Field 13",
+    "3": "Text Field 108"
+   },
+   "rows": [
+    {
+     "first": "Text Field 15",
+     "mi": "Text Field 17",
+     "last": "Text Field 18",
+     "uninsured": [
+      0,
+      "Check Box 3",
+      "/Yes"
+     ],
+     "ssn": "Text Field 19",
+     "relationship": "Text Field 20",
+     "regular": [
+      0,
+      "Check Box 1",
+      "/Yes"
+     ],
+     "over_65": [
+      0,
+      "Check Box 111",
+      "/Yes"
+     ],
+     "dob": "Text Field 23"
+    },
+    {
+     "first": "Text Field 24",
+     "mi": "Text Field 25",
+     "last": "Text Field 26",
+     "uninsured": [
+      0,
+      "Check Box 4",
+      "/Yes"
+     ],
+     "ssn": "Text Field 28",
+     "relationship": "Text Field 29",
+     "regular": [
+      0,
+      "Check Box 5",
+      "/Yes"
+     ],
+     "over_65": [
+      0,
+      "Check Box 555",
+      "/Yes"
+     ],
+     "dob": "Text Field 27"
+    },
+    {
+     "first": "Text Field 30",
+     "mi": "Text Field 31",
+     "last": "Text Field 32",
+     "uninsured": [
+      0,
+      "Check Box 7",
+      "/Yes"
+     ],
+     "ssn": "Text Field 34",
+     "relationship": "Text Field 35",
+     "regular": [
+      0,
+      "Check Box 8",
+      "/Yes"
+     ],
+     "over_65": [
+      0,
+      "Check Box 888",
+      "/Yes"
+     ],
+     "dob": "Text Field 94"
+    },
+    {
+     "first": "Text Field 36",
+     "mi": "Text Field 37",
+     "last": "Text Field 38",
+     "uninsured": [
+      0,
+      "Check Box 10",
+      "/Yes"
+     ],
+     "ssn": "Text Field 40",
+     "relationship": "Text Field 41",
+     "regular": [
+      0,
+      "Check Box 11",
+      "/Yes"
+     ],
+     "over_65": [
+      0,
+      "Check Box 112",
+      "/Yes"
+     ],
+     "dob": "Text Field 39"
+    },
+    {
+     "first": "Text Field 42",
+     "mi": "Text Field 43",
+     "last": "Text Field 44",
+     "uninsured": [
+      0,
+      "Check Box 13",
+      "/Yes"
+     ],
+     "ssn": "Text Field 46",
+     "relationship": "Text Field 47",
+     "regular": [
+      0,
+      "Check Box 14",
+      "/Yes"
+     ],
+     "over_65": [
+      0,
+      "Check Box 142",
+      "/Yes"
+     ],
+     "dob": "Text Field 45"
+    },
+    {
+     "first": "Text Field 48",
+     "mi": "Text Field 49",
+     "last": "Text Field 50",
+     "uninsured": [
+      1,
+      "Check Box 16",
+      "/Yes"
+     ],
+     "ssn": "Text Field 52",
+     "relationship": "Text Field 53",
+     "regular": [
+      1,
+      "Check Box 17",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 172",
+      "/Yes"
+     ],
+     "dob": "Text Field 51"
+    },
+    {
+     "first": "Text Field 54",
+     "mi": "Text Field 55",
+     "last": "Text Field 56",
+     "uninsured": [
+      1,
+      "Check Box 19",
+      "/Yes"
+     ],
+     "ssn": "Text Field 58",
+     "relationship": "Text Field 59",
+     "regular": [
+      1,
+      "Check Box 20",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 202",
+      "/Yes"
+     ],
+     "dob": "Text Field 57"
+    },
+    {
+     "first": "Text Field 60",
+     "mi": "Text Field 61",
+     "last": "Text Field 62",
+     "uninsured": [
+      1,
+      "Check Box 22",
+      "/Yes"
+     ],
+     "ssn": "Text Field 64",
+     "relationship": "Text Field 65",
+     "regular": [
+      1,
+      "Check Box 23",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 232",
+      "/Yes"
+     ],
+     "dob": "Text Field 63"
+    },
+    {
+     "first": "Text Field 93",
+     "mi": "Text Field 67",
+     "last": "Text Field 68",
+     "uninsured": [
+      1,
+      "Check Box 25",
+      "/Yes"
+     ],
+     "ssn": "Text Field 70",
+     "relationship": "Text Field 71",
+     "regular": [
+      1,
+      "Check Box 26",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 262",
+      "/Yes"
+     ],
+     "dob": "Text Field 69"
+    },
+    {
+     "first": "Text Field 72",
+     "mi": "Text Field 73",
+     "last": "Text Field 74",
+     "uninsured": [
+      1,
+      "Check Box 28",
+      "/Yes"
+     ],
+     "ssn": "Text Field 76",
+     "relationship": "Text Field 77",
+     "regular": [
+      1,
+      "Check Box 29",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 292",
+      "/Yes"
+     ],
+     "dob": "Text Field 75"
+    },
+    {
+     "first": "Text Field 100",
+     "mi": "Text Field 99",
+     "last": "Text Field 98",
+     "uninsured": [
+      1,
+      "Check Box 44",
+      "/Yes"
+     ],
+     "ssn": "Text Field 97",
+     "relationship": "Text Field 96",
+     "regular": [
+      1,
+      "Check Box 40",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 39",
+      "/No"
+     ],
+     "dob": "Text Field 106"
+    },
+    {
+     "first": "Text Field 105",
+     "mi": "Text Field 104",
+     "last": "Text Field 103",
+     "uninsured": [
+      1,
+      "Check Box 43",
+      "/Yes"
+     ],
+     "ssn": "Text Field 102",
+     "relationship": "Text Field 101",
+     "regular": [
+      1,
+      "Check Box 42",
+      "/Yes"
+     ],
+     "over_65": [
+      1,
+      "Check Box 41",
+      "/No"
+     ],
+     "dob": "Text Field 107"
+    }
+   ],
+   "checkboxes": {}
+  },
+  "502cr": {
+   "pdf": "md502cr_2025.pdf",
+   "header": {
+    "ssn": "Text Field 1",
+    "sp_ssn": "Text Field 2",
+    "first": "Text Field 3",
+    "mi": "Text Field 4",
+    "last": "Text Field 5",
+    "sp_first": "Text Field 6",
+    "sp_mi": "Text Field 7",
+    "sp_last": "Text Field 8",
+    "last2": "Text Field 5",
+    "rate": "Text Field 16",
+    "state": "Text Field 20",
+    "decimal": "Text Field 29",
+    "school_a": "Text Field 31",
+    "school_b": "Text Field 32",
+    "institution": "Text Field 33"
+   },
+   "lines": {
+    "A1": "Text Field 9",
+    "A2": "Text Field 10",
+    "A3": "Text Field 11",
+    "A4": "Text Field 151",
+    "A5": "Text Field 152",
+    "A6": "Text Field 148",
+    "A7": "Text Field 149",
+    "A8": "Text Field 150",
+    "A9": "Text Field 153",
+    "A10": "Text Field 14",
+    "A11": "Text Field 15",
+    "A12": "Text Field 17",
+    "A13": "Text Field 18",
+    "A14": "Text Field 19",
+    "A15": "Text Field 21",
+    "A16": "Text Field 22",
+    "A17": "Text Field 159",
+    "A18": "Text Field 158",
+    "B1": "Text Field 27",
+    "B2": "Text Field 115",
+    "B4": "Text Field 30",
+    "C2a": "Text Field 35",
+    "C3a": "Text Field 37",
+    "C4a": "Text Field 39",
+    "C6a": "Text Field 41",
+    "C2b": "Text Field 34",
+    "C3b": "Text Field 36",
+    "C4b": "Text Field 38",
+    "C6b": "Text Field 40",
+    "C7": "Text Field 42",
+    "E5": "Text Field 68",
+    "M1": "Text Field 1051",
+    "AA1": "Text Field 1050",
+    "AA2": "Text Field 1049",
+    "AA3": "Text Field 1048",
+    "AA4": "Text Field 1047",
+    "AA5": "Text Field 1046",
+    "AA6": "Text Field 1045",
+    "AA7": "Text Field 145",
+    "AA8": "Text Field 1044",
+    "AA9": "Text Field 1043",
+    "AA10": "Text Field 1042",
+    "AA11": "Text Field 1041",
+    "AA12": "Text Field 1040",
+    "AA13": "Text Field 1039",
+    "AA14": "Text Field 1038",
+    "BB1": "Text Field 1037",
+    "CC1": "Text Field 1036",
+    "CC7": "Text Field 1031",
+    "CC8": "Text Field 1030",
+    "CC10": "Text Field 1028"
+   },
+   "care": [
+    {
+     "name": "Text Field 44",
+     "age": "Text Field 48",
+     "ssn": "Text Field 52",
+     "relationship": "Text Field 56",
+     "premium": "Text Field 60",
+     "credit": "Text Field 64"
+    },
+    {
+     "name": "Text Field 45",
+     "age": "Text Field 49",
+     "ssn": "Text Field 53",
+     "relationship": "Text Field 57",
+     "premium": "Text Field 61",
+     "credit": "Text Field 65"
+    },
+    {
+     "name": "Text Field 46",
+     "age": "Text Field 50",
+     "ssn": "Text Field 54",
+     "relationship": "Text Field 58",
+     "premium": "Text Field 62",
+     "credit": "Text Field 66"
+    },
+    {
+     "name": "Text Field 47",
+     "age": "Text Field 51",
+     "ssn": "Text Field 55",
+     "relationship": "Text Field 59",
+     "premium": "Text Field 63",
+     "credit": "Text Field 67"
+    }
+   ],
+   "checkboxes": {
+    "q1_no": [
+     1,
+     "Check Box 17",
+     "/No"
+    ],
+    "q2_no": [
+     1,
+     "Check Box 15",
+     "/No"
+    ],
+    "q3_no": [
+     1,
+     "Check Box 13",
+     "/No"
+    ],
+    "q4_no": [
+     1,
+     "Check Box 11",
+     "/No"
+    ]
+   }
+  },
+  "502r": {
+   "pdf": "md502r_2025.pdf",
+   "header": {
+    "first": "Text Field 1",
+    "mi": "Text Field 2",
+    "last": "Text Field 3",
+    "ssn": "Text Field 4",
+    "sp_first": "Text Field 5",
+    "sp_mi": "Text Field 6",
+    "sp_last": "Text Field 7",
+    "sp_ssn": "Text Field 8",
+    "age": "Text Field 9",
+    "sp_age": "Text Field 10"
+   },
+   "lines": {
+    "1a": "Text Field 11",
+    "1b": "Text Field 36",
+    "2a": "Text Field 13",
+    "2b": "Text Field 37",
+    "3a": "Text Field 16",
+    "3b": "Text Field 38",
+    "4a": "Text Field 18",
+    "4b": "Text Field 39",
+    "5a": "Text Field 20",
+    "5b": "Text Field 40",
+    "6a": "Text Field 22",
+    "6b": "Text Field 41",
+    "7a": "Text Field 24",
+    "7b": "Text Field 42",
+    "9a": "Text Field 26",
+    "9b": "Text Field 43",
+    "10a": "Text Field 34",
+    "10b": "Text Field 44",
+    "11a": "Text Field 30",
+    "11b": "Text Field 45",
+    "12a": "Text Field 32",
+    "12b": "Text Field 46",
+    "8": "Text Field 25"
+   },
+   "checkboxes": {
+    "disabled": [
+     0,
+     "Check Box 1",
+     "/Yes"
+    ],
+    "sp_disabled": [
+     0,
+     "Check Box 2",
+     "/Yes"
+    ]
+   }
+  },
+  "502su": {
+   "pdf": "md502su_2025.pdf",
+   "header": {
+    "first": "Text Field 1",
+    "mi": "Text Field 2",
+    "last": "Text Field 3",
+    "ssn": "Text Field 4",
+    "sp_first": "Text Field 5",
+    "sp_mi": "Text Field 6",
+    "sp_last": "Text Field 7",
+    "sp_ssn": "Text Field 8"
+   },
+   "lines": {
+    "a": "Text Field 9",
+    "b": "Text Field 10",
+    "c": "Text Field 11",
+    "d": "Text Field 12",
+    "e": "Text Field 13",
+    "f": "Text Field 15",
+    "g": "Text Field 16",
+    "h": "Text Field 17",
+    "i": "Text Field 18",
+    "j": "Text Field 19",
+    "k": "Text Field 20",
+    "l": "Text Field 21",
+    "m": "Text Field 22",
+    "n": "Text Field 23",
+    "o": "Text Field 24",
+    "p": "Text Field 25",
+    "q": "Text Field 26",
+    "r": "Text Field 27",
+    "s": "Text Field 28",
+    "t": "Text Field 29",
+    "u": "Text Field 30",
+    "v": "Text Field 31",
+    "va": "Text Field 32",
+    "w": "Text Field 34",
+    "xa": "Text Field 35",
+    "xb": "Text Field 36",
+    "xc": "Text Field 37",
+    "xd": "Text Field 38",
+    "xe": "Text Field 39",
+    "y": "Text Field 40",
+    "z": "Text Field 41",
+    "aa": "Text Field 42",
+    "ab": "Text Field 43",
+    "bb": "Text Field 44",
+    "cc": "Text Field 45",
+    "cd": "Text Field 46",
+    "da": "Text Field 93",
+    "dd": "Text Field 47",
+    "de": "Text Field 94",
+    "dm": "Text Field 48",
+    "ee": "Text Field 50",
+    "ff": "Text Field 51",
+    "hh": "Text Field 52",
+    "ii": "Text Field 53",
+    "jj": "Text Field 54",
+    "kk": "Text Field 55",
+    "ll": "Text Field 56",
+    "mm": "Text Field 57",
+    "nn": "Text Field 58",
+    "oo": "Text Field 59",
+    "pp": "Text Field 60",
+    "qq": "Text Field 61",
+    "rr": "Text Field 63",
+    "ss": "Text Field 64",
+    "tt": "Text Field 65",
+    "uu": "Text Field 66",
+    "vv": "Text Field 67",
+    "ww": "Text Field 68",
+    "ww1": "Text Field 85",
+    "ww2": "Text Field 86",
+    "xx": "Text Field 69",
+    "ya": "Text Field 70",
+    "yb": "Text Field 82",
+    "yc": "Text Field 72",
+    "yd": "Text Field 79",
+    "ye": "Text Field 80",
+    "yf": "Text Field 89",
+    "total": "Text Field 87"
+   },
+   "checkboxes": {}
+  },
+  "502cg": {
+   "pdf": "md502cg_2025.pdf",
+   "header": {
+    "first": "Text Field 13",
+    "mi": "Text Field 12",
+    "last": "Text Field 11",
+    "ssn": "Text Field 10",
+    "sp_first": "Text Field 9",
+    "sp_mi": "Text Field 8",
+    "sp_last": "Text Field 7",
+    "sp_ssn": "Text Field 6"
+   },
+   "lines": {
+    "1": "Text Box 69",
+    "2": "Text Box 71",
+    "3": "Text Box 72",
+    "4": "Text Box 73",
+    "5": "Text Box 74",
+    "6": "Text Box 75",
+    "7": "Text Box 76",
+    "8": "Text Box 77",
+    "9": "Text Box 78",
+    "1a": "Text Field 15"
+   },
+   "checkboxes": {}
+  },
+  "pv": {
+   "pdf": "mdpv_2025.pdf",
+   "header": {
+    "ssn": "Text Field 1",
+    "sp_ssn": "Text Field 2",
+    "first": "Text Field 3",
+    "mi": "Text Field 4",
+    "last": "Text Field 5",
+    "sp_first": "Text Field 6",
+    "sp_mi": "Text Field 7",
+    "sp_last": "Text Field 8",
+    "street": "Text Field 9",
+    "street2": "Text Field 10",
+    "city": "Text Field 11",
+    "state": "Text Field 12",
+    "zip": "Text Field 13",
+    "year": "Text Field 16"
+   },
+   "lines": {},
+   "amount": [
+    "Text Field 18",
+    "Text Field 19"
+   ],
+   "checkboxes": {
+    "with_return": [
+     0,
+     "Check Box 1",
+     "/Payment with resident return (502)"
+    ]
+   }
+  }
+ }
+}

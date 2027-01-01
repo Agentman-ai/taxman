@@ -1,0 +1,735 @@
+{
+ "tax_year": 2025,
+ "status": "final",
+ "jurisdiction": "Maryland resident income tax, Form 502 (full-year resident), with the county tax",
+ "source": "2025 Maryland resident booklet (resident-booklet.pdf) and Forms 502, 502B, 502CG, 502CR, 502R, 502SU and PV with their instructions, Comptroller of Maryland (marylandcomptroller.gov).",
+ "rate_schedules": {
+  "value": {
+   "single": [
+    {
+     "over": 0,
+     "not_over": 1000,
+     "base": "0",
+     "rate": "0.02"
+    },
+    {
+     "over": 1000,
+     "not_over": 2000,
+     "base": "20",
+     "rate": "0.03"
+    },
+    {
+     "over": 2000,
+     "not_over": 3000,
+     "base": "50",
+     "rate": "0.04"
+    },
+    {
+     "over": 3000,
+     "not_over": 100000,
+     "base": "90",
+     "rate": "0.0475"
+    },
+    {
+     "over": 100000,
+     "not_over": 125000,
+     "base": "4697.50",
+     "rate": "0.05"
+    },
+    {
+     "over": 125000,
+     "not_over": 150000,
+     "base": "5947.50",
+     "rate": "0.0525"
+    },
+    {
+     "over": 150000,
+     "not_over": 250000,
+     "base": "7260",
+     "rate": "0.055"
+    },
+    {
+     "over": 250000,
+     "not_over": 500000,
+     "base": "12760",
+     "rate": "0.0575"
+    },
+    {
+     "over": 500000,
+     "not_over": 1000000,
+     "base": "27135",
+     "rate": "0.0625"
+    },
+    {
+     "over": 1000000,
+     "not_over": null,
+     "base": "58385",
+     "rate": "0.065"
+    }
+   ],
+   "joint": [
+    {
+     "over": 0,
+     "not_over": 1000,
+     "base": "0",
+     "rate": "0.02"
+    },
+    {
+     "over": 1000,
+     "not_over": 2000,
+     "base": "20",
+     "rate": "0.03"
+    },
+    {
+     "over": 2000,
+     "not_over": 3000,
+     "base": "50",
+     "rate": "0.04"
+    },
+    {
+     "over": 3000,
+     "not_over": 150000,
+     "base": "90",
+     "rate": "0.0475"
+    },
+    {
+     "over": 150000,
+     "not_over": 175000,
+     "base": "7072.50",
+     "rate": "0.05"
+    },
+    {
+     "over": 175000,
+     "not_over": 225000,
+     "base": "8322.50",
+     "rate": "0.0525"
+    },
+    {
+     "over": 225000,
+     "not_over": 300000,
+     "base": "10947.50",
+     "rate": "0.055"
+    },
+    {
+     "over": 300000,
+     "not_over": 600000,
+     "base": "15072.50",
+     "rate": "0.0575"
+    },
+    {
+     "over": 600000,
+     "not_over": 1200000,
+     "base": "32322.50",
+     "rate": "0.0625"
+    },
+    {
+     "over": 1200000,
+     "not_over": null,
+     "base": "69822.50",
+     "rate": "0.065"
+    }
+   ]
+  },
+  "source": "2025 Maryland resident booklet, Instruction 17, Tax Rate Schedules I (single, separate, dependent) and II (joint, head of household, surviving spouse)."
+ },
+ "tax_table": {
+  "value": {
+   "below": 100000,
+   "step": 50,
+   "rows_under_100": [
+    [
+     50,
+     0
+    ],
+    [
+     75,
+     1
+    ],
+    [
+     100,
+     2
+    ]
+   ]
+  },
+  "source": "2025 Maryland resident booklet, 2025 Maryland Tax Table: under $100,000 the tax is the schedule at the middle of a $50 range, in whole dollars. Checked against all 2,000 printed rows."
+ },
+ "standard_deduction": {
+  "value": {
+   "single": 3350,
+   "mfs": 3350,
+   "dependent": 3350,
+   "mfj": 6700,
+   "hoh": 6700,
+   "qss": 6700
+  },
+  "source": "2025 Maryland resident booklet, Instruction 16."
+ },
+ "itemized_phaseout": {
+  "value": {
+   "threshold": 200000,
+   "threshold_mfs": 100000,
+   "rate": "0.075"
+  },
+  "source": "2025 Maryland resident booklet, Instruction 14, Worksheet 14A."
+ },
+ "state_tax_addback_cap": {
+  "value": {
+   "all": 40000,
+   "mfs": 20000
+  },
+  "source": "2025 Maryland resident booklet, Instruction 14. When the federal limit applies, property taxes count toward it first: the Comptroller's own example of a reasonable interpretation (What's New for the 2026 Tax Filing Season, KB0010023, services.marylandcomptroller.gov)."
+ },
+ "exemption": {
+  "value": {
+   "age_or_blind": 1000,
+   "single": [
+    [
+     100000,
+     3200
+    ],
+    [
+     125000,
+     1600
+    ],
+    [
+     150000,
+     800
+    ],
+    [
+     null,
+     0
+    ]
+   ],
+   "joint": [
+    [
+     150000,
+     3200
+    ],
+    [
+     175000,
+     1600
+    ],
+    [
+     200000,
+     800
+    ],
+    [
+     null,
+     0
+    ]
+   ]
+  },
+  "source": "2025 Maryland resident booklet, Instruction 10, Chart 10A, by federal AGI."
+ },
+ "pension_exclusion": {
+  "value": {
+   "maximum": 41200,
+   "age": 65
+  },
+  "source": "2025 Maryland resident booklet, Instruction 13, Line 10a and Worksheet 13A."
+ },
+ "military_retirement": {
+  "value": {
+   "age": 55,
+   "from_55": 20000,
+   "under_55": 12500
+  },
+  "source": "Form 502SU (2025), line u."
+ },
+ "public_safety_retirement": {
+  "value": {
+   "age": 55,
+   "maximum": 15000
+  },
+  "source": "2025 Maryland resident booklet, Instruction 13, code v."
+ },
+ "two_income": {
+  "value": 1200,
+  "source": "2025 Maryland resident booklet, Instruction 13, Worksheet 13D."
+ },
+ "college_savings": {
+  "value": 2500,
+  "source": "2025 Maryland resident booklet, Instruction 13, codes xa (per contract), xb (per contributor per beneficiary) and xd (per contributor per beneficiary)."
+ },
+ "subtraction_limits_per_person": {
+  "value": {
+   "tt": 250,
+   "oo": 5000,
+   "ss": 10000,
+   "va": 7000
+  },
+  "source": "2025 Maryland resident booklet, Instruction 13, codes tt, oo, ss and va."
+ },
+ "subtraction_limits_per_return": {
+  "value": {
+   "xx": 1000
+  },
+  "source": "2025 Maryland resident booklet, Instruction 13, code xx."
+ },
+ "investment_income_limit": {
+  "value": 11950,
+  "source": "Form 502 (2025), line 1e."
+ },
+ "capital_gain_tax": {
+  "value": {
+   "federal_agi_over": 350000,
+   "rate": "0.02"
+  },
+  "source": "2025 Maryland resident booklet, Instruction 17, line 21b; Form 502CG."
+ },
+ "earned_income_credit": {
+  "value": {
+   "with_child_or_married": "0.5",
+   "refundable_with_child_or_married": "0.45",
+   "childless": "1",
+   "minimum_age_waived_below": 25
+  },
+  "source": "2025 Maryland resident booklet, Instructions 18 (Worksheets 18A, 18A.1) and 21 (Worksheet 21A)."
+ },
+ "poverty": {
+  "value": {
+   "rate": "0.05",
+   "guideline": [
+    15650,
+    21150,
+    26650,
+    32150,
+    37650,
+    43150,
+    48650,
+    54150
+   ],
+   "each_more": 5500
+  },
+  "source": "2025 Maryland resident booklet, Instruction 18, Worksheet 18B."
+ },
+ "child_care_credit": {
+  "value": {
+   "single": [
+    [
+     30001,
+     "0.3200"
+    ],
+    [
+     32001,
+     "0.3168"
+    ],
+    [
+     34001,
+     "0.3136"
+    ],
+    [
+     36001,
+     "0.3104"
+    ],
+    [
+     38001,
+     "0.3072"
+    ],
+    [
+     40001,
+     "0.3040"
+    ],
+    [
+     42001,
+     "0.3008"
+    ],
+    [
+     44001,
+     "0.2976"
+    ],
+    [
+     46001,
+     "0.2944"
+    ],
+    [
+     48001,
+     "0.2912"
+    ],
+    [
+     50001,
+     "0.2880"
+    ],
+    [
+     52001,
+     "0.2848"
+    ],
+    [
+     54001,
+     "0.2816"
+    ],
+    [
+     56001,
+     "0.2784"
+    ],
+    [
+     58001,
+     "0.2752"
+    ],
+    [
+     60001,
+     "0.2720"
+    ],
+    [
+     62001,
+     "0.2688"
+    ],
+    [
+     64001,
+     "0.2656"
+    ],
+    [
+     66001,
+     "0.2624"
+    ],
+    [
+     68001,
+     "0.2592"
+    ],
+    [
+     70001,
+     "0.2560"
+    ],
+    [
+     72001,
+     "0.2528"
+    ],
+    [
+     74001,
+     "0.2496"
+    ],
+    [
+     76001,
+     "0.2464"
+    ],
+    [
+     78001,
+     "0.2432"
+    ],
+    [
+     80001,
+     "0.2400"
+    ],
+    [
+     82001,
+     "0.2368"
+    ],
+    [
+     84001,
+     "0.2336"
+    ],
+    [
+     86001,
+     "0.2304"
+    ],
+    [
+     88001,
+     "0.2272"
+    ],
+    [
+     90001,
+     "0.2240"
+    ],
+    [
+     92001,
+     "0.2208"
+    ],
+    [
+     94001,
+     "0.2176"
+    ],
+    [
+     96001,
+     "0.2144"
+    ],
+    [
+     98001,
+     "0.2112"
+    ],
+    [
+     100001,
+     "0.2080"
+    ],
+    [
+     102001,
+     "0.2048"
+    ],
+    [
+     104001,
+     "0.2016"
+    ],
+    [
+     106001,
+     "0.1984"
+    ],
+    [
+     108001,
+     "0.1952"
+    ],
+    [
+     110001,
+     "0.1920"
+    ],
+    [
+     112001,
+     "0.1888"
+    ],
+    [
+     112101,
+     "0.1856"
+    ]
+   ],
+   "joint": [
+    [
+     50001,
+     "0.3200"
+    ],
+    [
+     53001,
+     "0.3168"
+    ],
+    [
+     56001,
+     "0.3136"
+    ],
+    [
+     59001,
+     "0.3104"
+    ],
+    [
+     62001,
+     "0.3072"
+    ],
+    [
+     65001,
+     "0.3040"
+    ],
+    [
+     68001,
+     "0.3008"
+    ],
+    [
+     71001,
+     "0.2976"
+    ],
+    [
+     74001,
+     "0.2944"
+    ],
+    [
+     77001,
+     "0.2912"
+    ],
+    [
+     80001,
+     "0.2880"
+    ],
+    [
+     83001,
+     "0.2848"
+    ],
+    [
+     86001,
+     "0.2816"
+    ],
+    [
+     89001,
+     "0.2784"
+    ],
+    [
+     92001,
+     "0.2752"
+    ],
+    [
+     95001,
+     "0.2720"
+    ],
+    [
+     98001,
+     "0.2688"
+    ],
+    [
+     101001,
+     "0.2656"
+    ],
+    [
+     104001,
+     "0.2624"
+    ],
+    [
+     107001,
+     "0.2592"
+    ],
+    [
+     110001,
+     "0.2560"
+    ],
+    [
+     113001,
+     "0.2528"
+    ],
+    [
+     116001,
+     "0.2496"
+    ],
+    [
+     119001,
+     "0.2464"
+    ],
+    [
+     122001,
+     "0.2432"
+    ],
+    [
+     125001,
+     "0.2400"
+    ],
+    [
+     128001,
+     "0.2368"
+    ],
+    [
+     131001,
+     "0.2336"
+    ],
+    [
+     134001,
+     "0.2304"
+    ],
+    [
+     137001,
+     "0.2272"
+    ],
+    [
+     140001,
+     "0.2240"
+    ],
+    [
+     143001,
+     "0.2208"
+    ],
+    [
+     146001,
+     "0.2176"
+    ],
+    [
+     149001,
+     "0.2144"
+    ],
+    [
+     152001,
+     "0.2112"
+    ],
+    [
+     155001,
+     "0.2080"
+    ],
+    [
+     158001,
+     "0.2048"
+    ],
+    [
+     161001,
+     "0.2016"
+    ],
+    [
+     164001,
+     "0.1984"
+    ],
+    [
+     167001,
+     "0.1952"
+    ],
+    [
+     170001,
+     "0.1920"
+    ],
+    [
+     173001,
+     "0.1888"
+    ],
+    [
+     174301,
+     "0.1856"
+    ]
+   ],
+   "refundable_up_to": {
+    "single": 60900,
+    "joint": 91400
+   }
+  },
+  "source": "Form 502CR instructions (2025), Part B chart ([income below, decimal]) and Worksheet 21B."
+ },
+ "child_tax_credit": {
+  "value": {
+   "amount": 500,
+   "threshold": 15000,
+   "step": 1000,
+   "reduction": 50,
+   "federal_agi_limit": 24000,
+   "under_age": 6,
+   "disabled_under_age": 17
+  },
+  "source": "2025 Maryland resident booklet, Instruction 21, line 45 item 8, Worksheet 21C."
+ },
+ "senior_credit": {
+  "value": {
+   "single": {
+    "limit": 100000,
+    "amount": 1000
+   },
+   "joint": {
+    "limit": 150000,
+    "amount": 1750,
+    "one_of_two": 1000
+   },
+   "age": 65
+  },
+  "source": "Form 502CR instructions (2025), Part M."
+ },
+ "teacher_credit": {
+  "value": 1500,
+  "source": "Form 502CR (2025), Part C."
+ },
+ "long_term_care_credit": {
+  "value": {
+   "up_to_40": 480,
+   "over_40": 500
+  },
+  "source": "Form 502CR (2025), Part E: once per insured person."
+ },
+ "student_loan_credit": {
+  "value": 5000,
+  "source": "Form 502CR instructions (2025), Part CC line 1: the amount certified by the Maryland Higher Education Commission."
+ },
+ "other_state_credit": {
+  "value": {
+   "reciprocal_wages": [
+    "PA",
+    "VA",
+    "DC",
+    "WV"
+   ],
+   "none": [
+    "AK",
+    "FL",
+    "NV",
+    "SD",
+    "WA",
+    "WY"
+   ]
+  },
+  "source": "Form 502CR instructions (2025), Part A, Groups II and III."
+ },
+ "estimated_tax": {
+  "value": 500,
+  "source": "Form 502UP (2025): no interest when tax after Maryland withholding is $500 or less."
+ },
+ "mailing": {
+  "value": {
+   "refund": "Comptroller of Maryland, Revenue Administration Division, 110 Carroll Street, Annapolis, MD 21411-0001",
+   "payment": "Comptroller of Maryland, Payment Processing, PO Box 8888, Annapolis, MD 21401-8888"
+  },
+  "source": "2025 Maryland resident booklet, Instruction 24; Form PV."
+ }
+}

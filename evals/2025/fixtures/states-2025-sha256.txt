@@ -27,6 +27,12 @@ f6c509cef93c43e6  in-it40/hammond_illinois_worker IN
 9b05215edebeb207  in-it40/indianapolis_family IN
 08df33c5093f964e  in-it40/muncie_elderly_credit IN
 d8fd8ce8329fffc0  in-it40/sam_and_molly IN
+d07c5da1a0fd6c3a  md-502/annapolis_server MD
+5842331946f7e11e  md-502/baltimore_low_income MD
+cdb8775f096fcc92  md-502/bethesda_high_income MD
+26318753488de6b8  md-502/frederick_teacher MD
+3064082faf9c3374  md-502/rockville_family MD
+7a7df37c413f430f  md-502/salisbury_retirees MD
 86d369dccf3faf56  mi-1040/ann_arbor_consultant MI
 68aaa574a338f123  mi-1040/escanaba_senior_renter MI
 b1c8ac31b0df0f35  mi-1040/flint_police_retiree MI

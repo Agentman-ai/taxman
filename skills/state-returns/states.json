@@ -11,5 +11,6 @@
  {"state": "VA", "name": "Virginia", "skill": "va-760", "module": "va_760", "filler": "fill_va", "facts_key": "virginia", "stem": "va", "form": "Form 760", "tax_years": [2025], "summary_key": "form_760"},
  {"state": "MI", "name": "Michigan", "skill": "mi-1040", "module": "mi_1040", "filler": "fill_mi", "facts_key": "michigan", "stem": "mi", "form": "Form MI-1040", "tax_years": [2025], "summary_key": "form_mi1040"},
  {"state": "AZ", "name": "Arizona", "skill": "az-140", "module": "az_140", "filler": "fill_az", "facts_key": "arizona", "stem": "az", "form": "Form 140", "tax_years": [2025], "summary_key": "form_140"},
- {"state": "IN", "name": "Indiana", "skill": "in-it40", "module": "in_it40", "filler": "fill_in", "facts_key": "indiana", "stem": "in", "form": "Form IT-40", "tax_years": [2025], "summary_key": "form_it40"}
+ {"state": "IN", "name": "Indiana", "skill": "in-it40", "module": "in_it40", "filler": "fill_in", "facts_key": "indiana", "stem": "in", "form": "Form IT-40", "tax_years": [2025], "summary_key": "form_it40"},
+ {"state": "MD", "name": "Maryland", "skill": "md-502", "module": "md_502", "filler": "fill_md", "facts_key": "maryland", "stem": "md", "form": "Form 502", "tax_years": [2025], "summary_key": "form_502"}
 ]}

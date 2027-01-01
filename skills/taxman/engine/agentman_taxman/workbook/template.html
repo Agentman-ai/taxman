@@ -269,7 +269,7 @@ function head(){
   box.replaceChildren(el('h2',{},'Still needed'),el('ul',{},u.map(({s,id})=>{const b=btn('','',()=>jump(s,id));b.append(el('div',{},'Check '+nameOf(s,id)+(s.repeat?' ('+s.one+')':'')),el('span',{},'Check'));return el('li',{},b)}),
     [...by.values()].map(xs=>{const{s,id,f}=xs[0],b=btn('','',()=>jump(s,id,f));b.append(el('div',{},(s.repeat?nameOf(s,id):s.title)+': '+(xs.length>2?xs.length+' answers':xs.map(x=>x.f.label).join(', '))),el('span',{},'Answer'));return el('li',{},b)}),
     q.map(x=>el('li',{},el('p',{style:'padding:12px 0'},x+' Answer this one in the chat.')))));
-  const st=val('household','state'),c=[chat?.items?.length&&'Kept in your chat with Claude, not here: '+chat.items.join(', ')+'.',W.tax_year===2025&&'NY NJ PA IL OH GA NC VA MI AZ IN'.split(' ').includes(st)&&'Claude asks about your '+st+' state return in the chat.','Self-employment, rentals and foreign income are easier to go through in the chat.'].filter(Boolean);$('chat').textContent=c.join(' ')}
+  const st=val('household','state'),c=[chat?.items?.length&&'Kept in your chat with Claude, not here: '+chat.items.join(', ')+'.',W.tax_year===2025&&'NY NJ PA IL OH GA NC VA MI AZ IN MD'.split(' ').includes(st)&&'Claude asks about your '+st+' state return in the chat.','Self-employment, rentals and foreign income are easier to go through in the chat.'].filter(Boolean);$('chat').textContent=c.join(' ')}
 
 let undo=null,tt;
 function remove(s,id){

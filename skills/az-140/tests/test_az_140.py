@@ -71,6 +71,13 @@ class Households(unittest.TestCase):
         self.assertIn("az_gain_dates", gaps(r))
         self.assertEqual(r["lines"]["23"], 10000)
 
+    def test_an_ira_is_not_a_pension(self):
+        f, _ = case("tucson_retirees")
+        f["forms_1099r"].insert(0, {"payer": "Fidelity IRA", "owner": "taxpayer", "box1_gross": 5000, "box2a_taxable": 5000, "box7_codes": "7", "ira_sep_simple": True})
+        _, r = case("tucson_retirees", {"forms_1099r": f["forms_1099r"]})
+        self.assertEqual(gaps(r), [])                             # no question about the IRA, and the pensions keep their kinds
+        self.assertEqual(lines(r, "29a", "29b"), (2500, 18000))
+
     def test_tips(self):
         _, r = case("phoenix_server")            # 38000 - 9000 - 15750 = 13250 x .025 = 331.25
         self.assertEqual(lines(r, "36", "45", "46", "63"), (9000, 13250, 331, 169))

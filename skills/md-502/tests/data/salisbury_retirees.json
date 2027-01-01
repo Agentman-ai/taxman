@@ -1,0 +1,70 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Frank",
+  "taxpayer_last": "Tilghman",
+  "spouse_first": "Joan",
+  "spouse_last": "Tilghman"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "77 Riverside Dr",
+  "city": "Salisbury",
+  "state": "MD",
+  "zip": "21801"
+ },
+ "taxpayer_date_of_birth": "1953-06-06",
+ "spouse_date_of_birth": "1961-11-30",
+ "forms_1099r": [
+  {
+   "payer": "Maryland State Retirement",
+   "owner": "taxpayer",
+   "box1_gross": 42000,
+   "box2a_taxable": 42000,
+   "box7_codes": "7"
+  },
+  {
+   "payer": "DFAS",
+   "owner": "spouse",
+   "box1_gross": 26000,
+   "box2a_taxable": 26000,
+   "box7_codes": "7"
+  },
+  {
+   "payer": "Vanguard IRA",
+   "owner": "taxpayer",
+   "ira_sep_simple": true,
+   "box1_gross": 9000,
+   "box2a_taxable": 9000,
+   "box7_codes": "7"
+  }
+ ],
+ "social_security_benefits": [
+  24000,
+  0
+ ],
+ "interest": [
+  {
+   "payer": "Treasury Direct",
+   "box3_treasury_interest": 2000
+  },
+  {
+   "payer": "SECU",
+   "box1_interest": 1200
+  }
+ ],
+ "maryland": {
+  "county": "Wicomico",
+  "town": "City of Salisbury",
+  "pension_types": {
+   "Maryland State Retirement": "qualified",
+   "DFAS": "military"
+  },
+  "withholding_1099": 1500
+ }
+}

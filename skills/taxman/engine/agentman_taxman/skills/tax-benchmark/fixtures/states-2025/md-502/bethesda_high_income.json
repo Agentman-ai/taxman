@@ -1,0 +1,76 @@
+{
+ "tax_year": 2025,
+ "filing_status": "mfj",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Priya",
+  "taxpayer_last": "Nair",
+  "spouse_first": "Mark",
+  "spouse_last": "Nair"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "4600 East West Hwy",
+  "city": "Bethesda",
+  "state": "MD",
+  "zip": "20814"
+ },
+ "taxpayer_date_of_birth": "1975-01-20",
+ "spouse_date_of_birth": "1974-08-08",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Lockheed",
+   "box1": 260000,
+   "box2": 52000,
+   "box3": 260000,
+   "box4": 16120.0,
+   "box5": 260000,
+   "box6": 3770.0,
+   "box15_state": "MD",
+   "box16_state_wages": 260000,
+   "box17_state_tax": 19000
+  },
+  {
+   "person": "spouse",
+   "employer": "NIH",
+   "box1": 180000,
+   "box2": 35000,
+   "box3": 180000,
+   "box4": 11160.0,
+   "box5": 180000,
+   "box6": 2610.0,
+   "box15_state": "MD",
+   "box16_state_wages": 180000,
+   "box17_state_tax": 13000
+  }
+ ],
+ "sales": [
+  {
+   "description": "900 sh Microsoft",
+   "date_acquired": "2012-06-01",
+   "date_sold": "2025-05-01",
+   "proceeds": 100000,
+   "basis": 20000,
+   "basis_reported": true,
+   "reported_on": "1099-B"
+  }
+ ],
+ "itemized_facts": {
+  "real_estate_tax": 14000,
+  "state_income_or_sales_tax": 32000,
+  "mortgage_interest_1098": 21000,
+  "charitable_cash": 10000
+ },
+ "maryland": {
+  "county": "Montgomery",
+  "town": "none",
+  "capital_gain_exclusions": {
+   "primary_residence": 0
+  },
+  "estimated_payments": 8000
+ }
+}

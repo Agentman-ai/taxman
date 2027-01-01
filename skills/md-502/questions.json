@@ -1,0 +1,76 @@
+{
+ "questions": [
+  {
+   "id": "county",
+   "ask": "Which Maryland county (or Baltimore City) did you live in on December 31, 2025, and did you live inside a city's or town's limits there? Did your spouse live in a different county?",
+   "fact": "maryland.county, maryland.town (or \"none\"), maryland.spouse_county",
+   "why": "The county tax (2.25% to 3.30%) goes by where you lived that day, and the form needs the 4-digit code. Counties and towns are in rules/2025/local.json."
+  },
+  {
+   "id": "w2_state",
+   "ask": "From each W-2, what are boxes 14-19 (state retirement pickup, state, state wages, state and local tax withheld)?",
+   "fact": "w2s[].box15_state through w2s[].box19_local_tax, maryland.state_retirement_pickup",
+   "why": "Lines 3 and 41. State and many county employees have a pickup that Maryland taxes."
+  },
+  {
+   "id": "itemize_both",
+   "ask": "Do you have mortgage interest, property tax, charitable gifts or large medical costs? Give them even if you plan to take the federal standard deduction.",
+   "fact": "itemized_facts, elect_to_itemize",
+   "why": "Maryland's standard deduction is only $3,350 ($6,700 joint or head of household) and you can itemize there only if you itemize on the federal return, so itemizing on both can cost less overall."
+  },
+  {
+   "id": "pension_types",
+   "ask": "For each pension: an employer plan (qualified), military retirement (military), a police, fire, rescue or corrections pension (public_safety), railroad retirement (railroad), a 457(f) plan (nonqualified), or something else (other)? For an IRA: rollover_ira if it holds only money from a defined benefit plan, or sep. Are you or your spouse totally and permanently disabled?",
+   "fact": "maryland.pension_types (payer name to type), maryland.totally_disabled",
+   "why": "Line 10a: up to $41,200 a person less Social Security at 65 or if disabled. Form 502SU lines u and v: military and public safety pensions. Form 502R lists every source."
+  },
+  {
+   "id": "college_and_able",
+   "ask": "What did you and your spouse each put into Maryland 529 accounts (College Investment Plan or Prepaid College Trust) and Maryland ABLE accounts in 2025, by child?",
+   "fact": "maryland.college_investment_plan, maryland.prepaid_college_trust, maryland.able_contributions",
+   "why": "Up to $2,500 per contributor for each beneficiary (per contract for the Prepaid College Trust)."
+  },
+  {
+   "id": "union_dues",
+   "ask": "How much did you pay in union dues in 2025, apart from any part used for political activity or benefit funds?",
+   "fact": "maryland.union_dues",
+   "why": "Form 502SU line yc."
+  },
+  {
+   "id": "other_subtractions",
+   "ask": "Were you a K-12 classroom teacher in Maryland who bought supplies, a certified volunteer firefighter or police officer, a foster or adoptive parent, an organ donor, or did you have a student loan forgiven?",
+   "fact": "maryland.other_subtractions (Form 502SU code, amount, person)",
+   "why": "Form 502SU lines tt, va, w, k, ss and nn, among others."
+  },
+  {
+   "id": "exempt_interest",
+   "ask": "Of your tax-exempt interest, how much came from Maryland bonds? Any fund dividends from U.S. government obligations?",
+   "fact": "maryland.tax_exempt_interest_from_maryland, maryland.us_obligation_fund_dividends",
+   "why": "Line 2 taxes other states' bond interest; line ab takes off U.S. interest."
+  },
+  {
+   "id": "child_disability",
+   "ask": "Does any child aged 6 to 16 have a disability that needs special education and related services?",
+   "fact": "maryland.children_with_disability",
+   "why": "The $500 refundable child tax credit, with federal income of $24,000 or less, covers children under 6 and these children."
+  },
+  {
+   "id": "credits_502cr",
+   "ask": "Did you pay tuition for graduate courses to keep a Maryland teaching certificate? Buy long-term care insurance for which no one has claimed Maryland's one-time credit? Get a student loan credit certificate from the Higher Education Commission?",
+   "fact": "maryland.teacher_tuition, maryland.long_term_care_insurance, maryland.student_loan_credit_certified",
+   "why": "Form 502CR Parts C, E and CC."
+  },
+  {
+   "id": "capital_gain",
+   "ask": "If your federal income is over $350,000: did any capital gain come from your main home, business property under Section 179, breeding livestock, or land under a conservation easement?",
+   "fact": "maryland.capital_gain_exclusions",
+   "why": "Form 502CG: those gains escape the 2% tax."
+  },
+  {
+   "id": "other_states",
+   "ask": "Did another state or a city outside Maryland tax income Maryland also taxes? Give the state, the income and the tax on its return.",
+   "fact": "maryland.other_states",
+   "why": "Form 502CR Part A. Wages from Virginia, D.C., Pennsylvania and West Virginia are taxed only by Maryland."
+  }
+ ]
+}

@@ -58,7 +58,7 @@ def pensions(facts, fed, ind, open_items):
     out, ask = [], []
     for r in facts.get("forms_1099r") or []:
         amt = min(dollars(r.get("box2a_taxable", r.get("box1_gross"))), left)
-        if amt <= 0 or r.get("ira") or r.get("box7_ira_sep_simple"):
+        if amt <= 0 or SC.is_ira(r):
             continue
         left -= amt
         kind = given.get(str(r.get("payer") or "").strip().lower())

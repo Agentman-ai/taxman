@@ -1,0 +1,39 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Maya",
+  "taxpayer_last": "Reed"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "5 Dock St",
+  "city": "Annapolis",
+  "state": "MD",
+  "zip": "21401"
+ },
+ "taxpayer_date_of_birth": "2003-02-18",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Harbor Grill",
+   "box1": 13500,
+   "box2": 0,
+   "box3": 13500,
+   "box4": 837.0,
+   "box5": 13500,
+   "box6": 195.75,
+   "box15_state": "MD",
+   "box16_state_wages": 13500,
+   "box17_state_tax": 350
+  }
+ ],
+ "maryland": {
+  "county": "Anne Arundel",
+  "town": "Annapolis"
+ }
+}

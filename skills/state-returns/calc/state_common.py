@@ -124,6 +124,13 @@ def walk(v, key):
             yield from walk(x, key)
 
 
+def is_ira(r):
+    """Whether a 1099-R is an IRA, SEP or SIMPLE, told the way the federal rules do (retirement-distributions): the box 7
+    checkbox (ira_sep_simple), a Roth IRA code (Q, T, J) or a SIMPLE code (S)."""
+    codes = set(str(r.get("box7_codes") or "").upper())
+    return bool(r.get("ira_sep_simple")) or bool(codes & set("QTJS"))
+
+
 # ---------------------------------------------------------------- W-2 state and local boxes
 def w2_state(facts, code):
     """(state wages from W-2 box 16, state tax from box 17, W-2s with no state boxes at all) for one state."""

@@ -1,0 +1,88 @@
+{
+ "tax_year": 2025,
+ "filing_status": "single",
+ "digital_assets": false,
+ "names": {
+  "taxpayer_first": "Laura",
+  "taxpayer_last": "Stup"
+ },
+ "ssns": {
+  "taxpayer": "",
+  "spouse": ""
+ },
+ "address": {
+  "street": "210 W Patrick St",
+  "city": "Frederick",
+  "state": "MD",
+  "zip": "21701"
+ },
+ "taxpayer_date_of_birth": "1990-12-12",
+ "w2s": [
+  {
+   "person": "taxpayer",
+   "employer": "Frederick County Public Schools",
+   "box1": 68000,
+   "box2": 5440,
+   "box3": 68000,
+   "box4": 4216.0,
+   "box5": 68000,
+   "box6": 986.0,
+   "box15_state": "MD",
+   "box16_state_wages": 68000,
+   "box17_state_tax": 4300
+  },
+  {
+   "person": "taxpayer",
+   "employer": "Summer Arts NJ",
+   "box1": 6000,
+   "box2": 480,
+   "box3": 6000,
+   "box4": 372.0,
+   "box5": 6000,
+   "box6": 87.0,
+   "box15_state": "NJ",
+   "box16_state_wages": 6000,
+   "box17_state_tax": 150
+  }
+ ],
+ "itemized_facts": {
+  "real_estate_tax": 3600,
+  "state_income_or_sales_tax": 4450,
+  "mortgage_interest_1098": 9800,
+  "charitable_cash": 1200
+ },
+ "maryland": {
+  "county": "Frederick County",
+  "town": "City of Frederick",
+  "other_subtractions": [
+   {
+    "code": "tt",
+    "amount": 400,
+    "person": "taxpayer"
+   }
+  ],
+  "teacher_tuition": {
+   "taxpayer": {
+    "school": "Frederick County Public Schools",
+    "institution": "Hood College",
+    "paid": 3200,
+    "reimbursed": 1000
+   }
+  },
+  "long_term_care_insurance": [
+   {
+    "name": "Laura Stup",
+    "age": 35,
+    "relationship": "Self",
+    "premium": 700
+   }
+  ],
+  "other_states": [
+   {
+    "state": "NJ",
+    "income": 5600,
+    "tax": 78
+   }
+  ]
+ }
+}
